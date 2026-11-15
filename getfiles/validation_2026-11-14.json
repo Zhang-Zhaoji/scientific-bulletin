@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "issue": 36,
+  "date_range": [
+    "2026-11-08",
+    "2026-11-14"
+  ],
+  "papers": 1071,
+  "llm_results": 1071,
+  "selected": 518,
+  "missing_abstracts": 9,
+  "selected_missing_abstracts": 4,
+  "recommendation_distribution": {
+    "不推送": 553,
+    "简要提及": 208,
+    "深度解读": 310
+  },
+  "geography_and_score_cohort": 566,
+  "cover_size": [
+    1448,
+    1086
+  ],
+  "broken_html_assets": [],
+  "database": {
+    "data\\literature.db": {
+      "integrity_check": "ok",
+      "foreign_key_errors": 0
+    },
+    "docs\\assets\\data\\literature_slim.db": {
+      "integrity_check": "ok",
+      "foreign_key_errors": 0
+    }
+  },
+  "changed_site_paths": [
+    "docs/index.html",
+    "docs/search-index.js",
+    "docs/report_20261114.html",
+    "docs/assets/covers/20261114.png",
+    "docs/assets/charts/2026-11-14_heatmap.html",
+    "docs/assets/charts/2026-11-14_pie.html",
+    "docs/assets/data/literature_slim.db"
+  ],
+  "render_qa": "getfiles/render_qa_2026-11-14.json",
+  "database_reconciliation": "getfiles/database_update_2026-11-14.json",
+  "tests": {
+    "source_metadata": 1,
+    "date_utils": 5,
+    "abstract_recovery": 7
+  }
+}

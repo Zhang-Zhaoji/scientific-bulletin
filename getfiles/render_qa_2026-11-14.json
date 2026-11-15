@@ -1,0 +1,23 @@
+{
+  "title": "神经科学快讯·第036期 UNC13A剪接纠正恢复神经元突触通信 (2026-11-14) | Neuroscience Bulletin",
+  "images": [
+    {
+      "loaded": true,
+      "src": "assets/covers/20261114.png"
+    }
+  ],
+  "charts": [
+    {
+      "canvas_count": 1
+    },
+    {
+      "canvas_count": 1
+    }
+  ],
+  "mobile_document_width": 390,
+  "mobile_viewport_width": 390,
+  "screenshots": [
+    "report_desktop.png",
+    "report_mobile.png"
+  ]
+}

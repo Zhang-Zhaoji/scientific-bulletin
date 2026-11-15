@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-14",
+  "date_range": [
+    "2026-11-08",
+    "2026-11-14"
+  ],
+  "merged_count": 1071,
+  "source_counts_after_merge": {
+    "Science": 30,
+    "arXiv": 68,
+    "Cell": 25,
+    "Cell Reports": 46,
+    "Current Biology": 13,
+    "Journal of Neuroscience": 36,
+    "Nature Communications": 74,
+    "Nature Human Behavior": 2,
+    "Nature Method": 4,
+    "Neuron": 14,
+    "PLOS": 261,
+    "PNAS": 73,
+    "bioRxiv": 283,
+    "eLife": 12,
+    "iScience": 2,
+    "Nature Neuroscience": 3,
+    "Brain": 11,
+    "Journal of Cognitive Neuroscience": 4,
+    "Nature": 25,
+    "Science Advances": 81,
+    "Trends in Neurosciences": 1,
+    "Cell Systems": 3
+  },
+  "input_counts": {
+    "D:\\working\\scientific bulletin\\tmps\\pipeline_20261114\\prepared.jsonl": 1077
+  },
+  "sources": {
+    "Brain": {
+      "count": 11
+    },
+    "Cell Reports": {
+      "count": 46
+    },
+    "Nature Communications": {
+      "count": 74
+    },
+    "bioRxiv": {
+      "count": 276
+    },
+    "Cell Systems": {
+      "count": 3
+    },
+    "Current Biology": {
+      "count": 13
+    },
+    "Journal of Neuroscience": {
+      "count": 36
+    },
+    "Nature Neuroscience": {
+      "count": 3
+    },
+    "PLOS": {
+      "count": 261
+    },
+    "PNAS": {
+      "count": 74
+    },
+    "Science Advances": {
+      "count": 81
+    },
+    "eLife": {
+      "count": 12
+    },
+    "Cell": {
+      "count": 24
+    },
+    "Nature Method": {
+      "count": 4
+    },
+    "Neuron": {
+      "count": 14
+    },
+    "Science": {
+      "count": 32
+    },
+    "arXiv": {
+      "count": 68
+    },
+    "Journal of Cognitive Neuroscience": {
+      "count": 4
+    },
+    "Nature": {
+      "count": 25
+    },
+    "Trends in Neurosciences": {
+      "count": 1
+    },
+    "Nature Human Behavior": {
+      "count": 2
+    },
+    "iScience": {
+      "count": 2
+    }
+  },
+  "missing_abstract_count": 9,
+  "source_audit": "D:\\working\\scientific bulletin\\getfiles\\source_audit_2026-11-14.json",
+  "generated_date": "2026-11-15",
+  "issue": 36,
+  "papers": 1071,
+  "llm_result_count": 1071,
+  "source_counts": {
+    "Science": 30,
+    "arXiv": 68,
+    "Cell": 25,
+    "Cell Reports": 46,
+    "Current Biology": 13,
+    "Journal of Neuroscience": 36,
+    "Nature Communications": 74,
+    "Nature Human Behavior": 2,
+    "Nature Method": 4,
+    "Neuron": 14,
+    "PLOS": 261,
+    "PNAS": 73,
+    "bioRxiv": 283,
+    "eLife": 12,
+    "iScience": 2,
+    "Nature Neuroscience": 3,
+    "Brain": 11,
+    "Journal of Cognitive Neuroscience": 4,
+    "Nature": 25,
+    "Science Advances": 81,
+    "Trends in Neurosciences": 1,
+    "Cell Systems": 3
+  },
+  "missing_abstracts": 9,
+  "selected_missing_abstracts": 4,
+  "recommendation_distribution": {
+    "不推送": 553,
+    "简要提及": 208,
+    "深度解读": 310
+  },
+  "nonresearch_final_exclusions": [
+    "In This Issue.",
+    "Reply: Reading between the blinks: how much can prepulse inhibition tell us about fibromyalgia?",
+    "EDITOR'S NOTE on the Research Article \"Mucus enhances gut homeostasis and oral tolerance by delivering immunoregulatory signals\".",
+    "New Products.",
+    "Reply to Neogi: Reaffirming the ~3.5 Ga age of the Bhitar Dari carbonaceous chert.",
+    "Reply to Tong et al.: Understanding the roles of continuous and categorical sense representations in child language acquisition."
+  ],
+  "arxiv_scope_limitation": "First submissions queried; older submissions revised this week not exhaustively enumerated. Current version dates checked.",
+  "final_corpus_count": 1071
+}

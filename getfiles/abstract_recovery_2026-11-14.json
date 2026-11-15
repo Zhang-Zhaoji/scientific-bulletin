@@ -1,0 +1,377 @@
+[
+  {
+    "key": "doi:10.1073/iti4526123",
+    "title": "In This Issue.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fiti4526123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/iti4526123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/iti4526123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1093/brain/awag388",
+    "title": "Reading between the blinks: how much can prepulse inhibition tell us about fibromyalgia?",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Fbrain%2Fawag388%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag388/9031942",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag388/9031942"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1093/brain/awag390",
+    "title": "Reply: Reading between the blinks: how much can prepulse inhibition tell us about fibromyalgia?",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Fbrain%2Fawag390%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1093/brain/awag390",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag390/9031943",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag390/9031943"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1523/jneurosci.1542-26.2026",
+    "title": "Brain Initiative Roadmap: Building the Next Decade of NeuroAI.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1523%2Fjneurosci.1542-26.2026%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1523/jneurosci.1542-26.2026",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://www.jneurosci.org/lookup/doi/10.1523/JNEUROSCI.1542-26.2026",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://www.jneurosci.org/lookup/doi/10.1523/JNEUROSCI.1542-26.2026"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1093/brain/awag402",
+    "title": "Love in the time of Alzheimer: Gabriel García Márquez's pact with solitude.",
+    "status": "recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Fbrain%2Fawag402%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1093/brain/awag402",
+        "http_status": 200
+      }
+    ],
+    "abstract": "A.J. Lees explores how Gabriel García Márquez’s Love in the Time of Cholera challenges political and social perceptions of older people as frail and lacking in vitality, while also critiquing profit-driven medicine and the tendency to view ageing, including benign forgetfulness, as a pathological state.",
+    "abstract_source": "Crossref DOI/title-verified",
+    "abstract_source_url": "https://api.crossref.org/works/10.1093/brain/awag402",
+    "evidence_file": "tmps\\pipeline_20261114\\abstract_recovery\\retrieval_cache\\e9073655ab581f699057_Crossref"
+  },
+  {
+    "key": "doi:10.1073/pnas.2638043123",
+    "title": "How Antoni Gaudí used math to make his basilica soar.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fpnas.2638043123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/pnas.2638043123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/pnas.2638043123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1093/brain/awag400",
+    "title": "Reconciling cryptic relatedness to drive gene discovery in amyotrophic lateral sclerosis/frontotemporal dementia.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Fbrain%2Fawag400%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag400/9036380",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag400/9036380"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1126/science.aem4589",
+    "title": "Coordinate protection for transboundary fishes.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126%2Fscience.aem4589%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://www.science.org/doi/10.1126/science.aem4589",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://www.science.org/doi/10.1126/science.aem4589"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1126/science.aen7042",
+    "title": "EDITOR'S NOTE on the Research Article \"Mucus enhances gut homeostasis and oral tolerance by delivering immunoregulatory signals\".",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126%2Fscience.aen7042%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://www.science.org/doi/10.1126/science.aen7042",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://www.science.org/doi/10.1126/science.aen7042"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1093/brain/awag404",
+    "title": "The forgotten fornix in retrosplenial amnesia.",
+    "status": "recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093%2Fbrain%2Fawag404%22&format=json&resultType=core",
+        "http_status": 200
+      }
+    ],
+    "abstract": "Mugikura and Mori revisit the original brain scans from a landmark study of ‘retrosplenial amnesia’ and compare them with high-resolution MRI scans from a recent patient. They suggest that injury to the crus of the fornix, part of a major memory pathway, may have contributed to this classic memory disorder.",
+    "abstract_source": "Crossref DOI/title-verified",
+    "abstract_source_url": "https://api.crossref.org/works/10.1093/brain/awag404",
+    "evidence_file": "tmps\\pipeline_20261114\\abstract_recovery\\retrieval_cache\\a39bd1decde4c65060aa_Crossref"
+  },
+  {
+    "key": "doi:10.1126/science.aeo0223",
+    "title": "Leading with humility.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126%2Fscience.aeo0223%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://www.science.org/doi/10.1126/science.aeo0223",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://www.science.org/doi/10.1126/science.aeo0223"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1126/science.aem4493",
+    "title": "US water protection maps undercount wetlands.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126%2Fscience.aem4493%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://www.science.org/doi/10.1126/science.aem4493",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://www.science.org/doi/10.1126/science.aem4493"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1073/pnas.2629850123",
+    "title": "Do 3.5-Ga zircons date the deposition of the Bhitar Dari carbonaceous chert?",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fpnas.2629850123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1073/pnas.2629850123",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/pnas.2629850123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/pnas.2629850123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1073/pnas.2631368123",
+    "title": "Reply to Neogi: Reaffirming the ~3.5 Ga age of the Bhitar Dari carbonaceous chert.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fpnas.2631368123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1073/pnas.2631368123",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/pnas.2631368123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/pnas.2631368123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1073/pnas.2635176123",
+    "title": "Reply to Tong et al.: Understanding the roles of continuous and categorical sense representations in child language acquisition.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fpnas.2635176123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1073/pnas.2635176123",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/pnas.2635176123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/pnas.2635176123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  },
+  {
+    "key": "doi:10.1073/pnas.2634051123",
+    "title": "The developmental semantic-temporal relation extends beyond discrete sense representations.",
+    "status": "not_recovered",
+    "attempts": [
+      {
+        "source": "Europe PMC",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073%2Fpnas.2634051123%22&format=json&resultType=core",
+        "http_status": 200
+      },
+      {
+        "source": "Crossref",
+        "url": "https://api.crossref.org/works/10.1073/pnas.2634051123",
+        "http_status": 200
+      },
+      {
+        "source": "publisher",
+        "url": "https://pnas.org/doi/10.1073/pnas.2634051123",
+        "http_status": 403
+      },
+      {
+        "source": "publisher",
+        "error": "403 Client Error: Forbidden for url: https://pnas.org/doi/10.1073/pnas.2634051123"
+      }
+    ],
+    "reason": "No substantive identity-verified abstract retrieved; access errors are not absence evidence"
+  }
+]

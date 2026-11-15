@@ -1,0 +1,1655 @@
+{
+  "through_date": "2026-11-14",
+  "before": {
+    "counts": {
+      "countries": 288,
+      "authors": 193029,
+      "institutions": 13948,
+      "articles": 19797,
+      "themes": 11,
+      "subthemes": 391,
+      "crosstags": 19070,
+      "author_institutions": 191363,
+      "article_authors": 181695,
+      "article_institutions": 66196,
+      "article_countries": 29635,
+      "article_themes": 19865,
+      "article_subthemes": 12848,
+      "article_crosstags": 42947,
+      "article_author_institutions": 203061
+    },
+    "date_range": [
+      "2026-02-04",
+      "2026-11-07"
+    ],
+    "integrity_check": "ok",
+    "foreign_key_errors": 0
+  },
+  "weeks": [
+    {
+      "date": "2026-11-14",
+      "input": "D:\\working\\scientific bulletin\\getfiles\\all_papers_2026-11-14_enriched_ror_refined.jsonl",
+      "results": "D:\\working\\scientific bulletin\\LLM_Results\\LLM_results_20261114.json",
+      "records": 1071,
+      "missing_existing_titles": 1046,
+      "new_unique_titles": 1046
+    }
+  ],
+  "expected_new_articles": 1046,
+  "target_ready": true,
+  "warnings": [],
+  "backups_directory": "D:\\working\\scientific bulletin\\tmps\\pipeline_20261114\\database_backup",
+  "dry_run": false,
+  "rechecks_file": null,
+  "historical_rechecks": 0,
+  "status": "complete",
+  "after": {
+    "counts": {
+      "countries": 288,
+      "authors": 201565,
+      "institutions": 14191,
+      "articles": 20835,
+      "themes": 11,
+      "subthemes": 391,
+      "crosstags": 19660,
+      "author_institutions": 199453,
+      "article_authors": 191240,
+      "article_institutions": 69295,
+      "article_countries": 31132,
+      "article_themes": 20903,
+      "article_subthemes": 13526,
+      "article_crosstags": 45305,
+      "article_author_institutions": 212387
+    },
+    "date_range": [
+      "2026-02-04",
+      "2026-11-14"
+    ],
+    "integrity_check": "ok",
+    "foreign_key_errors": 0
+  },
+  "slim_after": {
+    "counts": {
+      "countries": 288,
+      "authors": 201565,
+      "institutions": 14191,
+      "articles": 20835,
+      "themes": 11,
+      "subthemes": 391,
+      "crosstags": 19660,
+      "author_institutions": 199453,
+      "article_authors": 191240,
+      "article_institutions": 69295,
+      "article_countries": 31132,
+      "article_themes": 20903,
+      "article_subthemes": 13526,
+      "article_crosstags": 45305,
+      "article_author_institutions": 212387
+    },
+    "date_range": [
+      "2026-02-04",
+      "2026-11-14"
+    ],
+    "integrity_check": "ok",
+    "foreign_key_errors": 0
+  },
+  "import_counts": {
+    "articles_inserted": 1038,
+    "countries_reused": 11968,
+    "article_countries_inserted": 1497,
+    "institutions_reused": 10197,
+    "article_institutions_inserted": 3099,
+    "authors_inserted": 8536,
+    "article_authors_inserted": 9545,
+    "author_institutions_inserted": 8090,
+    "authors_reused": 1319,
+    "themes_reused": 1071,
+    "article_themes_inserted": 1071,
+    "subthemes_reused": 719,
+    "article_subthemes_inserted": 719,
+    "crosstags_reused": 1917,
+    "article_crosstags_inserted": 2507,
+    "crosstags_inserted": 590,
+    "institutions_inserted": 243,
+    "articles_reused": 33,
+    "article_scores_updated": 33
+  },
+  "backups": [
+    "D:\\working\\scientific bulletin\\tmps\\pipeline_20261114\\database_backup\\literature_20261115_200513_009426.db",
+    "D:\\working\\scientific bulletin\\tmps\\pipeline_20261114\\database_backup\\literature_slim_20261115_200513_009426.db"
+  ],
+  "score_updates": [
+    {
+      "article_id": 13865,
+      "source_title": "I err, therefore I am: Neural signature of error-monitoring predicts self-awareness in infants",
+      "stored_title": "I err, therefore I am: Neural signature of error-monitoring predicts self-awareness in infants",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.02.01.702903",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-29",
+      "source_date": "2026-11-09",
+      "version": "4",
+      "old_score": 8.52,
+      "new_score": 7.91
+    },
+    {
+      "article_id": 17763,
+      "source_title": "One placement, many fields: robust voxel-wise mapping with multichannel TMS",
+      "stored_title": "One placement, many fields: robust voxel-wise mapping with multichannel TMS",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.24.761539",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-27",
+      "source_date": "2026-11-09",
+      "version": "2",
+      "old_score": 7.37,
+      "new_score": 7.5200000000000005
+    },
+    {
+      "article_id": 15491,
+      "source_title": "Preemptive SOD1 Silencing via Neonatal Intramuscular AAV Therapy Modifies Disease Trajectory in an ALS Mouse Model",
+      "stored_title": "Preemptive SOD1 Silencing via Neonatal Intramuscular AAV Therapy Modifies Disease Trajectory in an ALS Mouse Model",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.10.17.682996",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-14",
+      "source_date": "2026-11-09",
+      "version": "6",
+      "old_score": 6.640000000000001,
+      "new_score": 7.0600000000000005
+    },
+    {
+      "article_id": 14149,
+      "source_title": "Sex Differences in Human Subcortical Anatomy are Robust and Replicable in Adulthood, Already Evident Prepubertally, and Aligned with Sex Chromosomal and Gonadal Influences",
+      "stored_title": "Sex Differences in Human Subcortical Anatomy are Robust and Replicable in Adulthood, Already Evident Prepubertally, and Aligned with Sex Chromosomal and Gonadal Influences",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.05.756728",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-09",
+      "source_date": "2026-11-09",
+      "version": "3",
+      "old_score": 8.09,
+      "new_score": 8.4
+    },
+    {
+      "article_id": 12986,
+      "source_title": "WITHDRAWN: Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "stored_title": "Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.14.751522",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-21",
+      "source_date": "2026-11-09",
+      "version": "2",
+      "old_score": 6.26,
+      "new_score": 0.55
+    },
+    {
+      "article_id": 19742,
+      "source_title": "Measuring neuronal input-output operations in vivo with random access projection microscopy",
+      "stored_title": "Measuring neuronal input-output operations in vivo with random access projection microscopy",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.05.764682",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-10",
+      "version": "2",
+      "old_score": 7.78,
+      "new_score": 7.6000000000000005
+    },
+    {
+      "article_id": 15511,
+      "source_title": "Shared experimental materials inflate and reorder cross-participant decoding benchmarks",
+      "stored_title": "Stimulus overlap confounds generalization in EEG foundation-model benchmarks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.07.757228",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-14",
+      "source_date": "2026-11-10",
+      "version": "2",
+      "old_score": 8.36,
+      "new_score": 8.58
+    },
+    {
+      "article_id": 19748,
+      "source_title": "Neural transformation from image realism to perceived realness",
+      "stored_title": "Neural transformation from image realism to perceived realness",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.28.762323",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-11",
+      "version": "3",
+      "old_score": 7.420000000000001,
+      "new_score": 7.68
+    },
+    {
+      "article_id": 14096,
+      "source_title": "Real-time AI integration for MR to detect artifacts and guide pulse sequence adaptations",
+      "stored_title": "Real-time AI integration for MR to detect artifacts and guide pulse sequence adaptations",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.05.04.722724",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-28",
+      "source_date": "2026-11-11",
+      "version": "4",
+      "old_score": 6.4,
+      "new_score": 7.1000000000000005
+    },
+    {
+      "article_id": 19528,
+      "source_title": "Sex differences in cell type-specific transcriptional programs and GPCR signaling in the human subgenual anterior cingulate cortex",
+      "stored_title": "Sex differences in cell type-specific transcriptional programs and GPCR signaling in the human subgenual anterior cingulate cortex",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.04.763991",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-05",
+      "source_date": "2026-11-11",
+      "version": "2",
+      "old_score": 5.53,
+      "new_score": 7.2700000000000005
+    },
+    {
+      "article_id": 17177,
+      "source_title": "A novel function of neuroligin 3: Beyond sociality, Regulating lifespan in Drosophila",
+      "stored_title": "A novel function of neuroligin 3: Beyond sociality, Regulating lifespan in Drosophila",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.27.762327",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-30",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 4.95,
+      "new_score": 5.47
+    },
+    {
+      "article_id": 18533,
+      "source_title": "Activity drives local CaMKII synthesis and subcellular localization via autophosphorylation-dependent pathways",
+      "stored_title": "Activity drives local CaMKII synthesis and subcellular localization via autophosphorylation-dependent pathways",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.11.03.686364",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-31",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 7.300000000000001,
+      "new_score": 7.5200000000000005
+    },
+    {
+      "article_id": 15063,
+      "source_title": "Age-dependent accumulation of neuromelanin in African mole-rats",
+      "stored_title": "When longevity becomes chemistry: Why rodent brains lack neuromelanin",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.13.759023",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 6.32,
+      "new_score": 6.44
+    },
+    {
+      "article_id": 14406,
+      "source_title": "Design and Test Novel EEG Electrode Attachments for Type 4 Afro-textured Hairstyles",
+      "stored_title": "Design and Test Novel EEG Electrode Attachments for Type 4 Afro-textured Hairstyles",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.01.755885",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-08",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.15,
+      "new_score": 7.7
+    },
+    {
+      "article_id": 15042,
+      "source_title": "Dissection of neuropsychiatric-relevant behavioral and structural phenotypes utilizing neuron type-specific ablation of the Bassoon gene in mice",
+      "stored_title": "Dissection of neuropsychiatric-relevant behavioral and structural phenotypes utilizing neuron type-specific ablation of the Bassoon gene in mice",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.09.757973",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 5.880000000000001,
+      "new_score": 6.390000000000001
+    },
+    {
+      "article_id": 14130,
+      "source_title": "Evidence-Gated Plasticity and Context-Dependent Consolidation for Multi-Goal Learning in Spiking Neural Networks",
+      "stored_title": "Evidence-Gated Plasticity and Context-Dependent Consolidation for Multi-Goal Learning in Spiking Neural Networks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.25.734613",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-10",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 5.71,
+      "new_score": 7.07
+    },
+    {
+      "article_id": 17781,
+      "source_title": "Heterogeneous plasticity rules generate diverse structures in recurrent networks",
+      "stored_title": "Heterogeneous plasticity rules generate diverse structures in recurrent networks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.26.760407",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-27",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.84,
+      "new_score": 7.23
+    },
+    {
+      "article_id": 15039,
+      "source_title": "Hypothesis-Driven Identification of Neural Algorithms With Dynamical Structure-Preserving Manifolds.",
+      "stored_title": "Hypothesis-Driven Identification of Neural Algorithms With Dynamical Structure-Preserving Manifolds.",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.09.755459",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.120000000000001,
+      "new_score": 7.46
+    },
+    {
+      "article_id": 14147,
+      "source_title": "Learning Interpretable Switching Dynamics in Shared Neural-Behavioral Latent Space",
+      "stored_title": "Learning Interpretable Switching Dynamics in Shared Neural-Behavioral Latent Space",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.02.756323",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-09",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.6000000000000005,
+      "new_score": 7.720000000000001
+    },
+    {
+      "article_id": 12447,
+      "source_title": "Linguistic structure reshapes neural representations of word meaning",
+      "stored_title": "When tigers are not animals: The neural disappearance of animacy as a function of linguistic structure",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.23.753793",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-25",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.3500000000000005,
+      "new_score": 7.46
+    },
+    {
+      "article_id": 11721,
+      "source_title": "Mice, marmosets and humans use ambiguous local motion to stabilize gaze",
+      "stored_title": "Mice and humans use ambiguous local motion to stabilize gaze",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.31.747047",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-04",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.06,
+      "new_score": 8.3
+    },
+    {
+      "article_id": 19750,
+      "source_title": "Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic and synaptic dynamics",
+      "stored_title": "Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic and synaptic dynamics",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.29.762964",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.340000000000001,
+      "new_score": 7.220000000000001
+    },
+    {
+      "article_id": 12457,
+      "source_title": "Predictive stability code: Trial-by-trial conflict expectations tune task representations via proactive and reactive spatio-temporo-spectral dynamics",
+      "stored_title": "Cracking the predictive stability code: dual trial-by-trial spatio-temporo-spectral dynamics of task representation directional tuning by Bayesian conflict expectations",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.20.752953",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-25",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.15,
+      "new_score": 7.58
+    },
+    {
+      "article_id": 16212,
+      "source_title": "Prevention of prion disease symptoms in mice with deep PrP lowering",
+      "stored_title": "Prevention of prion disease symptoms in mice with deep PrP lowering",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.22.761034",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-24",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.78,
+      "new_score": 8.33
+    },
+    {
+      "article_id": 19530,
+      "source_title": "Simple, static, spiking nonlinearities can account for seemingly complex interactions between visual, motor and cognitive variables in the visual cortex.",
+      "stored_title": "Simple, static, spiking nonlinearities can account for seemingly complex interactions between visual, motor and cognitive variables in the visual cortex.",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.01.763479",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-05",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.67,
+      "new_score": 8.04
+    },
+    {
+      "article_id": 14125,
+      "source_title": "A gene expression atlas of a juvenile nervous system",
+      "stored_title": "A gene expression atlas of a juvenile nervous system",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.11.21.689793",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-10",
+      "source_date": "2026-11-13",
+      "version": "4",
+      "old_score": 7.95,
+      "new_score": 7.28
+    },
+    {
+      "article_id": 4419,
+      "source_title": "Closed-loop neurofeedback reshapes preparatory brain states to bias subsequent pain processing",
+      "stored_title": "Closed-loop neurofeedback reshapes preparatory brain states to bias subsequent pain processing",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.02.729491",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-06-05",
+      "source_date": "2026-11-13",
+      "version": "2",
+      "old_score": 7.5,
+      "new_score": 7.130000000000001
+    },
+    {
+      "article_id": 15785,
+      "source_title": "High-throughput light-sheet 3D microscopy of whole rodent brain microstructure for integration with MRI",
+      "stored_title": "High-throughput light-sheet 3D microscopy of whole rodent brain microstructure for integration with MRI",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.12.758500",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-13",
+      "source_date": "2026-11-13",
+      "version": "3",
+      "old_score": 7.5600000000000005,
+      "new_score": 8.06
+    },
+    {
+      "article_id": 19795,
+      "source_title": "WITHDRAWN: Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "stored_title": "Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.06.764749",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-07",
+      "source_date": "2026-11-13",
+      "version": "2",
+      "old_score": 4.52,
+      "new_score": 0.0
+    },
+    {
+      "article_id": 12846,
+      "source_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories and Distinguish Schizophrenia from Affective Psychosis",
+      "stored_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories, Also Distinguishing Schizophrenia from Affective Psychoses",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.04.27.720978",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-22",
+      "source_date": "2026-11-14",
+      "version": "6",
+      "old_score": 5.95,
+      "new_score": 5.77
+    },
+    {
+      "article_id": 12392,
+      "source_title": "Physiological robustness of MScanFit to simulated motor unit loss and remodelling",
+      "stored_title": "Physiological robustness of MScanFit to simulated motor unit loss and remodelling",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.28.747933",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-26",
+      "source_date": "2026-11-14",
+      "version": "3",
+      "old_score": 4.65,
+      "new_score": 5.5
+    },
+    {
+      "article_id": 13876,
+      "source_title": "Precocious maturation and Purkinje cell dysfunction in the mouse Chd8 haploinsufficient cerebellum",
+      "stored_title": "Precocious maturation and Purkinje cell dysfunction in the mouse Chd8 haploinsufficient cerebellum",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.26.754669",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-29",
+      "source_date": "2026-11-14",
+      "version": "2",
+      "old_score": 7.180000000000001,
+      "new_score": 6.96
+    },
+    {
+      "article_id": 13410,
+      "source_title": "Reactive and predictive processes during unpredictable driving collisions in virtual reality: an exploratory immersive study with multimodal neurophysiological monitoring",
+      "stored_title": "Reactive and predictive processes during unpredictable driving collisions in virtual reality: an exploratory immersive study with multimodal neurophysiological monitoring",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.24.754154",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-01",
+      "source_date": "2026-11-14",
+      "version": "4",
+      "old_score": 4.550000000000001,
+      "new_score": 6.42
+    }
+  ],
+  "reevaluations": [
+    {
+      "article_id": 13865,
+      "source_title": "I err, therefore I am: Neural signature of error-monitoring predicts self-awareness in infants",
+      "stored_title": "I err, therefore I am: Neural signature of error-monitoring predicts self-awareness in infants",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.02.01.702903",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-29",
+      "source_date": "2026-11-09",
+      "version": "4",
+      "old_score": 8.52,
+      "new_score": 7.91
+    },
+    {
+      "article_id": 17763,
+      "source_title": "One placement, many fields: robust voxel-wise mapping with multichannel TMS",
+      "stored_title": "One placement, many fields: robust voxel-wise mapping with multichannel TMS",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.24.761539",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-27",
+      "source_date": "2026-11-09",
+      "version": "2",
+      "old_score": 7.37,
+      "new_score": 7.5200000000000005
+    },
+    {
+      "article_id": 15491,
+      "source_title": "Preemptive SOD1 Silencing via Neonatal Intramuscular AAV Therapy Modifies Disease Trajectory in an ALS Mouse Model",
+      "stored_title": "Preemptive SOD1 Silencing via Neonatal Intramuscular AAV Therapy Modifies Disease Trajectory in an ALS Mouse Model",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.10.17.682996",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-14",
+      "source_date": "2026-11-09",
+      "version": "6",
+      "old_score": 6.640000000000001,
+      "new_score": 7.0600000000000005
+    },
+    {
+      "article_id": 14149,
+      "source_title": "Sex Differences in Human Subcortical Anatomy are Robust and Replicable in Adulthood, Already Evident Prepubertally, and Aligned with Sex Chromosomal and Gonadal Influences",
+      "stored_title": "Sex Differences in Human Subcortical Anatomy are Robust and Replicable in Adulthood, Already Evident Prepubertally, and Aligned with Sex Chromosomal and Gonadal Influences",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.05.756728",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-09",
+      "source_date": "2026-11-09",
+      "version": "3",
+      "old_score": 8.09,
+      "new_score": 8.4
+    },
+    {
+      "article_id": 12986,
+      "source_title": "WITHDRAWN: Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "stored_title": "Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.14.751522",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-21",
+      "source_date": "2026-11-09",
+      "version": "2",
+      "old_score": 6.26,
+      "new_score": 0.55
+    },
+    {
+      "article_id": 19742,
+      "source_title": "Measuring neuronal input-output operations in vivo with random access projection microscopy",
+      "stored_title": "Measuring neuronal input-output operations in vivo with random access projection microscopy",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.05.764682",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-10",
+      "version": "2",
+      "old_score": 7.78,
+      "new_score": 7.6000000000000005
+    },
+    {
+      "article_id": 15511,
+      "source_title": "Shared experimental materials inflate and reorder cross-participant decoding benchmarks",
+      "stored_title": "Stimulus overlap confounds generalization in EEG foundation-model benchmarks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.07.757228",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-14",
+      "source_date": "2026-11-10",
+      "version": "2",
+      "old_score": 8.36,
+      "new_score": 8.58
+    },
+    {
+      "article_id": 19748,
+      "source_title": "Neural transformation from image realism to perceived realness",
+      "stored_title": "Neural transformation from image realism to perceived realness",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.28.762323",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-11",
+      "version": "3",
+      "old_score": 7.420000000000001,
+      "new_score": 7.68
+    },
+    {
+      "article_id": 14096,
+      "source_title": "Real-time AI integration for MR to detect artifacts and guide pulse sequence adaptations",
+      "stored_title": "Real-time AI integration for MR to detect artifacts and guide pulse sequence adaptations",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.05.04.722724",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-28",
+      "source_date": "2026-11-11",
+      "version": "4",
+      "old_score": 6.4,
+      "new_score": 7.1000000000000005
+    },
+    {
+      "article_id": 19528,
+      "source_title": "Sex differences in cell type-specific transcriptional programs and GPCR signaling in the human subgenual anterior cingulate cortex",
+      "stored_title": "Sex differences in cell type-specific transcriptional programs and GPCR signaling in the human subgenual anterior cingulate cortex",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.04.763991",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-05",
+      "source_date": "2026-11-11",
+      "version": "2",
+      "old_score": 5.53,
+      "new_score": 7.2700000000000005
+    },
+    {
+      "article_id": 17177,
+      "source_title": "A novel function of neuroligin 3: Beyond sociality, Regulating lifespan in Drosophila",
+      "stored_title": "A novel function of neuroligin 3: Beyond sociality, Regulating lifespan in Drosophila",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.27.762327",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-30",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 4.95,
+      "new_score": 5.47
+    },
+    {
+      "article_id": 18533,
+      "source_title": "Activity drives local CaMKII synthesis and subcellular localization via autophosphorylation-dependent pathways",
+      "stored_title": "Activity drives local CaMKII synthesis and subcellular localization via autophosphorylation-dependent pathways",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.11.03.686364",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-31",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 7.300000000000001,
+      "new_score": 7.5200000000000005
+    },
+    {
+      "article_id": 15063,
+      "source_title": "Age-dependent accumulation of neuromelanin in African mole-rats",
+      "stored_title": "When longevity becomes chemistry: Why rodent brains lack neuromelanin",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.13.759023",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 6.32,
+      "new_score": 6.44
+    },
+    {
+      "article_id": 14406,
+      "source_title": "Design and Test Novel EEG Electrode Attachments for Type 4 Afro-textured Hairstyles",
+      "stored_title": "Design and Test Novel EEG Electrode Attachments for Type 4 Afro-textured Hairstyles",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.01.755885",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-08",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.15,
+      "new_score": 7.7
+    },
+    {
+      "article_id": 15042,
+      "source_title": "Dissection of neuropsychiatric-relevant behavioral and structural phenotypes utilizing neuron type-specific ablation of the Bassoon gene in mice",
+      "stored_title": "Dissection of neuropsychiatric-relevant behavioral and structural phenotypes utilizing neuron type-specific ablation of the Bassoon gene in mice",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.09.757973",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 5.880000000000001,
+      "new_score": 6.390000000000001
+    },
+    {
+      "article_id": 14130,
+      "source_title": "Evidence-Gated Plasticity and Context-Dependent Consolidation for Multi-Goal Learning in Spiking Neural Networks",
+      "stored_title": "Evidence-Gated Plasticity and Context-Dependent Consolidation for Multi-Goal Learning in Spiking Neural Networks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.25.734613",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-10",
+      "source_date": "2026-11-12",
+      "version": "3",
+      "old_score": 5.71,
+      "new_score": 7.07
+    },
+    {
+      "article_id": 17781,
+      "source_title": "Heterogeneous plasticity rules generate diverse structures in recurrent networks",
+      "stored_title": "Heterogeneous plasticity rules generate diverse structures in recurrent networks",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.26.760407",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-27",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.84,
+      "new_score": 7.23
+    },
+    {
+      "article_id": 15039,
+      "source_title": "Hypothesis-Driven Identification of Neural Algorithms With Dynamical Structure-Preserving Manifolds.",
+      "stored_title": "Hypothesis-Driven Identification of Neural Algorithms With Dynamical Structure-Preserving Manifolds.",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.09.755459",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-16",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.120000000000001,
+      "new_score": 7.46
+    },
+    {
+      "article_id": 14147,
+      "source_title": "Learning Interpretable Switching Dynamics in Shared Neural-Behavioral Latent Space",
+      "stored_title": "Learning Interpretable Switching Dynamics in Shared Neural-Behavioral Latent Space",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.02.756323",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-09",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.6000000000000005,
+      "new_score": 7.720000000000001
+    },
+    {
+      "article_id": 12447,
+      "source_title": "Linguistic structure reshapes neural representations of word meaning",
+      "stored_title": "When tigers are not animals: The neural disappearance of animacy as a function of linguistic structure",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.23.753793",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-25",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.3500000000000005,
+      "new_score": 7.46
+    },
+    {
+      "article_id": 11721,
+      "source_title": "Mice, marmosets and humans use ambiguous local motion to stabilize gaze",
+      "stored_title": "Mice and humans use ambiguous local motion to stabilize gaze",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.31.747047",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-04",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.06,
+      "new_score": 8.3
+    },
+    {
+      "article_id": 19750,
+      "source_title": "Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic and synaptic dynamics",
+      "stored_title": "Next generation Human Neocortical Neurosolver model with biophysically realistic somatic, dendritic and synaptic dynamics",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.29.762964",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-06",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.340000000000001,
+      "new_score": 7.220000000000001
+    },
+    {
+      "article_id": 12457,
+      "source_title": "Predictive stability code: Trial-by-trial conflict expectations tune task representations via proactive and reactive spatio-temporo-spectral dynamics",
+      "stored_title": "Cracking the predictive stability code: dual trial-by-trial spatio-temporo-spectral dynamics of task representation directional tuning by Bayesian conflict expectations",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.20.752953",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-25",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.15,
+      "new_score": 7.58
+    },
+    {
+      "article_id": 16212,
+      "source_title": "Prevention of prion disease symptoms in mice with deep PrP lowering",
+      "stored_title": "Prevention of prion disease symptoms in mice with deep PrP lowering",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.22.761034",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-24",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 8.78,
+      "new_score": 8.33
+    },
+    {
+      "article_id": 19530,
+      "source_title": "Simple, static, spiking nonlinearities can account for seemingly complex interactions between visual, motor and cognitive variables in the visual cortex.",
+      "stored_title": "Simple, static, spiking nonlinearities can account for seemingly complex interactions between visual, motor and cognitive variables in the visual cortex.",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.01.763479",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-05",
+      "source_date": "2026-11-12",
+      "version": "2",
+      "old_score": 7.67,
+      "new_score": 8.04
+    },
+    {
+      "article_id": 14125,
+      "source_title": "A gene expression atlas of a juvenile nervous system",
+      "stored_title": "A gene expression atlas of a juvenile nervous system",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.11.21.689793",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-10",
+      "source_date": "2026-11-13",
+      "version": "4",
+      "old_score": 7.95,
+      "new_score": 7.28
+    },
+    {
+      "article_id": 4419,
+      "source_title": "Closed-loop neurofeedback reshapes preparatory brain states to bias subsequent pain processing",
+      "stored_title": "Closed-loop neurofeedback reshapes preparatory brain states to bias subsequent pain processing",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.02.729491",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-06-05",
+      "source_date": "2026-11-13",
+      "version": "2",
+      "old_score": 7.5,
+      "new_score": 7.130000000000001
+    },
+    {
+      "article_id": 15785,
+      "source_title": "High-throughput light-sheet 3D microscopy of whole rodent brain microstructure for integration with MRI",
+      "stored_title": "High-throughput light-sheet 3D microscopy of whole rodent brain microstructure for integration with MRI",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.12.758500",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-13",
+      "source_date": "2026-11-13",
+      "version": "3",
+      "old_score": 7.5600000000000005,
+      "new_score": 8.06
+    },
+    {
+      "article_id": 19795,
+      "source_title": "WITHDRAWN: Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "stored_title": "Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.06.764749",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-11-07",
+      "source_date": "2026-11-13",
+      "version": "2",
+      "old_score": 4.52,
+      "new_score": 0.0
+    },
+    {
+      "article_id": 12846,
+      "source_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories and Distinguish Schizophrenia from Affective Psychosis",
+      "stored_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories, Also Distinguishing Schizophrenia from Affective Psychoses",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.04.27.720978",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-22",
+      "source_date": "2026-11-14",
+      "version": "6",
+      "old_score": 5.95,
+      "new_score": 5.77
+    },
+    {
+      "article_id": 12392,
+      "source_title": "Physiological robustness of MScanFit to simulated motor unit loss and remodelling",
+      "stored_title": "Physiological robustness of MScanFit to simulated motor unit loss and remodelling",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.28.747933",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-26",
+      "source_date": "2026-11-14",
+      "version": "3",
+      "old_score": 4.65,
+      "new_score": 5.5
+    },
+    {
+      "article_id": 13876,
+      "source_title": "Precocious maturation and Purkinje cell dysfunction in the mouse Chd8 haploinsufficient cerebellum",
+      "stored_title": "Precocious maturation and Purkinje cell dysfunction in the mouse Chd8 haploinsufficient cerebellum",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.26.754669",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-09-29",
+      "source_date": "2026-11-14",
+      "version": "2",
+      "old_score": 7.180000000000001,
+      "new_score": 6.96
+    },
+    {
+      "article_id": 13410,
+      "source_title": "Reactive and predictive processes during unpredictable driving collisions in virtual reality: an exploratory immersive study with multimodal neurophysiological monitoring",
+      "stored_title": "Reactive and predictive processes during unpredictable driving collisions in virtual reality: an exploratory immersive study with multimodal neurophysiological monitoring",
+      "reason": "posted_biorxiv_revision",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.24.754154",
+        "pmid": ""
+      },
+      "preserved_pub_date": "2026-10-01",
+      "source_date": "2026-11-14",
+      "version": "4",
+      "old_score": 4.550000000000001,
+      "new_score": 6.42
+    }
+  ],
+  "abstract_updates": [
+    {
+      "article_id": 13865,
+      "old_abstract": "Self-reflection is central for human cognition, yet the mechanisms enabling our mind to construct a sense of self remain unclear. By investigating human infants during their second year of life, when a conceptual self is believed to emerge, we reveal a longitudinal link between early error-monitoring at 12 months and the emergence of a conceptual self 6 months later. In a gaze-contingent match-to-sample paradigm with concurrent eye-tracking and EEG, we find that internal error-monitoring (error-related negativity, ERN) at 12 months not only precedes but developmentally predicts the emergence of self-representation (mirror self-recognition) six months later, regardless of age or general development. Additionally, we show that only infants who later self-recognised adjusted their behaviour post-error, slowing decisions and increasing visual exploration. The finding that internal error-monitoring developmentally predicts the emergence of self-representation strongly supports that, rather than presupposing a self, metacognition may be functionally involved in building conceptual self-awareness in humans.",
+      "new_abstract": "Self-reflection is central to human cognition and arguably a defining feature of human consciousness, yet the mechanisms enabling our mind to reflect upon itself and to construct a sense of self are unclear. Specifically, whether metacognition implies self-awareness, is independent of it, or emerges because of it, remains a subject of debate, fuelled by reports of metacognitive-like behaviour in preverbal infants and non-human animals. Building on evidence that 12-month-old infants show neural signatures of internal error-monitoring, we follow infants longitudinally from 12 to 18 months, when infants first start exhibiting evidence of a conceptual self-representation. Using a gaze-contingent match-to-sample paradigm with concurrent eye-tracking and EEG, we confirm that infants exhibit a neural signature of internal error-monitoring (error-related negativity, ERN) after making an incorrect decision (saccadic eye-movement) and before receiving visual feedback. Critically, we find that ERN at 12 months developmentally predicts which of the infants will evidence self-representation (mirror self-recognition) six months later. Infants' self-recognition was predicted specifically by internal error-monitoring, and not by external feedback-monitoring (FRN), nor by infants' age or general development. Moreover, we show that only infants who later self-recognised adjusted their behaviour post-error, by slowing their decisions and increasing visual exploration. Thus, internal error-detection, if available, can be utilised for online adjustments in information-seeking and decision-making as early as 12 months of age. These converging neural and behavioural findings support the idea that, rather than presupposing a self, early metacognition may be functionally involved in building conceptual self-awareness in humans.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.02.01.702903",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 15491,
+      "old_abstract": "Amyotrophic lateral sclerosis (ALS) is a progressive and fatal neurodegenerative disorder with limited therapeutic options. Mutations in the gene encoding superoxide dismutase 1 (SOD1) represent a major genetic cause of familial ALS, driving motor neuron degeneration through toxic gain-of-function mechanisms. Although gene silencing approaches targeting SOD1 show substantial therapeutic potential, their clinical translation remains restricted by suboptimal delivery to the spinal motor neurons and safety concerns linked to conventional viral vectors. This study presents a minimally invasive gene therapy strategy that combines the retrograde transport capability of rAAV2-retro with the safety of an artificial microRNA (miRNA) to achieve pan-spinal SOD1 silencing. A single intramuscular injection of rAAV2-retro-miRNA into neonatal SOD1G93A mice resulted in widespread transduction of spinal motor neurons, significant reduction of mutant SOD1 protein, and multifaceted therapeutic benefits. Treated mice exhibited delayed disease onset, extended lifespan, preserved motor function, reduced neuroinflammation, and protection of neuromuscular junctions and spinal motor neurons. Importantly, the artificial miRNA construct demonstrated a superior safety profile relative to short hairpin RNA (shRNA)-based constructs, which induced marked toxicity and lethality in wild-type mice. These findings establish neonatal intramuscular delivery of rAAV2-retro-miRNA as a safe, efficient, and clinically translatable strategy for preemptive intervention in SOD1-mediated ALS, offering broader applicability to other motor neuron diseases.",
+      "new_abstract": "Amyotrophic lateral sclerosis (ALS) is a progressive and fatal neurodegenerative disorder with limited therapeutic options. A major challenge for developing effective therapies is the safe and efficient delivery of genetic cargo to the spinal motor neurons that degenerate in the disease. This is particularly pertinent for SOD1-linked familial ALS, where gene silencing approaches are promising but remain constrained by suboptimal delivery. Here, we establish a gene delivery platform that overcomes this barrier by combining the retrograde transport of rAAV2-retro with an artificial miRNA to achieve pan-spinal SOD1 silencing. A single intramuscular injection of rAAV2-retro-miRNA into neonatal SOD1G93A mice achieved widespread transduction of spinal motor neurons, significant reduction of mutant SOD1 protein, and conferred multifaceted therapeutic benefits. Treated mice exhibited delayed disease onset, extended lifespan, preserved motor function, reduced neuroinflammation, and protection of neuromuscular junctions and spinal motor neurons. These findings establish the rAAV2-retro-miRNA platform as a versatile and efficient tool for spinal motor neuron-targeted gene silencing, addressing the delivery challenge and providing a foundation for further development in motor neuron diseases.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.10.17.682996",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 14149,
+      "old_abstract": "The existence and mechanistic bases of sex effects on human subcortical anatomy remain unclear. To address these gaps, we combined structural neuroimaging of sex differences in subcortical volume and shape across three independent cohorts (combined N=2,886) with neuroimaging maps of sex chromosomal and endocrine effects from three clinical cohorts (combined N=313, including sex chromosome aneuploidies and isolated gonadotropin-releasing hormone deficiency). We found that human subcortical anatomy shows focal sex differences of moderate-strong effect size during young adulthood (male-biased surface area overlying lateral/ventral putamen and pallidum, nucleus accumbens, ventral posterior complex of thalamus, anterior hippocampus, and medial and central nuclei of amygdala; female-biased surface area overlying caudate head, posterior/dorsal pallidum, mediodorsal, lateral dorsal, lateral geniculate, and medial geniculate nuclei of thalamus, posterior hippocampus, and basolateral and lateral nuclei of amygdala). These regional sex differences show strong within-sample reproducibility at modest sample sizes (N[&ge;]200) and are replicable in a fully independent mid-adulthood cohort. Adult subcortical sex differences are already evident in nascent form by pre/early puberty (age 9 years), and the same holds for cortical sex differences. Comparison with neuroimaging data from rare disorder cohorts reveals a statistically significant spatial and directional congruence of subcortical sex differences with the anatomical effects of X-chromosome dosage in the striatum and effects of testicular hormones in the amygdala. Our findings provide a reference map for the fine-grained spatial patterning of sex differences in adult subcortical shape, demonstrating its replicability, establishment before pubertal progression, and spatial concordance with potentially causal sex chromosomal and gonadal effects.",
+      "new_abstract": "The existence and mechanistic bases of sex effects on human subcortical anatomy remain unclear. To address these gaps, we combined structural neuroimaging of sex differences in subcortical volume and shape across three independent cohorts (combined N=2,886) with neuroimaging maps of sex chromosomal and endocrine effects from three clinical cohorts (combined N=313, including sex chromosome aneuploidies and isolated gonadotropin-releasing hormone deficiency). We found that human subcortical anatomy shows focal sex differences of moderate-strong effect size during young adulthood (male-biased surface area overlying lateral/ventral putamen and pallidum, nucleus accumbens, ventral posterior complex of thalamus, anterior hippocampus, and medial and central nuclei of amygdala; female-biased surface area overlying caudate head, posterior/dorsal pallidum, mediodorsal, lateral dorsal, lateral geniculate, and medial geniculate nuclei of thalamus, posterior hippocampus, and basolateral and lateral nuclei of amygdala). These regional sex differences show strong within-sample reproducibility at modest sample sizes (N[&ge;]200) and are replicable in a fully independent mid-adulthood cohort. Strikingly, we find that the topography of adult subcortical sex differences is already established by pre/early puberty (age 9 years), and the same holds for cortical sex differences. Comparison with neuroimaging data from rare disorder cohorts reveals that subcortical sex differences show a statistically significant spatial and directional congruence with the anatomical effects of X-chromosome dosage in the striatum and effects of testicular hormones in the amygdala. Together, these findings provide a reference map for the fine-grained spatial patterning of sex differences in adult subcortical shape, demonstrating its replicability, establishment before pubertal progression, and spatial concordance with potentially causal sex chromosomal and gonadal effects.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.05.756728",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 12986,
+      "old_abstract": "Dual-site transcranial alternating current stimulation (ds-tACS) is a promising tool for causally manipulating interhemispheric communication; nevertheless, how different stimulation phase-lags selectively modulate functional connectivity (FC) remains unclear. We recruited 29 healthy participants and included 23 in the final analyses. Participants received 20 Hz ds-tACS over the bilateral primary motor cortices (M1s) using four phase-lags (0, pi/2, pi, 3pi/2) and sham stimulation, combined with recording of high-density EEG before and after stimulation. We quantified the interhemispheric FC using the debiased weighted phase-lag index. No significant differences were found in the average FC changes between overall active stimulation and sham. However, the phase-lag associated with maximum absolute FC changes varied substantially across participants. Accordingly, the assessment of phase-lag-dependency of FC using the Kullback-Leibler distance (DKL) revealed a significant phase-lag-dependent modulation of FC that was transient (limited to the first 5 s after stimulation), restricted to frequencies around the stimulation frequency (18-22 Hz), and occurred without corresponding phase-lag-dependent modulation of the spectral power. In an exploratory analysis, the modulation magnitude showed a quadratic relationship with the individual {beta}-peak FC frequency, where participants with {beta}-peak frequencies farther from the 20 Hz stimulation frequency exhibited stronger effects. These findings indicate that ds-tACS can induce time- and frequency-specific modulation of interhemispheric FC across phase-lags. Given the observed association with individual {beta}-peak connectivity frequency and the variability in the phase-lag associated with maximal FC change, our findings motivate further investigation of personalised neuromodulation protocols.",
+      "new_abstract": "The authors have withdrawn this manuscript because a bug was discovered in the code used for the main analysis, which had a major influence on the reported results. Additionally, the authors realised that the primary metric (DKL) is not defined for negative values, and the transformation applied to avoid negative values was not appropriate. Therefore, the authors do not wish this work to be cited as reference for the project. If you have any questions, please contact the corresponding author",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.14.751522",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 15511,
+      "old_abstract": "Neural decoding benchmarks commonly evaluate generalization across participants while reusing the same experimental stimuli in training and test sets. This design cannot distinguish transfer to new stimuli from recognition of familiar material, a distinction that is increasingly important for electroencephalography (EEG) foundation models, pretrained models designed to learn reusable neural representations. Here we introduce a training-matched audit that varies stimulus overlap while holding test trials, training participants and stimulus counts fixed. Across ten tasks from seven EEG emotion datasets, stimulus overlap increased differential-entropy decoding accuracy in every task and accounted for 77% of above-chance seen-stimulus performance on FACED-9. Across representations, overlap-dependent gains tracked stimulus identifiability; for CBraMod and LaBraM, advantages over input-matched handcrafted features were concentrated on familiar stimuli. Architecture-matched random controls nevertheless showed transferable benefits of pretraining on unseen stimuli. These results separate participant generalization from stimulus generalization and provide a framework for evaluating both in neural decoding benchmarks.",
+      "new_abstract": "Decoding mental states from brain activity underpins brain-computer interfaces and cognitive neuroscience. Decoders are judged by how well they generalize to people left out of training, taken as evidence that they capture what transfers between brains. However, most benchmarks present the same experimental materials to every participant, so held-out participants are tested on materials the model has already seen. Here we show, across 15 EEG, fMRI and eye-tracking datasets and 318 matched comparisons, that shared materials inflate cross-participant accuracy by up to 46 percentage points. They also reorder methods, reversing the advantage of foundation models over handcrafted features on the largest emotion EEG benchmark. The inflation tracks cross-participant item identifiability and, in sealed prospective tests, vanished where items could not be identified. Adding training items improved new-material accuracy more reliably than adding participants. These findings call for reporting new-material accuracy alongside conventional scores and for measuring item identifiability first.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.07.757228",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 19748,
+      "old_abstract": "Humans readily perceive whether a visual stimulus depicts something that could exist in the real world, yet the neural basis of perceived realness remains unclear. Because differences between real and unreal stimuli are ultimately expressed through visual features, realness might be expected to emerge along the ventral visual stream. Contrary to this prediction, we show that perceived-realness representations emerge in higher dorsal visual areas through a transformation of image-realism-related image-feature representations in early visual and early dorsal visual areas. fMRI revealed this representational shift toward intraparietal sulcus (IPS), with IPS patterns predicting perceived realness beyond image features and decision difficulty; source-localized MEG showed that realness coding in IPS emerged later than feature coding in early visual and dorsal visual areas. Together, these findings reveal a transformation from visual features to perceived realness along the dorsal visual stream. This representation may help guide subsequent actions and interactions with the real world.",
+      "new_abstract": "Humans readily perceive whether a visual stimulus depicts something that could exist in the real world, yet the neural basis of perceived realness remains unclear. Because differences between real and unreal stimuli are ultimately expressed through visual features, realness might be expected to emerge along the ventral visual stream. Contrary to this prediction, we show that perceived-realness representations emerge in higher dorsal visual areas through a transformation of image-realism-related image-feature representations in early visual and early dorsal visual areas. fMRI revealed this representational shift toward intraparietal sulcus (IPS), with IPS patterns predicting perceived realness beyond image features and decision difficulty; source-localized MEG showed that realness coding in IPS peaked later than feature coding in early visual and dorsal visual areas. Together, these findings reveal a transformation from visual features to perceived realness along the dorsal visual stream. This representation may help guide subsequent actions and interactions with the real world.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.28.762323",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 15063,
+      "old_abstract": "Background: The biology of neuromelanin (NMel) is linked to Parkinson's disease, in which pigment accumulation and release contribute to dopaminergic cell loss. Rodent brains lack detectable levels of NMel, despite possessing the molecular machinery required for its synthesis. The basis for this absence remains unknown. Objectives: To determine whether long-living rodents accumulate NMel and to test whether lifespan constraints explain the lack of pigmentation in mice and rats. Methods: Histological stains were conducted in brain samples of mole rats of different ages to disclose the potential pigmentation of catecholaminergic centers and to determine the chemical phenotype of pigmented neurons. Results: Mole rats exhibited clear age-dependent NMel accumulation beginning after two years of age, with the highest pigmentation levels observed in neurons of the locus coeruleus. Conclusions: Accumulation of NMel is a slow kinetic process that requires extended longevity. Common laboratory rodents lack pigmented brains simply because they do not live long enough to reach detectable NMel levels.",
+      "new_abstract": "Although neuromelanin (NMel) is a dark pigment characteristic of catecholaminergic cell groups in the primate CNS, rodent brains lack pigmentation in ventral mesencephalic cell groups and in the locus coeruleus (LC). Even though these neurons possess the molecular machinery required to produce NMel, it remains unknown why the brains of mice and rats are not pigmented. Accordingly, postmortem brain samples of two species of African mole-rats (Heterocephalus glaber and Fukomys mechowii) were used to evaluate whether these longest-living rodents accumulate NMel. The results revealed time-dependent pigmentation beyond two years of age, with the highest pigmentation levels observed in LC neurons. In conclusion, the physiological pigmentation of catecholaminergic neurons in the brain of African mole-rats appears to result from a slow kinetic process that requires a lifespan long enough to allow detectable NMel accumulation.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.13.759023",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 14130,
+      "old_abstract": "Background / Introduction: Biologically inspired spiking neural networks offer a mechanistic framework for adaptive behavior, yet learning multiple goals remains challenging when synaptic updates for different targets interfere. We investigated whether multi-timescale plasticity and context-specific credit assignment improve interleaved multi-goal learning in a spiking navigation system inspired by entorhinal-hippocampal circuitry. Methods: We introduce evidence-gated plasticity (EGP), in which reward-modulated spike-timing-dependent plasticity (STDP) generates transient synaptic proposals and need-weighted behavioral evidence modulates their slower consolidation into durable weights. Global EGP pools these proposals and the corresponding evidence across goals. Target-context EGP extends this framework through goal-specific proposal and evidence stores and additional need-dependent scaling of consolidation. We compared the algorithms across paired spiking networks, tested learned weights with plasticity disabled, and examined upstream representations and consolidation components. Results: Global EGP supported multi-goal learning and durable navigation. Target-context EGP improved early reward across 40 paired networks, including an independently specified 30-pair replication. Across eight paired networks trained for 2000 episodes, target-context EGP maintained a reward advantage, increased target-contact success, and reduced expected time to reach the target when unsuccessful blocks were included. Independent fixed-weight evaluation demonstrated durable navigation in both algorithms, with seven of eight networks favoring target-context EGP. A component experiment reproduced the target-context reward advantage and identified additional need-dependent scaling of context-specific consolidation as the only component with adjusted statistical support for improved reward. Conclusions: EGP supports durable multi-goal learning in spiking neural networks, and its target-context extension improves acquisition and conditional target selectivity in this interleaved navigation task. The framework offers a basis for testing context-sensitive, evidence-modulated plasticity in other multi-context learning problems.",
+      "new_abstract": "Background / Introduction: Biologically inspired spiking neural networks offer a mechanistic framework for adaptive behavior, yet learning multiple goals remains challenging when synaptic updates for different targets interfere. We investigated whether multi-timescale plasticity and context-dependent consolidation improve interleaved multi-goal learning in a spiking navigation system inspired by entorhinal-hippocampal circuitry. Methods: We introduce evidence-gated plasticity (EGP), in which STDP-based reinforcement learning (STDP/RL) generates transient synaptic proposals and need-weighted behavioral evidence modulates their slower consolidation into durable weights. Global EGP pools these proposals and the corresponding evidence across goals. Target-context EGP extends this framework through goal-specific proposal and evidence stores and additional need-dependent scaling of consolidation. We compared the algorithms across paired spiking networks, tested learned weights with plasticity disabled, and examined upstream representations and consolidation components. Results: Global EGP supported multi-goal learning and durable navigation, while target-context EGP improved reward acquisition across replicated network comparisons and increased target-contact success during extended training. Independent evaluation confirmed that both algorithms retained navigation competence when plasticity was disabled. Additional controls suggested that overall consolidation strength contributes to the target-context reward advantage. In matched short-training experiments, conventional STDP/RL acquired shaped reward more rapidly, whereas EGP networks achieved higher target-contact success with learned synaptic weights held fixed. Conclusions: EGP supports durable multi-goal learning in spiking neural networks, and its target-context extension improves acquisition and conditional target selectivity in this interleaved navigation task. The framework offers a basis for testing context-sensitive, evidence-modulated plasticity in other multi-context learning problems.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.25.734613",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 17781,
+      "old_abstract": "How do local changes at individual synapses give rise to structured recurrent connectivity? Experiments have revealed diverse forms of spike-timing-dependent plasticity (STDP) across the brain, making it difficult to predict which circuit structures different rules will generate. We developed an analytical framework mapping excitatory Hebbian, anti-Hebbian, and symmetric STDP rules to directed three-neuron motifs. Individual homogeneous rules generate restricted subsets of motifs, and no single rule produces all motifs. Combining different rules generates motifs inaccessible to individual rules and yields the full motif repertoire, and these predictions generalize to larger recurrent networks. The mapping is nevertheless highly non-unique, with distinct rules and parameters producing similar motif distributions, including distributions compatible with experimental connectivity. Thus, circuit structure constrains candidate plasticity rules but does not uniquely identify them. Finally, networks with similar motif distributions can nonetheless differ in their firing rates and pairwise correlations, suggesting that activity may provide an additional constraint on candidate plasticity rules.",
+      "new_abstract": "How do local changes at individual synapses give rise to structured recurrent connectivity? Experiments have revealed diverse forms of spike-timing-dependent plasticity (STDP) across the brain, making it difficult to predict which circuit structures arise from different rules. We developed an analytical framework mapping excitatory Hebbian, anti-Hebbian, and symmetric STDP rules to directed three-neuron motifs. Individual homogeneous rules generate restricted subsets of motifs, and no single rule produces all motifs. Combining different rules generates motifs inaccessible to individual rules and yields the full motif repertoire. These predictions generalize to larger recurrent networks. The mapping is nevertheless highly non-unique, with distinct rules and parameters producing similar motif distributions, including distributions compatible with experimental connectivity. Thus, circuit structure constrains candidate plasticity rules but does not uniquely identify them. Finally, networks with similar motif distributions can nonetheless differ in their firing rates and pairwise correlations, suggesting that activity may provide an additional constraint on candidate plasticity rules.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.26.760407",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 12447,
+      "old_abstract": "In language, not only do sentence meanings depend on how words are structured together, but word meanings also depend on their roles in the structure. While we have some understanding of how the brain grasps complex meanings built from simpler parts, we know far less about how linguistic structure reshapes the meanings of the words themselves. Here we used magnetoencephalography (29 human participants: 16 women, 9 men, 4 nonbinary) to track the neural dynamics of animacy, a fundamental semantic feature that guides conceptual organization. Regardless of how animacy was operationalized (as discrete semantic categories or more abstractly), the same pattern emerged: When word-level animacy conflicted with the structural context, it disappeared from the word's neural representation. Our findings show how compositional processes rapidly reconfigure neural traces of word meanings, allowing phrase-level meanings to even override word-level features.",
+      "new_abstract": "In language, not only do sentence meanings depend on how words are structured together, but word meanings also depend on their roles in the structure. While we have some understanding of how the brain grasps complex meanings built from simpler parts, we know far less about how linguistic structure reshapes the meanings of the words themselves. Here we used magnetoencephalography to track the neural dynamics of animacy, a fundamental semantic feature that guides conceptual organization. Regardless of how animacy was operationalized (as discrete semantic categories or more abstractly), the same pattern emerged: When word-level animacy conflicted with the structural context, it disappeared from the word's neural representation. Our findings show how compositional processes rapidly reconfigure neural traces of word meanings, allowing phrase-level meanings to even override word-level features.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.23.753793",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 11721,
+      "old_abstract": "Animals need to infer properties of the environment that are only ambiguously encoded by neurons in the sensory periphery. In vision, local edge motion seen through small receptive fields does not uniquely specify the direction of global or object motion. Can these ambiguous local motion signals drive behavior directly, or must the ambiguity first be resolved? We addressed this question in reflexive gaze stabilization by tracing motion signals from the retina through the nucleus of the optic tract (NOT) to eye movements, combining retinal and in vivo electrophysiology, computational modelling, and eye tracking in mice and humans. By using stimuli that dissociate local edge motion from global, object motion, we found that NOT cell responses were strongly biased towards local motion and were largely explained by linear pooling of retinal inputs. This effect propagated to behavior: eye movements followed local motion, to the point that changing the edge orientation of vertically moving objects produced horizontal eye movements. Humans showed a qualitatively similar bias, which increased when central vision was masked. Thus, ambiguous local motion signals can drive effective behavior; a conserved sensorimotor strategy in which visually guided behavior relies on a heuristic rather than an accurate reconstruction of the external world.",
+      "new_abstract": "Animals need to infer properties of the environment that are only ambiguously encoded by neurons in the sensory periphery. Can these ambiguous signals drive behavior directly, or must the ambiguity first be resolved? We traced motion signals from the retina through the nucleus of the optic tract (NOT) to reflexive eye movements, combining retinal and in vivo electrophysiology, computational modelling, and eye tracking in mice, marmosets and humans. Using stimuli that dissociate local edge motion from global, object motion, we found that responses of NOT neurons were strongly biased towards local motion. This bias propagated to behavior: eye movements followed local motion; in mice, to the point that changing the edge orientation of vertically moving objects produced horizontal eye movements. Marmosets and humans exhibited similar biases, amplified in humans when central vision was masked. Thus, the brain can transform ambiguous sensory signals directly into behavior, without first resolving the ambiguity.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.31.747047",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 12457,
+      "old_abstract": "Cognitive stability, or task focus, enables goal-directed behavior through representational dynamics: by prioritizing task-relevant representations over competing task-irrelevant ones. Beyond corrective reactive mechanisms operating after conflict arises, stability can be deployed predictively through the statistical learning of conflict regularities, either proactively, guided by global conflict expectations, or through a predictive reactive mode guided by item-specific ones. Yet, the representational mechanisms enabling such predictive adjustments remain underspecified. We addressed this by re-analyzing EEG data from a spatial Stroop task concurrently manipulating list-wide (LWPC) and item-specific (ISPC) proportion congruency. Moving beyond existing analytical approaches, we developed a framework combining trial-by-trial Bayesian conflict-expectancy modeling with a novel spatio-temporo-spectral searchlight Representational Similarity Analysis, and leveraged directional representational modeling complemented by ridge-regression decoding. We first identified the necessary computational substrate for stability predictive reconfigurations: the spatio-temporo-spectral patterns encoding task (Target, Distractor) and conflict-expectancy (LWPC, ISPC) representations, the latter representations encoded already in the pre-stimulus windows. Crucially, conflict expectations modulated Target and Distractor encoding strength with distinct spatio-temporal and spectral dynamics, revealing a functional dissociation. LWPC-induced proactive stability follows a \"Target-first\" policy, primarily strengthening the Target early post-stimulus via Alpha and lower-Beta patterns, weakening Distractor encoding only later on; conversely, ISPC-induced predictive reactive stability follows a \"Distractor-first\" policy, rapidly weakening Distractor encoding via response-locked posterior Beta patterns, strengthening the Target only downstream. Our study refines theoretical cognitive control models, incorporating a mechanistic explanation for predictive stability, while also establishing a multidimensional methodological template for interrogating the underlying substrates of adaptive behavior and beyond.",
+      "new_abstract": "Cognitive stability, or task focus, enables goal-directed behavior through representational dynamics: by prioritizing task-relevant representations over competing task-irrelevant ones. Beyond corrective reactive mechanisms operating after conflict arises, stability can also be engaged predictively through the statistical learning of conflict regularities, either proactively, based on global conflict expectations, or through a predictive reactive mode, guided by item-specific conflict expectations. Yet, the representational mechanisms enabling such predictive adjustments remain underspecified. We addressed this by re-analyzing EEG data from a spatial Stroop task concurrently manipulating list-wide (LWPC) and item-specific (ISPC) proportion congruency. Moving beyond existing analytical approaches, we developed a framework that combines trial-by-trial Bayesian conflict-expectancy modeling with a novel spatio-temporo-spectral searchlight Representational Similarity Analysis, and leveraged directional representational modeling complemented by ridge-regression decoding. We first identified the necessary computational substrate for predictive stability reconfigurations: the spatio-temporo-spectral patterns encoding task (Target, Distractor) and conflict-expectancy (LWPC, ISPC) representations, with the latter already encoded in the pre-stimulus windows. Crucially, conflict expectations modulated Target and Distractor encoding strength with distinct spatio-temporal and spectral dynamics, revealing a functional dissociation. LWPC-induced proactive stability follows a \"Target-first\" policy, primarily strengthening the Target representation early after stimulus onset via Alpha and lower-Beta patterns, and weakening Distractor encoding only later; conversely, ISPC-induced predictive reactive stability follows a \"Distractor-first\" policy, rapidly weakening Distractor encoding via response-locked posterior Beta patterns, and strengthening the Target representation only downstream. Our study refines theoretical cognitive control models, incorporating a mechanistic explanation for predictive stability, while also establishing a multidimensional methodological template for investigating the underlying substrates of adaptive behavior and beyond.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.20.752953",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 14125,
+      "old_abstract": "Although the fundamental architecture of metazoan nervous systems is typically established in the embryo, substantial numbers of neurons are added during post-natal development while existing neurons expand in size, refine connectivity, and undergo additional differentiation. To reveal the underlying molecular determinants of postembryonic neurogenesis and maturation, we have produced gene expression profiles of all neuron types and their progenitors in the first larval stage (L1) of C. elegans. Comparisons of the L1 profile to the embryo and to the later L4 larval stage identified thousands of differentially expressed genes across individual neurons throughout the nervous system. Key neuropeptide signaling networks, for example, are remodeled during larval development. Gene regulatory network analysis revealed potential transcription factors driving the temporal changes in gene expression across the nervous system, including a broad role for the heterochronic transcription factor lin-14. We utilized available connectomic data of juvenile animals in combination with our neuron-specific atlas to identify potential molecular determinants of membrane contact and synaptic connectivity. These expression data are available through a user-friendly interface at CeNGEN.org for independent investigations of the maturation, connectivity and function of a developing nervous system.",
+      "new_abstract": "The architecture of metazoan nervous systems is typically established in the embryo, but substantial numbers of neurons are added postnatally as existing neurons refine connectivity and differentiate. To reveal molecular determinants of postembryonic neurogenesis and maturation, we produced gene expression profiles of all neuron types and their progenitors in the first larval stage (L1) of C. elegans. We identified thousands of differentially expressed genes across individual neurons between the L1 and earlier embryonic and later L4 larval stage. Key neuropeptide signaling networks are remodeled during larval development. Gene regulatory network analysis revealed potential transcription factors driving temporal changes in gene expression. We utilized connectomic data along with our neuron-specific atlas to identify potential molecular determinants of membrane contact and synaptic connectivity. These expression data are available through a user-friendly interface at CeNGEN.org for independent investigations of the maturation, connectivity and function of a developing nervous system.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.1101/2025.11.21.689793",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 4419,
+      "old_abstract": "Pain perception is strongly influenced by neural states preceding stimulus onset, yet whether such preparatory states can be causally reshaped remains unclear. Using a double-blind design, we tested whether closed-loop neurofeedback can reconfigure preparatory brain dynamics to influence subsequent pain processing. Real, but not sham, feedback enabled learning-dependent enhancement of pre-stimulus  oscillations in primary somatosensory cortex and their trans-hemispheric propagation. Training also selectively reduced transitions between EEG microstates associated with salience and attentional control, indicating reorganization of preparatory brain states. These neural changes were accompanied by attenuated pain-evoked cortical responses and reduced pain perception. Sequential mediation analyses further revealed that somatosensory  enhancement predicted microstate reorganization, which in turn suppressed pain-evoked responses. Together, these findings demonstrate that closed-loop neurofeedback can causally reshape preparatory brain states to bias subsequent sensory processing.",
+      "new_abstract": "Pain perception is shaped not only by nociceptive input but also by neural activity preceding stimulation. Whether these preparatory states can be modified through neurofeedback, and whether such effects depend on feedback authenticity, remains unclear. We used a double-blind, sham-controlled 2 x 2 mixed factorial design, crossing active regulation versus passive observation with real versus sham EEG feedback. Across feedback groups, active training was associated with changes in preparatory EEG activity and reductions in pain intensity and unpleasantness. Compared with sham feedback, authentic EEG-contingent feedback produced greater enhancement of  power in the targeted somatosensory cortex, also evident in source estimates of the right postcentral gyrus, and selectively reduced transitions from microstate E to D. Authentic feedback was also associated with greater attenuation of laser-evoked N2 and P2 responses and a larger reduction in pain intensity, but not unpleasantness. Exploratory structural equation modeling identified indirect associations linking feedback authenticity, preparatory  and microstate changes, P2 attenuation, and pain-rating changes. Together, these findings provide experimental evidence that preparatory neural activity can be modulated through authentic neurofeedback and that this modulation is accompanied by changes in subsequent nociceptive processing, supporting a state-based account of pain.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.06.02.729491",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 15785,
+      "old_abstract": "Whole-brain cellular mapping is essential for understanding how differences in cellular architecture shape brain organisation and function. Magnetic Resonance Imaging (MRI) provides whole-brain coverage in humans and animal models but is only indirectly sensitive to cellular features. Integrating MRI with whole-brain microscopy is therefore critical for interpreting existing microstructural MRI metrics and developing new, more specific ones. Here, we present a scalable cross-resolution framework that integrates 3D light-sheet microscopy (LSM) of intact rodent brains with diffusion MRI (dMRI) to bridge cellular and macroscopic brain imaging. By combining active electrotransport-based tissue clearing and immunolabelling with accelerated LSM acquisitions, we achieve whole-brain multiplexed mapping of neuronal and glial populations in intact rodent brains on timescales comparable to conventional histology and 2D microscopy. This throughput enables LSM and MRI integration at scale, linking macroscopic MRI contrasts to microscopic cellular features within the same tissue. We apply this framework across eight genetically diverse mouse strains to develop predictive models of 3D microscopy-derived cellular features from multi-shell dMRI-derived contrasts. We demonstrate that data-driven combinations of state-of-the-art dMRI contrasts predict neuronal and astrocytic features better than individual contrasts, across all animals. Our novel approach enables 3D microscopy to guide the development and interpretation of microstructural MRI measures that are ultimately translatable to the living human brain.",
+      "new_abstract": "Whole-brain cellular mapping is essential for understanding how differences in cellular architecture shape brain organisation and function. Magnetic Resonance Imaging (MRI) provides whole-brain coverage in humans and animal models but is only indirectly sensitive to cellular features. Integrating MRI with whole-brain microscopy is therefore critical for interpreting existing microstructural MRI measures and developing more specific ones. Here, we present a scalable cross-resolution framework integrating 3D light-sheet microscopy (LSM) of intact rodent brains with diffusion MRI (dMRI). By combining active tissue clearing and immunolabelling with accelerated LSM acquisitions, we achieve multiplexed whole-brain mapping of neuronal and glial populations on timescales comparable to conventional histology and 2D microscopy. This throughput enables LSM and MRI integration at scale, linking macroscopic MRI contrasts to spatially-matched microscopic cellular features within the same tissue. We apply this framework across eight genetically diverse mouse strains to develop predictive models of 3D microscopy-derived cellular features from dMRI contrasts. We demonstrate that data-driven combinations of state-of-the-art multi-shell dMRI measures predict neuronal and astrocytic features better than individual contrasts, across all animals. Our approach enables 3D microscopy to guide the development and interpretation of biologically-specific microstructural MRI measures, with the potential for translation to the living human brain.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.12.758500",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 19795,
+      "old_abstract": "Background Bone cancer pain (BCP) is a debilitating complication of advanced cancer that substantially impairs physical function and emotional wellbeing. Current pharmacological treatments often provide incomplete analgesia and may be limited by adverse effects. Shikonin, a bioactive naphthoquinone derived from Lithospermum erythrorhizon, exhibits analgesic and anti inflammatory activities, but its effects and underlying mechanisms in BCP remain unclear. Methods A rat model of BCP was established by intratibial inoculation of luciferase labeled MADB106 cells. The analgesic and behavioral effects of intrathecal Shikonin were evaluated using mechanical and thermal nociceptive assays, CatWalk gait analysis, the open field test (OFT), elevated plus maze (EPM), light/dark box (LDB) test, and rotarod testing. Bioluminescence imaging and hematoxylin eosin staining were used to characterize tumor development and bone pathology. Spinal dorsal horn transcriptomic sequencing was performed to identify candidate molecular pathways. Western blotting, quantitative PCR, and ELISA were used to examine IGF2 associated p38 MAPK signaling and proinflammatory cytokines. The functional involvement of IGF2 and p38 associated signaling was further evaluated using intrathecal IGF2 siRNA and the p38 inhibitor Adezmapimod (SB203580). Results Intrathecal Shikonin produced dose and time dependent antinociceptive effects in BCP rats, with an estimated ED50 of 29.80 g/kg, and did not produce an apparent impairment of rotarod performance. Shikonin also improved gait abnormalities and pain related anxiety like behaviors. Transcriptomic analysis identified Igf2 as a candidate gene responsive to Shikonin treatment, and spinal IGF2 and p38 phosphorylation were increased during BCP development. Shikonin significantly reduced IGF2 expression and p38 phosphorylation in the spinal dorsal horn, accompanied by decreased IL 6, IL 1{beta};, and TNF ; expression in spinal tissue. IGF2 knockdown reproduced the analgesic and behavioral effects of Shikonin and reduced p38 phosphorylation, whereas p38 inhibition reproduced key behavioral effects without a marked change in IGF2 expression. Combined treatment with Shikonin and either IGF2 knockdown or p38 inhibition produced no significant additional behavioral benefit. Conclusion Intrathecal Shikonin alleviates nociceptive hypersensitivity, functional impairment, and pain related anxiety like behaviors in rats with MADB106 induced BCP. The phenocopying and non additive effects of IGF2 knockdown and p38 inhibition support the involvement of an IGF2 associated p38 MAPK signaling axis in the analgesic actions of Shikonin.",
+      "new_abstract": "The authors have withdrawn this manuscript because it was posted inadvertently prior to final confirmation by all authors. Therefore, the authors do not wish this work to be cited as reference for the project. If you have any questions, please contact the corresponding author.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.06.764749",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 12846,
+      "old_abstract": "Introduction: Total and social cognition deficits independently predict functioning in psychosis, but targeting these in clinical trials are unsuccessful in improving function. The admixture of schizophrenia and affective psychoses cases could be a roadblock if these differ in cellular pathology. Methods: We examined cognitive functioning (MATRICS) and hippocampal cellular pathologies based on metabolite biomarker concentrations (1H-MRSI), using categorical and transdiagnostic classifications in 80 participants: 22 non-psychotic affective disorder (NP-aff), 25 healthy controls (HC), and 33 with psychosis (Psy), including 20 schizophrenia and 13 affective psychoses (aff-P) cases. Results: NP-aff and HC had similar total cognition (46.64{+/-}12.01 vs 41.10{+/-}17.88), both superior to Psy (28.34{+/-} 12.34; p's<0.01). Mean metabolite concentrations were similar across all groups but showed significant within-group associations to cognitive tests. For HC, total cognition, working memory and reasoning deficits were associated with reduced neuronal integrity (-.414, -.422, -.433, p's<.05), although no biomarker predicted total cognition in the clinical groups. FFor NP-aff, elevated myelin/membrane concentrations accompanied cognitive deficits; significantly so for visual learning deficits (.446, p<.05), which were also associated with decreased glia (-.503, p<.05). Opposite NP-aff, reduced myelin/membrane concentrations predicted cognitive deficits in Psy (-.514, p<.05). Separating schizophrenia from aff-P on social cognition showed reduced glutamate/excitation in schizophrenia (-.673, p<.05) ibut higher myelin/membrane turnover and neuronal integrity concentrations in aff-P (.575, .581, p's<.05). Conclusions: Schizophrenia and affective psychosis significantly differed for biomarkers of cellular pathology related to social cognition. Distinctly different underpinnings for cognition were also identified for other groups, aligning with DSM-5 and ICD disorder based categories. These findings include support for heterogeneous, but not transdiagnostic, conceptualizations of cognition and psychosis.",
+      "new_abstract": "Cognitive deficits are core features of psychosis and strong predictors of functional outcome, but are largely refractory to pharmacological treatments. It remains unresolved whether these deficits share cellular mechanisms across the psychosis spectrum (as in transdiagnostic models) or differ across DSM-5 diagnostic boundaries, particularly those separating schizophrenia from affective psychoses. We tested this by examining associations between MATRICS Cognitive Battery scores and whole-hippocampal proton magnetic resonance spectroscopic imaging (1H-MRSI) neurometabolite biomarkers of cellular pathologies in 33 participants with psychosis (20 schizophrenia, 13 affective psychosis), 22 with non-psychotic affective disorders, and 25 healthy controls. Metabolite biomarkers included N-acetylaspartate (NAA) for neuronal integrity; myo-inositol (mI) for glia; choline (Cho) for membrane/myelin turnover; and glutamate+glutamine (Glx) for glutamatergic neurotransmission. Metabolite concentrations did not differ between groups but showed group-specific associations with cognition. In healthy controls, lower NAA was associated with poorer overall cognition, working memory, and reasoning (rs=.41, .42, and .43, respectively; p's<.05). Among non-psychotic affective cases, lower mI and higher Cho were associated with worse verbal learning (rs=.50 and -.45, respectively; p's<.05). In psychosis, lower Cho predicted poorer visual learning (rs=.51; p=.002). The clearest between-group divergence involved social cognition, the cognitive domain most predictive of functioning in psychosis: worse performance was associated with lower Glx in schizophrenia (rs=.67; p=.033) but higher Cho and NAA in affective psychosis (rs=-.58 and -.58, respectively; p's<.05). Each metabolite-social cognition association was opposite in direction and differed significantly between these groups (p's<.05), contrary to what transdiagnostic models would predict. These findings suggest distinct hippocampal cellular substrates of social cognitive impairments in schizophrenia and affective psychosis, supporting diagnosis-specific treatment targets and warranting replication in larger samples.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.04.27.720978",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 13876,
+      "old_abstract": "The cerebellum plays an emerging, but understudied, role in neurodevelopmental disorders (NDDs). Mutations in CHD8 cause a monogenic NDD (CHD8-NDD) characterized by autism and other manifestations, and prior work in Chd8 mutant mice reported cerebellar abnormalities, raising the possibility of cerebellar contribution to CHD8-NDD. To comprehensively characterize the impact of Chd8 haploinsufficiency on cerebellar development and function, we profiled the postnatal day 12 (P12) cerebellum of germline Chd8+/- mice using transcriptomic, morphological, and electrophysiological approaches. Gross cerebellar morphology was unaffected, but single-nucleus RNA sequencing revealed transcriptomic signatures of pathophysiology across cell types, including accelerated maturation of molecular layer interneurons and granule cells, and altered myelination state of oligodendrocytes. Purkinje cells (PCs) showed the strongest transcriptomic burden of any cell type and, consistent with this, exhibited altered morphology and electrophysiological properties. Bulk RNA sequencing confirmed that transcriptomic pathology persists into adulthood, indicating lasting impacts on both neuronal and glial gene expression. Together, these results capture cell-type-specific cerebellar perturbations associated with Chd8 haploinsufficiency and support the cerebellum as a relevant site of pathology in CHD8-NDD.",
+      "new_abstract": "The cerebellum plays an emerging, but understudied, role in neurodevelopmental disorders (NDDs). Mutations in CHD8 cause a monogenic NDD (CHD8-NDD) characterized by autism and other manifestations, and prior work in Chd8 mutant mice reported cerebellar abnormalities, raising the possibility of cerebellar contribution to CHD8-NDD. To characterize the impact of Chd8 haploinsufficiency on cerebellar development and function, we profiled the postnatal day 12 (P12) cerebellum of germline Chd8+/- mice using transcriptomic, morphological, and electrophysiological approaches. Gross cerebellar morphology was unaffected, but single-nucleus RNA sequencing revealed transcriptomic signatures of pathophysiology across cell types, including accelerated maturation of molecular layer interneurons, granule cells, and oligodendrocytes lineages. Purkinje cells (PCs) showed the strongest transcriptomic burden of any cell type and, consistent with this, exhibited altered morphology and electrophysiological properties. Bulk RNA sequencing confirmed that transcriptomic pathology persists into adulthood, indicating lasting impacts on both neuronal and glial gene expression. Together, these results capture cell-type-specific cerebellar perturbations associated with Chd8 haploinsufficiency and support the cerebellum as a relevant locus of pathology in CHD8-NDD.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.26.754669",
+        "pmid": ""
+      }
+    },
+    {
+      "article_id": 13410,
+      "old_abstract": "Anticipatory neurophysiological activity before unpredictable emotional events has been reported for decades, but the effects are small, difficult to replicate, and obtained almost exclusively in stripped-down laboratory paradigms: brief, repetitive screen stimuli in a single modality. Whether they reflect genuine predictive processes or methodological artefacts remains debated. One possibility rarely tested is that the settings themselves mute the effect: the brain prepares for events that unfold in time and engage multiple senses, not for static images. We examined anticipation in an immersive virtual reality (VR) driving simulation whose collision outcomes were assigned by a quantum random number generator, while electroencephalography (EEG), photoplethysmography (PPG), electromyography (EMG), electrooculography (EOG) and inertial measurement (IMU) signals were recorded simultaneously from a single wireless dry-electrode headset built into the VR display. Sixteen participants passively observed 120 driving sequences ending in a collision or no collision. A minimum-phase causal filter kept post-stimulus activity from leaking into the pre-stimulus window, and length-matched pre- and post-stimulus windows were analysed identically with mass-univariate hierarchical general linear models under permutation cluster correction, complemented by machine learning classification across held-out participants. Two post-stimulus clusters differentiated the conditions, the largest peaking at 451.6 ms (d = -1.35), with broadband power modulation robust to baseline modelling and decoded from held-out participants with up to 93.8% accuracy. No time-domain effect or decodable information preceded stimulus onset, but a broadband spectral difference did, surviving preregistered controls for gambler's-fallacy, expectation bias (run length), time-on-task build-up and ocular or facial-muscle artefact: directionally consistent in 13 of 15 participants, with pre- and post-stimulus power coupled in all 16. Heart rate differentiated the conditions neither alone nor when added to the classifier. The study was preregistered; the BIDS-format data, analysis code and a new open-source EEGLAB plugin are publicly available. Because data collection ended early, all findings are exploratory.",
+      "new_abstract": "Anticipatory neurophysiological activity before unpredictable emotional events has been reported for decades, but the effects are small, difficult to replicate, and obtained almost exclusively in stripped-down laboratory paradigms. Whether they reflect genuine predictive processes or methodological artifacts remains debated; one rarely tested possibility is that such settings mute it. We examined anticipation in an immersive virtual reality (VR) driving simulation whose collision outcomes were assigned by a quantum random number generator, while EEG, photoplethysmography (PPG), EMG, EOG and inertial (IMU) signals were recorded from a single wireless dry-electrode headset built into the VR display. Sixteen participants passively observed 120 driving sequences ending in a collision or no collision. Length-matched pre- and post-stimulus windows were analysed identically with mass-univariate hierarchical general linear models under permutation cluster correction, plus machine-learning classification across held-out participants. Two post-stimulus clusters differentiated the conditions, the largest peaking at 451.6 ms (d = -1.35), with broadband power modulation robust to baseline modelling, decoded from held-out participants with up to 93.8% accuracy. No time-domain effect or decodable information preceded stimulus onset, but a broadband spectral difference did, surviving preregistered controls for expectation bias (run length), time-on-task build-up and ocular or facial-muscle artifact: directionally consistent in 13 of 15 participants, with pre- and post-stimulus power coupled in all 16. Heart rate differentiated the conditions neither alone nor when added to the classifier. The study was preregistered; the BIDS-format data, analysis code and an open-source EEGLAB plugin are publicly available.",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.24.754154",
+        "pmid": ""
+      }
+    }
+  ],
+  "historical_rechecks_reconciled": 0,
+  "title_aliases": [
+    {
+      "article_id": 12986,
+      "source_title": "WITHDRAWN: Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "stored_title": "Phase-lag-dependent modulation of interhemispheric β-band functional connectivity by dual-site tACS",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.14.751522",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 15511,
+      "source_title": "Shared experimental materials inflate and reorder cross-participant decoding benchmarks",
+      "stored_title": "Stimulus overlap confounds generalization in EEG foundation-model benchmarks",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.07.757228",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 15063,
+      "source_title": "Age-dependent accumulation of neuromelanin in African mole-rats",
+      "stored_title": "When longevity becomes chemistry: Why rodent brains lack neuromelanin",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.10.13.759023",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 12447,
+      "source_title": "Linguistic structure reshapes neural representations of word meaning",
+      "stored_title": "When tigers are not animals: The neural disappearance of animacy as a function of linguistic structure",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.23.753793",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 11721,
+      "source_title": "Mice, marmosets and humans use ambiguous local motion to stabilize gaze",
+      "stored_title": "Mice and humans use ambiguous local motion to stabilize gaze",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.08.31.747047",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 12457,
+      "source_title": "Predictive stability code: Trial-by-trial conflict expectations tune task representations via proactive and reactive spatio-temporo-spectral dynamics",
+      "stored_title": "Cracking the predictive stability code: dual trial-by-trial spatio-temporo-spectral dynamics of task representation directional tuning by Bayesian conflict expectations",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.09.20.752953",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 19795,
+      "source_title": "WITHDRAWN: Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "stored_title": "Shikonin alleviates bone cancer pain through suppression of spinal IGF2-associated p38 MAPK signaling",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.11.06.764749",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    },
+    {
+      "article_id": 12846,
+      "source_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories and Distinguish Schizophrenia from Affective Psychosis",
+      "stored_title": "Distinct Hippocampal Cellular Pathologies Influence Cognition Across Diagnostic Categories, Also Distinguishing Schizophrenia from Affective Psychoses",
+      "identity": {
+        "matched_on": [
+          "doi"
+        ],
+        "doi": "10.64898/2026.04.27.720978",
+        "pmid": ""
+      },
+      "reason": "posted_biorxiv_revision"
+    }
+  ],
+  "reconciled_new_articles": 1038,
+  "target_reconciliation": {
+    "title_matches": 1071,
+    "score_matches": 1071
+  }
+}
