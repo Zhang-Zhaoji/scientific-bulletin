@@ -1,0 +1,43 @@
+{
+  "date_range": [
+    "2026-11-15",
+    "2026-11-21"
+  ],
+  "papers": 1186,
+  "llm_result_count": 1186,
+  "source_counts": {
+    "Journal of Neuroscience": 10,
+    "Nature Communications": 104,
+    "bioRxiv": 303,
+    "Cell Reports": 40,
+    "Current Biology": 21,
+    "Nature": 28,
+    "Nature BME": 2,
+    "Nature Human Behavior": 2,
+    "Nature Method": 8,
+    "Nature Neuroscience": 3,
+    "Neuron": 4,
+    "PLOS": 338,
+    "PNAS": 99,
+    "eLife": 22,
+    "Brain": 8,
+    "Cell": 8,
+    "Trends in Neurosciences": 2,
+    "Cell Systems": 2,
+    "Journal of Cognitive Neuroscience": 1,
+    "Science Advances": 86,
+    "Journal of Neurophysiology": 4,
+    "Science": 24,
+    "arXiv": 67
+  },
+  "missing_abstracts": 13,
+  "papers_with_affiliation": 1121,
+  "papers_with_ror": 1051,
+  "author_metrics_status": "not requested; source metadata only",
+  "model_requested": "deepseek-v4-flash",
+  "recommendation_distribution": {
+    "深度解读": 251,
+    "不推送": 645,
+    "简要提及": 290
+  }
+}

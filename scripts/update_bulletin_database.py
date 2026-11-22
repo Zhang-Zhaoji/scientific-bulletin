@@ -347,10 +347,20 @@ class Importer:
 
     def resolve_existing_article(self, paper: dict, *, recheck: bool) -> dict | None:
         fields = ("id", "title", "doi", "pmid", "pub_date", "score", "url")
+        if normalized_doi(paper.get('doi')):
+            match = self.conn.execute('SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE LOWER(TRIM(doi))=?',
+                                      (normalized_doi(paper['doi']),)).fetchone()
+            if match is not None:
+                return dict(zip(fields, match))
         row = self.conn.execute("SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE title=?",
                                 (paper["title"],)).fetchone()
         if row is not None:
-            return dict(zip(fields, row))
+            candidate = dict(zip(fields, row))
+            if (normalized_doi(candidate.get('doi')) and normalized_doi(paper.get('doi'))
+                    and normalized_doi(candidate['doi']) != normalized_doi(paper['doi'])):
+                row = None
+            else:
+                return candidate
         if not recheck:
             return None
         clauses, parameters = [], []
@@ -376,10 +386,16 @@ class Importer:
         identity = verify_same_article(existing, paper, allow_url=not (recheck or revision)) if existing is not None else None
         if recheck and existing is None:
             raise ValueError(f"No previously stored article identified for recheck: {paper['title']}")
-        if existing is not None and (recheck or revision):
+        if existing is not None:
             # A punctuation/name variant must use the existing record's ID and title.
             article_info["title"] = existing["title"]
+        if target and existing is None and paper['title'] in self.tables['articles']['title']:
+            # Titles are not identities: retain distinct DOI records with identical titles.
+            article_info['title'] = paper['title'] + ' [DOI: ' + normalized_doi(paper['doi']) + ']'
+            self.stats['same_title_distinct_articles'] += 1
         article = self.entity("articles", article_info)
+        if article_info['title'] != paper['title'] and existing is None:
+            self.tables['articles']['title'][paper['title']] = article
         if existing is not None and existing["title"] != paper["title"]:
             self.title_aliases.append({"article_id": article, "source_title": paper["title"],
                                        "stored_title": existing["title"], "identity": identity,
@@ -553,7 +569,7 @@ def main() -> int:
                 raise RuntimeError(f"An existing article changed unexpectedly: id={ident}")
         after = snapshot(conn)
         aliased_new_titles = {alias["source_title"] for alias in importer.title_aliases} & unseen
-        expected_new_articles = len(unseen) - len(aliased_new_titles)
+        expected_new_articles = len(unseen) - len(aliased_new_titles) + importer.stats['same_title_distinct_articles']
         if after["counts"]["articles"] != before["counts"]["articles"] + expected_new_articles:
             raise RuntimeError("Article-count reconciliation failed")
         for table, count in before["counts"].items():
