@@ -1,0 +1,202 @@
+{
+  "date": "2026-11-28",
+  "date_range": [
+    "2026-11-22",
+    "2026-11-28"
+  ],
+  "merged_count": 924,
+  "source_counts_after_merge": {
+    "Nature Communications": 86,
+    "arXiv": 54,
+    "bioRxiv": 300,
+    "Cell": 5,
+    "Cell Reports": 36,
+    "Current Biology": 9,
+    "Nature": 25,
+    "Nature BME": 3,
+    "Nature Human Behavior": 4,
+    "Nature Neuroscience": 5,
+    "Neuron": 4,
+    "PLOS": 187,
+    "PNAS": 69,
+    "eLife": 15,
+    "Brain": 4,
+    "Journal of Neuroscience": 6,
+    "Nature Method": 2,
+    "Cell Systems": 2,
+    "Science Advances": 85,
+    "Journal of Neurophysiology": 1,
+    "Science": 20,
+    "Trends in Neurosciences": 2
+  },
+  "input_counts": {
+    "D:\\工作\\scientific bulletin\\tmps\\pipeline_20261128\\prepared.jsonl": 931
+  },
+  "sources": {
+    "Nature Communications": {
+      "count": 86
+    },
+    "bioRxiv": {
+      "count": 293
+    },
+    "Cell Reports": {
+      "count": 36
+    },
+    "Cell Systems": {
+      "count": 2
+    },
+    "Nature Neuroscience": {
+      "count": 5
+    },
+    "Neuron": {
+      "count": 4
+    },
+    "Science Advances": {
+      "count": 85
+    },
+    "eLife": {
+      "count": 15
+    },
+    "Brain": {
+      "count": 5
+    },
+    "Journal of Neurophysiology": {
+      "count": 1
+    },
+    "Nature Method": {
+      "count": 2
+    },
+    "Science": {
+      "count": 20
+    },
+    "Trends in Neurosciences": {
+      "count": 2
+    },
+    "Current Biology": {
+      "count": 9
+    },
+    "Journal of Neuroscience": {
+      "count": 7
+    },
+    "Nature": {
+      "count": 25
+    },
+    "Nature Human Behavior": {
+      "count": 4
+    },
+    "PLOS": {
+      "count": 187
+    },
+    "PNAS": {
+      "count": 73
+    },
+    "arXiv": {
+      "count": 54
+    },
+    "Cell": {
+      "count": 5
+    },
+    "Nature BME": {
+      "count": 3
+    }
+  },
+  "missing_abstract_count": 5,
+  "source_audit": "D:\\working\\scientific bulletin\\getfiles\\source_audit_2026-11-28.json",
+  "generated_date": "2026-11-29",
+  "issue": 38,
+  "papers": 924,
+  "llm_result_count": 924,
+  "source_counts": {
+    "Nature Communications": 86,
+    "arXiv": 54,
+    "bioRxiv": 300,
+    "Cell": 5,
+    "Cell Reports": 36,
+    "Current Biology": 9,
+    "Nature": 25,
+    "Nature BME": 3,
+    "Nature Human Behavior": 4,
+    "Nature Neuroscience": 5,
+    "Neuron": 4,
+    "PLOS": 187,
+    "PNAS": 69,
+    "eLife": 15,
+    "Brain": 4,
+    "Journal of Neuroscience": 6,
+    "Nature Method": 2,
+    "Cell Systems": 2,
+    "Science Advances": 85,
+    "Journal of Neurophysiology": 1,
+    "Science": 20,
+    "Trends in Neurosciences": 2
+  },
+  "missing_abstracts": 5,
+  "selected_missing_abstracts": 0,
+  "recommendation_distribution": {
+    "不推送": 467,
+    "深度解读": 222,
+    "简要提及": 235
+  },
+  "papers_with_affiliation": 869,
+  "papers_with_ror": 827,
+  "nonresearch_final_exclusions": [
+    {
+      "title": "In This Issue.",
+      "doi": "10.1073/iti4726123",
+      "reason": "Issue digest",
+      "prior_tier": "不推送"
+    },
+    {
+      "title": "The Cerebellum Contributes to Reward Learning Within a Narrow Temporal Window.",
+      "doi": "10.1523/jneurosci.1280-26.2026",
+      "reason": "Publisher article section: Journal Club",
+      "prior_tier": "简要提及"
+    },
+    {
+      "title": "Ketamine's antidepressant mechanisms extend beyond NMDA receptor blockade.",
+      "doi": "10.1073/pnas.2615563123",
+      "reason": "PubMed publication type: Letter",
+      "prior_tier": "深度解读"
+    },
+    {
+      "title": "Reply to Hashimoto: Target of ketamine remains the NMDA receptor.",
+      "doi": "10.1073/pnas.2630325123",
+      "reason": "Reply to a Letter",
+      "prior_tier": "深度解读"
+    },
+    {
+      "title": "Reply to Tasistro-Hart et al.: Snowball limit cycles are common in carbon cycle models and a viable explanation for the Sturtian.",
+      "doi": "10.1073/pnas.2636029123",
+      "reason": "Reply to a Letter",
+      "prior_tier": "不推送"
+    },
+    {
+      "title": "Snowball limit cycles within the Sturtian glaciation are precluded by geology and unnecessary in models.",
+      "doi": "10.1073/pnas.2634414123",
+      "reason": "PubMed publication type: Letter",
+      "prior_tier": "不推送"
+    },
+    {
+      "title": "From heterogeneous to identical burst suppression: a continuum of network simplification.",
+      "doi": "10.1093/brain/awag406",
+      "reason": "Publisher full text: commentary on Doorn et al.",
+      "prior_tier": "深度解读"
+    }
+  ],
+  "arxiv_version_date_reconciliation": [
+    {
+      "field": "arXiv version submission history and Atom updated",
+      "value": "2026-11-25",
+      "version": "2",
+      "source_url": "https://arxiv.org/abs/2611.32825v2"
+    },
+    {
+      "field": "arXiv version submission history and Atom updated",
+      "value": "2026-11-25",
+      "version": "2",
+      "source_url": "https://arxiv.org/abs/2611.32743v2"
+    }
+  ],
+  "arxiv_scope_limitation": "First submissions in five categories queried with exact inclusive dates. Revisions to older submissions were not exhaustively enumerated.",
+  "recovered_source_abstracts": 0
+}
