@@ -1,0 +1,302 @@
+﻿cohort,country,papers,author_paper_pairs,official_profile_ids,normalized_names
+all,United States,3259,9876,7343,7208
+all,China,2871,11612,8694,7975
+all,United Kingdom,760,1636,1240,1237
+all,Hong Kong,746,1644,1103,1084
+all,Germany,584,1453,1138,1136
+all,South Korea,575,1841,1399,1358
+all,Singapore,572,1287,794,788
+all,Canada,392,813,645,645
+all,Switzerland,331,729,527,527
+all,Australia,315,775,535,533
+all,France,255,471,394,394
+all,Japan,254,521,377,377
+all,Israel,155,329,261,261
+all,Italy,143,345,278,278
+all,United Arab Emirates,139,288,183,183
+all,The Netherlands,131,276,231,231
+all,India,126,289,248,248
+all,Denmark,86,167,141,141
+all,Sweden,80,160,139,139
+all,Austria,56,106,90,90
+all,Macao,56,118,84,84
+all,Vietnam,56,146,96,96
+all,Finland,53,108,85,85
+all,Spain,50,102,95,95
+all,Taiwan,48,89,73,73
+all,Poland,45,101,85,85
+all,Belgium,38,90,69,69
+all,Saudi Arabia,37,76,58,58
+all,Russia,33,66,54,54
+all,Norway,31,72,58,58
+all,Greece,26,53,47,47
+all,Brazil,20,38,33,33
+all,Czechia,18,29,26,26
+all,Portugal,15,36,34,34
+all,Türkiye,15,29,28,28
+all,Luxembourg,14,27,21,21
+all,Malaysia,14,24,20,20
+all,Ireland,13,15,12,12
+all,Egypt,11,11,3,3
+all,Indonesia,11,21,19,19
+all,Bulgaria,8,13,8,8
+all,New Zealand,8,16,14,14
+all,Iran,7,18,16,16
+all,South Africa,7,12,9,9
+all,Bangladesh,5,16,16,16
+all,Qatar,5,7,6,6
+all,Romania,5,10,10,10
+all,Slovakia,5,6,5,5
+all,Thailand,5,7,6,6
+all,Argentina,4,15,15,15
+all,Armenia,4,9,7,7
+all,Estonia,4,7,7,7
+all,Lebanon,4,4,4,4
+all,Pakistan,4,7,7,7
+all,Slovenia,4,7,6,6
+all,Chile,3,7,7,7
+all,Sri Lanka,3,13,13,13
+all,Ukraine,3,3,2,2
+all,Azerbaijan,2,4,4,4
+all,Ghana,2,4,4,4
+all,Hungary,2,4,4,4
+all,Iceland,2,5,5,5
+all,Kenya,2,2,2,2
+all,Nigeria,2,14,14,14
+all,Philippines,2,2,2,2
+all,Tunisia,2,2,1,1
+all,Brunei,1,1,1,1
+all,Cayman Islands,1,1,1,1
+all,Colombia,1,2,2,2
+all,Costa Rica,1,1,1,1
+all,Croatia,1,1,1,1
+all,Cyprus,1,3,3,3
+all,Ethiopia,1,2,2,2
+all,Faroe Islands,1,2,2,2
+all,Kazakhstan,1,1,1,1
+all,Latvia,1,1,1,1
+all,Liechtenstein,1,2,2,2
+all,Lithuania,1,1,1,1
+all,Mali,1,2,2,2
+all,Malta,1,1,1,1
+all,Morocco,1,1,1,1
+all,Nepal,1,1,1,1
+all,Rwanda,1,1,1,1
+all,Svalbard and Jan Mayen,1,1,1,1
+all,Uganda,1,4,4,4
+all,Uruguay,1,1,1,1
+selected,United States,140,498,461,461
+selected,China,109,461,429,428
+selected,United Kingdom,43,107,100,100
+selected,South Korea,24,95,94,94
+selected,Germany,22,78,78,78
+selected,Singapore,18,48,36,36
+selected,Hong Kong,16,38,37,37
+selected,Canada,14,41,40,40
+selected,Switzerland,13,42,41,41
+selected,France,12,26,23,23
+selected,Japan,12,22,21,21
+selected,Italy,11,30,30,30
+selected,The Netherlands,9,15,15,15
+selected,Australia,7,18,17,17
+selected,Austria,6,13,13,13
+selected,Denmark,6,17,16,16
+selected,Israel,6,10,10,10
+selected,Finland,5,12,11,11
+selected,Belgium,4,21,19,19
+selected,Greece,4,4,4,4
+selected,India,4,8,8,8
+selected,Sweden,4,11,11,11
+selected,United Arab Emirates,4,8,8,8
+selected,Norway,3,13,12,12
+selected,Portugal,3,3,3,3
+selected,Russia,3,14,14,14
+selected,Spain,3,5,5,5
+selected,Vietnam,3,11,11,11
+selected,Ireland,2,2,2,2
+selected,Malaysia,2,3,3,3
+selected,Taiwan,2,7,4,4
+selected,Argentina,1,1,1,1
+selected,Brazil,1,9,9,9
+selected,Bulgaria,1,2,2,2
+selected,Macao,1,1,1,1
+selected,New Zealand,1,4,4,4
+selected,Poland,1,1,1,1
+selected,Qatar,1,2,2,2
+selected,Svalbard and Jan Mayen,1,1,1,1
+selected,Türkiye,1,2,2,2
+selected,Uganda,1,4,4,4
+Main,United States,2773,7635,5773,5671
+Main,China,2577,10242,7752,7155
+Main,Hong Kong,656,1431,973,961
+Main,United Kingdom,641,1331,1016,1013
+Main,South Korea,520,1638,1235,1204
+Main,Singapore,498,1113,705,699
+Main,Germany,458,1049,847,845
+Main,Canada,318,650,530,530
+Main,Australia,267,629,439,437
+Main,Switzerland,267,574,415,415
+Main,Japan,224,441,314,314
+Main,France,217,405,348,348
+Main,Israel,133,287,233,233
+Main,Italy,120,278,222,222
+Main,United Arab Emirates,116,223,145,145
+Main,The Netherlands,100,228,194,194
+Main,India,97,201,169,169
+Main,Sweden,70,143,123,123
+Main,Denmark,64,117,101,101
+Main,Macao,51,103,70,70
+Main,Vietnam,50,121,82,82
+Main,Austria,45,92,77,77
+Main,Finland,43,85,66,66
+Main,Taiwan,41,81,69,69
+Main,Spain,39,70,65,65
+Main,Poland,34,83,69,69
+Main,Belgium,30,68,54,54
+Main,Russia,27,54,45,45
+Main,Greece,25,50,44,44
+Main,Saudi Arabia,25,43,31,31
+Main,Norway,24,60,50,50
+Main,Brazil,17,33,28,28
+Main,Czechia,14,23,21,21
+Main,Türkiye,13,22,21,21
+Main,Egypt,11,11,3,3
+Main,Luxembourg,11,17,13,13
+Main,Ireland,10,12,9,9
+Main,Malaysia,10,18,16,16
+Main,Indonesia,9,14,12,12
+Main,Portugal,9,15,15,15
+Main,New Zealand,6,13,13,13
+Main,South Africa,6,10,7,7
+Main,Bulgaria,5,8,5,5
+Main,Iran,5,16,14,14
+Main,Bangladesh,4,7,7,7
+Main,Thailand,4,6,5,5
+Main,Argentina,3,14,14,14
+Main,Chile,3,7,7,7
+Main,Pakistan,3,6,6,6
+Main,Qatar,3,4,4,4
+Main,Slovenia,3,5,4,4
+Main,Armenia,2,7,6,6
+Main,Estonia,2,2,2,2
+Main,Lebanon,2,2,2,2
+Main,Romania,2,3,3,3
+Main,Ukraine,2,2,2,2
+Main,Brunei,1,1,1,1
+Main,Costa Rica,1,1,1,1
+Main,Croatia,1,1,1,1
+Main,Cyprus,1,3,3,3
+Main,Hungary,1,3,3,3
+Main,Iceland,1,3,3,3
+Main,Kenya,1,1,1,1
+Main,Latvia,1,1,1,1
+Main,Liechtenstein,1,2,2,2
+Main,Morocco,1,1,1,1
+Main,Nigeria,1,1,1,1
+Main,Philippines,1,1,1,1
+Main,Slovakia,1,1,1,1
+Main,Sri Lanka,1,6,6,6
+Main,Uganda,1,4,4,4
+Main,Uruguay,1,1,1,1
+Evaluations & Datasets,United States,427,2058,1889,1880
+Evaluations & Datasets,China,279,1321,1227,1207
+Evaluations & Datasets,Germany,112,372,327,327
+Evaluations & Datasets,United Kingdom,105,273,255,255
+Evaluations & Datasets,Hong Kong,85,201,186,185
+Evaluations & Datasets,Singapore,63,152,132,132
+Evaluations & Datasets,Canada,58,131,124,124
+Evaluations & Datasets,Switzerland,56,137,129,129
+Evaluations & Datasets,South Korea,51,194,177,175
+Evaluations & Datasets,Australia,42,133,122,122
+Evaluations & Datasets,France,30,55,49,49
+Evaluations & Datasets,Japan,28,77,71,71
+Evaluations & Datasets,The Netherlands,27,44,43,43
+Evaluations & Datasets,India,24,76,75,75
+Evaluations & Datasets,Israel,19,38,33,33
+Evaluations & Datasets,Italy,19,58,56,56
+Evaluations & Datasets,United Arab Emirates,19,57,50,50
+Evaluations & Datasets,Denmark,17,34,31,31
+Evaluations & Datasets,Poland,11,18,17,17
+Evaluations & Datasets,Saudi Arabia,11,32,30,30
+Evaluations & Datasets,Finland,10,23,22,22
+Evaluations & Datasets,Spain,10,31,30,30
+Evaluations & Datasets,Austria,9,11,11,11
+Evaluations & Datasets,Sweden,9,16,16,16
+Evaluations & Datasets,Belgium,8,22,20,20
+Evaluations & Datasets,Norway,6,10,10,10
+Evaluations & Datasets,Portugal,6,21,21,21
+Evaluations & Datasets,Russia,6,12,12,12
+Evaluations & Datasets,Taiwan,6,7,6,6
+Evaluations & Datasets,Vietnam,6,25,24,24
+Evaluations & Datasets,Macao,5,15,15,15
+Evaluations & Datasets,Malaysia,4,6,6,6
+Evaluations & Datasets,Slovakia,4,5,4,4
+Evaluations & Datasets,Brazil,3,5,5,5
+Evaluations & Datasets,Czechia,3,4,4,4
+Evaluations & Datasets,Luxembourg,3,10,9,9
+Evaluations & Datasets,Romania,3,7,7,7
+Evaluations & Datasets,Armenia,2,2,2,2
+Evaluations & Datasets,Azerbaijan,2,4,4,4
+Evaluations & Datasets,Bulgaria,2,3,3,3
+Evaluations & Datasets,Estonia,2,5,5,5
+Evaluations & Datasets,Ghana,2,4,4,4
+Evaluations & Datasets,Indonesia,2,7,7,7
+Evaluations & Datasets,Iran,2,2,2,2
+Evaluations & Datasets,Ireland,2,2,2,2
+Evaluations & Datasets,Lebanon,2,2,2,2
+Evaluations & Datasets,New Zealand,2,3,3,3
+Evaluations & Datasets,Qatar,2,3,3,3
+Evaluations & Datasets,Sri Lanka,2,7,7,7
+Evaluations & Datasets,Tunisia,2,2,1,1
+Evaluations & Datasets,Türkiye,2,7,7,7
+Evaluations & Datasets,Argentina,1,1,1,1
+Evaluations & Datasets,Bangladesh,1,9,9,9
+Evaluations & Datasets,Cayman Islands,1,1,1,1
+Evaluations & Datasets,Colombia,1,2,2,2
+Evaluations & Datasets,Ethiopia,1,2,2,2
+Evaluations & Datasets,Faroe Islands,1,2,2,2
+Evaluations & Datasets,Greece,1,3,3,3
+Evaluations & Datasets,Hungary,1,1,1,1
+Evaluations & Datasets,Iceland,1,2,2,2
+Evaluations & Datasets,Kazakhstan,1,1,1,1
+Evaluations & Datasets,Kenya,1,1,1,1
+Evaluations & Datasets,Lithuania,1,1,1,1
+Evaluations & Datasets,Mali,1,2,2,2
+Evaluations & Datasets,Malta,1,1,1,1
+Evaluations & Datasets,Nepal,1,1,1,1
+Evaluations & Datasets,Nigeria,1,13,13,13
+Evaluations & Datasets,Pakistan,1,1,1,1
+Evaluations & Datasets,Philippines,1,1,1,1
+Evaluations & Datasets,Rwanda,1,1,1,1
+Evaluations & Datasets,Slovenia,1,2,2,2
+Evaluations & Datasets,South Africa,1,2,2,2
+Evaluations & Datasets,Svalbard and Jan Mayen,1,1,1,1
+Evaluations & Datasets,Thailand,1,1,1,1
+Evaluations & Datasets,Ukraine,1,1,1,1
+Position,United States,59,183,181,181
+Position,Canada,16,32,28,28
+Position,China,15,49,49,49
+Position,Germany,14,32,32,32
+Position,United Kingdom,14,32,32,32
+Position,Singapore,11,22,22,22
+Position,France,8,11,10,10
+Position,Switzerland,8,18,18,18
+Position,Australia,6,13,12,12
+Position,Denmark,5,16,16,16
+Position,Hong Kong,5,12,12,12
+Position,India,5,12,12,12
+Position,Italy,4,9,9,9
+Position,South Korea,4,9,9,9
+Position,The Netherlands,4,4,4,4
+Position,United Arab Emirates,4,8,8,8
+Position,Israel,3,4,4,4
+Position,Austria,2,3,3,3
+Position,Japan,2,3,3,3
+Position,Bulgaria,1,2,2,2
+Position,Czechia,1,2,2,2
+Position,Ireland,1,1,1,1
+Position,Norway,1,2,2,2
+Position,Saudi Arabia,1,1,1,1
+Position,Spain,1,1,1,1
+Position,Sweden,1,1,1,1
+Position,Taiwan,1,1,1,1

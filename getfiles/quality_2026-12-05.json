@@ -1,0 +1,96 @@
+{
+  "date_range": [
+    "2026-11-29",
+    "2026-12-05"
+  ],
+  "papers": 1243,
+  "llm_result_count": 1243,
+  "source_counts": {
+    "Nature Communications": 84,
+    "Brain": 9,
+    "Cell": 10,
+    "Cell Reports": 43,
+    "Current Biology": 7,
+    "Journal of Neuroscience": 22,
+    "Nature Method": 11,
+    "Nature Neuroscience": 5,
+    "Neuron": 7,
+    "PLOS": 454,
+    "PNAS": 72,
+    "eLife": 21,
+    "Journal of Cognitive Neuroscience": 7,
+    "Nature": 26,
+    "Nature BME": 6,
+    "Cell Systems": 2,
+    "Science Advances": 76,
+    "Science": 23,
+    "Trends in Neurosciences": 1,
+    "bioRxiv": 294,
+    "arXiv": 63
+  },
+  "missing_abstracts": 1,
+  "papers_with_affiliation": 1180,
+  "papers_with_ror": 1121,
+  "author_metrics_status": "not requested; source metadata only",
+  "model_requested": "deepseek-flash",
+  "recommendation_distribution": {
+    "不推送": 704,
+    "深度解读": 262,
+    "简要提及": 277
+  },
+  "merged_count": 1243,
+  "source_counts_after_merge": {
+    "Nature Communications": 84,
+    "Brain": 9,
+    "Cell": 10,
+    "Cell Reports": 43,
+    "Current Biology": 7,
+    "Journal of Neuroscience": 22,
+    "Nature Method": 11,
+    "Nature Neuroscience": 5,
+    "Neuron": 7,
+    "PLOS": 454,
+    "PNAS": 72,
+    "eLife": 21,
+    "Journal of Cognitive Neuroscience": 7,
+    "Nature": 26,
+    "Nature BME": 6,
+    "Cell Systems": 2,
+    "Science Advances": 76,
+    "Science": 23,
+    "Trends in Neurosciences": 1,
+    "bioRxiv": 294,
+    "arXiv": 63
+  },
+  "missing_abstract_count": 1,
+  "selected_missing_abstracts": 0,
+  "missing_abstract_records": [
+    {
+      "title": "Changing horses.",
+      "doi": "10.1126/science.aeo6345",
+      "tier": "不推送"
+    }
+  ],
+  "nonresearch_final_exclusions": [
+    {
+      "doi": "10.1523/jneurosci.1033-26.2026",
+      "title": "Waking Slow Waves and Cortical State Instability: A Potential Mechanistic Basis for Attention and Vigilance Difficulties in Adult ADHD.",
+      "prior_tier": "简要提及",
+      "reason": "Publisher article classification: Journal Club. PubMed XML and Europe PMC have no formal abstract."
+    },
+    {
+      "doi": "10.1073/pnas.2635683123",
+      "title": "Reply to Sonmez: The original association is stable across weighting specifications, and heterogeneity is anticipated.",
+      "prior_tier": "不推送",
+      "reason": "Reply explicitly identified in matched PubMed and Crossref titles. PubMed XML and Europe PMC have no formal abstract."
+    },
+    {
+      "doi": "10.64898/2026.06.23.733742",
+      "title": "WITHDRAWN: Exosomal Profiling Reveals Mechanisms of Hibernation-Associated Neuroprotection",
+      "prior_tier": "简要提及",
+      "reason": "bioRxiv version 2 explicitly labeled WITHDRAWN, with authors’ withdrawal notice in place of the abstract."
+    }
+  ],
+  "abstract_recovery_log": "tmps/pipeline_20261205/abstract_recovery/source_attempts.json",
+  "recovered_source_abstracts": 0
+}

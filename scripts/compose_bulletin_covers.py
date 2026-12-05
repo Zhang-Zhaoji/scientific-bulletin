@@ -15,7 +15,21 @@ BLACK = (20, 18, 17, 255)
 RED = (184, 24, 20, 255)
 GOLD = (210, 153, 35, 255)
 
+SPECIAL_COVERS = {
+    "20261205": {
+        "issue_label": "专题特刊",
+        "date": "2026/12/05",
+        "headline": ["NeurIPS 2026", "从小鼠行为到脑信号"],
+    },
+}
+
+
 COVERS = {
+    "20261205": {
+        "issue": "039",
+        "date": "2026/12/05",
+        "headline": ["头足类大脑扩张", "脑外器官补充新生神经元"],
+    },
     "20261128": {
         "issue": "038",
         "date": "2026/11/28",
@@ -120,6 +134,7 @@ def draw_cover(source: Path, output: Path, spec: dict[str, object], style: str) 
 
     overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
+    issue_label = str(spec["issue_label"]) if "issue_label" in spec else f"第 {spec['issue']} 期"
 
     if style == "simple-outline":
         white = (255, 255, 255, 255)
@@ -135,7 +150,7 @@ def draw_cover(source: Path, output: Path, spec: dict[str, object], style: str) 
             )
 
         outlined_text((52, 30), "神经科学快讯", 110, 8)
-        outlined_text((57, 180), f"第 {spec['issue']} 期", 59, 6)
+        outlined_text((57, 180), issue_label, 59, 6)
         outlined_text((398, 191), str(spec["date"]), 49, 6)
         d.line((59, 282, 875, 282), fill=BLACK, width=8)
         d.line((59, 296, 300, 296), fill=white, width=5)
@@ -167,7 +182,7 @@ def draw_cover(source: Path, output: Path, spec: dict[str, object], style: str) 
         issue_font = font(FONT_BOLD, 70)
         date_font = font(FONT_BOLD, 59)
         d.rounded_rectangle((58, 232, 418, 337), radius=5, fill=RED)
-        d.text((80, 239), f"第 {spec['issue']} 期", font=issue_font, fill=IVORY)
+        d.text((80, 239), issue_label, font=issue_font, fill=IVORY)
         d.text((456, 250), str(spec["date"]), font=date_font, fill=BLACK)
 
         d.rectangle((58, 376, 110, 390), fill=RED)
@@ -202,7 +217,7 @@ def draw_cover(source: Path, output: Path, spec: dict[str, object], style: str) 
     issue_font = font(FONT_BOLD, 46)
     date_font = font(FONT_BOLD, 39)
     d.rounded_rectangle((58, 196, 303, 273), radius=4, fill=RED)
-    d.text((78, 202), f"第 {spec['issue']} 期", font=issue_font, fill=IVORY)
+    d.text((78, 202), issue_label, font=issue_font, fill=IVORY)
     d.text((334, 211), str(spec["date"]), font=date_font, fill=BLACK)
 
     d.rectangle((58, 302, 94, 312), fill=RED)
@@ -222,10 +237,11 @@ def main() -> None:
     global FONT_BOLD, FONT_REGULAR
     parser = argparse.ArgumentParser(description="Add exact masthead typography to generated bulletin cover art.")
     parser.add_argument("--source-dir", type=Path, required=True)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "Imgs")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--special-issue", action="store_true", help="Compose a special-issue cover")
     parser.add_argument("--style", choices=("panel", "panel-large", "simple-outline"), default="panel")
     parser.add_argument("--suffix", default="", help="Filename suffix inserted before .png")
-    parser.add_argument("--dates", nargs='+', choices=list(COVERS), help="Generate only these cover dates")
+    parser.add_argument("--dates", nargs='+', choices=sorted(COVERS.keys() | SPECIAL_COVERS.keys()), help="Generate only these cover dates")
     parser.add_argument("--no-review-sheet", action='store_true', help="Skip temporary contact sheet")
     parser.add_argument("--font-bold", type=Path, help="Override bold font path")
     parser.add_argument("--font-regular", type=Path, help="Override regular font path")
@@ -237,13 +253,17 @@ def main() -> None:
         FONT_REGULAR = args.font_regular
 
     outputs: list[Path] = []
-    for date_key, spec in COVERS.items():
+    covers = SPECIAL_COVERS if args.special_issue else COVERS
+    output_dir = args.output_dir or (ROOT / "Imgs/specialissue" if args.special_issue else ROOT / "Imgs")
+    if args.dates and not set(args.dates) <= covers.keys():
+        parser.error("Selected date is unavailable for this cover type")
+    for date_key, spec in covers.items():
         if args.dates and date_key not in args.dates:
             continue
         source = args.source_dir / f"{date_key}_background.png"
         if not source.exists():
             raise FileNotFoundError(source)
-        output = args.output_dir / f"{date_key}{args.suffix}.png"
+        output = output_dir / f"{date_key}{args.suffix}.png"
         draw_cover(source, output, spec, args.style)
         outputs.append(output)
         print(output)
@@ -257,7 +277,7 @@ def main() -> None:
         thumb = Image.open(output).convert("RGB").resize(thumb_size, Image.Resampling.LANCZOS)
         col, row = index % 2, index // 2
         sheet.paste(thumb, (gap + col * (thumb_size[0] + gap), gap + row * (thumb_size[1] + gap)))
-    review_path = args.output_dir / f"cover_review_020_027{args.suffix}.jpg"
+    review_path = output_dir / f"cover_review_020_027{args.suffix}.jpg"
     sheet.save(review_path, format="JPEG", quality=92, optimize=True)
     print(review_path)
 

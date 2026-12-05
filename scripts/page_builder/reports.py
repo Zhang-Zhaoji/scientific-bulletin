@@ -84,8 +84,11 @@ def assign_covers(reports: list[Path]) -> dict[Path, Path]:
     assigned = {}
     for report in reports:
         date = datetime.strptime(report_date_from_name(report), '%Y-%m-%d')
-        cover = first_existing([Path('Imgs') / f"{candidate.strftime('%Y%m%d')}.png"
-                                for candidate in (date, date - timedelta(days=1))])
+        cover_names = [f"{candidate:%Y%m%d}.png" for candidate in (date, date - timedelta(days=1))]
+        candidates = [Path("Imgs") / name for name in cover_names]
+        if is_special_issue(report):
+            candidates.insert(0, Path("Imgs/specialissue") / cover_names[0])
+        cover = first_existing(candidates)
         if cover:
             assigned[report] = cover
     return assigned
@@ -186,7 +189,7 @@ def copy_conf_visualization_assets(markdown_text: str, output_dir: Path) -> None
 def rewrite_conf_visualization_paths(markdown_text: str) -> str:
     """Rewrite conf_visualization/ paths to assets/conf_visualization/ for HTML output."""
     return re.sub(
-        r"(?<!assets[\\/])conf_visualization[\\/]",
+        r"(?:\.\.[\\/]Imgs[\\/]|(?<!assets[\\/]))conf_visualization[\\/]",
         "assets/conf_visualization/",
         markdown_text,
     )
@@ -321,7 +324,8 @@ def render_report_page(
 
     cover_src = None
     if cover_path and cover_path.exists():
-        cover_src = copy_asset(cover_path, output_dir, "covers")
+        cover_dir = "covers/specialissue" if cover_path.parent.name == "specialissue" else "covers"
+        cover_src = copy_asset(cover_path, output_dir, cover_dir)
     body = render_markdown_with_article_cards(f"# {title}\n\n{report_body}", article_urls)
     if explorer is not None:
         body = body.replace('<!-- ISSUE_EXPLORER -->', render_issue_explorer(explorer), 1)
