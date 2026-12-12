@@ -51,20 +51,41 @@ def list_values(value):
 
 def article_countries(article):
     countries = set(list_values(article.get('countries')))
-    for author in article.get('author_details', article.get('authors_enriched', [])):
+    for author in article.get('author_details') or article.get('authors_enriched') or []:
         countries.update(list_values(author.get('ror_country')))
     return {COUNTRY_ALIASES.get(str(c).strip(), str(c).strip()) for c in countries if c and str(c).strip()}
 
-def portable_chart(chart, output_path, title, metadata):
+
+def geography_summary(articles):
+    """Count each region once per paper, including countries resolved by ROR."""
+    counts = Counter()
+    total = located = 0
+    for article in articles:
+        total += 1
+        countries = article_countries(article)
+        located += bool(countries)
+        counts.update(sorted(countries))
+    world = Path(_ASSET_DIR, 'maps/world.js').read_text(encoding='utf-8')
+    names = set(re.findall(r'"name"\s*:\s*"([^"]+)"', world))
+    return {'total': total, 'located': located,
+            'counting_unit': 'one paper per country; countries can overlap',
+            'counts': dict(counts.most_common()), 'unmapped_countries': sorted(set(counts) - names)}
+
+
+def portable_chart(chart, output_path, title, metadata, note=''):
     chart.render(output_path)
     _use_local_assets(output_path)
     path = Path(output_path)
     content = path.read_text(encoding='utf-8')
     content = content.replace('<body >', '<body>')
     details = f"日期：{metadata.get('date', '')} · 取得地区信息 {metadata.get('located', 0)}/{metadata.get('total', 0)} 篇"
-    header = f'<header><strong>{html.escape(title)}</strong><span>{html.escape(details)}</span></header>'
+    extra = f'<span>{html.escape(note)}</span>' if note else ''
+    header = f'<header><strong>{html.escape(title)}</strong><span>{html.escape(details)}</span>{extra}</header>'
     content = content.replace('<body>', '<body>' + header)
     css = '<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;font:14px system-ui,"Microsoft YaHei",sans-serif;background:#fff;color:#182b3a}header{height:64px;box-sizing:border-box;padding:12px 16px}header strong,header span{display:block}header strong{font-size:17px}header span{font-size:12px;color:#627383;margin-top:4px}.chart-container{width:100%!important;height:calc(100vh - 64px)!important}</style>'
+    if note:
+        css += ('<style>body{display:flex;flex-direction:column}header{height:auto;flex:none}'
+                '.chart-container{height:auto!important;flex:1 1 0;min-height:0}</style>')
     content = content.replace('</head>', '<meta name="viewport" content="width=device-width, initial-scale=1">' + css + '</head>')
     script = '<script>window.addEventListener("resize",function(){document.querySelectorAll(".chart-container").forEach(function(el){var c=echarts.getInstanceByDom(el);if(c)c.resize();})});</script>'
     content = content.replace('</body>', script + '</body>')
@@ -76,10 +97,10 @@ HEATMAP_ROOT_DIR = str(_PROJECT_ROOT / 'Imgs/visulize_img/globalHeatmap')
 PIE_ROOT_DIR = str(_PROJECT_ROOT / 'Imgs/visulize_img/countryPie')
 
 class WorldHeatmap:
-    def __init__(self, db_api: DBAPI):
+    def __init__(self, db_api: DBAPI | None, *, output_dir: Path | None = None):
         self.db_api = db_api
-        self.HEATMAP_ROOT_DIR = HEATMAP_ROOT_DIR
-        self.PIE_ROOT_DIR = PIE_ROOT_DIR
+        self.HEATMAP_ROOT_DIR = str(output_dir / 'globalHeatmap') if output_dir else HEATMAP_ROOT_DIR
+        self.PIE_ROOT_DIR = str(output_dir / 'countryPie') if output_dir else PIE_ROOT_DIR
         
         os.makedirs(self.HEATMAP_ROOT_DIR, exist_ok=True)
         os.makedirs(self.PIE_ROOT_DIR, exist_ok=True)
@@ -118,21 +139,10 @@ class WorldHeatmap:
             take_screenshot(output_path, output_path.replace(".html", ".png"))
 
     def get_jsonl_country_data(self, jsonl_path: str) -> list[tuple[str, int]]:
-        country_counter = Counter()
-        total, located = 0, 0
         with jsonlines.open(jsonl_path) as reader:
-            for article in reader:
-                total += 1
-                countries = article_countries(article)
-                located += bool(countries)
-                country_counter.update(countries)
-        self.metadata = {'source': str(jsonl_path), 'total': total, 'located': located,
-                         'counting_unit': 'one paper per country; countries can overlap',
-                         'counts': dict(country_counter.most_common())}
-        map_names = set(re.findall(r'"name"\s*:\s*"([^"]+)"', Path(_ASSET_DIR, 'maps/world.js').read_text(encoding='utf-8')))
-        self.metadata['unmapped_countries'] = sorted(set(country_counter) - map_names)
-        print(f'地区信息覆盖：{located}/{total} 篇；{len(country_counter)} 个地区')
-        return country_counter.most_common()
+            self.metadata = {'source': str(jsonl_path), **geography_summary(reader)}
+        print(f"地区信息覆盖：{self.metadata['located']}/{self.metadata['total']} 篇；{len(self.metadata['counts'])} 个地区")
+        return list(self.metadata['counts'].items())
 
     def get_world_data(self, start_date=None, end_date=None)->list[tuple[str, int]]:
         """
@@ -180,7 +190,7 @@ class WorldHeatmap:
         print("="*20)
         return country_article_count
 
-    def render_heatmap(self, country_article_count: list[tuple[str, int]], output_date: str | None = None):
+    def render_heatmap(self, country_article_count: list[tuple[str, int]], output_date: str | None = None, *, note=''):
         """
         渲染全球热力图, 并保存到HTML文件
         :param country_article_count: 国家-文章数量列表
@@ -212,7 +222,7 @@ class WorldHeatmap:
             world_map.options['series'][0]['data'] = []
             world_map.options['visualMap'] = []
         self.metadata['date'] = date
-        portable_chart(world_map, output_path, '全球论文地区分布' if filtered_data else '本期未取得地区信息', self.metadata)
+        portable_chart(world_map, output_path, '全球论文地区分布' if filtered_data else '本期未取得地区信息', self.metadata, note)
         Path(output_path).with_suffix('.data.json').write_text(json.dumps(self.metadata, ensure_ascii=False, indent=2), encoding='utf-8')
         if not self.skip_screenshots:
             take_screenshot(output_path, output_path.replace(".html", ".png"))

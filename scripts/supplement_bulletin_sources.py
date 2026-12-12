@@ -20,8 +20,11 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.weekly_io import write_json, write_jsonl
 sys.path.insert(0, str(ROOT / 'src'))
 from utils import ymd
+from journal_identity import journal_matches
 
 NATURE_JOURNALS = {
     'nature': 'Nature', 'natbiomedeng': 'Nature BME',
@@ -46,10 +49,6 @@ OTHER_INDEX_JOURNALS = {
 ALLOWED_TYPES = {'Article', 'Review Article', 'Research Article', 'Brief Communication',
                  'Technical Report', 'Resource', 'Analysis'}
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) BulletinSourceAudit/1.0'}
-
-
-def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
 def cached_get(url, cache, params=None):
@@ -187,12 +186,11 @@ def index_journal(journal, source, start, end, cache):
             continue
         info = result.get('journalInfo', {})
         journal_record = info.get('journal', {})
-        actual_journal = journal_record.get('title', '')
-        # JOURNAL searches may tokenize names; reject unrelated matches.
-        normalize = lambda value: re.sub(r'[^a-z0-9]', '', value.lower())
-        names = {normalize(actual_journal), normalize(re.split(r'[:(]', actual_journal)[0]),
-                 normalize(journal_record.get('medlineAbbreviation', ''))}
-        if normalize(journal) not in names:
+        abbreviation = journal_record.get('medlineAbbreviation') or ''
+        actual_journal = journal_record.get('title') or abbreviation
+        metadata = {'journal': actual_journal, 'journal_abbreviation': abbreviation,
+                    'query_journal': journal}
+        if not journal_matches(journal, metadata):
             rejected[f'other_journal:{actual_journal}'] += 1
             continue
         types = result.get('pubTypeList', {}).get('pubType', [])
@@ -214,7 +212,7 @@ def index_journal(journal, source, start, end, cache):
                        'date': date.isoformat(), 'authors': authors, 'author_details': details,
                        'abstract': abstract, 'abstract_source': 'Europe PMC indexed journal abstract',
                        'url': 'https://doi.org/' + doi if doi else f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/',
-                       'doi': doi, 'pmid': pmid, 'pmcid': result.get('pmcid', ''), 'journal': actual_journal,
+                       'doi': doi, 'pmid': pmid, 'pmcid': result.get('pmcid', ''), **metadata,
                        'source': source, 'pub_types': types, 'retrieval_source': 'Europe PMC MED core',
                        'date_evidence': {'field': 'firstPublicationDate', 'value': date_raw,
                                          'pubmed_id': pmid, 'query_url': evidence_url,
@@ -292,9 +290,7 @@ def main():
             if index % 20 == 0 or index == len(futures):
                 print(f'Publisher metadata: {index}/{len(futures)}', flush=True)
     papers.sort(key=lambda p: (p['date'], p['source'], p['title']))
-    with (output / 'supplement.jsonl').open('w', encoding='utf-8') as stream:
-        for paper in papers:
-            stream.write(json.dumps(paper, ensure_ascii=False) + '\n')
+    write_jsonl(output / 'supplement.jsonl', papers)
     publisher_date_mismatches = []
     index_print_date_differences = []
     for paper in papers:

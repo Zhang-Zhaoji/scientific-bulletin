@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-from typing import List, Dict
+from decimal import Decimal
+from typing import Dict, List, Literal, Optional
 import hashlib
 from util import Paper, DomainCategory, DomainType
-from pydantic import BaseModel, Field, ConfigDict, model_validator
-from typing import Literal, Optional, Union, List
-from enum import Enum
+from src.paper_identity import paper_key
+from pydantic import BaseModel, Field, ConfigDict, create_model, model_validator
 import json
 
 
@@ -26,22 +26,56 @@ GENERAL_CRITERIA = [
     ("Accessibility", "可传播性(Accessibility)", 0.1, "领域外读者能否理解其重要性"),
 ]
 
+# Retain the existing per-domain JSON keys for database consumers. Guidance and
+# timeliness are in a different order in the general and core score dictionaries.
+REVIEW_CRITERIA = [
+    ("breakthrough", "Importance", "全面性", 0.25, "是否系统覆盖关键进展、争议与空白"),
+    ("methodology", "Transferability", "批判性", 0.25, "是否提出有依据的整合、批判性评价或新框架"),
+    ("evidence", "Timeliness", "时效性", 0.2, "是否涵盖最新文献和当前热点"),
+    ("contribution", "Inspiration", "指导性", 0.2, "是否为研究方向、方法或转化应用提供可行建议"),
+    ("accessibility", "Accessibility", "可传播性", 0.1, "论述是否清晰，能否让其他领域读者受益"),
+]
+
+SCORING_CRITERIA = {
+    (DomainType.CORE, "original"): NEURO_CRITERIA,
+    (DomainType.CROSS_HIGH_IMPACT, "original"): GENERAL_CRITERIA,
+    (DomainType.CORE, "review"): [(core, *rest) for core, _, *rest in REVIEW_CRITERIA],
+    (DomainType.CROSS_HIGH_IMPACT, "review"): [(general, *rest) for _, general, *rest in REVIEW_CRITERIA],
+}
+
+REVIEW_TYPES = {
+    "review", "review article", "systematic review", "scoping review", "narrative review",
+    "perspective", "commentary", "opinion", "insight", "primer",
+}
+
+
+def select_scoring_rubric(paper: Paper, classification: Dict) -> tuple[str, str]:
+    """Prefer explicit review metadata over a generic Article label or model inference."""
+    if classification["domain"] == DomainType.CROSS_LIMITED:
+        return "skipped", "domain"
+    for field in ("pub_types", "pubtype", "publication_types", "type"):
+        labels = paper.raw_data.get(field) or []
+        if isinstance(labels, str):
+            labels = [labels]
+        for label in labels:
+            normalized = " ".join(str(label).casefold().replace("-", " ").split())
+            if normalized in REVIEW_TYPES:
+                return "review", field
+    return classification["scoring_rubric"], "model"
+
 
 def _build_score_prompt(criteria: list) -> str:
     """Generate scoring criteria description from constant tuples."""
     lines = ["评分标准："]
     for i, (key, name, weight, desc) in enumerate(criteria, 1):
-        lines.append(f"{i}. {name}: {desc}（权重{int(weight*100)}%）")
-    lines.append("")
-    lines.append("权重说明：" + "，".join(
-        f"{name}{int(weight*100)}%" for _, name, weight, _ in criteria
-    ))
+        lines.append(f"{i}. {key} 对应{name}，{desc}（权重{weight:.0%}）。")
     return "\n".join(lines)
 
 
-def _build_json_example(criteria: list) -> str:
+def _build_json_example(criteria: list, rubric: str) -> str:
     """Generate a clean JSON example for the prompt."""
     example = {
+        "scoring_rubric": rubric,
         "scores": {key: "0.0-10.0" for key, _, _, _ in criteria},
         "confidence": "0-10",
         "feature_angle": "面向读者的核心卖点（一句话）",
@@ -62,6 +96,7 @@ def _format_json_examples(examples: list[dict]) -> str:
 
 STAGE1_EXAMPLES = [
     {
+        "scoring_rubric": "original",
         "title_zh": "视觉皮层中稳定与漂移刺激表征的神经元-星形胶质细胞协同维持",
         "domain": "核心域",
         "confidence": 9.2,
@@ -70,6 +105,7 @@ STAGE1_EXAMPLES = [
         "cross_domain_potential": 0.0,
     },
     {
+        "scoring_rubric": "original",
         "title_zh": "帮助科学家编写专家级实证软件的AI系统",
         "domain": "域外高影响",
         "confidence": 8.8,
@@ -78,6 +114,7 @@ STAGE1_EXAMPLES = [
         "cross_domain_potential": 9.0,
     },
     {
+        "scoring_rubric": "original",
         "title_zh": "热带生态系统中白蚁分解者优势的演化起源",
         "domain": "域外局限",
         "confidence": 9.0,
@@ -85,9 +122,19 @@ STAGE1_EXAMPLES = [
         "reasoning": "该研究主要属于生态演化领域，与神经科学问题缺乏直接联系或明确迁移价值。",
         "cross_domain_potential": 0.0,
     },
+    {
+        "scoring_rubric": "review",
+        "title_zh": "海马体空间表征研究的系统综述",
+        "domain": "核心域",
+        "confidence": 9.2,
+        "primary_category": "认知神经科学",
+        "reasoning": "该综述整合了海马体空间编码的研究证据。",
+        "cross_domain_potential": 0.0,
+    },
 ]
 
 STAGE2_NEURO_EXAMPLE = {
+    "scoring_rubric": "original",
     "scores": {
         "breakthrough": 8.6,
         "methodology": 8.4,
@@ -103,6 +150,7 @@ STAGE2_NEURO_EXAMPLE = {
 }
 
 STAGE2_GENERAL_EXAMPLE = {
+    "scoring_rubric": "original",
     "scores": {
         "Importance": 9.2,
         "Transferability": 9.0,
@@ -115,6 +163,15 @@ STAGE2_GENERAL_EXAMPLE = {
     "key_strength": "展示了从文献理解、假设提出到实验设计的自动化闭环，对复杂科学发现流程具有范式意义。",
     "key_limitation": "目前验证场景仍有限，系统在高噪声、多变量神经科学实验中的可靠性需要更多实证。",
     "target_audience": "AI4Science、计算神经科学、系统生物学和科研自动化平台开发者",
+}
+
+STAGE2_REVIEW_EXAMPLE = {
+    "scoring_rubric": "review",
+    "confidence": 8,
+    "feature_angle": "对比不同实验范式下的空间编码结果，梳理研究分歧的来源",
+    "key_strength": "按任务和记录条件整合已有研究，提出可检验的解释框架。",
+    "key_limitation": "跨物种比较的证据仍然有限。",
+    "target_audience": "认知神经科学、空间表征研究者",
 }
 
 STAGE3_EXAMPLES = [
@@ -140,6 +197,7 @@ STAGE3_EXAMPLES = [
 class Response1(BaseModel):
     model_config = ConfigDict(extra="allow", str_strip_whitespace=True, use_enum_values=True)
     title_zh: str = Field(description="标题的中文翻译")
+    scoring_rubric: Literal["original", "review"] = Field(description="原创研究用 original，综述或观点类用 review")
     domain: DomainType = Field(description="顶层域判断：核心域 / 域外高影响 / 域外局限")
     confidence: float = Field(ge=0, le=10, description="对分类结果的置信度，0-10分")
     cross_domain_potential: float = Field(
@@ -174,27 +232,23 @@ class Response1(BaseModel):
         return self
 
 
-class NeuroScores(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    breakthrough: float = Field(ge=0.0, le=10.0, description="突破性/创新性评分")
-    methodology: float = Field(ge=0.0, le=10.0, description="方法论严谨性评分")
-    evidence: float = Field(ge=0.0, le=10.0, description="证据充分性评分")
-    contribution: float = Field(ge=0.0, le=10.0, description="学术贡献度评分")
-    accessibility: float = Field(ge=0.0, le=10.0, description="可读性/易理解性评分")
+def _score_schema(name: str, domain: DomainType, rubric: str) -> type[BaseModel]:
+    """Generate score field descriptions from the same rubric used in the prompt."""
+    fields = {
+        key: (float, Field(ge=0.0, le=10.0, description=label))
+        for key, label, _, _ in SCORING_CRITERIA[domain, rubric]
+    }
+    return create_model(name, __config__=ConfigDict(extra="forbid"), **fields)
 
 
-class GeneralScores(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    Importance: float = Field(ge=0.0, le=10.0, description="该发现在其本领域的影响力（9-10分=诺贝尔奖级，7-8分=重要进展）")
-    Transferability: float = Field(ge=0.0, le=10.0, description="对神经科学等其他领域的应用潜力（技术/方法/理论可迁移性）")
-    Inspiration: float = Field(ge=0.0, le=10.0, description="能为神经科学等其他领域提供新视角或解决长期难题的可能性")
-    Timeliness: float = Field(ge=0.0, le=10.0, description="是否处于当前科技热点（如AI革命、基因编辑突破期）")
-    Accessibility: float = Field(ge=0.0, le=10.0, description="领域外读者能否理解其重要性")
+NeuroScores = _score_schema("NeuroScores", DomainType.CORE, "original")
+GeneralScores = _score_schema("GeneralScores", DomainType.CROSS_HIGH_IMPACT, "original")
+NeuroReviewScores = _score_schema("NeuroReviewScores", DomainType.CORE, "review")
+GeneralReviewScores = _score_schema("GeneralReviewScores", DomainType.CROSS_HIGH_IMPACT, "review")
 
 
-class Response2Neuro(BaseModel):
+class Response2(BaseModel):
     model_config = ConfigDict(extra="allow")
-    scores: NeuroScores = Field(description="各维度评分（0.0-10.0）")
     confidence: int = Field(ge=0, le=10, description="评估置信度（0-10整数）")
     feature_angle: str = Field(min_length=1, description="面向读者的核心卖点（一句话）")
     key_strength: str = Field(min_length=1, description="最大亮点")
@@ -202,14 +256,32 @@ class Response2Neuro(BaseModel):
     target_audience: str = Field(min_length=1, description="最适合的读者群体")
 
 
-class Response2General(BaseModel):
-    model_config = ConfigDict(extra="allow")
-    scores: GeneralScores = Field(description="各维度评分（0.0-10.0）")
-    confidence: int = Field(ge=0, le=10, description="评估置信度（0-10整数）")
-    feature_angle: str = Field(min_length=1, description="面向读者的核心卖点（一句话）")
-    key_strength: str = Field(min_length=1, description="最大亮点")
-    key_limitation: str = Field(min_length=1, description="主要局限或不足")
-    target_audience: str = Field(min_length=1, description="最适合的读者群体")
+class Response2Neuro(Response2):
+    scoring_rubric: Literal["original"]
+    scores: NeuroScores
+
+
+class Response2General(Response2):
+    scoring_rubric: Literal["original"]
+    scores: GeneralScores
+
+
+class Response2NeuroReview(Response2):
+    scoring_rubric: Literal["review"]
+    scores: NeuroReviewScores
+
+
+class Response2GeneralReview(Response2):
+    scoring_rubric: Literal["review"]
+    scores: GeneralReviewScores
+
+
+SCORING_RESPONSES = {
+    (DomainType.CORE, "original"): Response2Neuro,
+    (DomainType.CROSS_HIGH_IMPACT, "original"): Response2General,
+    (DomainType.CORE, "review"): Response2NeuroReview,
+    (DomainType.CROSS_HIGH_IMPACT, "review"): Response2GeneralReview,
+}
 
 
 class ZeroScores(BaseModel):
@@ -230,6 +302,7 @@ class ZeroScores(BaseModel):
 class Response2Skipped(BaseModel):
     """Fixed response for CROSS_LIMITED papers that skip Stage-2 scoring."""
     model_config = ConfigDict(extra="allow")
+    scoring_rubric: Literal["skipped"] = "skipped"
     scores: ZeroScores = Field(default_factory=ZeroScores)
     confidence: int = 0
     feature_angle: str = "无"
@@ -317,45 +390,36 @@ class PromptGenerator:
 
     def _generate_paper_id(self, paper: Paper) -> str:
         """生成论文唯一ID"""
-        content = f"{paper.title}{paper.date}"
+        content = json.dumps(paper_key(paper.raw_data), ensure_ascii=False)
         return hashlib.md5(content.encode()).hexdigest()[:12]
 
-    def _recommendation_level(self, scores: Dict, domain: str) -> tuple[float, str]:
-        if domain == "核心域":
-            if "breakthrough" in scores:
-                average_score = sum(
-                    weight * scores.get(key, 0) for key, _, weight, _ in NEURO_CRITERIA
-                )
-            else:
-                average_score = 0
-            if average_score > 9:
-                return average_score, self.recommendation_tier[0]
-            elif average_score > 7:
-                return average_score, self.recommendation_tier[1]
-            else:
-                return average_score, self.recommendation_tier[2]
+    def _recommendation_level(self, scores: Dict, domain: str, rubric: str = "original") -> tuple[float, str]:
+        if domain == DomainType.CROSS_LIMITED:
+            return 0.0, self.recommendation_tier[3]
+
+        # Compare before converting to float: a weighted sum of exactly 7 must
+        # not become 7.000000000000001 and change the recommendation tier.
+        average_score = sum(
+            Decimal(str(weight)) * Decimal(str(scores[key]))
+            for key, _, weight, _ in SCORING_CRITERIA[domain, rubric]
+        )
+        if average_score > 9:
+            tier = 0
+        elif average_score > 7:
+            tier = 1 if domain == DomainType.CORE else 2
         else:
-            if "Importance" in scores:
-                average_score = sum(
-                    weight * scores.get(key, 0) for key, _, weight, _ in GENERAL_CRITERIA
-                )
-            else:
-                average_score = 0
-            if average_score > 9:
-                return average_score, self.recommendation_tier[0]
-            elif average_score > 7:
-                return average_score, self.recommendation_tier[2]
-            else:
-                return average_score, self.recommendation_tier[3]
+            tier = 2 if domain == DomainType.CORE else 3
+        return float(average_score), self.recommendation_tier[tier]
 
     def _stage1_domain_classification(self, paper: Paper) -> str:
         """第一关：领域分类（Neuroscience/Others） 使用轻量级判断，节省成本"""
 
         example = {
             "title_zh": "标题的中文翻译",
+            "scoring_rubric": "original | review",
             "domain": "核心域 | 域外高影响 | 域外局限",
             "confidence": "0.0-10.0",
-            "primary_category": "如果核心域，必须从上述预定义的神经科学子领域中选择一个，否则随机选择一个",
+            "primary_category": "核心域从下列神经科学子领域中选择一个，其他域填 null",
             "reasoning": "一句话理由",
             "cross_domain_potential": "如果是域外，说明其价值（0-10分）",
         }
@@ -370,6 +434,7 @@ class PromptGenerator:
 1. 是否和脑科学、神经科学、认知科学、计算神经科学、系统生物学非常相关？如果是，文章属于"核心域"，跳过第2条，否则判断第2条。
 2. 如果不是上述内容直接相关，但文章意义重大，未来可以影响人类社会或未来可能对神经科学有推动作用，文章属于"域外高影响"，如果文章只在领域内重要，属于"域外局限"。请做出判断并在下方用json格式输出。
 3. 无论1，2的判断结果，将标题翻译为中文。
+4. 根据文章研究内容选择评分标准。原创研究填 original，综述或观点类（Review、Perspective、Commentary、Opinion、Insight、Primer）填 review。
 
 重要提示：primary_category 字段只能从以下预定义的神经科学子领域中选择：
 - 认知神经科学
@@ -411,35 +476,17 @@ class PromptGenerator:
                 senior_info_text += f"- {name}: h-index={h_idx}, 总引用={cites}\n"
             senior_info_text += "\n"
 
-        # ── 综述/观点类文章适配 ──
-        REVIEW_INTRO = (
-            "\n【文章类型判断】\n"
-            "请先判断该文章是原创研究（original research）还是综述/观点类文章（Review, Perspective, Commentary, Opinion, Insight, Primer）。\n"
-            "如果是综述/观点类文章，请改用以下「综述专用评分标准」，并将得分映射到相同的 JSON 键名上（见下方映射说明）。\n"
-        )
-
-        REVIEW_CRITERIA_TEXT = """综述专用评分标准（仅当文章为 Review / Perspective / Commentary / Opinion / Insight / Primer 时使用）：
-1. 全面性(Comprehensiveness): 是否系统覆盖了该领域的关键进展、争议与空白（9-10分=里程碑式综述；7-8分=扎实全面）
-2. 批判性(Criticality): 是否超越简单罗列，提供了独到的整合、批判性评价或新框架（9-10分=提出新范式；7-8分=有洞见的整合）
-3. 时效性(Timeliness): 是否涵盖最新文献和当前热点，引用是否及时（前沿性）
-4. 指导性(Guidance): 对该领域未来方向、方法学或转化应用是否有明确且可行的建议
-5. 可传播性(Accessibility): 非该子领域读者能否从中受益，写作是否清晰
-
-权重：全面性25%，批判性25%，时效性20%，指导性20%，可传播性10%
-
-JSON 键名映射（必须严格遵守，以便下游程序统一计算）：
-- 核心域综述：breakthrough=全面性, methodology=批判性, evidence=时效性, contribution=指导性, accessibility=可传播性
-- 域外综述：Importance=全面性, Transferability=批判性, Inspiration=指导性, Timeliness=时效性, Accessibility=可传播性
-"""
-
-        if domain == "域外高影响":
-            original_scoring = _build_score_prompt(GENERAL_CRITERIA)
-            json_criteria = _build_json_example(GENERAL_CRITERIA)
-            scoring_example = STAGE2_GENERAL_EXAMPLE
+        rubric, _ = select_scoring_rubric(paper, domain_result)
+        criteria = SCORING_CRITERIA[domain, rubric]
+        if rubric == "review":
+            instruction = "按综述或观点类文章评分，评价文献整合质量。"
+            scoring_example = {
+                **STAGE2_REVIEW_EXAMPLE,
+                "scores": {key: value for (key, *_), value in zip(criteria, (8.2, 8.5, 7.8, 7.6, 8.0))},
+            }
         else:
-            original_scoring = _build_score_prompt(NEURO_CRITERIA)
-            json_criteria = _build_json_example(NEURO_CRITERIA)
-            scoring_example = STAGE2_NEURO_EXAMPLE
+            instruction = "按原创研究评分。"
+            scoring_example = STAGE2_NEURO_EXAMPLE if domain == DomainType.CORE else STAGE2_GENERAL_EXAMPLE
 
         prompt = f"""对以下论文进行顶刊级严苛评分：
 
@@ -449,13 +496,11 @@ JSON 键名映射（必须严格遵守，以便下游程序统一计算）：
 日期：{paper.date}
 {senior_info_text}
 摘要：{paper.abstract}
-{REVIEW_INTRO}
-{REVIEW_CRITERIA_TEXT}
-
-{original_scoring}
+{instruction}请在 scoring_rubric 字段中填写 "{rubric}"，严格按以下键名和权重评分。
+{_build_score_prompt(criteria)}
 
 输出JSON格式：
-{json_criteria}
+{_build_json_example(criteria, rubric)}
 
 参考示例（只学习字段、数值范围和写作粒度，不要复制示例内容）：
 {json.dumps(scoring_example, ensure_ascii=False, indent=2)}"""

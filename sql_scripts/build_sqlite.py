@@ -14,6 +14,10 @@ import tqdm
 from pathlib import Path
 import sys
 
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.journal_identity import publication_journal
+
 DATA_DIR = Path(__file__).resolve().parents[1] / 'data'
 
 COUNTRY_ALIASES = None
@@ -341,9 +345,7 @@ def parse_work_details(work_json:dict, LLM_json:dict)->tuple[dict[str, any], lis
     pmid = work_json.get('pmid', None)
     pmcid = work_json.get('pmcid', None)
     abstract = work_json.get('abstract', None)
-    journal = work_json.get('source', '').split('+')[0]
-    if not journal:
-        journal = work_json.get('journal', None)
+    journal = publication_journal(work_json) or None
     date_str = work_json.get('date', None)
     if date_str and date_str.strip():
         pub_time = parser.parse(date_str)

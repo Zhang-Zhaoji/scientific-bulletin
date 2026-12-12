@@ -14,6 +14,11 @@ import time
 from typing import List, Dict, Optional, Tuple
 import jsonlines
 
+if __package__:
+    from .journal_identity import journal_matches
+else:
+    from journal_identity import journal_matches
+
 # NCBI E-utilities base URL
 NCBI_BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
@@ -211,7 +216,8 @@ def parse_pubmed_article(article: Dict) -> Optional[Dict]:
                 break
         
         # Extract journal info
-        journal = article.get('fulljournalname', '') or article.get('source', '')
+        abbreviation = (article.get('source') or '').strip()
+        journal = (article.get('fulljournalname') or '').strip() or abbreviation
         volume = article.get('volume', '')
         issue = article.get('issue', '')
         pages = article.get('pages', '')
@@ -233,6 +239,7 @@ def parse_pubmed_article(article: Dict) -> Optional[Dict]:
         
         return {
             'type': article_type,
+            'pub_types': pub_types,
             'title': title,
             'authors': authors,
             'date': date_formatted,
@@ -241,12 +248,14 @@ def parse_pubmed_article(article: Dict) -> Optional[Dict]:
             'doi': doi,
             'pmid': pmid,
             'journal': journal,
+            'journal_abbreviation': abbreviation,
+            'retrieval_source': 'PubMed ESummary',
             'journal_volume': volume,
             'journal_issue': issue,
             'page_info': pages,
             'doi_url': doi_url,
             'pubmed_url': pubmed_url,
-            'source': journal or 'PubMed'
+            'source': 'PubMed'
         }
         
     except Exception as e:
@@ -346,6 +355,11 @@ def fetch_articles_by_journal(
         
         # Filter out excluded types and title keywords
         for paper in papers:
+            if not journal_matches(journal_name, paper):
+                print(f"[WARN] PubMed PMID {paper.get('pmid')}: requested {journal_name!r}, "
+                      f"skipped journal {paper.get('journal')!r} ({paper.get('journal_abbreviation')!r})")
+                continue
+            paper['query_journal'] = journal_name
             paper_type = paper.get('type', '')
             paper_title = paper.get('title', '').lower()
             

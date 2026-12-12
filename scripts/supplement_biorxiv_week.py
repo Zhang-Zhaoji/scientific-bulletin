@@ -14,22 +14,10 @@ import time
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.weekly_io import write_json, write_jsonl
 sys.path.insert(0, str(ROOT / 'src'))
 from crawler_biorxiv import parse_biorxiv_paper
-
-
-def json_write(path, value):
-    temporary = path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
-    temporary.replace(path)
-
-
-def jsonl_write(path, papers):
-    temporary = path.with_suffix('.tmp')
-    with temporary.open('w', encoding='utf-8') as stream:
-        for paper in papers:
-            stream.write(json.dumps(paper, ensure_ascii=False) + '\n')
-    temporary.replace(path)
 
 
 def retrieve_page(start, end, category, cursor, cache, retries, audit):
@@ -52,7 +40,7 @@ def retrieve_page(start, end, category, cursor, cache, retries, audit):
                 raise ValueError(f'API cursor {actual_cursor} does not match requested {cursor}')
             if not data.get('collection') and cursor < declared:
                 raise ValueError('Empty collection before declared total')
-            json_write(checkpoint, data)
+            write_json(checkpoint, data)
             return data, response.url
         except (requests.RequestException, ValueError, KeyError) as exc:
             audit['retries'].append({'cursor': cursor, 'attempt': attempt, 'error': str(exc)})
@@ -101,7 +89,7 @@ def main():
             cursor += len(records)
             audit['retrieved_records'] = len(raw)
             audit['declared_total'] = total
-            json_write(audit_path, audit)
+            write_json(audit_path, audit)
             print(f'bioRxiv exact week: {cursor}/{total}', flush=True)
             if not records:
                 if cursor < total:
@@ -144,29 +132,29 @@ def main():
             paper['retrieval_source'] = 'bioRxiv complete date-bounded details API'
             papers.append(paper)
         papers.sort(key=lambda p: (p['date'], p['doi']))
-        jsonl_write(output / 'biorxiv_supplement.jsonl', papers)
+        write_jsonl(output / 'biorxiv_supplement.jsonl', papers)
         audit.update(status='complete', complete_pagination=True, unique_papers=len(papers),
                      deduplicated_version_records=len(raw) - len(unique), rejected=dict(rejected),
                      missing_abstract_count=sum(not p.get('abstract') for p in papers),
                      finished_at=dt.datetime.now(dt.timezone.utc).isoformat())
-        json_write(audit_path, audit)
+        write_json(audit_path, audit)
         combined_path = output / 'supplement.jsonl'
         if combined_path.exists() and not args.no_append:
             existing = [json.loads(line) for line in combined_path.read_text(encoding='utf-8').splitlines() if line.strip()]
             existing = [p for p in existing if p.get('source') != 'bioRxiv']
             combined = sorted(existing + papers, key=lambda p: (p['date'], p['source'], p['title']))
-            jsonl_write(combined_path, combined)
+            write_jsonl(combined_path, combined)
             combined_audit = output / 'supplement_audit.json'
             if combined_audit.exists():
                 previous = json.loads(combined_audit.read_text(encoding='utf-8'))
                 previous.update(count=len(combined), counts=dict(Counter(p['source'] for p in combined)),
                                 missing_abstract_count=sum(not p.get('abstract') for p in combined),
                                 biorxiv_pagination=audit)
-                json_write(combined_audit, previous)
+                write_json(combined_audit, previous)
         print(json.dumps({k: audit[k] for k in ('status', 'retrieved_records', 'declared_total', 'unique_papers', 'missing_abstract_count')}), flush=True)
     except Exception as exc:
         audit.update(status='failed', error=str(exc), complete_pagination=False)
-        json_write(audit_path, audit)
+        write_json(audit_path, audit)
         raise
 
 

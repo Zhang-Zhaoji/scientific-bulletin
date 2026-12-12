@@ -31,6 +31,8 @@ from sql_scripts.build_sqlite import (  # noqa: E402
     parse_work_details, resolved_author_institutions, ensure_affiliation_schema,
 )
 from sql_scripts.build_slim_db import build_slim_db, verify_slim_db  # noqa: E402
+from src.paper_identity import canonical_doi as normalized_doi, identifier, paper_key
+from dateutil.parser import parse as parse_date
 
 DOMAINS = {"核心域", "域外高影响", "域外局限"}
 WEEK_FILE = re.compile(r"all_papers_(\d{4}-\d{2}-\d{2})_enriched_ror_refined\.jsonl$")
@@ -65,15 +67,10 @@ def normalized_title(value) -> str:
     return re.sub(r"\s+", "", value)
 
 
-def normalized_doi(value) -> str:
-    text = str(value or "").strip().lower()
-    return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", text)
-
-
 def verify_same_article(existing: dict, incoming: dict, *, allow_url: bool = False) -> dict:
     """Require a shared stable identifier and reject contradictory identifiers."""
     old_doi, new_doi = normalized_doi(existing.get("doi")), normalized_doi(incoming.get("doi"))
-    old_pmid, new_pmid = str(existing.get("pmid") or "").strip(), str(incoming.get("pmid") or "").strip()
+    old_pmid, new_pmid = identifier(existing.get("pmid")), identifier(incoming.get("pmid"))
     if (old_doi and new_doi and old_doi != new_doi) or (old_pmid and new_pmid and old_pmid != new_pmid):
         raise ValueError(f"Conflicting identifiers for title {incoming['title']!r}: "
                          f"existing DOI/PMID={old_doi}/{old_pmid}, incoming={new_doi}/{new_pmid}")
@@ -91,6 +88,16 @@ def verify_same_article(existing: dict, incoming: dict, *, allow_url: bool = Fal
         raise ValueError(f"Cannot verify same-paper identity for {incoming['title']!r}; "
                          "a shared DOI or PMID is required for reevaluation")
     return {"matched_on": matched, "doi": new_doi or old_doi, "pmid": new_pmid or old_pmid}
+
+
+def versioned_arxiv_id(paper: dict) -> str | None:
+    if identifier(paper.get("source")) == "arxiv" or paper.get("arxiv_id"):
+        key = paper_key(paper)[1].removeprefix("arxiv:")
+        if re.fullmatch(r"(?:\d{4}\.\d{4,5}|[a-z.-]+/\d{7})v[1-9]\d*", key):
+            if not re.fullmatch(r"https?://arxiv\.org/abs/" + re.escape(key) + r"/?", paper.get("url") or ""):
+                raise ValueError(f"Missing or conflicting versioned arXiv URL for {key}")
+            return key
+    return None
 
 
 def is_posted_revision(paper: dict) -> bool:
@@ -113,9 +120,10 @@ def load_rechecks(path: Path | None) -> list[tuple[dict, dict]]:
     pairs, seen = [], set()
     for result in results:
         paper = result.get("paper", {}).get("raw_data", {})
-        title = normalized_title(paper.get("title"))
+        normalized_title(paper.get("title"))
+        key = paper_key(paper)
         score = result.get("total_score")
-        if title in seen or result.get("domain") not in DOMAINS:
+        if key in seen or result.get("domain") not in DOMAINS:
             raise ValueError("Duplicate or invalid LLM record in --rechecks")
         if not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 10:
             raise ValueError(f"Invalid recheck score: {score}")
@@ -125,7 +133,7 @@ def load_rechecks(path: Path | None) -> list[tuple[dict, dict]]:
             raise ValueError(f"Recheck requires DOI or PMID: {paper['title']}")
         if is_missing_text(paper.get("abstract")) or len(str(paper["abstract"]).strip()) < 50:
             raise ValueError(f"Recheck has no recovered substantive abstract: {paper['title']}")
-        seen.add(title)
+        seen.add(key)
         pairs.append((paper, result))
     return pairs
 
@@ -153,9 +161,9 @@ def load_week(path: Path, results_path: Path, through_date: str) -> list[tuple[d
         raise ValueError(f"Incomplete input/result pair: {path.name}, {results_path.name}")
     result_map = {}
     for result in results:
-        title = normalized_title(result.get("paper", {}).get("raw_data", {}).get("title"))
-        if title in result_map:
-            raise ValueError(f"Repeated LLM title in {results_path.name}: {title[:80]}")
+        key = paper_key(result.get("paper") or {})
+        if key in result_map:
+            raise ValueError(f"Repeated LLM identity in {results_path.name}: {key}")
         if result.get("domain") not in DOMAINS:
             raise ValueError(f"Invalid LLM domain in {results_path.name}: {result.get('domain')}")
         score = result.get("total_score")
@@ -163,20 +171,29 @@ def load_week(path: Path, results_path: Path, through_date: str) -> list[tuple[d
             raise ValueError(f"Invalid LLM score in {results_path.name}: {score}")
         if result["domain"] == "核心域" and not clean_text(result.get("primary_category")):
             raise ValueError(f"Missing core category in {results_path.name}")
-        result_map[title] = result
+        result_map[key] = result
     pairs, seen = [], set()
     for paper in papers:
         title = normalized_title(paper.get("title"))
-        if title in seen or title not in result_map:
-            raise ValueError(f"Duplicate or unmatched input title in {path.name}: {title[:80]}")
-        seen.add(title)
-        result = result_map[title]
+        key = paper_key(paper)
+        if key in seen or key not in result_map:
+            raise ValueError(f"Duplicate or unmatched publication in {path.name}: {key}")
+        seen.add(key)
+        result = result_map[key]
+        wrapper = result["paper"]
+        raw = wrapper.get("raw_data") or wrapper
+        if (title != normalized_title(raw.get("title"))
+                or ("title" in wrapper and normalized_title(wrapper["title"]) != title)
+                or normalized_doi(raw.get("doi")) != normalized_doi(paper.get("doi"))
+                or identifier(raw.get("pmid")) != identifier(paper.get("pmid"))
+                or versioned_arxiv_id(raw) != versioned_arxiv_id(paper)):
+            raise ValueError(f"Input/result title or identifier mismatch in {path.name}: {key}")
         article = parse_work_details(paper, result)[0]
         if article["pub_date"] and article["pub_date"] > through_date:
             raise ValueError(f"Future/out-of-range publication in {path.name}: {article['pub_date']}")
         pairs.append((paper, result))
     if seen != set(result_map):
-        raise ValueError(f"Input/LLM title sets differ: {path.name}")
+        raise ValueError(f"Input/LLM publication sets differ: {path.name}")
     return pairs
 
 
@@ -347,60 +364,81 @@ class Importer:
 
     def resolve_existing_article(self, paper: dict, *, recheck: bool) -> dict | None:
         fields = ("id", "title", "doi", "pmid", "pub_date", "score", "url")
-        if normalized_doi(paper.get('doi')):
-            match = self.conn.execute('SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE LOWER(TRIM(doi))=?',
-                                      (normalized_doi(paper['doi']),)).fetchone()
-            if match is not None:
-                return dict(zip(fields, match))
-        row = self.conn.execute("SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE title=?",
-                                (paper["title"],)).fetchone()
-        if row is not None:
-            candidate = dict(zip(fields, row))
-            if (normalized_doi(candidate.get('doi')) and normalized_doi(paper.get('doi'))
-                    and normalized_doi(candidate['doi']) != normalized_doi(paper['doi'])):
-                row = None
-            else:
-                return candidate
-        if not recheck:
-            return None
+        select = "SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE "
+        arxiv_id = versioned_arxiv_id(paper)
+        doi, pmid = normalized_doi(paper.get("doi")), identifier(paper.get("pmid"))
         clauses, parameters = [], []
-        if normalized_doi(paper.get("doi")):
-            clauses.append("LOWER(TRIM(doi))=?")
-            parameters.append(normalized_doi(paper["doi"]))
-        if paper.get("pmid"):
-            clauses.append("CAST(pmid AS TEXT)=?")
-            parameters.append(str(paper["pmid"]).strip())
-        rows = self.conn.execute("SELECT id,title,doi,pmid,pub_date,score,url FROM articles WHERE "
-                                 + " OR ".join(clauses), parameters).fetchall()
+        if arxiv_id:
+            urls = (f"https://arxiv.org/abs/{arxiv_id}", f"http://arxiv.org/abs/{arxiv_id}")
+            clauses.append("RTRIM(url, '/') IN (?,?)")
+            parameters.extend(urls)
+        else:
+            if doi:
+                prefixes = ("", "doi:", "doi: ", "https://doi.org/", "http://doi.org/",
+                            "https://dx.doi.org/", "http://dx.doi.org/")
+                clauses.append("LOWER(TRIM(doi)) IN (" + ",".join("?" for _ in prefixes) + ")")
+                parameters.extend(prefix + doi for prefix in prefixes)
+            if pmid:
+                clauses.append("TRIM(pmid)=?")
+                parameters.append(pmid)
+        if clauses:
+            rows = [dict(zip(fields, row)) for row in self.conn.execute(select + " OR ".join(clauses), parameters)]
+            # A journal DOI cited in arXiv metadata cannot identify a journal record.
+            if not arxiv_id:
+                rows = [row for row in rows if not re.match(r"https?://arxiv\.org/abs/", row["url"] or "")]
+            for row in rows:
+                verify_same_article(row, paper, allow_url=bool(arxiv_id))
+            if doi and pmid and len(rows) > 1:
+                doi_ids = {row["id"] for row in rows if normalized_doi(row["doi"]) == doi}
+                pmid_ids = {row["id"] for row in rows if identifier(row["pmid"]) == pmid}
+                if doi_ids and pmid_ids and doi_ids.isdisjoint(pmid_ids):
+                    raise ValueError(f"DOI and PMID identify separate records for {paper['title']!r}")
+        else:
+            rows = [dict(zip(fields, row)) for row in self.conn.execute(select + "title=?", (paper["title"],))]
         if not rows:
             return None
+        if len(rows) > 1:
+            # Historical title variants can share both DOI and PMID. Retain each ID.
+            source_date = paper.get("date") or paper.get("pub_date")
+            day = parse_date(source_date).date().isoformat() if source_date else None
+            by_title = [row for row in rows if row["title"] == paper["title"]]
+            by_date = [row for row in rows if day and row["pub_date"] == day]
+            rows = [row for row in rows if (not by_title or row in by_title) and (not by_date or row in by_date)]
         if len(rows) != 1:
-            raise ValueError(f"Recheck must identify exactly one existing article: {paper['title']!r}; "
-                             f"matched {len(rows)} rows")
-        return dict(zip(fields, rows[0]))
+            raise ValueError(f"Ambiguous database identity for {paper['title']!r}")
+        return rows[0]
 
     def ingest(self, paper: dict, result: dict, *, target: bool = False, recheck: bool = False):
         article_info, _, _, countries, themes, subthemes, tags = parse_work_details(paper, result)
         revision = target and is_posted_revision(paper)
-        existing = self.resolve_existing_article(paper, recheck=recheck or revision) if target or recheck else None
+        existing = self.resolve_existing_article(paper, recheck=recheck or revision)
         identity = verify_same_article(existing, paper, allow_url=not (recheck or revision)) if existing is not None else None
         if recheck and existing is None:
             raise ValueError(f"No previously stored article identified for recheck: {paper['title']}")
         if existing is not None:
             # A punctuation/name variant must use the existing record's ID and title.
             article_info["title"] = existing["title"]
-        if target and existing is None and paper['title'] in self.tables['articles']['title']:
-            # Titles are not identities: retain distinct DOI records with identical titles.
-            article_info['title'] = paper['title'] + ' [DOI: ' + normalized_doi(paper['doi']) + ']'
+        if existing is None and paper['title'] in self.tables['articles']['title']:
+            # Retain distinct records, including arXiv versions that share a title.
+            arxiv_id = versioned_arxiv_id(paper)
+            doi, pmid = normalized_doi(paper.get('doi')), identifier(paper.get('pmid'))
+            label = f"arXiv:{arxiv_id}" if arxiv_id else f"DOI: {doi}" if doi else f"PMID: {pmid}"
+            article_info["title"] = f"{paper['title']} [{label}]"
+            if article_info["title"] in self.tables["articles"]["title"]:
+                raise ValueError(f"Cannot safely assign a distinct title: {article_info['title']!r}")
             self.stats['same_title_distinct_articles'] += 1
-        article = self.entity("articles", article_info)
-        if article_info['title'] != paper['title'] and existing is None:
-            self.tables['articles']['title'][paper['title']] = article
+        if existing is None:
+            article = self.entity("articles", article_info)
+        else:
+            article = existing["id"]
+            self.fill("articles", article, article_info)
+            self.stats["articles_reused"] += 1
         if existing is not None and existing["title"] != paper["title"]:
             self.title_aliases.append({"article_id": article, "source_title": paper["title"],
                                        "stored_title": existing["title"], "identity": identity,
-                                       "reason": "historical_abstract_recheck" if recheck else "posted_biorxiv_revision"})
-            self.tables["articles"]["title"][paper["title"]] = article
+                                       "reason": "historical_abstract_recheck" if recheck else
+                                                 "posted_biorxiv_revision" if revision else "matched_identifier"})
+            self.tables["articles"]["title"].setdefault(paper["title"], article)
         if target:
             self.target_links.append((paper, result, article))
         reevaluate = recheck or revision
@@ -583,9 +621,11 @@ def main() -> int:
         if len({ident for _, _, ident in importer.target_links}) != len(importer.target_links):
             raise RuntimeError("Target corpus contains multiple records resolving to the same article ID")
         for paper, result, ident in importer.target_links:
-            row = conn.execute("SELECT title,doi,pmid,score FROM articles WHERE id=?", (ident,)).fetchone()
-            if row is None or (row[0] != paper["title"] and not verify_same_article(
-                    {"doi": row[1], "pmid": row[2]}, paper)) or row[3] is None or not math.isclose(
+            row = conn.execute("SELECT title,doi,pmid,score,url FROM articles WHERE id=?", (ident,)).fetchone()
+            if row is not None and row[0] != paper["title"]:
+                verify_same_article({"doi": row[1], "pmid": row[2], "url": row[4]}, paper,
+                                    allow_url=bool(versioned_arxiv_id(paper)))
+            if row is None or row[3] is None or not math.isclose(
                     row[3], result["total_score"], rel_tol=0, abs_tol=1e-9):
                 raise RuntimeError(f"Target title/score reconciliation failed: {paper['title'][:100]}")
         for paper, result, ident in importer.recheck_links:

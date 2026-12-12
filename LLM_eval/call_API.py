@@ -1,8 +1,11 @@
 import json
 from openai import OpenAI
 import os
-from StructuredPrompt import PromptGenerator, Response1, Response2General, Response2Neuro, Response2Skipped, Response3
-from util import Paper, PaperResult, DomainType
+from StructuredPrompt import (
+    PromptGenerator, Response1, Response2Skipped, Response3,
+    SCORING_RESPONSES, select_scoring_rubric,
+)
+from util import Paper, PaperResult
 from pydantic import BaseModel, ValidationError
 
 class LLM_process:
@@ -148,16 +151,14 @@ class ArticleProcess:
         self.domain_reasoning = result_json1.reasoning
         self.cross_domain_potential = result_json1.cross_domain_potential
 
-        # 将 Pydantic 模型对象转换为字典传递给 _stage2_strict_scoring 方法
-        prompt2 = PaperPromptGenerator._stage2_strict_scoring(paper=self.paper, domain_result=result_json1.model_dump())
-        if self.domain == DomainType.CORE and prompt2:
-            result_json2 = LLM_api.completion(PaperPromptGenerator.SYSTEM_PROMPT, prompt2, Response2Neuro)
-        elif self.domain == DomainType.CROSS_HIGH_IMPACT and prompt2:
-            result_json2 = LLM_api.completion(PaperPromptGenerator.SYSTEM_PROMPT, prompt2, Response2General)
-        elif self.domain == DomainType.CROSS_LIMITED and not prompt2:
+        classification = result_json1.model_dump()
+        rubric, rubric_source = select_scoring_rubric(self.paper, classification)
+        if rubric == "skipped":
             result_json2 = Response2Skipped()
         else:
-            raise RuntimeError(f'The type of research is {self.domain}, but the prompt is not empty = {prompt2}')
+            prompt2 = PaperPromptGenerator._stage2_strict_scoring(paper=self.paper, domain_result=classification)
+            response_schema = SCORING_RESPONSES[self.domain, rubric]
+            result_json2 = LLM_api.completion(PaperPromptGenerator.SYSTEM_PROMPT, prompt2, response_schema)
         assert result_json2 is not None
 
         # 直接访问 Pydantic 模型对象的属性
@@ -169,7 +170,9 @@ class ArticleProcess:
         self.target_audience = result_json2.target_audience if hasattr(result_json2, 'target_audience') else result_json2.get('target_audience', None)
 
 
-        self.article_scores, self.recommendation_level = PaperPromptGenerator._recommendation_level(scores=self.scores, domain=self.domain) # type: ignore 
+        self.article_scores, self.recommendation_level = PaperPromptGenerator._recommendation_level(
+            scores=self.scores, domain=self.domain, rubric=result_json2.scoring_rubric
+        )
         prompt3 = PaperPromptGenerator._stage3_detailed_analysis(self.paper, scores=self.article_scores, domain=self.domain, primary_category=self.primary_category) # type: ignore
         
         if prompt3: 
@@ -205,6 +208,8 @@ class ArticleProcess:
             reasoning=self.domain_reasoning,
             feature_angle=self.feature_angle,
             model_used=LLM_api.model,
+            scoring_rubric=result_json2.scoring_rubric,
+            rubric_source=rubric_source,
             key_strength=self.key_strength,
             key_limitation=self.key_limitation,
             target_audience=self.target_audience,

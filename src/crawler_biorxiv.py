@@ -110,11 +110,7 @@ def parse_biorxiv_paper(item: Dict) -> Optional[Dict]:
         
         # Extract date - bioRxiv provides 'date' in YYYY-MM-DD format
         date_str = item.get('date', '')
-        try:
-            dt = datetime.datetime.strptime(date_str, "%Y-%m-%d")
-            date_formatted = dt.strftime("%d %b %Y")
-        except ValueError:
-            date_formatted = date_str
+        version = item.get('version')
         
         # Extract version date (if available)
         version_date = item.get('versionedDate', '')
@@ -143,7 +139,10 @@ def parse_biorxiv_paper(item: Dict) -> Optional[Dict]:
             'type': 'Article',
             'title': title,
             'authors': authors,
-            'date': date_formatted,
+            'date': date_str,
+            'version': version,
+            'date_evidence': {'field': 'bioRxiv API record date', 'value': date_str,
+                              'version': version},
             'url': html_url,
             'abstract': abstract,
             'doi': doi,
@@ -241,22 +240,17 @@ def fetch_recent_biorxiv_papers(
         # Be nice to the API
         time.sleep(0.5)
     
-    # Remove duplicates based on DOI
-    seen_dois = set()
+    # Keep distinct posted versions until the requested interval is applied.
+    seen_versions = set()
     unique_papers = []
     for paper in all_papers:
-        if paper['doi'] and paper['doi'] not in seen_dois:
-            seen_dois.add(paper['doi'])
-            unique_papers.append(paper)
-        elif not paper['doi']:
+        key = (paper['doi'].casefold(), str(paper.get('version') or ''), paper['date'])
+        if not paper['doi'] or key not in seen_versions:
+            seen_versions.add(key)
             unique_papers.append(paper)
     
     # Sort by date (newest first)
-    unique_papers.sort(
-        key=lambda x: datetime.datetime.strptime(x['date'], "%d %b %Y") 
-        if x.get('date') else datetime.datetime.min,
-        reverse=True
-    )
+    unique_papers.sort(key=lambda paper: paper['date'] or '', reverse=True)
     
     print(f"  Found {len(unique_papers)} unique papers")
     

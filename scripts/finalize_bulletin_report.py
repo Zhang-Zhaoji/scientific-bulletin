@@ -23,6 +23,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.paper_identity import paper_key as publication_key
+
 TIERS = ("头条推荐", "深度解读", "简要提及", "域外高影响", "不推送", "错误")
 
 
@@ -66,21 +69,22 @@ def load_and_validate(refined_path: Path, result_path: Path,
     if not papers or not isinstance(results, list) or len(results) != len(papers):
         raise ValueError(f"Incomplete evaluation: {len(results) if isinstance(results, list) else 'invalid'} "
                          f"results for {len(papers)} papers")
-    source_by_key = {paper_key(paper): paper for paper in papers}
+    source_by_key = {publication_key(paper): paper for paper in papers}
     if len(source_by_key) != len(papers):
-        raise ValueError("Duplicate source titles/dates: resolve corpus duplicates before finalizing")
-    result_keys = [paper_key(result.get("paper") or {}) for result in results]
+        raise ValueError("Duplicate publication identities: resolve corpus duplicates before finalizing")
+    result_keys = [publication_key(result.get("paper") or {}) for result in results]
     if Counter(result_keys) != Counter(source_by_key.keys()):
         missing = sorted(set(source_by_key) - set(result_keys))
         unexpected = sorted(set(result_keys) - set(source_by_key))
-        raise ValueError(f"Result/title coverage mismatch; missing={missing[:3]}, unexpected={unexpected[:3]}")
+        raise ValueError(f"Result identity mismatch; missing={missing[:3]}, unexpected={unexpected[:3]}")
     for result, key in zip(results, result_keys):
         source = source_by_key[key]
-        if not start_date <= date.fromisoformat(key[1]) <= end_date:
+        metadata_key = paper_key(source)
+        if not start_date <= date.fromisoformat(metadata_key[1]) <= end_date:
             raise ValueError(f"Paper date outside the requested interval: {key}")
         paper = result["paper"]
         raw_data = paper.get("raw_data") or {}
-        if paper_key(raw_data) != key:
+        if paper_key(raw_data) != metadata_key or paper_key(paper) != metadata_key:
             raise ValueError(f"Raw metadata title/date differs from the evaluated paper: {key}")
         for field in ("authors", "abstract"):
             expected = source.get(field, [] if field == "authors" else "")
@@ -99,7 +103,7 @@ def load_and_validate(refined_path: Path, result_path: Path,
                 "Source abstract unavailable or too short; assessment based on limited metadata."
             )
         # Canonicalize dates only in the temporary report input, not source files.
-        paper["date"] = raw_data["date"] = key[1]
+        paper["date"] = raw_data["date"] = metadata_key[1]
     return papers, results
 
 

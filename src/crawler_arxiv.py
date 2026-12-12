@@ -9,6 +9,7 @@ Key categories:
 """
 import requests
 import datetime
+import re
 import time
 from xml.etree import ElementTree as ET
 from typing import List, Dict, Optional
@@ -19,7 +20,7 @@ ARXIV_HEADERS = {
 }
 
 # arXiv API base URL
-ARXIV_API_URL = "http://export.arxiv.org/api/query"
+ARXIV_API_URL = "https://export.arxiv.org/api/query"
 
 # Core neuroscience categories
 NEUROSCIENCE_CATEGORIES = [
@@ -149,19 +150,11 @@ def parse_arxiv_entry(entry: ET.Element, ns: Dict[str, str]) -> Optional[Dict]:
                                        'affiliation':'; '.join(a for a in affiliations if a),
                                        'source':'arXiv Atom author metadata'})
         
-        # Extract published date
-        published_elem = entry.find('atom:published', ns)
-        published = published_elem.text[:10] if published_elem is not None else ""
-        # Format: YYYY-MM-DD -> DD MMM YYYY
-        try:
-            dt = datetime.datetime.strptime(published, "%Y-%m-%d")
-            published_formatted = dt.strftime("%d %b %Y")
-        except ValueError:
-            published_formatted = published
-        
-        # Extract updated date
-        updated_elem = entry.find('atom:updated', ns)
-        updated = updated_elem.text[:10] if updated_elem is not None else published
+        # Both Atom dates stay in ISO order. 'published' is the first submission,
+        # even when this entry describes a later version.
+        published = entry.findtext('atom:published', '', ns)[:10]
+        updated = entry.findtext('atom:updated', '', ns)[:10]
+        version = re.search(r'v([1-9]\d*)$', arxiv_id)
         
         # Extract summary (abstract)
         summary_elem = entry.find('atom:summary', ns)
@@ -216,7 +209,9 @@ def parse_arxiv_entry(entry: ET.Element, ns: Dict[str, str]) -> Optional[Dict]:
             'title': title,
             'authors': authors,
             'author_details': author_details,
-            'date': published_formatted,
+            'date': published,
+            'first_submission_date': published,
+            'version': int(version[1]) if version else None,
             'url': html_url,
             'abstract': abstract,
             'arxiv_id': arxiv_id,
@@ -262,7 +257,8 @@ def fetch_recent_arxiv_papers(
         categories = EXTENDED_CATEGORIES if use_extended else NEUROSCIENCE_CATEGORIES
     
     # Calculate cutoff date for local filtering
-    cutoff_date = datetime.datetime.now() - datetime.timedelta(days=days)
+    today = datetime.date.today()
+    cutoff_date = today - datetime.timedelta(days=days)
     
     all_papers = []
     
@@ -284,13 +280,11 @@ def fetch_recent_arxiv_papers(
         filtered_papers = []
         for paper in papers:
             try:
-                # Parse paper date (format: "12 Mar 2026")
-                paper_date = datetime.datetime.strptime(paper['date'], "%d %b %Y")
-                if paper_date >= cutoff_date:
+                paper_date = datetime.date.fromisoformat(paper['date'])
+                if cutoff_date <= paper_date <= today:
                     filtered_papers.append(paper)
-            except (ValueError, KeyError):
-                # If date parsing fails, include the paper to be safe
-                filtered_papers.append(paper)
+            except (ValueError, KeyError, TypeError):
+                print(f"[WARN] Missing or invalid arXiv date: {paper.get('arxiv_id')}")
         
         # Apply limit after filtering
         filtered_papers = filtered_papers[:max_results_per_category]

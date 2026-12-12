@@ -12,6 +12,12 @@ import os
 from dotenv import load_dotenv
 from config import API_KEY_ENV, BASE_URL_ENV, BASE_URLS, ENV_FILES
 
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.journal_identity import publication_journal
+
 
 
 def load_api_url(PLATFORM:str)->tuple[str,str]:
@@ -80,7 +86,7 @@ class Paper:
             authors=data.get("authors", []),
             date=data.get("date", ""),
             abstract=data.get("abstract", ""),
-            journal=data.get("source", data.get("original_source", data.get("journal", "NA")))
+            journal=publication_journal(data) or "NA"
         )
 
 @dataclass
@@ -106,4 +112,6 @@ class PaperResult:
     target_audience: str
     crossover_value: str
     editor_note: str
+    scoring_rubric: Literal["original", "review", "skipped"]
+    rubric_source: str
     cross_domain_potential: float = 0.0

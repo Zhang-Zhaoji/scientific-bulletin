@@ -11,6 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from util import load_api_url
 from config import PLATFORM as DEFAULT_PLATFORM, default_model, supported_platforms
+from src.evaluation_cache import evaluation_revision, evaluation_signature
 
 # 创建结果目录
 results_dir = Path("LLM_Results")
@@ -46,6 +47,19 @@ def worker(article, llm_api, prompt_generator, max_retries=15):
                 return None, str(e)
 
 
+def save_evaluations(path, results, provider, revision):
+    path = Path(path)
+    pending = path.with_suffix(path.suffix + ".tmp")
+    rows = []
+    for result in results:
+        row = asdict(result)
+        row["evaluation_signature"] = evaluation_signature(
+            row["paper"], row["model_used"], revision, provider)
+        rows.append(row)
+    pending.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+    pending.replace(path)
+
+
 def main():
     """主函数"""
     parser = argparse.ArgumentParser(
@@ -75,6 +89,7 @@ Examples:
                         help='Number of parallel workers (default: 20)')
     
     args = parser.parse_args()
+    revision = evaluation_revision()
     if not args.model:
         args.model = default_model(args.platform)
     
@@ -158,8 +173,7 @@ Examples:
                 if completed % 100 == 0 and completed < total:
                     valid = [r for r in results if r is not None]
                     if valid:
-                        with open(output_file, 'w', encoding='utf-8') as f:
-                            json.dump([asdict(r) for r in valid], f, ensure_ascii=False, indent=2)
+                        save_evaluations(output_file, valid, args.platform, revision)
                         saved_count = len(valid)
                         print(f"  [Checkpoint] Saved {saved_count} results ({completed}/{total} processed)")
     
@@ -169,8 +183,7 @@ Examples:
     
     # 保存最终结果
     if valid_results:
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump([asdict(r) for _, r in valid_results], f, ensure_ascii=False, indent=2)
+        save_evaluations(output_file, (r for _, r in valid_results), args.platform, revision)
         
         print("\n" + "=" * 80)
         print("Processing Complete!")
