@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-12",
+  "date_range": [
+    "2026-12-06",
+    "2026-12-12"
+  ],
+  "merged_count": 1131,
+  "source_counts_after_merge": {
+    "Nature Communications": 125,
+    "Cell": 9,
+    "Cell Reports": 44,
+    "Current Biology": 20,
+    "Journal of Neuroscience": 11,
+    "Nature": 31,
+    "Nature Method": 13,
+    "Nature Neuroscience": 4,
+    "Neuron": 9,
+    "PLOS": 279,
+    "PNAS": 84,
+    "Trends in Neurosciences": 4,
+    "eLife": 16,
+    "Brain": 5,
+    "Cell Systems": 3,
+    "Nature BME": 2,
+    "Journal of Neurophysiology": 1,
+    "Nature Human Behavior": 1,
+    "Science": 22,
+    "Science Advances": 72,
+    "bioRxiv": 283,
+    "arXiv": 93
+  },
+  "input_counts": {
+    "publisher_and_index": 605,
+    "pubmed": 712,
+    "bioRxiv": 283,
+    "arXiv": 65,
+    "arXiv_revisions": 32
+  },
+  "sources": {
+    "Nature Communications": {
+      "count": 125
+    },
+    "Cell": {
+      "count": 9
+    },
+    "Cell Reports": {
+      "count": 44
+    },
+    "Current Biology": {
+      "count": 20
+    },
+    "Journal of Neuroscience": {
+      "count": 11
+    },
+    "Nature": {
+      "count": 31
+    },
+    "Nature Method": {
+      "count": 13
+    },
+    "Nature Neuroscience": {
+      "count": 4
+    },
+    "Neuron": {
+      "count": 9
+    },
+    "PLOS": {
+      "count": 279
+    },
+    "PNAS": {
+      "count": 84
+    },
+    "Trends in Neurosciences": {
+      "count": 4
+    },
+    "eLife": {
+      "count": 16
+    },
+    "Brain": {
+      "count": 5
+    },
+    "Cell Systems": {
+      "count": 3
+    },
+    "Nature BME": {
+      "count": 2
+    },
+    "Journal of Neurophysiology": {
+      "count": 1
+    },
+    "Nature Human Behavior": {
+      "count": 1
+    },
+    "Science": {
+      "count": 22
+    },
+    "Science Advances": {
+      "count": 72
+    },
+    "bioRxiv": {
+      "count": 283
+    },
+    "arXiv": {
+      "count": 93
+    }
+  },
+  "missing_abstract_count": 5,
+  "papers": 1131,
+  "llm_result_count": 1131,
+  "source_counts": {
+    "Nature Communications": 125,
+    "Cell": 9,
+    "Cell Reports": 44,
+    "Current Biology": 20,
+    "Journal of Neuroscience": 11,
+    "Nature": 31,
+    "Nature Method": 13,
+    "Nature Neuroscience": 4,
+    "Neuron": 9,
+    "PLOS": 279,
+    "PNAS": 84,
+    "Trends in Neurosciences": 4,
+    "eLife": 16,
+    "Brain": 5,
+    "Cell Systems": 3,
+    "Nature BME": 2,
+    "Journal of Neurophysiology": 1,
+    "Nature Human Behavior": 1,
+    "Science": 22,
+    "Science Advances": 72,
+    "bioRxiv": 283,
+    "arXiv": 93
+  },
+  "missing_abstracts": 5,
+  "selected_missing_abstracts": 3,
+  "missing_abstract_records": [
+    {
+      "title": "Computational approaches to perceiving and interpreting social motion.",
+      "doi": "10.1073/pnas.2637741123",
+      "pmid": "43148003",
+      "tier": "深度解读"
+    },
+    {
+      "title": "Science diplomacy games help researchers prepare for an increasingly complex world.",
+      "doi": "10.1073/pnas.2641327123",
+      "pmid": "43159266",
+      "tier": "不推送"
+    },
+    {
+      "title": "Without a permission slip.",
+      "doi": "10.1126/science.aeo8540",
+      "pmid": "43165668",
+      "tier": "不推送"
+    },
+    {
+      "title": "Cracking the code for a limbic-mediated migraine circuit via central CGRP signalling.",
+      "doi": "10.1093/brain/awag412",
+      "pmid": "43167923",
+      "tier": "简要提及"
+    },
+    {
+      "title": "The implications of a real lifespan perspective on dementia.",
+      "doi": "10.1093/brain/awag439",
+      "pmid": "43168419",
+      "tier": "深度解读"
+    }
+  ],
+  "recommendation_distribution": {
+    "简要提及": 259,
+    "不推送": 604,
+    "深度解读": 268
+  },
+  "verified_date_and_type_exclusions": {
+    "10.1093/brain/awag291": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-08-27",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag291",
+      "title": "Could NQO1 genotypes impact the results of clinical trials with idebenone?",
+      "pmid": "42657787",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag261": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-08-06",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag261",
+      "title": "Fifty years of the cholinergic hypothesis: David Bowen's legacy in Alzheimer's disease.",
+      "pmid": "42554993",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag125": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-04-17",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag125",
+      "title": "LSD1 splicing is regulated by the long non-coding RNA MALAT1 and orchestrates stress resilience in mammals.",
+      "pmid": "41965120",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag118": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-03-31",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag118",
+      "title": "Frequency-specific and spatiotemporal dynamics of β-γ phase-amplitude coupling in Parkinson's disease.",
+      "pmid": "41920885",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag109": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-03-26",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag109",
+      "title": "SCN2A variants are associated with familial and sporadic hemiplegic migraine.",
+      "pmid": "41885191",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag113": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-03-26",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag113",
+      "title": "Longitudinal trajectories of divergent cortical tau patterns in preclinical Alzheimer's disease.",
+      "pmid": "41885175",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag088": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-03-06",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag088",
+      "title": "Macrophages amplify spontaneous activity of damaged sensory neurons in a human co-culture model of neuropathic pain.",
+      "pmid": "41793058",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag089": {
+      "reason": "First online publication falls outside the issue interval.",
+      "first_online_date": "2026-03-06",
+      "source_url": "https://api.crossref.org/works/10.1093/brain/awag089",
+      "title": "HDAC6 regulates BACE1 stability and NLRP3 inflammasome activation in Alzheimer's disease.",
+      "pmid": "41789727",
+      "previous_tier": "深度解读"
+    },
+    "10.1093/brain/awag406": {
+      "reason": "Scientific Commentary, first published 2026-11-26.",
+      "source_url": "https://academic.oup.com/brain/advance-article/doi/10.1093/brain/awag406/9132425",
+      "title": "From heterogeneous to identical burst suppression: a continuum of network simplification.",
+      "pmid": "43094294",
+      "previous_tier": "简要提及"
+    },
+    "10.1093/brain/awag399": {
+      "reason": "Editorial in the publisher’s table of contents.",
+      "source_url": "https://academic.oup.com/brain/issue",
+      "title": "Advancing prevention in amyotrophic lateral sclerosis and frontotemporal dementia.",
+      "pmid": "43153290",
+      "previous_tier": "简要提及"
+    },
+    "10.1093/brain/awag436": {
+      "reason": "Letter to the Editor according to the publisher.",
+      "source_url": "https://academic.oup.com/brain/advance-articles?page=1&sort=datedescending",
+      "title": "Separating BIN1 repeat expansion from BIN1 aggregation in multiple system atrophy.",
+      "pmid": "43162434",
+      "previous_tier": "简要提及"
+    },
+    "10.1093/brain/awag437": {
+      "reason": "Letter to the Editor according to the publisher.",
+      "source_url": "https://academic.oup.com/brain/advance-articles?page=1&sort=datedescending",
+      "title": "Reply: Separating BIN1 repeat expansion from BIN1 aggregation in multiple system atrophy.",
+      "pmid": "43162232",
+      "previous_tier": "简要提及"
+    },
+    "10.1523/jneurosci.1037-26.2026": {
+      "reason": "Journal Club classification in publisher metadata.",
+      "source_url": "https://doi.org/10.1523/jneurosci.1037-26.2026",
+      "title": "Reexamining Vigabatrin: Evidence for GABA<sub>B</sub>-Dependent Seizure Suppression.",
+      "pmid": "43161085",
+      "previous_tier": "简要提及"
+    },
+    "10.1073/pnas.2638594123": {
+      "reason": "Explicit reply in DOI and PMID matched title.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43148007/",
+      "title": "Reply to Aguiar: The timing and frequency of boosts support immune-mediated protection.",
+      "pmid": "43148007",
+      "previous_tier": "不推送"
+    }
+  },
+  "publication_date_check": "tmps\\pipeline_20261212\\publication_date_check\\audit.json",
+  "abstract_source_attempts": "tmps\\pipeline_20261212\\abstract_recovery\\recovery.json",
+  "rejected_abstract_candidates": [
+    {
+      "doi": "10.1093/brain/awag261",
+      "reason": "Publisher issue lists this text as an essay description. First published 2026-08-06.",
+      "source_url": "https://academic.oup.com/brain/issue"
+    },
+    {
+      "doi": "10.1093/brain/awag439",
+      "reason": "Crossref text is a third-person publisher synopsis. A formal abstract could not be verified.",
+      "source_url": "https://doi.org/10.1093/brain/awag439"
+    }
+  ],
+  "reevaluated_recovered_abstracts": 0,
+  "papers_with_affiliation": 1042,
+  "papers_with_ror": 991
+}
