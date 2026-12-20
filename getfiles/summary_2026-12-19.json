@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-19",
+  "date_range": [
+    "2026-12-13",
+    "2026-12-19"
+  ],
+  "merged_count": 1293,
+  "source_counts_after_merge": {
+    "Nature Communications": 205,
+    "Cell Reports": 27,
+    "Journal of Neurophysiology": 19,
+    "bioRxiv": 350,
+    "Cell": 5,
+    "Cell Systems": 4,
+    "Current Biology": 12,
+    "Neuron": 5,
+    "PNAS": 78,
+    "Journal of Vision": 3,
+    "Science Advances": 89,
+    "eLife": 18,
+    "PLOS": 269,
+    "Nature": 30,
+    "Nature Method": 13,
+    "Nature Neuroscience": 4,
+    "Science": 24,
+    "Trends in Neurosciences": 5,
+    "Journal of Neuroscience": 18,
+    "Brain": 11,
+    "arXiv": 99,
+    "Nature BME": 2,
+    "Journal of Cognitive Neuroscience": 3
+  },
+  "input_counts": {
+    "publisher_and_index": 439,
+    "pubmed": 680,
+    "bioRxiv": 351,
+    "arXiv": 99
+  },
+  "sources": {
+    "Nature Communications": {
+      "count": 205
+    },
+    "Cell Reports": {
+      "count": 27
+    },
+    "Journal of Neurophysiology": {
+      "count": 19
+    },
+    "bioRxiv": {
+      "count": 350
+    },
+    "Cell": {
+      "count": 5
+    },
+    "Cell Systems": {
+      "count": 4
+    },
+    "Current Biology": {
+      "count": 12
+    },
+    "Neuron": {
+      "count": 5
+    },
+    "PNAS": {
+      "count": 78
+    },
+    "Journal of Vision": {
+      "count": 3
+    },
+    "Science Advances": {
+      "count": 89
+    },
+    "eLife": {
+      "count": 18
+    },
+    "PLOS": {
+      "count": 269
+    },
+    "Nature": {
+      "count": 30
+    },
+    "Nature Method": {
+      "count": 13
+    },
+    "Nature Neuroscience": {
+      "count": 4
+    },
+    "Science": {
+      "count": 24
+    },
+    "Trends in Neurosciences": {
+      "count": 5
+    },
+    "Journal of Neuroscience": {
+      "count": 18
+    },
+    "Brain": {
+      "count": 11
+    },
+    "arXiv": {
+      "count": 99
+    },
+    "Nature BME": {
+      "count": 2
+    },
+    "Journal of Cognitive Neuroscience": {
+      "count": 3
+    }
+  },
+  "missing_abstract_count": 426,
+  "source_audit": "D:\\working\\scientific bulletin\\getfiles\\source_audit_2026-12-19.json"
+}
