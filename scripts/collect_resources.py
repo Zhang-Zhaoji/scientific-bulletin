@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
 from urllib.parse import unquote, urljoin
 
 import requests
@@ -89,8 +90,45 @@ def video_description(page):
     return ""
 
 
-def youtube_talk(page, url):
-    if page.select_one("link[rel=canonical]")["href"] != url:
+def youtube_public_details(page, url, channel=None, seconds=None):
+    """Read dated public watch-page labels when schema.org metadata is absent."""
+    script = next((s.string for s in page.find_all("script")
+                   if s.string and '"currentVideoEndpoint":' in s.string), "")
+
+    def field(name):
+        marker = f'"{name}":'
+        at = script.index(marker) + len(marker)
+        return json.JSONDecoder().raw_decode(script, at)[0]
+
+    key = field("currentVideoEndpoint")["watchEndpoint"]["videoId"]
+    if not re.fullmatch(r"[\w-]{11}", key) or WATCH + key != url:
+        raise ValueError("Mismatched public video ID")
+    primary = field("videoPrimaryInfoRenderer")
+    secondary = field("videoSecondaryInfoRenderer")
+    owner = secondary["owner"]["videoOwnerRenderer"]
+    if channel and owner["navigationEndpoint"]["browseEndpoint"]["browseId"] != channel:
+        raise ValueError("Mismatched public channel")
+    label = primary["dateText"]["simpleText"]
+    match = re.fullmatch(r"(?:Premiered |Streamed live on )?([A-Za-z]{3}) (\d{1,2}), (\d{4})", label)
+    if not match or primary.get("viewCount", {}).get("videoViewCountRenderer", {}).get("isLive"):
+        raise ValueError("Missing absolute date or still live")
+    month = [m[:3] for m in MONTHS].index(match[1]) + 1
+    day = date(int(match[3]), month, int(match[2]))
+    talk = dict(title="".join(x["text"] for x in primary["title"]["runs"]),
+                source=owner["title"]["runs"][0]["text"], date=day.isoformat(),
+                kind="发布", url=url, watch=url,
+                description=secondary.get("attributedDescription", {}).get("content", "")[:4500])
+    if seconds:
+        talk["duration"] = f"PT{int(seconds)}S"
+    return talk
+
+
+def youtube_talk(page, url, channel=None, seconds=None):
+    canonical = page.select_one("link[rel=canonical]")
+    href = canonical.get("href") if canonical else None
+    if href in (None, "", "undefined") or (href == url and not page.select_one('meta[itemprop="duration"]')):
+        return youtube_public_details(page, url, channel, seconds)
+    if href != url:
         raise ValueError("Missing or mismatched YouTube video")
     duration = page.select_one('meta[itemprop="duration"]')["content"]
     if not re.search(r"[1-9]", duration) or page.select_one('[itemprop="isLiveBroadcast"][content="True" i]'):
@@ -153,6 +191,8 @@ class Collector:
         self.start, self.end = start, end
         self.log = []
         self.items = {}
+        self.durations = {}
+        self.watch_limited = Event()
         self.session = requests.Session()
 
     def in_range(self, value):
@@ -164,6 +204,8 @@ class Collector:
         try:
             response = self.session.get(url, timeout=(6, 18))
             entry["http"] = response.status_code
+            if response.status_code == 429 and url.startswith(WATCH):
+                self.watch_limited.set()
             response.raise_for_status()
             data = response.content if xml else BeautifulSoup(response.content.decode("utf-8"), "html.parser")
             result = parse(data)
@@ -207,19 +249,19 @@ class Collector:
         # Public uploads listing only. Approximate dates are used for prefiltering,
         # never as publication dates. Each selected video needs an exact watch page.
         url = f"https://www.youtube.com/channel/{channel}/videos"
-        log = dict(url=url, limit=30, method="public video list")
+        log = dict(url=url, limit=150, method="public video list")
         self.log.append(log)
         try:
             from yt_dlp import YoutubeDL
             options = dict(quiet=True, no_warnings=True, cachedir=False, extract_flat=True,
-                           playlistend=30, socket_timeout=12, retries=1, extractor_retries=1,
+                           playlistend=log["limit"], socket_timeout=12, retries=1, extractor_retries=1,
                            extractor_args={"youtubetab": {"approximate_date": ["true"]}})
             with YoutubeDL(options) as reader:
                 result = reader.extract_info(url, download=False)
             if result.get("channel_id") != channel:
                 raise ValueError("Mismatched public channel")
             videos = list(result["entries"])
-            log.update(returned=len(videos), at_limit=len(videos) >= 30, channel=result.get("channel"))
+            log.update(returned=len(videos), at_limit=len(videos) >= log["limit"], channel=result.get("channel"))
             if videos:
                 stamps = [v["timestamp"] for v in videos if v.get("timestamp")]
                 log["possibly_truncated"] = bool(log["at_limit"] and (not stamps or
@@ -230,10 +272,11 @@ class Collector:
                 if video.get("live_status") in {"is_upcoming", "is_live"}:
                     continue
                 stamp = video.get("timestamp")
-                if stamp and datetime.fromtimestamp(stamp, timezone.utc).date() < self.start - timedelta(days=35):
+                if stamp and datetime.fromtimestamp(stamp, timezone.utc).date() < self.start - timedelta(days=7):
                     continue
                 if (video.get("duration") or 600) >= 300 and re.fullmatch(r"[\w-]{11}", video["id"]):
                     ids.add(video["id"])
+                    self.durations[video["id"]] = video.get("duration")
         except Exception as exc:
             # yt-dlp has its own error hierarchy and is an optional dependency.
             log["error"] = f"{type(exc).__name__}: {str(exc)[:180]}"
@@ -269,7 +312,10 @@ class Collector:
 
             def check(key):
                 url = WATCH + key
-                talk = self.read(url, lambda p: youtube_talk(p, url))
+                if self.watch_limited.is_set():
+                    self.log.append(dict(url=url, error="Skipped after YouTube 429; retry later"))
+                    return None
+                talk = self.read(url + "&hl=en", lambda p: youtube_talk(p, url, videos[key], self.durations.get(key)))
                 if talk and videos[key]:
                     talk["channel_id"] = videos[key]
                 return talk

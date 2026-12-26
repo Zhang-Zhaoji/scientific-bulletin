@@ -2,6 +2,8 @@
 .resources .intro { padding: 24px 26px; background: #edf5fc; border-left: 4px solid var(--accent); }
 .resources .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #145c92; }
 .resources h1 { margin: 10px 0; }
+.resources .resource-update { margin: 18px 0; border-left: 4px solid #006863; padding: 2px 18px; color: var(--ink); font-size: 15px; }
+.resources .when { line-height: 1.65; }
 .resources p { margin: 8px 0; }
 .resources a { color: #125f9b; text-decoration: none; }
 .resources a:hover { text-decoration: underline; }
@@ -49,3 +51,26 @@
 }
 .recordings .bio { color: #455565; font-size: 14px; }
 .resources summary { cursor: pointer; font-size: 19px; font-weight: 700; padding: 16px 0; }
+.resources [hidden] { display: none !important; }
+.floating-toc [hidden] { display: none !important; }
+.resources :is(.subject, #catalogue, #weeks, #sources) { scroll-margin-top: 80px; }
+.resources .subject-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); gap: 8px; margin: 20px 0; }
+.subject-links a { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; font-size: 15px; font-weight: 600; border: 1px solid #cddce8; border-radius: 6px; }
+.subject-links a:hover, .subject-links a:focus-visible { background: #edf5fc; }
+.subject-links span { font-variant-numeric: tabular-nums; color: #006863; }
+.resources .group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 14px 0; }
+.resources .subject h2 { margin: 0; padding: 0; border: 0; }
+.resources .group-heading small, .resources .group-heading a { font-size: 14px; font-weight: 500; }
+.resources .group-heading a { margin-left: auto; }
+.resources .subject:target h2 { color: #125f9b; }
+.resources .series { color: #125f9b; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+.recordings .speaker { border: 0; background: none; padding: 0; margin: 8px 0 0; }
+.recordings .speaker summary { padding: 3px 0; font-size: 14px; font-weight: 500; color: #125f9b; }
+@media (max-width: 550px) {
+  .resources .subject-links { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .subject-links a { padding: 8px; font-size: 13px; gap: 5px; }
+  .resources .subject h2 { font-size: 19px; }
+  .resources .group-heading a { font-size: 12px; margin: 0; }
+  .resources .group-heading { padding-right: 48px; gap: 6px; }
+  .resources :is(.subject, #catalogue, #weeks, #sources) { scroll-margin-top: 118px; }
+}

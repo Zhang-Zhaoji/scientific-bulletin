@@ -15,7 +15,7 @@ from .articles import render_markdown_with_article_cards
 from .core import DEFAULT_TITLE, report_date_from_name, slugify
 from .markdown_render import require_markdown
 from .page import render_page
-from .resources import render_resources_page
+from .resources import render_resources_page, update_notice
 from .search_index import build_search_index, render_search_page
 from .dashboard import render_dashboard_page
 from .sources import report_article_url_maps_by_order
@@ -281,6 +281,9 @@ def regular_report_body(report_path: Path, markdown_text: str, issue_idx: int, o
     if has_explorer:
         media_html = '<!-- ISSUE_EXPLORER -->\n' + media_html
     report_body = insert_report_media_after_overview(report_body, media_html)
+    notice = update_notice(report_date_from_name(report_path))
+    if notice:
+        report_body = notice + "\n\n" + report_body
     return title, report_body
 
 

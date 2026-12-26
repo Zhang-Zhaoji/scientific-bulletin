@@ -6,9 +6,22 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
+if __package__:
+    from .page_builder.resource_topics import grouped
+else:
+    from page_builder.resource_topics import grouped
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "resources"
 RULES = [
+    ("多中心数据整合", r"harmoni[sz]ation|batch effects"),
+    ("神经网络模型", r"neuro.ai|recurrent neural networks|representational geometry"),
+    ("聚焦超声", r"transcranial (focused )?ultrasound|\btfus\b"),
+    ("经颅磁刺激", r"\br?tms\b|transcranial magnetic"),
+    ("经颅电刺激", r"\btdcs\b|transcranial electric"),
+    ("神经调控", r"brain stimulation|neuromodulat"),
+    ("多回波 fMRI", r"multi[ -]?echo|\btedana\b"),
+    ("大语言模型与科研", r"\bllms?\b|large language models"),
     ("脑图谱与细胞类型", r"basal ganglia|cell atlas|brain atlas|cell types of the brain"),
     ("睡眠与环路", r"\bsleep\b|circadian"),
     ("显微成像", r"\bmicroscop(?:y|es?)\b|fluorescence imaging|single.molecule imaging|super.resolution"),
@@ -55,10 +68,12 @@ def score(raw, end, reviewed=None):
     text = title + "\n" + re.split(r"\n(?:About the MRC|--|Problem with this video)", desc)[0][:1200]
     speaker = info.get("speaker", "")
     if not speaker:
-        match = re.search(r"(?im)^speaker:\s*([^\r\n]+)", desc)
-        speaker = match[1].strip() if match else ""
+        names = re.findall(r"(?im)^speaker:[ \t]*(.+?)(?=Part \d+|\r?$)", desc)
+        speaker = "、".join(" ".join(name.split()) for name in names if name.strip())
     topic = info.get("topic") or next(
-        (name for field in (title, text) for name, rx in RULES if re.search(rx, field, re.I)), "待判定")
+        (name for field in (title, text) for name, rx in RULES
+         if re.search(rx, field, re.I) and
+         (name != "大语言模型与科研" or re.search(r"neuro|ohbm|brain|biolog|genom", text, re.I))), "待判定")
     form = info.get("format") or next((name for name, rx in FORMATS if re.search(rx, text, re.I)), "研究报告")
     if not reviewed and "Collège de France" == raw["source"]:
         form = "课程"
@@ -67,7 +82,7 @@ def score(raw, end, reviewed=None):
         reason = "活动宣传"
     elif raw.get("duration") and seconds(raw["duration"]) < 300:
         reason = "不足五分钟"
-    elif topic == "待判定":
+    elif topic == "待判定" and not reviewed:
         reason = "缺少神经科学或生命科学主题证据"
     age = (end - date.fromisoformat(raw["date"])).days
     parts = {
@@ -86,44 +101,58 @@ def score(raw, end, reviewed=None):
                 reviewed=bool(reviewed and all(info.get(k) for k in ("bio", "profile", "speaker", "zh", "note", "format"))))
 
 
-def pick(rows, limit):
-    chosen, sources, topics = [], Counter(), Counter()
-    for row in rows:
-        if row["score"] < 60 or sources[row["source"]] >= 2 or topics[row["topic"]] >= 2:
-            continue
-        chosen.append(row)
-        sources[row["source"]] += 1
-        topics[row["topic"]] += 1
-        if len(chosen) >= limit:
-            break
-    return chosen
+def is_backfill(talk, end):
+    # Fetch windows may overlap; keep the calendar week independent of lookback.
+    stamp = talk.get("published") or talk["date"]
+    return date.fromisoformat(stamp) < end - timedelta(days=6)
 
 
-def article(talks, start, end, headline, lead):
-    lines = [f"# {headline}", "", f"神经科学快讯 · Resources　{start} 至 {end}　共 {len(talks)} 场", ""]
+def article(talks, end, headline, lead, previous, cumulative):
+    backfills = sum(is_backfill(t, end) for t in talks)
+    since = f"自 {previous} 以来" if previous else "本期"
+    recent = [t for t in talks if not is_backfill(t, end)]
+    kind = "本周上线" if all(t.get("published") or t["kind"] == "发布" for t in recent) else "本周发布或举行"
+    overview = (f"{since}新增 {len(talks)} 条录像，其中{kind} {len(recent)} 条，"
+                f"往期补录 {backfills} 条。资料库累计 {cumulative} 条。")
+    lines = [f"# {headline}", "", f"神经科学快讯 · Resources　{end}", "", overview, ""]
     if lead:
         lines += [lead, ""]
-    for t in talks:
-        when = f"{t['date']} {t['kind']}"
-        if t.get("published") and t["published"] != t["date"]:
-            when += f" · {t['published']} 发布"
-        if t.get("duration"):
-            length = seconds(t["duration"])
-            when += f" · {length // 60} 分 {length % 60:02} 秒"
-        lines += [f"## {t['zh']}", "", f"{t['topic']} · {t['format']} · {when}", "",
-                  t["note"], "", f"**讲者**　[{t['speaker']}]({t['profile']})　{t['bio']}", ""]
-        links = f"[观看录像]({t['watch']}) · {t['source']}"
-        if t["url"] not in (t["profile"], t["watch"]):
-            links += f" · [主办方介绍]({t['url']})"
-        lines += [links, ""]
-    lines += ["导读依据主办方介绍和视频说明整理。日期优先标注报告日，只有上传时间可查时标注发布日期。", ""]
+    sections = list(grouped(talks))
+    if not sections:
+        return "\n".join(lines)
+    for name, items in sections:
+        lines += [f"## {name}（{len(items)} 场）", ""]
+        for t in items:
+            when = f"{t['date']} {t['kind']}"
+            if is_backfill(t, end):
+                when = "往期补录 · " + when
+            if t.get("published") and t["published"] != t["date"]:
+                when += f" · {t['published']} 发布"
+            if t.get("duration"):
+                length = seconds(t["duration"])
+                when += f" · {length // 60} 分 {length % 60:02} 秒"
+            if t.get("series"):
+                when += " · " + t["series"] + " " + t.get("part", "")
+            speaker = t["speaker"] if t["profile"] == t["watch"] else f"[{t['speaker']}]({t['profile']})"
+            lines += [f"### {t['zh']}", "", f"{t['topic']} · {t['format']} · {when}", "",
+                      t["note"], "", f"**讲者**　{speaker}　{t['bio']}", ""]
+            links = f"[观看录像]({t['watch']}) · {t['source']}"
+            if t["url"] not in (t["profile"], t["watch"]):
+                links += f" · [主办方介绍]({t['url']})"
+            lines += [links, ""]
+    lines += ["导读依据主办方介绍和视频说明整理。新增按首次入库日统计，补录优先按录像发布日期判断，缺少发布日期时使用报告日。", ""]
     return "\n".join(lines)
 
 
-def prepare(run, limit=6, headline="本期值得看的学术报告", lead="", catalog=DATA):
+def prepare(run, headline="本周录像更新", lead="", catalog=DATA):
     audit = load(run / "audit.json")
     start, end = (date.fromisoformat(audit[k]) for k in ("start", "end"))
-    records = {v["watch"]: v for v in load(catalog / "recordings.json")["talks"]}
+    library = load(catalog / "recordings.json")["talks"]
+    records = {v["watch"]: v for v in library}
+    if len(records) != len(library):
+        raise ValueError("Duplicate recording in catalog")
+    if any(not t.get("added") for t in library):
+        raise ValueError("Missing first catalogue date (added)")
     raw = {}
     for t in load(run / "candidates.json"):
         if start <= date.fromisoformat(t["date"]) <= end:
@@ -131,28 +160,33 @@ def prepare(run, limit=6, headline="本期值得看的学术报告", lead="", ca
     ranked = [score(t, end, records.get(key)) for key, t in raw.items()]
     ranked.sort(key=lambda t: (t["score"], t["date"]), reverse=True)
     seen = set()
+    previous_days = []
     for previous in (catalog / "digests").glob("*.md"):
         if previous.stem < end.isoformat():
+            previous_days.append(date.fromisoformat(previous.stem))
             seen.update(re.findall(r"\[观看录像\]\((https://[^)]+)\)", previous.read_text(encoding="utf8")))
-    eligible = [r for r in ranked if r["watch"] not in seen]
-    # Round one gives each source one slot before any second selections.
-    first = {}
-    for row in eligible:
-        first.setdefault((row["source"], row["reviewed"]), row["watch"])
-    initial = set(first.values())
-    eligible.sort(key=lambda row: row["watch"] not in initial)
-    selected = pick([r for r in eligible if r["reviewed"]], limit)
-    pending = pick([r for r in eligible if not r["reviewed"]], limit * 2)
+    # A historical recording may be added without appearing in this week's feed.
+    # An existing recording can reappear in a feed without being a new addition.
+    previous_day = max(previous_days, default=None)
+    cutoff = previous_day or start - timedelta(days=1)
+    available = [t for t in library if date.fromisoformat(t["added"]) <= end]
+    chosen = [t for t in available if date.fromisoformat(t["added"]) > cutoff and t["watch"] not in seen]
+    if any(not all(t.get(k) for k in ("speaker", "bio", "profile", "note", "format", "zh", "topic")) for t in chosen):
+        raise ValueError("Verify each new catalogue entry before writing the update")
+    pending = [r for r in ranked if r["watch"] not in records and not r["excluded"] and r["watch"] not in seen]
     save(run / "ranked.json", ranked)
     save(run / "review.json", [dict(r, evidence=raw[r["watch"]]) for r in pending])
-    chosen = [records[r["watch"]] for r in selected]
     stats = dict(start=str(start), end=str(end), total=len(ranked),
+                 previous_update=previous_day.isoformat() if previous_day else None,
+                 catalog_total=len(available), added=len(chosen),
+                 backfilled=sum(is_backfill(t, end) for t in chosen),
                  excluded=sum(bool(r["excluded"]) for r in ranked),
                  topics=dict(Counter(r["topic"] for r in ranked if not r["excluded"])),
                  previously_featured=sum(r["watch"] in seen for r in ranked),
-                 review_queue=len(pending), selected=[r["watch"] for r in selected])
+                 sections={name: len(items) for name, items in grouped(chosen)},
+                 review_queue=len(pending), selected=[r["watch"] for r in chosen])
     save(run / "summary.json", stats)
-    draft = article(chosen, start, end, headline, lead) if chosen else "本期尚无核验完整的条目，请查阅 review.json。\n"
+    draft = article(chosen, end, headline, lead, previous_day, len(available))
     (run / "digest.md").write_text(draft, encoding="utf8")
     return stats
 
@@ -163,19 +197,18 @@ def main():
     parser.add_argument("--fetch", action="store_true", help="Collect into a new directory before ranking")
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--end", type=date.fromisoformat, default=date.today())
-    parser.add_argument("--limit", type=int, default=6)
-    parser.add_argument("--headline", default="本期值得看的学术报告")
+    parser.add_argument("--headline", default="本周录像更新")
     parser.add_argument("--lead", default="")
     args = parser.parse_args()
-    if min(args.days, args.limit) <= 0 or args.end > date.today():
-        parser.error("Use positive days/limit and an end date no later than today")
+    if args.days <= 0 or args.end > date.today():
+        parser.error("Use positive days and an end date no later than today")
     if args.fetch:
         if __package__:
             from .collect_resources import fetch
         else:
             from collect_resources import fetch
         fetch(args.end - timedelta(days=args.days - 1), args.end, args.run_dir)
-    print(json.dumps(prepare(args.run_dir, args.limit, args.headline, args.lead), ensure_ascii=False))
+    print(json.dumps(prepare(args.run_dir, args.headline, args.lead), ensure_ascii=False))
 
 
 if __name__ == "__main__":

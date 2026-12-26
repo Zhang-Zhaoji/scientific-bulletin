@@ -10,6 +10,8 @@
 .resources .intro { padding: 24px 26px; background: #edf5fc; border-left: 4px solid var(--accent); }
 .resources .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #145c92; }
 .resources h1 { margin: 10px 0; }
+.resources .resource-update { margin: 18px 0; border-left: 4px solid #006863; padding: 2px 18px; color: var(--ink); font-size: 15px; }
+.resources .when { line-height: 1.65; }
 .resources p { margin: 8px 0; }
 .resources a { color: #125f9b; text-decoration: none; }
 .resources a:hover { text-decoration: underline; }
@@ -57,6 +59,29 @@
 }
 .recordings .bio { color: #455565; font-size: 14px; }
 .resources summary { cursor: pointer; font-size: 19px; font-weight: 700; padding: 16px 0; }
+.resources [hidden] { display: none !important; }
+.floating-toc [hidden] { display: none !important; }
+.resources :is(.subject, #catalogue, #weeks, #sources) { scroll-margin-top: 80px; }
+.resources .subject-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr)); gap: 8px; margin: 20px 0; }
+.subject-links a { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; font-size: 15px; font-weight: 600; border: 1px solid #cddce8; border-radius: 6px; }
+.subject-links a:hover, .subject-links a:focus-visible { background: #edf5fc; }
+.subject-links span { font-variant-numeric: tabular-nums; color: #006863; }
+.resources .group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 14px 0; }
+.resources .subject h2 { margin: 0; padding: 0; border: 0; }
+.resources .group-heading small, .resources .group-heading a { font-size: 14px; font-weight: 500; }
+.resources .group-heading a { margin-left: auto; }
+.resources .subject:target h2 { color: #125f9b; }
+.resources .series { color: #125f9b; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+.recordings .speaker { border: 0; background: none; padding: 0; margin: 8px 0 0; }
+.recordings .speaker summary { padding: 3px 0; font-size: 14px; font-weight: 500; color: #125f9b; }
+@media (max-width: 550px) {
+  .resources .subject-links { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .subject-links a { padding: 8px; font-size: 13px; gap: 5px; }
+  .resources .subject h2 { font-size: 19px; }
+  .resources .group-heading a { font-size: 12px; margin: 0; }
+  .resources .group-heading { padding-right: 48px; gap: 6px; }
+  .resources :is(.subject, #catalogue, #weeks, #sources) { scroll-margin-top: 118px; }
+}
 </style>
 </head>
 <body>
@@ -100,6 +125,14 @@
     </div>
     <div class="reading-progress" aria-hidden="true"><span class="reading-progress-value"></span></div>
     <nav>
+      <a class="toc-level-2" href="#section-1" data-target="section-1">脑结构与连接</a>
+      <a class="toc-level-2" href="#section-2" data-target="section-2">脑成像与信号分析</a>
+      <a class="toc-level-2" href="#section-3" data-target="section-3">脑刺激与神经调控</a>
+      <a class="toc-level-2" href="#section-4" data-target="section-4">认知与计算神经科学</a>
+      <a class="toc-level-2" href="#section-5" data-target="section-5">神经发育、环路与疾病</a>
+      <a class="toc-level-2" href="#section-6" data-target="section-6">细胞、分子与微生物</a>
+      <a class="toc-level-2" href="#section-7" data-target="section-7">数据工具与研究方法</a>
+      <a class="toc-level-2" href="#weeks" data-target="weeks">每周入库记录</a>
       <a class="toc-level-2" href="#sources" data-target="sources">来源目录</a>
     </nav>
   </aside>
@@ -109,14 +142,15 @@
 <div class="resources">
   <div class="intro">
     <div class="eyebrow">RESOURCES　 /　 2026-12-26 更新</div>
-    <h1>神经科学与生物学报告录像</h1>
-    <p>按报告日或视频发布日排序。导读依据主办方介绍和视频说明撰写。</p>
-    <p><a href="resources_2026-12-26.html">2026-12-26　从一条脑连接到一个可检验的假说 →</a></p><p><a href="resources_2026-12-23.html">2026-12-23　从基底节细胞图谱到快速眼动睡眠，七场值得看的报告 →</a></p>
-    <a href="#sources">浏览 30 个 YouTube 频道和 9 个机构与专题入口 ↓</a>
+    <h1>神经科学与生物学录像目录</h1>
+    <p>71 场录像，分为 7 个研究方向。系列课程按讲次排列，展开条目可查讲者背景与原题。</p>
+    <a href="#weeks">历次更新</a>　·　<a href="#sources">浏览 30 个 YouTube 频道和 9 个机构与专题入口 ↓</a>
   </div>
+  <blockquote class="resource-update"><p><strong>Resources · 本周更新</strong>　自 2026-12-23 以来新增 49 条录像，其中本周上线 40 条，往期补录 9 条。资料库累计 71 条。</p><p>本周把 OHBM 的脑刺激课程按讲次排好了。从脑影像上选定一个靶点，到验证刺激是否影响了目标环路，可以连看 10 讲。另有 11 条多回波 fMRI 录像，涵盖质量检查、去噪和临床应用。往期补录里，Michael Hastings 谈神经细胞怎样维持昼夜节律，Thomas Lecuit 从细胞讲到整个生物体的能量收支。</p><p><a href="resources_2026-12-26.html">按方向查看本周新增 →</a></p></blockquote>
+  <div id="catalogue" class="subject-links"><a href="#group-脑结构与连接">脑结构与连接<span>11</span></a><a href="#group-脑成像与信号分析">脑成像与信号分析<span>11</span></a><a href="#group-脑刺激与神经调控">脑刺激与神经调控<span>10</span></a><a href="#group-认知与计算神经科学">认知与计算神经科学<span>10</span></a><a href="#group-神经发育、环路与疾病">神经发育、环路与疾病<span>8</span></a><a href="#group-细胞、分子与微生物">细胞、分子与微生物<span>12</span></a><a href="#group-数据工具与研究方法">数据工具与研究方法<span>9</span></a></div>
   <form id="filters" hidden>
     <input type="search" aria-label="搜索录像" placeholder="搜标题、讲者或机构">
-    <select aria-label="研究主题"><option value="">全部主题</option><option>免疫学</option><option>内感受与情绪</option><option>分子神经科学</option><option>微生物学</option><option>数据方法</option><option>显微成像</option><option>生物物理</option><option>睡眠与环路</option><option>神经免疫</option><option>神经发育</option><option>神经数据与工具</option><option>神经调控</option><option>脑图谱与细胞类型</option><option>脑成像与分析</option><option>脑连接与解剖</option><option>视觉科学</option><option>认知与计算</option></select>
+    <select aria-label="研究主题"><option value="">全部主题</option><option>免疫学</option><option>内感受与情绪</option><option>分子神经科学</option><option>多中心数据整合</option><option>多回波 fMRI</option><option>大语言模型与科研</option><option>影像质量控制</option><option>微生物学</option><option>数据方法</option><option>显微成像</option><option>生物物理</option><option>睡眠与环路</option><option>神经免疫</option><option>神经发育</option><option>神经数据与工具</option><option>神经系统疾病</option><option>神经网络模型</option><option>神经调控</option><option>细胞与分子生物学</option><option>经颅电刺激</option><option>经颅磁刺激</option><option>结构与功能</option><option>聚焦超声</option><option>能量代谢</option><option>脑图谱与细胞类型</option><option>脑连接与解剖</option><option>视觉科学</option><option>认知与计算</option></select>
     <select aria-label="播放平台"><option value="">全部播放平台</option>
       <option value="other">无需 YouTube</option>
       <option>YouTube</option><option>Internet Archive</option><option>NIH VideoCast</option>
@@ -126,198 +160,610 @@
     </select>
     <button type="reset">重置</button>
   </form>
-  <div class="count" role="status">共 27 场</div>
-  <ul class="recordings">
-<li data-format="课程" data-host="YouTube" data-topic="神经调控">
-  <div class="when"><time datetime="2026-12-21">2026-12-21</time> 发布日</div>
+  <div class="count" role="status">共 71 场</div>
+  <section class="subject" id="group-脑结构与连接"><div class="group-heading"><h2 id="section-1">脑结构与连接</h2><small>11 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>神经调控 · 课程</b> Zhi-De Deng · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=Q4MovZX696k">同样的刺激，到达每个人大脑的电场一样吗？</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Zhi-De Deng | Individualized Head Modeling and Electric Field Simulation in tDCS, ECT, and TMS: Current and Emerging Approaches</div>
-    <p>给两个人设定相同的刺激参数，头部形状和组织分布却各不相同。Deng 把经颅直流电刺激、电休克治疗和经颅磁刺激放在一起，介绍个体化头部建模与电场模拟。可以对照着看，哪些量由设备给出，哪些需要从个人影像和模型中估计。</p>
-    <p class="bio"><a href="https://www.nimh.nih.gov/news/media/2020/zhi-de-deng-transcranial-magnetic-stimulation-physics-devices-and-modeling">讲者介绍 ↗</a>　研究脑刺激的物理原理、设备和电场建模。美国国家精神卫生研究所的教学录像中，他也专门讲解过经颅磁刺激的物理机制。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 1 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Carmen Cavada · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=LbAC1QeIpJk">沿着丘脑的连接认识各个核团</a></h3>
+    <p>只看丘脑的位置，很难知道它与什么功能有关。把各核团与皮层及皮层下结构的联系放在一起，能给功能影像中的定位提供参照。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">马德里自治大学医学院的神经解剖学者，本次课程主讲丘脑连接。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Human Thalamus anatomy and connections with the cortex and subcortical regions</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=Q4MovZX696k" aria-label="观看同样的刺激，到达每个人大脑的电场一样吗？">▶　观看录像</a>
-    <span>YouTube · 0:42:37</span>
+    <a class="play" href="https://www.youtube.com/watch?v=LbAC1QeIpJk" aria-label="观看沿着丘脑的连接认识各个核团">▶　观看录像</a>
+    <span>YouTube · 0:37:04</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
 <li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>脑连接与解剖 · 课程</b> Stephanie Forkel · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=lfhby47-d0s">两块脑区之间，究竟连着什么？</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Stephanie Forkel | Introduction to connectional neuroanatomy and tools for its study</div>
-    <p>看一张语言网络图，先挑一条线，问它的两个端点在哪里。再想想，描出这条线的工具能看到什么？Forkel 从连接解剖学入门，介绍研究脑区之间通路的工具。听完可以回到那张图，试着分清解剖通路和信号相关性各自需要什么证据。</p>
-    <p class="bio"><a href="https://www.ru.nl/en/people/forkel-s">讲者介绍 ↗</a>　荷兰拉德堡德大学副教授，在 Donders 研究所研究语言的临床神经解剖学，关注脑连接的个体差异与语言功能。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 2 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Elena Borra · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=fXxXlzkVwi8">两个大脑半球怎样通过胼胝体联系？</a></h3>
+    <p>非人灵长类的解剖研究能帮助辨认跨半球投射。听课时可以注意，连接的起点和终点怎样对应左右半球的皮层分区。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">帕尔马大学生理学副教授，研究灵长类皮层的解剖连接。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Callosal connectivity: insight from non-human primate research</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=lfhby47-d0s" aria-label="观看两块脑区之间，究竟连着什么？">▶　观看录像</a>
-    <span>YouTube · 0:34:36</span>
+    <a class="play" href="https://www.youtube.com/watch?v=fXxXlzkVwi8" aria-label="观看两个大脑半球怎样通过胼胝体联系？">▶　观看录像</a>
+    <span>YouTube · 0:37:53</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>脑成像与分析 · 课程</b> Daniel Handwerker · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=n1_cRorwEG8">同一次激发，为什么要多听几次回波？</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Daniel Handwerker | Introduction to multi-echo fMRI and tedana</div>
-    <p>功能磁共振图上有一片信号随时间起伏。若在不同回波时间各读一次，这些起伏会怎样变化？这堂课从多回波 fMRI 讲到分析工具 tedana。值得留意的是，多次读出提供了哪些线索，帮助研究者判断哪些成分可能来自噪声。</p>
-    <p class="bio"><a href="https://fim.nimh.nih.gov/members/handwerker/">讲者介绍 ↗</a>　美国国家精神卫生研究所功能成像方法组研究员，研究血流动力学反应的差异，并利用多回波信息改善功能磁共振数据质量。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 3 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Hiroki Oishi · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=BKek7G5aSzc">用切片和定量 MRI 对照灵长类视觉通路</a></h3>
+    <p>沿同一条视觉通路，切片显示的微观组织和定量磁共振测到的信号能否相互印证？适合想了解影像指标解剖基础的读者。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">日本生理学研究所助理教授，研究视觉系统的组织结构。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Microstructural organization of the primate visual pathway revealed by histology and quantitative MRI</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=n1_cRorwEG8" aria-label="观看同一次激发，为什么要多听几次回波？">▶　观看录像</a>
-    <span>YouTube · 0:48:17</span>
+    <a class="play" href="https://www.youtube.com/watch?v=BKek7G5aSzc" aria-label="观看用切片和定量 MRI 对照灵长类视觉通路">▶　观看录像</a>
+    <span>YouTube · 0:30:17</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="认知与计算">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+<li data-format="课程" data-host="YouTube" data-topic="结构与功能">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>认知与计算 · 课程</b> Dan Goodman · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=XA4hAMorDLE">怎样让神经网络检验一个脑科学假说？</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Dan Goodman | An introduction to Neuro-AI and how it can help with testing neuroscience hypotheses</div>
-    <p>假如两套模型都能认出同一种声音，怎样判断哪一套更接近听觉系统？Goodman 以用模型检验神经科学假说为切入点，介绍 Neuro-AI。听课时不妨先写下一个能让两套模型给出不同预测的条件，再考虑用什么实验去区分它们。</p>
-    <p class="bio"><a href="https://profiles.imperial.ac.uk/d.goodman">讲者介绍 ↗</a>　伦敦帝国理工学院研究者，研究神经元放电的精确时间如何参与信息处理，尤其关注生物听觉和机器听觉。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 4 讲</div><div class="byline"><b>结构与功能 · 课程</b> Paule-Joanne Toussaint · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=xarPvuK089k">从 PET 看代谢变化与认知下降</a></h3>
+    <p>逐个脑区检验代谢变化和同时分析多个区域的活动模式，会回答不同的问题。讲者以认知下降为例，对照单变量和多变量分析。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">来自麦吉尔大学蒙特利尔神经研究所及医院，在课程中主讲 PET 与认知研究。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Functional correlates of metabolic changes and cognitive decline measured by PET: Exploration of univariate and multivariate approaches</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=XA4hAMorDLE" aria-label="观看怎样让神经网络检验一个脑科学假说？">▶　观看录像</a>
-    <span>YouTube · 0:38:54</span>
+    <a class="play" href="https://www.youtube.com/watch?v=xarPvuK089k" aria-label="观看从 PET 看代谢变化与认知下降">▶　观看录像</a>
+    <span>YouTube · 0:35:28</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="神经数据与工具">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-23 入库</div>
   <div class="talk">
-    <div class="byline"><b>神经数据与工具 · 课程</b> Benjamin Dichter · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=8e3EdwyPnAA">怎样从影像库里找出做过同一种任务的人？</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Benjamin Dichter | LLM for annotating and searching Neuroimaging data</div>
-    <p>同一种任务在不同项目里可能有不同的名字。Dichter 讨论如何用大语言模型给神经影像数据做标注和检索。可以带着一个具体问题听这堂课：检索到一个样本时，能否回到原始任务说明，核实受试者实际做了什么？</p>
-    <p class="bio"><a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者介绍 ↗</a>　CatalystNeuro 创始人，参与 Neurodata Without Borders 数据标准和 DANDI 数据归档平台的建设，长期从事神经科学数据共享工作。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=8e3EdwyPnAA" aria-label="观看怎样从影像库里找出做过同一种任务的人？">▶　观看录像</a>
-    <span>YouTube · 0:32:23</span>
-  </div>
-</li>
-<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
-  <div class="talk">
-    <div class="byline"><b>脑成像与分析 · 课程</b> Angela Laird · Organization for Human Brain Mapping</div>
-    <h3><a href="https://www.youtube.com/watch?v=7E6Lk7tayUQ">大语言模型能帮荟萃分析做什么</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Angela Laird | How to use – and not misuse – LLMs to do meta-analyses</div>
-    <p>一篇论文可能报告多组实验和多个对比条件。让模型提取信息时，怎样确认它把坐标、任务和受试者对应到了同一组实验？这是听这堂 OHBM 课程时值得带上的问题。</p>
-    <p class="bio"><a href="https://www.reprorehab.usc.edu/angela-laird">讲者介绍 ↗</a>　佛罗里达国际大学物理学教授，研究如何用功能磁共振和跨研究整合方法理解脑功能。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=7E6Lk7tayUQ" aria-label="观看大语言模型能帮荟萃分析做什么">▶　观看录像</a>
-    <span>YouTube · 0:29:37</span>
-  </div>
-</li>
-<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
-  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
-  <div class="talk">
-    <div class="byline"><b>脑成像与分析 · 课程</b> Dora Hermes · Organization for Human Brain Mapping</div>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 5 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Dora Hermes · Organization for Human Brain Mapping</div>
     <h3><a href="https://www.youtube.com/watch?v=RI_uBSdTkGY">从颅内刺激理解人脑解剖</a></h3>
-    <div class="original" lang="en">OHBM 2026 | Dora Hermes | Learning about human neuroanatomy with intracranial brain stimulation</div>
     <p>脑区之间的连接可以从影像中估计，也可以从刺激后其他位置的信号变化来考察。这节 OHBM 课程讨论颅内刺激能为人脑解剖提供哪些信息。</p>
-    <p class="bio"><a href="https://www.mayo.edu/research/faculty/hermes-miller-dora-ph-d/bio-20471548">讲者介绍 ↗</a>　梅奥诊所研究人员，研究活体人脑信号，以及不同测量方法记录到的活动之间有什么关系。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">梅奥诊所研究人员，研究活体人脑信号，以及不同测量方法记录到的活动之间有什么关系。　<a href="https://www.mayo.edu/research/faculty/hermes-miller-dora-ph-d/bio-20471548">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Dora Hermes | Learning about human neuroanatomy with intracranial brain stimulation</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://www.youtube.com/watch?v=RI_uBSdTkGY" aria-label="观看从颅内刺激理解人脑解剖">▶　观看录像</a>
-    <span>YouTube · 0:38:12</span>
+    <span>YouTube · 0:38:12</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="微生物学">
-  <div class="when"><time datetime="2026-12-17">2026-12-17</time> 报告日</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
-    <h3><a href="https://www.youtube.com/watch?v=BnVnfeIuQZQ">微生物如何辨认邻居</a></h3>
-    <div class="original" lang="en">Interactions between microorganisms</div>
-    <p>细菌如何区分同伴与竞争者？从远距离化学信号到细胞直接接触，这堂课把微生物的合作、竞争和防御放在同一幅生态图景里。讲座页另有音频。</p>
-    <p class="bio"><a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者介绍 ↗</a>　法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 6 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Henry Kennedy · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=cTwFSKmn9k4">脑区之间的距离怎样限制网络布线？</a></h3>
+    <p>把网络中的节点放回真实的脑组织，就能同时考虑连接强度和空间距离。哪些长程联系值得付出更高的布线成本？</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">来自法国里昂干细胞与脑研究所，本讲从空间布局讨论脑连接。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">The Spatially-Embedded Brain</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=BnVnfeIuQZQ" aria-label="观看微生物如何辨认邻居">▶　观看录像</a>
-    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/interactions-between-microorganisms">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=cTwFSKmn9k4" aria-label="观看脑区之间的距离怎样限制网络布线？">▶　观看录像</a>
+    <span>YouTube · 0:43:32</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="工作坊" data-host="YouTube" data-topic="微生物学">
-  <div class="when"><time datetime="2026-12-16">2026-12-16</time> 报告日 · 2026-12-17 发布</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>微生物学 · 工作坊</b> Germana Baldi · EMBL&#x27;s European Bioinformatics Institute EMBL-EBI</div>
-    <h3><a href="https://www.youtube.com/watch?v=-b9Z6XrdWWM">如何从 DNA 条形码读出微生物群落</a></h3>
-    <div class="original" lang="en">Who’s there? Reading microbial communities through DNA barcodes with MGnify</div>
-    <p>同一份样本换一段标记序列，看到的微生物可能就变了。这场培训用 MGnify 介绍 16S、18S 和 ITS 等标记适合观察哪些类群，以及如何读懂分类结果。</p>
-    <p class="bio"><a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲者介绍 ↗</a>　来自欧洲生物信息学研究所（EMBL-EBI），担任本期 MGnify 微生物群落分析培训的讲师。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 7 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Stephanie Forkel · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=lfhby47-d0s">两块脑区之间，究竟连着什么？</a></h3>
+    <p>看一张语言网络图，先挑一条线，问它的两个端点在哪里。再想想，描出这条线的工具能看到什么？Forkel 从连接解剖学入门，介绍研究脑区之间通路的工具。听完可以回到那张图，试着分清解剖通路和信号相关性各自需要什么证据。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">荷兰拉德堡德大学副教授，在 Donders 研究所研究语言的临床神经解剖学，关注脑连接的个体差异与语言功能。　<a href="https://www.ru.nl/en/people/forkel-s">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Stephanie Forkel | Introduction to connectional neuroanatomy and tools for its study</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=-b9Z6XrdWWM" aria-label="观看如何从 DNA 条形码读出微生物群落">▶　观看录像</a>
-    <span>YouTube · 0:40:28</span><a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=lfhby47-d0s" aria-label="观看两块脑区之间，究竟连着什么？">▶　观看录像</a>
+    <span>YouTube · 0:34:36</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="微生物学">
-  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
-    <h3><a href="https://www.youtube.com/watch?v=RyBIKP3sYO0">生命之树上看不见的分支</a></h3>
-    <div class="original" lang="en">The dark matter of biodiversity and the tree of life</div>
-    <p>如果只统计实验室中能培养的微生物，我们会遗漏多少生命形式？这节课介绍宏基因组学如何改变人们对物种多样性和生命之树的认识。讲座页附讲义。</p>
-    <p class="bio"><a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者介绍 ↗</a>　法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 8 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Alberto Cacciola · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=nh4Sc3IAPf4">相邻的白质纤维束怎样分开？</a></h3>
+    <p>两束纤维可能长距离并行，随后通向不同区域。讲者讨论辨认相邻束的困难，适合在看纤维追踪结果前先建立解剖参照。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">意大利 Humanitas 大学人体解剖学副教授，曾创建脑图谱研究实验室。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Disentangling neighbouring bundles</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=RyBIKP3sYO0" aria-label="观看生命之树上看不见的分支">▶　观看录像</a>
-    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/the-dark-matter-of-biodiversity-and-the-tree-of-life">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=nh4Sc3IAPf4" aria-label="观看相邻的白质纤维束怎样分开？">▶　观看录像</a>
+    <span>YouTube · 1:02:08</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="研究报告" data-host="NIH VideoCast" data-topic="视觉科学">
-  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>视觉科学 · 研究报告</b> David M. Gamm · NIH VideoCast</div>
-    <h3><a href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769">视网膜研究需要怎样的干细胞模型</a></h3>
-    <div class="original" lang="en">Sayer Vision Research Lecture and Award</div>
-    <p>研究病变与开发细胞替代疗法对模型的要求有何不同？这场 Sayer 讲座聚焦如何根据研究目标选择视网膜干细胞模型。</p>
-    <p class="bio"><a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲者介绍 ↗</a>　威斯康星大学麦迪逊分校眼科与视觉科学教授，研究如何用人多能干细胞构建视网膜细胞和类器官。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 9 讲</div><div class="byline"><b>脑连接与解剖 · 课程</b> Laura Vavassori · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=phockQ3Mulg">用解剖标本检查纤维追踪结果</a></h3>
+    <p>影像重建出一束纤维，解剖时能否找到相同的走向和边界？本讲把两种观察方式放在同一条通路上对照。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">麦吉尔大学蒙特利尔神经研究所博士后，研究如何用解剖证据检验扩散 MRI 纤维追踪。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Tractography-dissection bundle comparisons</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769" aria-label="观看视网膜研究需要怎样的干细胞模型">▶　观看录像</a>
-    <span>NIH VideoCast</span><a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=phockQ3Mulg" aria-label="观看用解剖标本检查纤维追踪结果">▶　观看录像</a>
+    <span>YouTube · 0:29:29</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="研究报告" data-host="NIH VideoCast" data-topic="免疫学">
-  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+<li data-format="课程" data-host="YouTube" data-topic="结构与功能">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>免疫学 · 研究报告</b> Carol Feghali-Bostwick、Victoria Shanmugam · NIH VideoCast</div>
-    <h3><a href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769">不同自身免疫病中的纤维化有何共性</a></h3>
-    <div class="original" lang="en">ScienceTALKS Series - Fibrotic Fingerprints: Shared Signatures across Autoimmune Diseases</div>
-    <p>以硬皮病为切入点，探讨自身免疫病与罕见病中的纤维化。值得留意的是，哪些特征在多种疾病中重复出现，哪些仍需放回特定组织中理解。</p>
-    <p class="bio"><a href="https://researchers.hcc.musc.edu/ProfilePage?id=feghalib">讲者介绍 ↗</a>　主讲人 Carol Feghali-Bostwick 在南卡罗来纳医科大学研究硬皮病与纤维化。NIH 活动页还列出了 Victoria Shanmugam。</p>
+    <div class="series">OHBM 2026 · 神经解剖与影像　第 10 讲</div><div class="byline"><b>结构与功能 · 课程</b> Ludovico Coletta · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=tACzmdcT--8">脑的结构连接能解释多少功能关联？</a></h3>
+    <p>两个区域有直接解剖联系时，信号是否也更同步？从结构和功能两类连接矩阵出发，思考怎样解释两者一致和偏离的部分。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">布鲁诺·凯斯勒基金会神经信息学实验室研究者，研究连接组与系统神经科学。　<a href="https://nilab.fbk.eu/ohbm-2026-neuroanatomy/people.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Structure-function associations</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769" aria-label="观看不同自身免疫病中的纤维化有何共性">▶　观看录像</a>
-    <span>NIH VideoCast</span>
+    <a class="play" href="https://www.youtube.com/watch?v=tACzmdcT--8" aria-label="观看脑的结构连接能解释多少功能关联？">▶　观看录像</a>
+    <span>YouTube · 0:09:34</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="课程" data-host="YouTube" data-topic="生物物理">
-  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 报告日</div>
+<li data-format="研究报告" data-host="YouTube" data-topic="脑图谱与细胞类型">
+  <div class="when"><time datetime="2026-12-01">2026-12-01</time> 报告日 · 2026-12-01 发布<br>2026-12-23 入库</div>
   <div class="talk">
-    <div class="byline"><b>生物物理 · 课程</b> Jean-François Joanny · Collège de France</div>
-    <h3><a href="https://www.youtube.com/watch?v=CDzQ2YprehY">体型与代谢率如何一起变化</a></h3>
-    <div class="original" lang="en">Metabolic scaling laws. Kleiber’s law</div>
-    <p>从小鼠到大型哺乳动物，体重增长十倍，能量消耗也会增长十倍吗？这节课讨论克莱伯定律。可对照讲义、课堂笔记和附录，分清整体代谢率与单位体重代谢率。</p>
-    <p class="bio"><a href="https://www.college-de-france.fr/fr/chaire/jean-francois-joanny-matiere-molle-et-biophysique-chaire-statutaire/biography">讲者介绍 ↗</a>　法兰西公学院软物质与生物物理学教授，从物理学角度研究生命系统。</p>
+    <div class="byline"><b>脑图谱与细胞类型 · 研究报告</b> Michael Hawrylycz、Nelson Johansen、Shu (Daisy) Dan 等 · allen institute</div>
+    <h3><a href="https://www.youtube.com/watch?v=fdXlLlCl4K4">跨越四个物种，怎样对齐基底节细胞类型</a></h3>
+    <p>同名脑区里的细胞在不同物种中如何对应？这场报告把人、猕猴、小鼠和狨猴的单细胞数据、空间转录组和表观基因组放在一起比较，讨论怎样建立跨物种的细胞分类。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">Allen Institute 组织的联合报告。主办方列出十位讲者，分别介绍 BICAN 基底节研究中的细胞分类、空间图谱与人群差异等工作。　<a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲者资料 ↗</a></p>
+      <p class="original" lang="en">cell types of the basal ganglia, a multimodal view from the BICAN package</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=CDzQ2YprehY" aria-label="观看体型与代谢率如何一起变化">▶　观看录像</a>
-    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/metabolic-scaling-laws-kleiber-law">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=fdXlLlCl4K4" aria-label="观看跨越四个物种，怎样对齐基底节细胞类型">▶　观看录像</a>
+    <span>YouTube · 1:31:47</span><a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲座详情 ↗</a>
+  </div>
+</li></ul></section><section class="subject" id="group-脑成像与信号分析"><div class="group-heading"><h2 id="section-2">脑成像与信号分析</h2><small>11 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 1 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Daniel Handwerker · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=n1_cRorwEG8">同一次激发，为什么要多听几次回波？</a></h3>
+    <p>功能磁共振图上有一片信号随时间起伏。若在不同回波时间各读一次，这些起伏会怎样变化？这堂课从多回波 fMRI 讲到分析工具 tedana。值得留意的是，多次读出提供了哪些线索，帮助研究者判断哪些成分可能来自噪声。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">美国国家精神卫生研究所功能成像方法组研究员，研究血流动力学反应的差异，并利用多回波信息改善功能磁共振数据质量。　<a href="https://fim.nimh.nih.gov/members/handwerker/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Daniel Handwerker | Introduction to multi-echo fMRI and tedana</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=n1_cRorwEG8" aria-label="观看同一次激发，为什么要多听几次回波？">▶　观看录像</a>
+    <span>YouTube · 0:48:17</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="影像质量控制">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 2 讲</div><div class="byline"><b>影像质量控制 · 课程</b> Mélanie Garcia · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=K5-cJHYtVlI">一组多回波扫描怎样做质量检查？</a></h3>
+    <p>平均图像外观正常，个别回波仍可能出现信号异常。本讲介绍多回波数据的质量控制，适合在开始后续分析前观看。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 多回波课程讲者，负责数据质量检查部分。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Multi-Echo fMRI data quality control</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=K5-cJHYtVlI" aria-label="观看一组多回波扫描怎样做质量检查？">▶　观看录像</a>
+    <span>YouTube · 0:34:11</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 3 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Javier Gonzalez-Castillo · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=XURn1Tm014k">除了去噪，多次回波还能告诉我们什么？</a></h3>
+    <p>不同回波时间记录的是同一段脑活动的不同侧面。讲者把问题延伸到去噪以外，讨论如何进一步利用这些观测。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">美国国家精神卫生研究所功能成像方法组研究者，研究功能磁共振分析方法。　<a href="https://fim.nimh.nih.gov/members/gonzalez-castillo/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Now that I have Multi-Echo data, what else can I do with it?</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=XURn1Tm014k" aria-label="观看除了去噪，多次回波还能告诉我们什么？">▶　观看录像</a>
+    <span>YouTube · 0:55:59</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 4 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Eric Pierre · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=vQ6xhOz8ox4">大型癫痫研究怎样使用多回波成像？</a></h3>
+    <p>当一套影像方案要覆盖大批临床参与者时，质量控制和跨个体可比性尤为重要。本讲以澳大利亚癫痫项目为例介绍实际应用。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">澳大利亚癫痫项目的研究成员，本讲介绍大型临床影像研究经验。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Multi-echo fMRI in a large clinical study: insights from the Australian Epilepsy Project</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=vQ6xhOz8ox4" aria-label="观看大型癫痫研究怎样使用多回波成像？">▶　观看录像</a>
+    <span>YouTube · 0:38:11</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 5 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Eui-Jin Jung · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=g_sBaYHuHco">多回波数据能改善疼痛预测吗？</a></h3>
+    <p>疼痛的主观报告与脑活动之间如何建立预测关系？讲者以疼痛研究为例，讨论多回波信息怎样进入预测模型。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 多回波课程讲者，负责疼痛研究与预测建模案例。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Enhancing Predictive Modeling Using Multi-Echo fMRI in Pain</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=g_sBaYHuHco" aria-label="观看多回波数据能改善疼痛预测吗？">▶　观看录像</a>
+    <span>YouTube · 0:31:58</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 6 讲（下）</div><div class="byline"><b>多回波 fMRI · 课程</b> Julia Moser · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=zruggx-yDkM">多回波成像怎样用于发育研究？（下）</a></h3>
+    <p>延续上半讲，带着跨年龄比较的问题继续听。若不同年龄组的运动或信号质量不同，怎样判断观察到的差异来自哪里？</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">发育神经影像课程的两段录像均由 Julia Moser 主讲，本段与上半讲属于同一讲次。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Multi-echo fMRI in developmental neuroimaging (Part 2)</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=zruggx-yDkM" aria-label="观看多回波成像怎样用于发育研究？（下）">▶　观看录像</a>
+    <span>YouTube · 0:10:12</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 6 讲（上）</div><div class="byline"><b>多回波 fMRI · 课程</b> Julia Moser · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=cwGvBxGHj6M">多回波成像怎样用于发育研究？（上）</a></h3>
+    <p>研究对象从成人换成儿童，扫描条件与数据质量也会改变。可以先了解多回波采集为发育影像研究提供了哪些额外信息。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 多回波课程讲者，负责发育神经影像部分，课程分为上下两段。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Multi-echo fMRI in developmental neuroimaging (Part 1)</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=cwGvBxGHj6M" aria-label="观看多回波成像怎样用于发育研究？（上）">▶　观看录像</a>
+    <span>YouTube · 0:32:41</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 7 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Kathryn Lamar-Bruno · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=fuixOWb-qZ0">怎样在一次读出中保留更多时间信息？</a></h3>
+    <p>回波平面时间分辨成像（EPTI）为多回波 fMRI 提供了另一种采集方式。讲者讨论它能增加哪些信息，又会给重建和分析带来哪些难题。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">多回波课程中主讲 EPTI 的研究者，关注采集方式与去噪分析的衔接。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Benefits and Challenges of Echo Planar Time-Resolved Imaging (EPTI) for multi-echo fMRI</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=fuixOWb-qZ0" aria-label="观看怎样在一次读出中保留更多时间信息？">▶　观看录像</a>
+    <span>YouTube · 0:33:56</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 8 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> R. Nathan Spreng · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=FBXp3t8bzq8">在 3T 和 7T 下测量皮层下连接</a></h3>
+    <p>皮层下结构体积小，周围组织也会影响测量。对比两种场强下的多回波成像，可以追问连接估计对采集条件有多敏感。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">麦吉尔大学脑与认知实验室负责人，研究脑网络与认知。　<a href="https://www.mcgill.ca/psychology/r-nathan-spreng">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Subcortical connectivity at 3T and 7T with multi-echo fMRI</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=FBXp3t8bzq8" aria-label="观看在 3T 和 7T 下测量皮层下连接">▶　观看录像</a>
+    <span>YouTube · 0:37:40</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 9 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Logan Dowdle · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=2Hql7Fi2HWI">把多回波成像带到 7T 会遇到什么？</a></h3>
+    <p>更高的磁场也会改变信号衰减的时间尺度。讲者讨论在 7T 下选择回波时间时，怎样权衡信号强度和可采集的信息。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 多回波课程讲者，负责超高场成像的技术挑战与应用部分。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">The Higher the Field, the Faster it Falls: Challenges and Opportunities of Multi-echo fMRI at 7T</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=2Hql7Fi2HWI" aria-label="观看把多回波成像带到 7T 会遇到什么？">▶　观看录像</a>
+    <span>YouTube · 0:33:32</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="多回波 fMRI">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多回波 fMRI 实践　第 10 讲</div><div class="byline"><b>多回波 fMRI · 课程</b> Eneko Uruñuela · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=aTNh4k0ZTJs">生成式模型会怎样改变多回波数据去噪？</a></h3>
+    <p>模型能生成看似平滑的时间序列，怎样确认原有的神经信号仍被保留？本讲以这个开放问题收束多回波课程。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 多回波 fMRI 课程的共同组织者之一，本讲讨论生成式去噪。　<a href="https://github.com/mE-ICA/ohbm-2026-multiecho">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Is generative AI the next step in multi-echo fMRI denoising?</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=aTNh4k0ZTJs" aria-label="观看生成式模型会怎样改变多回波数据去噪？">▶　观看录像</a>
+    <span>YouTube · 0:29:55</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li></ul></section><section class="subject" id="group-脑刺激与神经调控"><div class="group-heading"><h2 id="section-3">脑刺激与神经调控</h2><small>10 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 1 讲</div><div class="byline"><b>神经调控 · 课程</b> Ines Violante · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=aZZ5pw610Ds">脑影像能为选择刺激靶点提供哪些证据？</a></h3>
+    <p>选定靶点、确认位置、检验目标环路是否发生变化，是三个可以分别追问的问题。系列首讲讨论影像证据在每一步能支持多强的推断。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">神经系统与神经调控实验室研究者，受过生物医学工程和神经科学训练。　<a href="https://nsnlab.github.io/team/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Neuroimaging Methods for and Target Selection, Validation and Engagement: What We Can and Cannot Infer</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=aZZ5pw610Ds" aria-label="观看脑影像能为选择刺激靶点提供哪些证据？">▶　观看录像</a>
+    <span>YouTube · 0:35:22</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="经颅电刺激">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 2 讲</div><div class="byline"><b>经颅电刺激 · 课程</b> Sina Straub · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=yzKuXs2BO7U">电极放对了，电场就到位了吗？</a></h3>
+    <p>电极位置、脑内电场和靶区反应分别需要怎样的验证？本讲梳理经颅电刺激研究中从装置到功能效应的证据。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">具有磁共振相位成像和磁化率成像研究背景，主讲经颅电刺激验证方法。　<a href="https://www.upz.unibe.ch/research/research_groups/group_peter/team/people/dr_straub_sina/index_eng.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">TES: Methods to Validate Electrode Placement, Electric Fields and Target Engagement</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=yzKuXs2BO7U" aria-label="观看电极放对了，电场就到位了吗？">▶　观看录像</a>
+    <span>YouTube · 0:35:37</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 3 讲</div><div class="byline"><b>神经调控 · 课程</b> Robin F.H. Cash · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=mVDiIbUR8eI">个体化脑刺激需要哪些 MRI 信息？</a></h3>
+    <p>同一个群体坐标落到不同人的脑上，未必对应同一功能区域。讲者讨论个人影像在靶点选择与实际实施中的作用和限制。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">研究神经影像与脑刺激，尤其关注基于影像的个体化方法。　<a href="https://bbrfoundation.org/about/people/robin-fh-cash-phd">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Using MRI to Personalize Brain Stimulation: Rationale, Practical Implications and Considerations</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=mVDiIbUR8eI" aria-label="观看个体化脑刺激需要哪些 MRI 信息？">▶　观看录像</a>
+    <span>YouTube · 0:35:47</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="经颅磁刺激">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 4 讲</div><div class="byline"><b>经颅磁刺激 · 课程</b> Desmond Oathes · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=FBvjz0FU9_k">在两次磁共振采集之间施加磁刺激</a></h3>
+    <p>定位一个脑区和确认刺激影响了目标环路，需要不同证据。讲者介绍怎样交替使用 TMS 与 fMRI，观察目标及相连脑区的反应。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">宾夕法尼亚大学精神病学副教授，研究脑刺激与脑网络。　<a href="https://www.med.upenn.edu/neuroscience/secondary-faculty-profile/8873062">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Interleaved TMS/fMRI to Test Circuit Engagement and Inform Target Selection</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=FBvjz0FU9_k" aria-label="观看在两次磁共振采集之间施加磁刺激">▶　观看录像</a>
+    <span>YouTube · 0:31:11</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="聚焦超声">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 5 讲</div><div class="byline"><b>聚焦超声 · 课程</b> Christian Windischberger · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=2Bevg5MJhBM">把超声焦点对准影像里的目标</a></h3>
+    <p>在脑图上圈出目标后，怎样判断声束能否到达那里？本讲沿着影像定位、刺激规划和结果核对三个问题介绍经颅聚焦超声。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">维也纳医科大学的磁共振研究者，研究方向包括脑功能成像。　<a href="https://www.meduniwien.ac.at/web/forschung/researcher-profiles/researcher-profiles/index.php?id=688&amp;res=christian_windischberger">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Neuroimaging-informed Transcranial Focused Ultrasound Stimulation (tFUS)</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=2Bevg5MJhBM" aria-label="观看把超声焦点对准影像里的目标">▶　观看录像</a>
+    <span>YouTube · 0:29:37</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 6 讲</div><div class="byline"><b>神经调控 · 课程</b> Maximilian Lueckel · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=Yr_2c3VIbeU">用个人 MRI 规划线圈和超声换能器的位置</a></h3>
+    <p>当刺激目标相同而个体头部形状不同时，设备的位置和朝向也要重新考虑。本讲对照磁刺激和超声刺激的规划问题。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">具有心理学和系统神经科学背景，研究神经影像方法与脑网络连接。　<a href="https://www.tobergmann.de/maximilian-lueckel/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">MRI-informed planning of device placements for precise and personalized transcranial magnetic and ultrasonic stimulation</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=Yr_2c3VIbeU" aria-label="观看用个人 MRI 规划线圈和超声换能器的位置">▶　观看录像</a>
+    <span>YouTube · 0:28:21</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="聚焦超声">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 7 讲</div><div class="byline"><b>聚焦超声 · 课程</b> Elena Brunet · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=Qz3rv0Qh1E0">超声刺激的物理原理与研究难题</a></h3>
+    <p>一束声波怎样与神经组织相互作用？这堂入门课把可能的作用机制、研究中的难点和应用场景放在一起，适合与影像定位一讲对读。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法国力学与声学实验室研究者，研究超声作用于神经元的机制。　<a href="https://laboratoire-mecanique-acoustique.fr/en/member/394-elena-brunet">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Transcranial Ultrasound Stimulation: Principles, Challenges, and Applications</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=Qz3rv0Qh1E0" aria-label="观看超声刺激的物理原理与研究难题">▶　观看录像</a>
+    <span>YouTube · 0:27:04</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-21">2026-12-21</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 8 讲</div><div class="byline"><b>神经调控 · 课程</b> Zhi-De Deng · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=Q4MovZX696k">同样的刺激，到达每个人大脑的电场一样吗？</a></h3>
+    <p>给两个人设定相同的刺激参数，头部形状和组织分布却各不相同。Deng 把经颅直流电刺激、电休克治疗和经颅磁刺激放在一起，介绍个体化头部建模与电场模拟。可以对照着看，哪些量由设备给出，哪些需要从个人影像和模型中估计。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">研究脑刺激的物理原理、设备和电场建模。美国国家精神卫生研究所的教学录像中，他也专门讲解过经颅磁刺激的物理机制。　<a href="https://www.nimh.nih.gov/news/media/2020/zhi-de-deng-transcranial-magnetic-stimulation-physics-devices-and-modeling">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Zhi-De Deng | Individualized Head Modeling and Electric Field Simulation in tDCS, ECT, and TMS: Current and Emerging Approaches</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=Q4MovZX696k" aria-label="观看同样的刺激，到达每个人大脑的电场一样吗？">▶　观看录像</a>
+    <span>YouTube · 0:42:37</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="经颅磁刺激">
+  <div class="when"><time datetime="2026-12-21">2026-12-21</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 9 讲</div><div class="byline"><b>经颅磁刺激 · 课程</b> Katharine Dunlop · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=MPcbYgN8SlI">脑龄能预测抑郁症患者对磁刺激的反应吗？</a></h3>
+    <p>同龄人的脑结构未必处在同一衰老阶段。把结构 MRI 推算的脑龄与实际年龄相比较，能为重复经颅磁刺激的疗效预测增加多少信息？</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">多伦多大学精神病学系的研究者，关注抑郁症与脑影像。　<a href="https://psychiatry.utoronto.ca/faculty/katharine-dunlop">讲者资料 ↗</a></p>
+      <p class="original" lang="en">The Utility of Structural MRI-Based Brain Aging Biomarkers to Predict rTMS Outcomes in Depression</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=MPcbYgN8SlI" aria-label="观看脑龄能预测抑郁症患者对磁刺激的反应吗？">▶　观看录像</a>
+    <span>YouTube · 0:28:19</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-21">2026-12-21</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 影像引导脑刺激　第 10 讲</div><div class="byline"><b>神经调控 · 课程</b> Hamed Ekhtiari · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=_RoTgY8EgnI">从群体影像数据库走向个体化刺激</a></h3>
+    <p>把一个人的脑影像放进大型数据库，能找到哪些有用的参照？这一讲讨论怎样把群体数据和模型用于个人的刺激方案。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">从事转化神经科学研究，关注脑刺激与认知干预。　<a href="https://www.laureateinstitute.org/hamed-ekhtiari.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Leveraging Large Scale Neuroimaging Databases and Models for Precision Brain</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=_RoTgY8EgnI" aria-label="观看从群体影像数据库走向个体化刺激">▶　观看录像</a>
+    <span>YouTube · 0:56:11</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li></ul></section><section class="subject" id="group-认知与计算神经科学"><div class="group-heading"><h2 id="section-4">认知与计算神经科学</h2><small>10 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 连接组与 Neuro-AI　第 1 讲</div><div class="byline"><b>认知与计算 · 课程</b> Dan Goodman · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=XA4hAMorDLE">怎样让神经网络检验一个脑科学假说？</a></h3>
+    <p>假如两套模型都能认出同一种声音，怎样判断哪一套更接近听觉系统？Goodman 以用模型检验神经科学假说为切入点，介绍 Neuro-AI。听课时不妨先写下一个能让两套模型给出不同预测的条件，再考虑用什么实验去区分它们。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">伦敦帝国理工学院研究者，研究神经元放电的精确时间如何参与信息处理，尤其关注生物听觉和机器听觉。　<a href="https://profiles.imperial.ac.uk/d.goodman">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Dan Goodman | An introduction to Neuro-AI and how it can help with testing neuroscience hypotheses</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=XA4hAMorDLE" aria-label="观看怎样让神经网络检验一个脑科学假说？">▶　观看录像</a>
+    <span>YouTube · 0:38:54</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经网络模型">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 连接组与 Neuro-AI　第 2 讲</div><div class="byline"><b>神经网络模型 · 课程</b> Shahab Bakhtiari · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=8hSsGMFyiFM">任务规则怎样改变神经网络的表征空间？</a></h3>
+    <p>同一批图片，按颜色排序或按物体分类，网络可能让不同样本彼此靠近。可以从这个例子理解任务结构怎样影响内部表征。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">在 LiNC Lab 研究生物大脑和人工神经网络的表征学习。　<a href="https://linclab.mila.quebec/team/shahab">讲者资料 ↗</a></p>
+      <p class="original" lang="en">How task structure shapes representational geometry in neural networks</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=8hSsGMFyiFM" aria-label="观看任务规则怎样改变神经网络的表征空间？">▶　观看录像</a>
+    <span>YouTube · 0:32:13</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经网络模型">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 连接组与 Neuro-AI　第 3 讲</div><div class="byline"><b>神经网络模型 · 课程</b> Richard Gao · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=mn1Jo8dlND8">怎样判断人工智能真的帮到了脑科学？</a></h3>
+    <p>模型在标准任务上表现出色，能否让实验者提出一个新的可检验预测？这堂课把评价标准放回具体的神经科学问题。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">在法兰克福从事计算神经科学研究，用模型和机器学习研究神经活动。　<a href="https://www.izn-frankfurt.de/en/mitglied/gao-richard/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Beyond Neuro-AI: We need AI for Neuro and we’re going to suck at it</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=mn1Jo8dlND8" aria-label="观看怎样判断人工智能真的帮到了脑科学？">▶　观看录像</a>
+    <span>YouTube · 0:39:10</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经网络模型">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 连接组与 Neuro-AI　第 7 讲</div><div class="byline"><b>神经网络模型 · 课程</b> Joao Barbosa · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=1ocbEa6inII">用循环网络研究大脑怎样完成任务</a></h3>
+    <p>给网络设定一个目标，让它自己学会解决问题。再看哪些内部活动模式与脑记录相似，可以检验哪些计算要求足以解释这些活动。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">在法国 INSERM 和 NeuroSpin 从事计算神经科学与机器学习研究。　<a href="https://jbarbosa.org/about/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Normative modelling with brain-inspired recurrent neural networks</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=1ocbEa6inII" aria-label="观看用循环网络研究大脑怎样完成任务">▶　观看录像</a>
+    <span>YouTube · 0:32:05</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经网络模型">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 连接组与 Neuro-AI　第 8 讲</div><div class="byline"><b>神经网络模型 · 课程</b> Marcus Ghosh · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=tM7Nfx69yoE">为什么脑科学还需要极简模型？</a></h3>
+    <p>如果只保留少数单元和连接，模型还会表现出哪些行为？本讲讨论怎样用足够简单的模型把一种候选机制单独拿出来检验。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">伦敦帝国理工学院生命科学研究员，关注大脑怎样整合多种感官的信息。　<a href="https://profiles.imperial.ac.uk/m.ghosh">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Not playing around: why neuroscience needs toy models</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=tM7Nfx69yoE" aria-label="观看为什么脑科学还需要极简模型？">▶　观看录像</a>
+    <span>YouTube · 0:39:58</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
   </div>
 </li>
 <li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
-  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日</div>
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>认知与计算 · 研究报告</b> Anil Seth · UT Liberal Arts</div>
     <h3><a href="https://www.youtube.com/watch?v=DJBNCJsmu3c">意识科学能怎样研究人工智能</a></h3>
-    <div class="original" lang="en">Anil Seth Keynote: The Science of Consciousness and Artificial Intelligence</div>
     <p>什么样的证据能支持一个系统具有主观体验？在这场主旨报告中，意识科学家 Anil Seth 把脑科学与人工智能放到一起讨论。观看时可以区分两件事，一是系统能描述体验，二是它是否有体验。</p>
-    <p class="bio"><a href="https://www.sussex.ac.uk/research/centres/sussex-centre-for-consciousness-science/people">讲者介绍 ↗</a>　萨塞克斯大学意识科学研究中心主任，研究大脑活动如何产生主观体验。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">萨塞克斯大学意识科学研究中心主任，研究大脑活动如何产生主观体验。　<a href="https://www.sussex.ac.uk/research/centres/sussex-centre-for-consciousness-science/people">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Anil Seth Keynote: The Science of Consciousness and Artificial Intelligence</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://www.youtube.com/watch?v=DJBNCJsmu3c" aria-label="观看意识科学能怎样研究人工智能">▶　观看录像</a>
@@ -325,13 +771,15 @@
   </div>
 </li>
 <li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
-  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日</div>
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>认知与计算 · 研究报告</b> ZiYoung Kang · McGovern Institute</div>
     <h3><a href="https://www.youtube.com/watch?v=f_U2ZPuNVmc">把正念拆成可检验的认知过程</a></h3>
-    <div class="original" lang="en">Mindfulness in Action: A Testable Process Model of Mindfulness Bridging Buddhist and Contemporary Perspectives</div>
     <p>不同研究对正念的定义并不一致。Kang 结合对 120 篇文献的梳理，把觉察、判断和行动等过程放进同一个模型，讨论如何用反应抑制和工作记忆等任务检验它。</p>
-    <p class="bio"><a href="https://calendar.mit.edu/event/mcgovern-institute-special-seminar-with-ziyoung-kang">讲者介绍 ↗</a>　杜肯大学心理咨询教育项目助理教授，受过心理学和佛教研究训练，研究不同传统如何界定正念。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">杜肯大学心理咨询教育项目助理教授，受过心理学和佛教研究训练，研究不同传统如何界定正念。　<a href="https://calendar.mit.edu/event/mcgovern-institute-special-seminar-with-ziyoung-kang">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Mindfulness in Action: A Testable Process Model of Mindfulness Bridging Buddhist and Contemporary Perspectives</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://www.youtube.com/watch?v=f_U2ZPuNVmc" aria-label="观看把正念拆成可检验的认知过程">▶　观看录像</a>
@@ -339,125 +787,31 @@
   </div>
 </li>
 <li data-format="访谈" data-host="YouTube" data-topic="内感受与情绪">
-  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日</div>
+  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>内感受与情绪 · 访谈</b> Josef Parvizi · Wu Tsai Neurosciences Institute, Stanford</div>
     <h3><a href="https://www.youtube.com/watch?v=z2ab-6JkcIw">我们怎样感到自己的心跳</a></h3>
-    <div class="original" lang="en">Mapping the internal world: new insights on interoception, emotion, and our mental lives</div>
     <p>心跳加快可能伴随焦虑，也可能来自运动。岛叶怎样参与身体感觉和情绪体验？这场访谈围绕人脑岛叶的精细功能图谱展开。</p>
-    <p class="bio"><a href="https://neuroscience.stanford.edu/news/mapping-internal-world-new-insights-interoception-emotion-and-our-mental-lives">讲者介绍 ↗</a>　斯坦福大学神经科医生，借助人脑颅内记录和刺激研究脑区的功能组织。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">斯坦福大学神经科医生，借助人脑颅内记录和刺激研究脑区的功能组织。　<a href="https://neuroscience.stanford.edu/news/mapping-internal-world-new-insights-interoception-emotion-and-our-mental-lives">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Mapping the internal world: new insights on interoception, emotion, and our mental lives</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://www.youtube.com/watch?v=z2ab-6JkcIw" aria-label="观看我们怎样感到自己的心跳">▶　观看录像</a>
     <span>YouTube · 0:48:45</span><a href="https://neuroscience.stanford.edu/news/mapping-internal-world-new-insights-interoception-emotion-and-our-mental-lives">讲座详情 ↗</a>
   </div>
 </li>
-<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
-  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日</div>
-  <div class="talk">
-    <div class="byline"><b>显微成像 · 研究报告</b> Andres Jäschke · MRC Laboratory of Molecular Biology</div>
-    <h3><a href="https://www.youtube.com/watch?v=9JtfpMhPJyw">让单个 RNA 分子在显微镜下亮起来</a></h3>
-    <div class="original" lang="en">NGBS2026: RNA Aptamers for Super-resolution and Single-molecule Imaging - Andres Jäschke</div>
-    <p>标记太大可能改变 RNA 的行为，背景荧光又会淹没信号。报告介绍结合小分子染料后才发光的 RNA 适配体，以及怎样利用染料的反复结合和解离进行单分子定位。</p>
-    <p class="bio"><a href="https://www.ipmb.uni-heidelberg.de/en/research/department-pharmaceutical-and-bioorganic-chemistry">讲者介绍 ↗</a>　海德堡大学研究人员，研究 RNA 的化学生物学以及在活细胞中观察 RNA 的方法。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=9JtfpMhPJyw" aria-label="观看让单个 RNA 分子在显微镜下亮起来">▶　观看录像</a>
-    <span>YouTube · 0:34:57</span>
-  </div>
-</li>
-<li data-format="研究报告" data-host="YouTube" data-topic="睡眠与环路">
-  <div class="when"><time datetime="2026-12-02">2026-12-02</time> 报告日 · 2026-12-04 发布</div>
-  <div class="talk">
-    <div class="byline"><b>睡眠与环路 · 研究报告</b> Christian Burgess · Michigan Medicine</div>
-    <h3><a href="https://www.youtube.com/watch?v=nWPYWJX9yF4">大脑如何切换到快速眼动睡眠</a></h3>
-    <div class="original" lang="en">Neural Circuits Regulating Entrance into REM Sleep</div>
-    <p>经典模型把睡眠阶段的切换比作脑干中的开关。Burgess 从神经元亚群的连接、活动和功能入手，追问哪些细胞参与从非快速眼动睡眠到快速眼动睡眠的转换。</p>
-    <p class="bio"><a href="https://medschool.umich.edu/profile/5003/christian-r-burgess">讲者介绍 ↗</a>　密歇根大学分子与整合生理学副教授，也是密歇根神经科学研究所研究人员，研究调控行为和睡眠状态的神经回路。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=nWPYWJX9yF4" aria-label="观看大脑如何切换到快速眼动睡眠">▶　观看录像</a>
-    <span>YouTube · 1:04:17</span>
-  </div>
-</li>
-<li data-format="研究报告" data-host="YouTube" data-topic="脑图谱与细胞类型">
-  <div class="when"><time datetime="2026-12-01">2026-12-01</time> 报告日 · 2026-12-01 发布</div>
-  <div class="talk">
-    <div class="byline"><b>脑图谱与细胞类型 · 研究报告</b> Michael Hawrylycz、Nelson Johansen、Shu (Daisy) Dan 等 · allen institute</div>
-    <h3><a href="https://www.youtube.com/watch?v=fdXlLlCl4K4">跨越四个物种，怎样对齐基底节细胞类型</a></h3>
-    <div class="original" lang="en">cell types of the basal ganglia, a multimodal view from the BICAN package</div>
-    <p>同名脑区里的细胞在不同物种中如何对应？这场报告把人、猕猴、小鼠和狨猴的单细胞数据、空间转录组和表观基因组放在一起比较，讨论怎样建立跨物种的细胞分类。</p>
-    <p class="bio"><a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲者介绍 ↗</a>　Allen Institute 组织的联合报告。主办方列出十位讲者，分别介绍 BICAN 基底节研究中的细胞分类、空间图谱与人群差异等工作。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=fdXlLlCl4K4" aria-label="观看跨越四个物种，怎样对齐基底节细胞类型">▶　观看录像</a>
-    <span>YouTube · 1:31:47</span><a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲座详情 ↗</a>
-  </div>
-</li>
-<li data-format="工作坊" data-host="YouTube" data-topic="数据方法">
-  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日</div>
-  <div class="talk">
-    <div class="byline"><b>数据方法 · 工作坊</b> Ben Dichter · Neuromatch</div>
-    <h3><a href="https://www.youtube.com/watch?v=1qBS6alu_R8">用 Python 读取开放神经电生理数据</a></h3>
-    <div class="original" lang="en">DANDI and Neurodata Without Borders Workshop: Working with Open Neurophysiology Data</div>
-    <p>想复用公开神经记录，又不想先下载整个数据集？这场工作坊带你在 DANDI 查找数据、按需读取记录，并在 Python 中处理 NWB 文件。适合第一次接触这两种工具的读者。</p>
-    <p class="bio"><a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者介绍 ↗</a>　CatalystNeuro 创始人，参与开发 NWB 数据标准与 DANDI 档案，长期帮助实验室共享神经生理数据。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=1qBS6alu_R8" aria-label="观看用 Python 读取开放神经电生理数据">▶　观看录像</a>
-    <span>YouTube · 1:53:37</span>
-  </div>
-</li>
-<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
-  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日</div>
-  <div class="talk">
-    <div class="byline"><b>显微成像 · 研究报告</b> Peter Dedecker · HHMI&#x27;s Janelia Research Campus</div>
-    <h3><a href="https://www.youtube.com/watch?v=JYop_bS9JAw">怎样把显微镜实验保存成可复用的程序</a></h3>
-    <div class="original" lang="en">Peter Dedecker: &quot;A DSL for fluorescence imaging enables accessible, FAIR, and smart microscopy.&quot;</div>
-    <p>只留下图像，别人能复现当时的采集过程吗？Dedecker 用显微镜控制软件 Imager 展示如何把实验步骤写成结构化描述，让实验逻辑和硬件控制分开保存。</p>
-    <p class="bio"><a href="https://peterdedecker.be/">讲者介绍 ↗</a>　比利时鲁汶大学化学系研究组负责人，团队开发荧光成像与显微技术。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=JYop_bS9JAw" aria-label="观看怎样把显微镜实验保存成可复用的程序">▶　观看录像</a>
-    <span>YouTube · 1:01:29</span>
-  </div>
-</li>
-<li data-format="研究报告" data-host="YouTube" data-topic="神经免疫">
-  <div class="when"><time datetime="2026-11-04">2026-11-04</time> 报告日</div>
-  <div class="talk">
-    <div class="byline"><b>神经免疫 · 研究报告</b> Daniel Mucida · Simons Foundation</div>
-    <h3><a href="https://www.youtube.com/watch?v=DeOv-OolYYs">肠道神经怎样感知感染</a></h3>
-    <div class="original" lang="en">Gut Feelings: How Our Nervous and Immune Systems Communicate</div>
-    <p>肠道遇到病原体时，哪些信息会传给神经系统？报告从内感受讲起，介绍肠道神经回路如何感知微生物信号，以及这些信号与免疫防御、组织恢复的关系。</p>
-    <p class="bio"><a href="https://www.rockefeller.edu/our-scientists/heads-of-laboratories/983-daniel-mucida/">讲者介绍 ↗</a>　洛克菲勒大学黏膜免疫实验室负责人，研究肠道免疫系统如何应对外来信号并维持组织稳态。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=DeOv-OolYYs" aria-label="观看肠道神经怎样感知感染">▶　观看录像</a>
-    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/gut-feelings-how-our-nervous-and-immune-systems-communicate/">讲座详情 ↗</a>
-  </div>
-</li>
-<li data-format="研究报告" data-host="NIH VideoCast" data-topic="分子神经科学">
-  <div class="when"><time datetime="2026-10-29">2026-10-29</time> 报告日</div>
-  <div class="talk">
-    <div class="byline"><b>分子神经科学 · 研究报告</b> Baldomero Olivera · NIH VideoCast</div>
-    <h3><a href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769">从芋螺毒液到神经信号研究</a></h3>
-    <div class="original" lang="en">WALS: Fish-Hunting Cone Snail Venoms: Exploring New Dimensions of Natural Products Biology</div>
-    <p>捕食鱼类的芋螺为何会引起神经科学家的兴趣？这场讲座介绍芋螺肽与离子通道、受体之间的关系，串起天然产物研究和分子神经科学。</p>
-    <p class="bio"><a href="https://www.biology.utah.edu/faculty/baldomero-olivera/">讲者介绍 ↗</a>　犹他大学生物学家，长期研究芋螺毒液中的活性肽及其作用靶点。</p>
-  </div>
-  <div class="watch">
-    <a class="play" href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769" aria-label="观看从芋螺毒液到神经信号研究">▶　观看录像</a>
-    <span>NIH VideoCast</span>
-  </div>
-</li>
 <li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
-  <div class="when"><time datetime="2026-10-22">2026-10-22</time> 发布日</div>
+  <div class="when"><time datetime="2026-10-22">2026-10-22</time> 发布日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>认知与计算 · 研究报告</b> Michael J. Tarr · Neuromatch</div>
     <h3><a href="https://www.youtube.com/watch?v=02LYdvefbS0">大脑从哪些先天偏好开始学习</a></h3>
-    <div class="original" lang="en">AISS Seminar - Inductive Biases in Natural Systems</div>
     <p>为什么不同脑区会发展出不同的功能？Tarr 从感觉通路、局部连接与长程连接出发，讨论发育过程中已有的结构如何影响经验驱动的学习。</p>
-    <p class="bio"><a href="https://www.cmu.edu/dietrich/psychology/directory/core-training-faculty/tarr-michael.html">讲者介绍 ↗</a>　卡内基梅隆大学认知与脑科学教授，研究视觉系统如何学习和表征物体。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">卡内基梅隆大学认知与脑科学教授，研究视觉系统如何学习和表征物体。　<a href="https://www.cmu.edu/dietrich/psychology/directory/core-training-faculty/tarr-michael.html">讲者资料 ↗</a></p>
+      <p class="original" lang="en">AISS Seminar - Inductive Biases in Natural Systems</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://www.youtube.com/watch?v=02LYdvefbS0" aria-label="观看大脑从哪些先天偏好开始学习">▶　观看录像</a>
@@ -465,54 +819,494 @@
   </div>
 </li>
 <li data-format="研究报告" data-host="Internet Archive" data-topic="认知与计算">
-  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日</div>
+  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>认知与计算 · 研究报告</b> Blaise Agüera y Arcas · Berkeley Redwood</div>
     <h3><a href="https://archive.org/details/redwood-center-2026-10-21-blaise-aguera-y-arcas">预测能力与智能是什么关系</a></h3>
-    <div class="original" lang="en">What is Intelligence?</div>
     <p>语言模型预测下一个词，大脑也不断预期接下来会发生什么。这两种预测能解释多少智能行为？这场报告从预测脑假说切入，适合与 Anil Seth 的意识报告对读。</p>
-    <p class="bio"><a href="https://research.google/people/106776/">讲者介绍 ↗</a>　Google 研究员，创立了研究智能基本原理的 Paradigms of Intelligence 团队。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">Google 研究员，创立了研究智能基本原理的 Paradigms of Intelligence 团队。　<a href="https://research.google/people/106776/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">What is Intelligence?</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://archive.org/details/redwood-center-2026-10-21-blaise-aguera-y-arcas" aria-label="观看预测能力与智能是什么关系">▶　观看录像</a>
     <span>Internet Archive</span><a href="https://redwood.berkeley.edu/seminars/blaise-aguera-y-arcas-oct-2026/">讲座详情 ↗</a>
   </div>
-</li>
-<li data-format="研究报告" data-host="YouTube" data-topic="生物物理">
-  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日</div>
+</li></ul></section><section class="subject" id="group-神经发育、环路与疾病"><div class="group-heading"><h2 id="section-5">神经发育、环路与疾病</h2><small>8 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="访谈" data-host="YouTube" data-topic="睡眠与环路">
+  <div class="when"><time datetime="2026-12-17">2026-12-17</time> 发布日<br>2026-12-26 入库</div>
   <div class="talk">
-    <div class="byline"><b>生物物理 · 研究报告</b> Sonya Hanson · Simons Foundation</div>
-    <h3><a href="https://www.youtube.com/watch?v=D7Vkp1OpVe4">蛋白质怎样感知温度</a></h3>
-    <div class="original" lang="en">Biomolecules Aren’t Rocks: Temperature Sensing and Protein Dynamics</div>
-    <p>一张结构图能告诉我们蛋白质长什么样，却很难展现它如何随温度起伏而改变构象。报告以温度感知为例，讨论实验与计算如何捕捉分子的动态变化。</p>
-    <p class="bio"><a href="https://www.simonsfoundation.org/people/sonya-hanson/">讲者介绍 ↗</a>　Flatiron Institute 计算生物学中心研究人员，研究结构与分子生物物理，尤其关注分子建模。</p>
+    <div class="byline"><b>睡眠与环路 · 访谈</b> Michael Hastings · MRC Laboratory of Molecular Biology</div>
+    <h3><a href="https://www.youtube.com/watch?v=bvbftRstjE8">神经细胞怎样维持一天的节奏？</a></h3>
+    <p>人会在相近的时刻困倦和清醒，单个细胞又怎样知道时间？这段访谈从日常体验讲到脑内的昼夜节律研究。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">英国 MRC 分子生物学实验室研究者，曾任神经生物学部负责人，研究神经元如何协调生物钟。　<a href="https://mrclmb.ac.uk/research-leaders/michael-hastings/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">From the scientist&#x27;s view: a conversation with Michael Hastings</p>
+    </details>
   </div>
   <div class="watch">
-    <a class="play" href="https://www.youtube.com/watch?v=D7Vkp1OpVe4" aria-label="观看蛋白质怎样感知温度">▶　观看录像</a>
-    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/biomolecules-arent-rocks-temperature-sensing-and-protein-dynamics/">讲座详情 ↗</a>
+    <a class="play" href="https://www.youtube.com/watch?v=bvbftRstjE8" aria-label="观看神经细胞怎样维持一天的节奏？">▶　观看录像</a>
+    <span>YouTube · 0:18:10</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="视觉科学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>视觉科学 · 研究报告</b> David M. Gamm · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769">视网膜研究需要怎样的干细胞模型</a></h3>
+    <p>研究病变与开发细胞替代疗法对模型的要求有何不同？这场 Sayer 讲座聚焦如何根据研究目标选择视网膜干细胞模型。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">威斯康星大学麦迪逊分校眼科与视觉科学教授，研究如何用人多能干细胞构建视网膜细胞和类器官。　<a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Sayer Vision Research Lecture and Award</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769" aria-label="观看视网膜研究需要怎样的干细胞模型">▶　观看录像</a>
+    <span>NIH VideoCast</span><a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="访谈" data-host="YouTube" data-topic="神经系统疾病">
+  <div class="when"><time datetime="2026-12-09">2026-12-09</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>神经系统疾病 · 访谈</b> Brad Zuchero · Wu Tsai Neurosciences Institute, Stanford</div>
+    <h3><a href="https://www.youtube.com/watch?v=A5ky-SRJj1A">多发性硬化中的髓鞘损伤能逆转吗？</a></h3>
+    <p>沿着神经纤维传递的电信号依赖髓鞘。访谈讨论髓鞘为何受损，以及观察到修复迹象和恢复神经功能之间还隔着哪些问题。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">斯坦福大学研究者，研究胶质细胞在神经发育及多发性硬化等疾病中的作用。　<a href="https://profiles.stanford.edu/brad-zuchero">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Could we reverse multiple sclerosis? | Brad Zuchero</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=A5ky-SRJj1A" aria-label="观看多发性硬化中的髓鞘损伤能逆转吗？">▶　观看录像</a>
+    <span>YouTube · 0:49:02</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="睡眠与环路">
+  <div class="when"><time datetime="2026-12-02">2026-12-02</time> 报告日 · 2026-12-04 发布<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>睡眠与环路 · 研究报告</b> Christian Burgess · Michigan Medicine</div>
+    <h3><a href="https://www.youtube.com/watch?v=nWPYWJX9yF4">大脑如何切换到快速眼动睡眠</a></h3>
+    <p>经典模型把睡眠阶段的切换比作脑干中的开关。Burgess 从神经元亚群的连接、活动和功能入手，追问哪些细胞参与从非快速眼动睡眠到快速眼动睡眠的转换。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">密歇根大学分子与整合生理学副教授，也是密歇根神经科学研究所研究人员，研究调控行为和睡眠状态的神经回路。　<a href="https://medschool.umich.edu/profile/5003/christian-r-burgess">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Neural Circuits Regulating Entrance into REM Sleep</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=nWPYWJX9yF4" aria-label="观看大脑如何切换到快速眼动睡眠">▶　观看录像</a>
+    <span>YouTube · 1:04:17</span>
+  </div>
+</li>
+<li data-format="访谈" data-host="YouTube" data-topic="神经发育">
+  <div class="when"><time datetime="2026-11-26">2026-11-26</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>神经发育 · 访谈</b> Kyle Loh · Wu Tsai Neurosciences Institute, Stanford</div>
+    <h3><a href="https://www.youtube.com/watch?v=NzwIJIKa_Yw">前脑和后脑在发育早期怎样分化？</a></h3>
+    <p>控制语言和维持呼吸的结构在发育过程中怎样走上不同路径？这场访谈从胚胎发育的角度拆解“两个大脑”这个通俗说法。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">斯坦福大学发育生物学家，研究细胞如何选择发育命运，以及怎样用干细胞研究人体组织。　<a href="https://profiles.stanford.edu/kyle-loh">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Do we all have two brains? Insights from brain development | Kyle Loh</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=NzwIJIKa_Yw" aria-label="观看前脑和后脑在发育早期怎样分化？">▶　观看录像</a>
+    <span>YouTube · 0:32:12</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="神经免疫">
+  <div class="when"><time datetime="2026-11-04">2026-11-04</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>神经免疫 · 研究报告</b> Daniel Mucida · Simons Foundation</div>
+    <h3><a href="https://www.youtube.com/watch?v=DeOv-OolYYs">肠道神经怎样感知感染</a></h3>
+    <p>肠道遇到病原体时，哪些信息会传给神经系统？报告从内感受讲起，介绍肠道神经回路如何感知微生物信号，以及这些信号与免疫防御、组织恢复的关系。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">洛克菲勒大学黏膜免疫实验室负责人，研究肠道免疫系统如何应对外来信号并维持组织稳态。　<a href="https://www.rockefeller.edu/our-scientists/heads-of-laboratories/983-daniel-mucida/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Gut Feelings: How Our Nervous and Immune Systems Communicate</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=DeOv-OolYYs" aria-label="观看肠道神经怎样感知感染">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/gut-feelings-how-our-nervous-and-immune-systems-communicate/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="分子神经科学">
+  <div class="when"><time datetime="2026-10-29">2026-10-29</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>分子神经科学 · 研究报告</b> Baldomero Olivera · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769">从芋螺毒液到神经信号研究</a></h3>
+    <p>捕食鱼类的芋螺为何会引起神经科学家的兴趣？这场讲座介绍芋螺肽与离子通道、受体之间的关系，串起天然产物研究和分子神经科学。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">犹他大学生物学家，长期研究芋螺毒液中的活性肽及其作用靶点。　<a href="https://www.biology.utah.edu/faculty/baldomero-olivera/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">WALS: Fish-Hunting Cone Snail Venoms: Exploring New Dimensions of Natural Products Biology</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769" aria-label="观看从芋螺毒液到神经信号研究">▶　观看录像</a>
+    <span>NIH VideoCast</span>
   </div>
 </li>
 <li data-format="研究报告" data-host="NIH VideoCast" data-topic="神经发育">
-  <div class="when"><time datetime="2026-10-09">2026-10-09</time> 报告日</div>
+  <div class="when"><time datetime="2026-10-09">2026-10-09</time> 报告日<br>2026-12-23 入库</div>
   <div class="talk">
     <div class="byline"><b>神经发育 · 研究报告</b> Timothy Petros · NIH VideoCast</div>
     <h3><a href="https://videocast.nih.gov/watch/71c93cdc-b2c9-11f1-82c0-124f0a52e769">中间神经元如何获得不同身份</a></h3>
-    <div class="original" lang="en">NIH Director&#x27;s Seminar Series: Mechanisms Regulating Interneuron Fate and Maturation</div>
     <p>胚胎脑中的细胞何时走上不同的发育路径？报告将小鼠胚胎脑的基因表达与染色质组织放在一起考察，介绍研究者如何追踪抑制性中间神经元的命运和成熟过程。</p>
-    <p class="bio"><a href="https://irp.nih.gov/pi/timothy-petros">讲者介绍 ↗</a>　美国国立卫生研究院研究员，研究抑制性中间神经元的发育及其对脑功能的影响。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">美国国立卫生研究院研究员，研究抑制性中间神经元的发育及其对脑功能的影响。　<a href="https://irp.nih.gov/pi/timothy-petros">讲者资料 ↗</a></p>
+      <p class="original" lang="en">NIH Director&#x27;s Seminar Series: Mechanisms Regulating Interneuron Fate and Maturation</p>
+    </details>
   </div>
   <div class="watch">
     <a class="play" href="https://videocast.nih.gov/watch/71c93cdc-b2c9-11f1-82c0-124f0a52e769" aria-label="观看中间神经元如何获得不同身份">▶　观看录像</a>
     <span>NIH VideoCast</span>
   </div>
-</li></ul>
+</li></ul></section><section class="subject" id="group-细胞、分子与微生物"><div class="group-heading"><h2 id="section-6">细胞、分子与微生物</h2><small>12 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="研究报告" data-host="YouTube" data-topic="细胞与分子生物学">
+  <div class="when"><time datetime="2026-12-18">2026-12-18</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>细胞与分子生物学 · 研究报告</b> Nic Tapon · The Francis Crick Institute</div>
+    <h3><a href="https://www.youtube.com/watch?v=_sg-y04baTs">一只果蝇能回答多少生物学问题？</a></h3>
+    <p>从遗传规律到器官生长，果蝇为什么能跨越这么多研究领域？Tapon 用研究史串起遗传、神经系统与细胞分裂三个例子。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">弗朗西斯·克里克研究所课题组负责人，长期用果蝇研究生物体怎样控制大小。　<a href="https://www.youtube.com/watch?v=_sg-y04baTs">视频说明 ↗</a></p>
+      <p class="original" lang="en">What Makes Flies so Special? - With Nic Tapon</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=_sg-y04baTs" aria-label="观看一只果蝇能回答多少生物学问题？">▶　观看录像</a>
+    <span>YouTube · 0:32:48</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-17">2026-12-17</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=BnVnfeIuQZQ">微生物如何辨认邻居</a></h3>
+    <p>细菌如何区分同伴与竞争者？从远距离化学信号到细胞直接接触，这堂课把微生物的合作、竞争和防御放在同一幅生态图景里。讲座页另有音频。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。　<a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Interactions between microorganisms</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=BnVnfeIuQZQ" aria-label="观看微生物如何辨认邻居">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/interactions-between-microorganisms">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="访谈" data-host="YouTube" data-topic="细胞与分子生物学">
+  <div class="when"><time datetime="2026-12-17">2026-12-17</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>细胞与分子生物学 · 访谈</b> Roger Williams · MRC Laboratory of Molecular Biology</div>
+    <h3><a href="https://www.youtube.com/watch?v=iBSs5fvNZ7s">细胞怎样接收生长和运动的消息？</a></h3>
+    <p>一类叫 PI3K 的酶怎样在细胞内部传递信号？Williams 回顾这个问题怎样把结构研究、细胞行为和疾病研究联系起来。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">英国 MRC 分子生物学实验室研究者，长期研究磷脂酰肌醇 3-激酶及其信号传递。　<a href="https://mrclmb.ac.uk/research-leaders/roger-williams/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">From the scientist&#x27;s view: a conversation with Roger Williams</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=iBSs5fvNZ7s" aria-label="观看细胞怎样接收生长和运动的消息？">▶　观看录像</a>
+    <span>YouTube · 0:24:37</span>
+  </div>
+</li>
+<li data-format="工作坊" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-16">2026-12-16</time> 报告日 · 2026-12-17 发布<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 工作坊</b> Germana Baldi · EMBL&#x27;s European Bioinformatics Institute EMBL-EBI</div>
+    <h3><a href="https://www.youtube.com/watch?v=-b9Z6XrdWWM">如何从 DNA 条形码读出微生物群落</a></h3>
+    <p>同一份样本换一段标记序列，看到的微生物可能就变了。这场培训用 MGnify 介绍 16S、18S 和 ITS 等标记适合观察哪些类群，以及如何读懂分类结果。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">来自欧洲生物信息学研究所（EMBL-EBI），担任本期 MGnify 微生物群落分析培训的讲师。　<a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Who’s there? Reading microbial communities through DNA barcodes with MGnify</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=-b9Z6XrdWWM" aria-label="观看如何从 DNA 条形码读出微生物群落">▶　观看录像</a>
+    <span>YouTube · 0:40:28</span><a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="能量代谢">
+  <div class="when"><time datetime="2026-12-15">2026-12-15</time> 报告日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>能量代谢 · 课程</b> Thomas Lecuit · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=9brbADnfKrI">有限的能量给生物体带来哪些约束？</a></h3>
+    <p>细胞需要为维持自身、改变形状和生长分配能量。把这些开支放在一起，可以从能量约束的角度重新思考组织发育。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法兰西公学院教授，研究活体组织结构形成和发育过程中的细胞行为。　<a href="https://www.college-de-france.fr/sites/default/files/media/document/2024-03/Lecuit-CV-2024.pdf#page=1">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Contraintes énergétiques</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=9brbADnfKrI" aria-label="观看有限的能量给生物体带来哪些约束？">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/contraintes-energetiques">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="能量代谢">
+  <div class="when"><time datetime="2026-12-14">2026-12-14</time> 报告日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>能量代谢 · 课程</b> Jean-François Joanny · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=LT1_Sn6XBn4">癌细胞的代谢与瓦尔堡效应</a></h3>
+    <p>氧气充足时，为什么一些癌细胞仍表现出很强的糖酵解？本讲从能量代谢角度介绍瓦尔堡效应。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法兰西公学院软物质与生物物理学教授，关注物理学如何解释生命系统的组织与运行。　<a href="https://www.college-de-france.fr/fr/chaire/jean-francois-joanny-matiere-molle-et-biophysique-chaire-statutaire/biography">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Métabolisme des cellules cancéreuses. Effet Warburg - 2026-27 (6)</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=LT1_Sn6XBn4" aria-label="观看癌细胞的代谢与瓦尔堡效应">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/bioenergetics-and-metabolism-6">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=RyBIKP3sYO0">生命之树上看不见的分支</a></h3>
+    <p>如果只统计实验室中能培养的微生物，我们会遗漏多少生命形式？这节课介绍宏基因组学如何改变人们对物种多样性和生命之树的认识。讲座页附讲义。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。　<a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者资料 ↗</a></p>
+      <p class="original" lang="en">The dark matter of biodiversity and the tree of life</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=RyBIKP3sYO0" aria-label="观看生命之树上看不见的分支">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/the-dark-matter-of-biodiversity-and-the-tree-of-life">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="免疫学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>免疫学 · 研究报告</b> Carol Feghali-Bostwick、Victoria Shanmugam · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769">不同自身免疫病中的纤维化有何共性</a></h3>
+    <p>以硬皮病为切入点，探讨自身免疫病与罕见病中的纤维化。值得留意的是，哪些特征在多种疾病中重复出现，哪些仍需放回特定组织中理解。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">主讲人 Carol Feghali-Bostwick 在南卡罗来纳医科大学研究硬皮病与纤维化。NIH 活动页还列出了 Victoria Shanmugam。　<a href="https://researchers.hcc.musc.edu/ProfilePage?id=feghalib">讲者资料 ↗</a></p>
+      <p class="original" lang="en">ScienceTALKS Series - Fibrotic Fingerprints: Shared Signatures across Autoimmune Diseases</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769" aria-label="观看不同自身免疫病中的纤维化有何共性">▶　观看录像</a>
+    <span>NIH VideoCast</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="能量代谢">
+  <div class="when"><time datetime="2026-12-08">2026-12-08</time> 报告日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>能量代谢 · 课程</b> Thomas Lecuit · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=J0UXZzmIx-Q">一个细胞和整个生物体怎样分配能量？</a></h3>
+    <p>从细胞尺度转到整个个体，能量的来源和去向怎样计算？本讲介绍能量收支，可以接着看同系列关于能量约束的课程。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法兰西公学院教授，研究细胞行为与组织形态的形成。　<a href="https://www.college-de-france.fr/sites/default/files/media/document/2024-03/Lecuit-CV-2024.pdf#page=1">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Cellular and organismic energy balance</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=J0UXZzmIx-Q" aria-label="观看一个细胞和整个生物体怎样分配能量？">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/cellular-and-organismic-energy-balance">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="生物物理">
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>生物物理 · 课程</b> Jean-François Joanny · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=CDzQ2YprehY">体型与代谢率如何一起变化</a></h3>
+    <p>从小鼠到大型哺乳动物，体重增长十倍，能量消耗也会增长十倍吗？这节课讨论克莱伯定律。可对照讲义、课堂笔记和附录，分清整体代谢率与单位体重代谢率。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">法兰西公学院软物质与生物物理学教授，从物理学角度研究生命系统。　<a href="https://www.college-de-france.fr/fr/chaire/jean-francois-joanny-matiere-molle-et-biophysique-chaire-statutaire/biography">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Metabolic scaling laws. Kleiber’s law</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=CDzQ2YprehY" aria-label="观看体型与代谢率如何一起变化">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/metabolic-scaling-laws-kleiber-law">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="生物物理">
+  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="byline"><b>生物物理 · 研究报告</b> Madhavi Krishnan · MRC Laboratory of Molecular Biology</div>
+    <h3><a href="https://www.youtube.com/watch?v=s2NLvzWquWY">从单个分子的停留时间推测它的形状</a></h3>
+    <p>分子在微流体腔室中停留多久，与它的大小和形状有什么关系？讲者介绍怎样从分子运动中提取几何信息。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">牛津大学化学系研究者，研究液体中的分子相互作用与单分子测量。　<a href="https://www.chem.ox.ac.uk/node/1741566">讲者资料 ↗</a></p>
+      <p class="original" lang="en">NGBS2026: Single-molecule Stereometry - Madhavi Krishnan</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=s2NLvzWquWY" aria-label="观看从单个分子的停留时间推测它的形状">▶　观看录像</a>
+    <span>YouTube · 0:28:17</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="生物物理">
+  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>生物物理 · 研究报告</b> Sonya Hanson · Simons Foundation</div>
+    <h3><a href="https://www.youtube.com/watch?v=D7Vkp1OpVe4">蛋白质怎样感知温度</a></h3>
+    <p>一张结构图能告诉我们蛋白质长什么样，却很难展现它如何随温度起伏而改变构象。报告以温度感知为例，讨论实验与计算如何捕捉分子的动态变化。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">Flatiron Institute 计算生物学中心研究人员，研究结构与分子生物物理，尤其关注分子建模。　<a href="https://www.simonsfoundation.org/people/sonya-hanson/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Biomolecules Aren’t Rocks: Temperature Sensing and Protein Dynamics</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=D7Vkp1OpVe4" aria-label="观看蛋白质怎样感知温度">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/biomolecules-arent-rocks-temperature-sensing-and-protein-dynamics/">讲座详情 ↗</a>
+  </div>
+</li></ul></section><section class="subject" id="group-数据工具与研究方法"><div class="group-heading"><h2 id="section-7">数据工具与研究方法</h2><small>9 场</small><a href="#catalogue">返回目录 ↑</a></div><ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="多中心数据整合">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 多中心数据整合　第 1–5 讲合录</div><div class="byline"><b>多中心数据整合 · 课程</b> Johanna M.M. Bayer、Nicolás Nieto、Gaurav V Bhalerao、Jacob J Turnbull、Emma Prevot · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=3fJ7fC3usAQ">五位讲者讨论怎样比较不同中心的数据</a></h3>
+    <p>不同扫描仪和研究中心会留下系统差异。这段合录从校正方法讲到机器学习、临床数据和表格数据，最后讨论怎样用影像质量指标描述更复杂的批次效应。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">Bayer 介绍基本方法，Nieto 讲机器学习流程，Bhalerao 讨论临床验证，Turnbull 讲表格数据，Prevot 讨论结合影像质量指标的建模。　<a href="https://www.youtube.com/watch?v=3fJ7fC3usAQ">视频说明 ↗</a></p>
+      <p class="original" lang="en">Data harmonization for neuroscientific research: Theory, challenges, and applications</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=3fJ7fC3usAQ" aria-label="观看五位讲者讨论怎样比较不同中心的数据">▶　观看录像</a>
+    <span>YouTube · 2:25:56</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="大语言模型与科研">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 语言模型与神经影像　第 1 讲</div><div class="byline"><b>大语言模型与科研 · 课程</b> Brent McPherson · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=G1nvNxcItfM">神经影像研究者怎样理解大语言模型？</a></h3>
+    <p>本系列的起点。先理清语言模型怎样生成文本，再带着这个机制去看后续的影像标注、文献提取与编程案例。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">OHBM 神经影像与大语言模型课程的开篇讲者，负责介绍模型原理和技术现状。　<a href="https://www.youtube.com/watch?v=G1nvNxcItfM">视频说明 ↗</a></p>
+      <p class="original" lang="en">LLMs: what are they -How do they work: a LLM-ology of the current landscape and where is all this heading</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=G1nvNxcItfM" aria-label="观看神经影像研究者怎样理解大语言模型？">▶　观看录像</a>
+    <span>YouTube · 0:37:07</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="大语言模型与科研">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 语言模型与神经影像　第 2 讲</div><div class="byline"><b>大语言模型与科研 · 课程</b> Angela Laird · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=7E6Lk7tayUQ">大语言模型能帮荟萃分析做什么</a></h3>
+    <p>一篇论文可能报告多组实验和多个对比条件。让模型提取信息时，怎样确认它把坐标、任务和受试者对应到了同一组实验？这是听这堂 OHBM 课程时值得带上的问题。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">佛罗里达国际大学物理学教授，研究如何用功能磁共振和跨研究整合方法理解脑功能。　<a href="https://www.reprorehab.usc.edu/angela-laird">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Angela Laird | How to use – and not misuse – LLMs to do meta-analyses</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=7E6Lk7tayUQ" aria-label="观看大语言模型能帮荟萃分析做什么">▶　观看录像</a>
+    <span>YouTube · 0:29:37</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经数据与工具">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 语言模型与神经影像　第 3 讲</div><div class="byline"><b>神经数据与工具 · 课程</b> Benjamin Dichter · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=8e3EdwyPnAA">怎样从影像库里找出做过同一种任务的人？</a></h3>
+    <p>同一种任务在不同项目里可能有不同的名字。Dichter 讨论如何用大语言模型给神经影像数据做标注和检索。可以带着一个具体问题听这堂课：检索到一个样本时，能否回到原始任务说明，核实受试者实际做了什么？</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">CatalystNeuro 创始人，参与 Neurodata Without Borders 数据标准和 DANDI 数据归档平台的建设，长期从事神经科学数据共享工作。　<a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">OHBM 2026 | Benjamin Dichter | LLM for annotating and searching Neuroimaging data</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=8e3EdwyPnAA" aria-label="观看怎样从影像库里找出做过同一种任务的人？">▶　观看录像</a>
+    <span>YouTube · 0:32:23</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="大语言模型与科研">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 语言模型与神经影像　第 5 讲</div><div class="byline"><b>大语言模型与科研 · 课程</b> Oscar Esteban · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=cNMupgDkRLo">让模型帮写分析代码，怎样发现它写错了？</a></h3>
+    <p>脚本能够运行，仍可能把数据维度或变量含义弄反。本讲讨论语言模型辅助编程的效率与风险，适合对照自己的影像分析流程来听。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">参与开发 fMRIPrep、MRIQC 等神经影像预处理与质量控制工具。　<a href="https://www.axonlab.org/team/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Better / faster coding with LLMs - and pitfalls warnings</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=cNMupgDkRLo" aria-label="观看让模型帮写分析代码，怎样发现它写错了？">▶　观看录像</a>
+    <span>YouTube · 0:27:17</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="大语言模型与科研">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日<br>2026-12-26 入库</div>
+  <div class="talk">
+    <div class="series">OHBM 2026 · 语言模型与神经影像　第 6 讲</div><div class="byline"><b>大语言模型与科研 · 课程</b> Alejandro De La Vega · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=EKfzGdU2l30">让人参与文献筛查的关键判断</a></h3>
+    <p>从论文纳入到信息提取，哪一步最容易漏掉关键信息？本讲讨论怎样评估语言模型代理，并为人工复查保留原始依据。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">关注可重复研究实践、数据共享和开放数据再利用。　<a href="https://adelavega.github.io/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Scaling Meta-Science: Applying and Evaluating LLM Agents for Human-in-the-Loop Information Extraction and Study Screening</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=EKfzGdU2l30" aria-label="观看让人参与文献筛查的关键判断">▶　观看录像</a>
+    <span>YouTube · 0:22:19</span><a href="https://humanbrainmapping.org/files/042826_OHBM_2026_Schedule_at_a_Glance.pdf#page=1">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
+  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>显微成像 · 研究报告</b> Andres Jäschke · MRC Laboratory of Molecular Biology</div>
+    <h3><a href="https://www.youtube.com/watch?v=9JtfpMhPJyw">让单个 RNA 分子在显微镜下亮起来</a></h3>
+    <p>标记太大可能改变 RNA 的行为，背景荧光又会淹没信号。报告介绍结合小分子染料后才发光的 RNA 适配体，以及怎样利用染料的反复结合和解离进行单分子定位。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">海德堡大学研究人员，研究 RNA 的化学生物学以及在活细胞中观察 RNA 的方法。　<a href="https://www.ipmb.uni-heidelberg.de/en/research/department-pharmaceutical-and-bioorganic-chemistry">讲者资料 ↗</a></p>
+      <p class="original" lang="en">NGBS2026: RNA Aptamers for Super-resolution and Single-molecule Imaging - Andres Jäschke</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=9JtfpMhPJyw" aria-label="观看让单个 RNA 分子在显微镜下亮起来">▶　观看录像</a>
+    <span>YouTube · 0:34:57</span>
+  </div>
+</li>
+<li data-format="工作坊" data-host="YouTube" data-topic="数据方法">
+  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>数据方法 · 工作坊</b> Ben Dichter · Neuromatch</div>
+    <h3><a href="https://www.youtube.com/watch?v=1qBS6alu_R8">用 Python 读取开放神经电生理数据</a></h3>
+    <p>想复用公开神经记录，又不想先下载整个数据集？这场工作坊带你在 DANDI 查找数据、按需读取记录，并在 Python 中处理 NWB 文件。适合第一次接触这两种工具的读者。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">CatalystNeuro 创始人，参与开发 NWB 数据标准与 DANDI 档案，长期帮助实验室共享神经生理数据。　<a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">DANDI and Neurodata Without Borders Workshop: Working with Open Neurophysiology Data</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=1qBS6alu_R8" aria-label="观看用 Python 读取开放神经电生理数据">▶　观看录像</a>
+    <span>YouTube · 1:53:37</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
+  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日<br>2026-12-23 入库</div>
+  <div class="talk">
+    <div class="byline"><b>显微成像 · 研究报告</b> Peter Dedecker · HHMI&#x27;s Janelia Research Campus</div>
+    <h3><a href="https://www.youtube.com/watch?v=JYop_bS9JAw">怎样把显微镜实验保存成可复用的程序</a></h3>
+    <p>只留下图像，别人能复现当时的采集过程吗？Dedecker 用显微镜控制软件 Imager 展示如何把实验步骤写成结构化描述，让实验逻辑和硬件控制分开保存。</p>
+    <details class="speaker"><summary>讲者背景与原题</summary>
+      <p class="bio">比利时鲁汶大学化学系研究组负责人，团队开发荧光成像与显微技术。　<a href="https://peterdedecker.be/">讲者资料 ↗</a></p>
+      <p class="original" lang="en">Peter Dedecker: &quot;A DSL for fluorescence imaging enables accessible, FAIR, and smart microscopy.&quot;</p>
+    </details>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=JYop_bS9JAw" aria-label="观看怎样把显微镜实验保存成可复用的程序">▶　观看录像</a>
+    <span>YouTube · 1:01:29</span>
+  </div>
+</li></ul></section>
+  <h2 id="weeks">每周入库记录</h2>
+  <p><a href="resources_2026-12-26.html">2026-12-26　本周新增 49 条录像｜从脑刺激靶点到细胞的能量收支 →</a></p><p><a href="resources_2026-12-23.html">2026-12-23　从基底节细胞图谱到快速眼动睡眠，七场值得看的报告 →</a></p>
   <h2 id="sources">来源目录</h2>
   <p>从这些入口继续找报告。部分目录需手动浏览，主办方网站也可能使用 YouTube 播放器。</p>
   <div class="directory"><section><h3>机构与研究中心</h3><dl><dt><a href="https://videocast.nih.gov/past-events">NIH VideoCast ↗</a></dt><dd>神经发育、视觉、免疫等研究报告。留意仅限内部访问和等待回放的场次。</dd><dt><a href="https://redwood.berkeley.edu/seminars/">Berkeley Redwood ↗</a></dt><dd>理论神经科学、学习与计算。沿 Recording 查找录像，部分托管于 Internet Archive。</dd><dt><a href="https://www.simonsfoundation.org/event-series/presidential-lectures-2026/">Simons Foundation ↗</a></dt><dd>神经科学、自闭症与生物学专题。活动页有讲者简介，部分嵌入 YouTube。</dd><dt><a href="https://www.college-de-france.fr/en/audio-video">Collège de France ↗</a></dt><dd>按讲席追踪系列课。部分页面同时提供视频、独立音频、课件和参考文献。</dd></dl></section><section><h3>专题与课程</h3><dl><dt><a href="https://world-wide.org/comp-neuro/seminars">World Wide · 计算神经科学 ↗</a></dt><dd>按研究方向发现不同实验室的报告，从 Recent recordings 进入并回查主办方。</dd><dt><a href="https://nwb.org/events/hck26-2026-janelia-ndrh/">NWB · NeuroDataReHack ↗</a></dt><dd>按日程找神经数据分析实操，涉及 DANDI、神经电生理和开放数据集。</dd><dt><a href="https://www.ibiology.org/biology-topics/">iBiology · 研究报告 ↗</a></dt><dd>适合按主题补背景，也可查看神经科学、细胞生物学和成像专题。</dd><dt><a href="https://www.embl.org/ells/insight-lecture/">EMBL · Insight Lectures ↗</a></dt><dd>面向初学者的生命科学讲座，适合跨方向入门和教学选材。</dd><dt><a href="https://www.bilibili.com/video/BV1ftFhzeEVP/">NeuReport · 哔哩哔哩 ↗</a></dt><dd>中文神经科学报告。以第 85 期观察学习为入口，可继续查找同系列。</dd></dl></section></div>
   <details open><summary>YouTube 频道 · 30</summary>
     <div class="directory"><section><h3>神经科学与生命科学</h3><dl><dt><a href="https://www.youtube.com/channel/UCGkP8eCPut_4mW-KEKKnzqw">Allen Institute ↗</a></dt><dd>脑图谱与细胞类型</dd><dt><a href="https://www.youtube.com/channel/UC4LoD4yNBuLKQwDOV6t-KPw">Neuromatch ↗</a></dt><dd>计算神经科学与数据实操</dd><dt><a href="https://www.youtube.com/channel/UCIWTT30C_MXMgz1A_S81t2g">iBiology Science Stories ↗</a></dt><dd>生命科学访谈</dd><dt><a href="https://www.youtube.com/channel/UC-TonrUZ07YT4FSjz1UOomA">HHMI&#x27;s Janelia Research Campus ↗</a></dt><dd>成像、神经环路与实验技术</dd><dt><a href="https://www.youtube.com/channel/UCDqKkRpDCSqPx8kGn0aTIZw">McGovern Institute ↗</a></dt><dd>认知神经科学与脑疾病</dd><dt><a href="https://www.youtube.com/channel/UCZVjCmJOQRpAQ_EruAIPqXg">Simons Foundation ↗</a></dt><dd>神经科学、生物学及交叉报告</dd><dt><a href="https://www.youtube.com/channel/UCeMUZN7Q0zIaseLQUSZzqpA">Cold Spring Harbor Laboratory ↗</a></dt><dd>基因组学与神经科学</dd><dt><a href="https://www.youtube.com/channel/UCD9DEs_xzfF7HDlbXBFAcVg">Sainsbury Wellcome Centre ↗</a></dt><dd>系统神经科学与行为</dd><dt><a href="https://www.youtube.com/channel/UCwMM4wEFi_hx2_6wVVoPBJA">Organization for Human Brain Mapping ↗</a></dt><dd>人脑成像与分析课程</dd><dt><a href="https://www.youtube.com/channel/UC09tkerGeKBOC3ummtENfJw">Society for Neuroscience ↗</a></dt><dd>神经科学学会报告</dd></dl></section><section><h3>技术与交叉研究</h3><dl><dt><a href="https://www.youtube.com/channel/UCyd8h6EUXckAJh7xKN1d28g">European Molecular Biology Laboratory (EMBL) ↗</a></dt><dd>分子生物学与成像</dd><dt><a href="https://www.youtube.com/channel/UCimxROEIlNsiRqT9X5tg2XQ">iBiology Techniques ↗</a></dt><dd>生物实验技术教学</dd><dt><a href="https://www.youtube.com/channel/UCUWJVAgUcpvWwKJXba5XoxQ">Howard Hughes Medical Institute (HHMI) ↗</a></dt><dd>生命科学前沿与教学</dd><dt><a href="https://www.youtube.com/channel/UC6FYCVath84rVzs99Ecfxyw">INCF ↗</a></dt><dd>神经信息学与数据标准</dd><dt><a href="https://www.youtube.com/channel/UC_muVZ3XF1aCNtM_YfcCyyg">BRAIN Initiative ® ↗</a></dt><dd>脑科学研究计划与工具</dd><dt><a href="https://www.youtube.com/channel/UCGoxKRfTs0jQP52cfHCyyRQ">MITCBMM ↗</a></dt><dd>脑、认知与机器智能</dd><dt><a href="https://www.youtube.com/channel/UCsLLBNhtcV-wL8cCZWveDCA">DANDI ↗</a></dt><dd>开放神经生理数据</dd><dt><a href="https://www.youtube.com/channel/UC_RHsfTLVXWnIvL8nnp-jHw">NeuroTechX ↗</a></dt><dd>神经技术与脑机接口</dd><dt><a href="https://www.youtube.com/channel/UC2aqMBNMpvgp8mbRAzJfOkA">Flatiron Institute ↗</a></dt><dd>计算生物学与跨学科计算</dd><dt><a href="https://www.youtube.com/channel/UCZmMwrvkQwGKrdnXjzoZI8w">NSF-Simons NITMB ↗</a></dt><dd>数学生物学与神经建模</dd></dl></section><section><h3>研究机构与学术社群</h3><dl><dt><a href="https://www.youtube.com/channel/UC-6iaRuDk6vbi_R6KgzsQqQ">Wu Tsai Neurosciences Institute, Stanford ↗</a></dt><dd>脑科学研究与访谈</dd><dt><a href="https://www.youtube.com/channel/UCkfbcgMdQbCeAVhwuBjPXPg">EMBL&#x27;s European Bioinformatics Institute EMBL-EBI ↗</a></dt><dd>生物信息学数据与分析实操</dd><dt><a href="https://www.youtube.com/channel/UCvTYrHvCaObq1ilUqCRBtDQ">American Society for Cell Biology ↗</a></dt><dd>细胞生物学</dd><dt><a href="https://www.youtube.com/channel/UCE9qmW1E5I0Lv0WKryRMylA">British Neuroscience Association ↗</a></dt><dd>英国神经科学学会报告</dd><dt><a href="https://www.youtube.com/channel/UCyGreAnHimLxZ998pI91PoA">Harvard Brain Science Initiative ↗</a></dt><dd>跨学科脑科学</dd><dt><a href="https://www.youtube.com/channel/UCujzLsIPEUY3k7oCm8Nu5tw">MRC Laboratory of Molecular Biology ↗</a></dt><dd>结构生物学与单分子研究</dd><dt><a href="https://www.youtube.com/channel/UCcB2FFeJkF4LBxToiD-guNQ">The Francis Crick Institute ↗</a></dt><dd>遗传、发育与基础生命科学</dd><dt><a href="https://www.youtube.com/channel/UCLk-mLm3F6oyLbE8FTWNlaA">HBP Education ↗</a></dt><dd>脑模拟与计算神经科学课程</dd><dt><a href="https://www.youtube.com/channel/UCiBWAKR7VwiuAp9dh2QechA">Neuromorphic Workshop Telluride ↗</a></dt><dd>神经形态计算</dd><dt><a href="https://www.youtube.com/channel/UCfD_mU-EFz135a9TpNFJP5A">Neurodata Without Borders ↗</a></dt><dd>神经生理数据标准与工作坊</dd></dl></section></div>
   </details>
-  <a href="#top">返回顶部 ↑</a>
+  <a href="#catalogue">返回目录 ↑</a>
 </div>
 <script>(() => {
   const form = document.querySelector('#filters');
@@ -520,17 +1314,29 @@
   const [topic, host, format] = form.querySelectorAll('select');
   const rows = Array.from(document.querySelectorAll('.recordings > li'));
   const count = document.querySelector('.resources .count');
+  const groups = Array.from(document.querySelectorAll('.resources .subject'));
+  const links = document.querySelectorAll('.subject-links a');
+  const texts = rows.map(row => (row.closest('.subject').id + ' ' + row.textContent).toLowerCase());
   function filter() {
     const words = search.value.toLowerCase().trim().split(/\s+/);
     let total = 0;
-    for (const row of rows) {
+    for (const [index, row] of rows.entries()) {
       const platform = row.dataset.host;
       const matches = host.value === 'other' ? platform !== 'YouTube' : !host.value || platform === host.value;
-      const text = row.textContent.toLowerCase();
+      const text = texts[index];
       row.hidden = !(matches && (!format.value || format.value === row.dataset.format) && (!topic.value || topic.value === row.dataset.topic)
         && words.every(word => text.includes(word)));
       if (!row.hidden) total++;
     }
+    groups.forEach((group, i) => {
+      const n = group.querySelectorAll('.recordings > li:not([hidden])').length;
+      links[i].hidden = group.hidden = n === 0;
+      const heading = group.querySelector('h2');
+      const toc = document.querySelector('.floating-toc [data-target="' + CSS.escape(heading.id) + '"]');
+      if (toc) toc.hidden = group.hidden;
+      links[i].querySelector('span').textContent = n;
+      group.querySelector('small').textContent = n + ' 场';
+    });
     count.textContent = total ? '显示 ' + total + ' / ' + rows.length + ' 场' : '没有匹配的录像，请换个关键词或重置筛选。';
   }
   form.hidden = false;

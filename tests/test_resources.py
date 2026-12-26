@@ -77,7 +77,12 @@ def test_resources_page_offline(tmp_path):
     assert page.select_one('nav a[href="resources.html"]')
     assert {a["href"] for a in page.select(".recordings .play")} == {t["watch"] for t in data["talks"]}
     dates = [t["datetime"] for t in page.select(".recordings time")]
-    assert dates == sorted(dates, reverse=True)
+    sections = page.select(".subject")
+    assert len(sections) == len(page.select(".subject-links a")) >= 2
+    for section, jump in zip(sections, page.select(".subject-links a")):
+        assert jump["href"] == "#" + section["id"]
+        assert len(section.select(".play")) == int(jump.span.text)
+        assert len(section.select(".speaker")) == len(section.select(".play"))
     assert len(dates) == len(data["talks"])
     with pytest.raises(ValueError):
         resources.link("javascript:bad")
@@ -91,7 +96,7 @@ def test_channel_ids_and_description():
     assert collect.video_description(page) == "Speaker: Alice"
 
 
-def test_resource_score_filters_and_limits():
+def test_resource_score_filters_and_joint_credit():
     from scripts import resource_digest as digest
 
     end = date(2026, 12, 23)
@@ -101,7 +106,8 @@ def test_resource_score_filters_and_limits():
     assert row["speaker"] == "A. Example" and row["format"] == "工作坊"
     assert row["score"] == sum(row["breakdown"].values()) and not row["reviewed"]
     assert digest.seconds(talk["duration"]) == 3723
-    assert len(digest.pick([row] * 4, 4)) == 2
+    both = dict(talk, description="Speaker: A. ExamplePart 2\nTitle: More\nSpeaker: B. Example")
+    assert digest.score(both, end)["speaker"] == "A. Example、B. Example"
     assert digest.score(dict(talk, duration="PT4M59S"), end)["score"] == 0
     assert digest.score(dict(talk, title="Brain atlas internship webinar"), end)["excluded"]
     assert digest.score(dict(talk, title="Models of microscopic interactions in physics"), end)["excluded"]
@@ -111,7 +117,7 @@ def test_digest_replay_and_previous_issue(tmp_path):
     from scripts import resource_digest as digest
 
     record = digest.load(resources.DATA / "recordings.json")["talks"][0]
-    digest.save(tmp_path / "audit.json", dict(start=record["date"], end=record["date"]))
+    digest.save(tmp_path / "audit.json", dict(start=record["date"], end=record["added"]))
     digest.save(tmp_path / "candidates.json", [record, record])
     digest.save(tmp_path / "recordings.json", dict(talks=[record]))
     stats = digest.prepare(tmp_path, catalog=tmp_path)
@@ -121,3 +127,70 @@ def test_digest_replay_and_previous_issue(tmp_path):
     (tmp_path / "digests").mkdir()
     (tmp_path / "digests/2020-01-01.md").write_text(draft, encoding="utf8")
     assert digest.prepare(tmp_path, catalog=tmp_path)["selected"] == []
+
+
+def test_no_source_topic_or_review_quota(tmp_path):
+    from scripts import resource_digest as digest
+    record = digest.load(resources.DATA / "recordings.json")["talks"][0]
+    talks = [dict(record, watch=f"https://example.org/{i}", part=f"第 {i} 讲",
+                  series="One series", zh=f"Lecture {i}.") for i in range(31, 0, -1)]
+    digest.save(tmp_path / "audit.json", dict(start=record["date"], end=record["added"]))
+    digest.save(tmp_path / "candidates.json", talks)
+    digest.save(tmp_path / "recordings.json", dict(talks=talks[:14]))
+    stats = digest.prepare(tmp_path, catalog=tmp_path)
+    assert len(stats["selected"]) == 14 and stats["review_queue"] == 17
+    draft = (tmp_path / "digest.md").read_text(encoding="utf8")
+    assert draft.index("Lecture 19.") < draft.index("Lecture 20.")
+    assert draft.count("\n### ") == 14 and draft.count("\n## ") == 1
+
+
+def test_update_uses_catalogue_additions_including_backfills(tmp_path, monkeypatch):
+    from scripts import resource_digest as digest
+
+    item = digest.load(resources.DATA / "recordings.json")["talks"][0]
+    old = dict(item, watch="https://example.org/old", added="2026-12-23", date="2026-12-20")
+    added = dict(item, watch="https://example.org/new", added="2026-12-26", date="2026-12-25")
+    backfill = dict(item, watch="https://example.org/earlier", added="2026-12-26", date="2026-11-02")
+    future = dict(item, watch="https://example.org/later", added="2027-01-02")
+    history = tmp_path / "digests"
+    history.mkdir()
+    (history / "2026-12-23.md").write_text("# Earlier issue without the old item", encoding="utf8")
+    digest.save(tmp_path / "audit.json", dict(start="2026-11-01", end="2026-12-26"))
+    digest.save(tmp_path / "candidates.json", [old, added])
+    digest.save(tmp_path / "recordings.json", dict(talks=[old, added, backfill, future]))
+    stats = digest.prepare(tmp_path, lead="课程与访谈", catalog=tmp_path)
+    assert stats["selected"] == [added["watch"], backfill["watch"]]
+    assert (stats["catalog_total"], stats["added"], stats["backfilled"]) == (3, 2, 1)
+    draft = (tmp_path / "digest.md").read_text(encoding="utf8")
+    assert "往期补录 · 2026-11-02" in draft
+    (history / "2026-12-26.md").write_text(draft, encoding="utf8")
+    assert digest.prepare(tmp_path, lead="课程与访谈", catalog=tmp_path) == stats
+    monkeypatch.setattr(resources, "DATA", tmp_path)
+    notice = resources.update_notice("2026-12-26")
+    assert "新增 2 条" in notice and "课程与访谈" in notice and "resources_2026-12-26.html" in notice
+    assert not resources.update_notice("2026-12-19")
+    digest.save(tmp_path / "audit.json", dict(start="2026-12-20", end="2027-01-01"))
+    assert digest.prepare(tmp_path, catalog=tmp_path)["added"] == 0
+
+
+def test_watch_page_without_canonical_requires_matching_owner_id_and_date():
+    key = "1234567890a"
+    info = dict(currentVideoEndpoint={"watchEndpoint": {"videoId": key}},
+                videoPrimaryInfoRenderer={"dateText": {"simpleText": "Dec 21, 2026"},
+                                          "title": {"runs": [{"text": "Brain imaging"}]}},
+                videoSecondaryInfoRenderer={"owner": {"videoOwnerRenderer": {
+                    "navigationEndpoint": {"browseEndpoint": {"browseId": "UCtest"}},
+                    "title": {"runs": [{"text": "Organizer"}]}}},
+                    "attributedDescription": {"content": "Speaker: A"}})
+    def page():
+        return soup('<link rel="canonical" href="undefined"><script>' +
+                    json.dumps(info, separators=(",", ":")) + '</script>')
+    talk = collect.youtube_talk(page(), collect.WATCH + key, "UCtest", 615)
+    assert (talk["date"], talk["duration"], talk["description"]) == ("2026-12-21", "PT615S", "Speaker: A")
+    with pytest.raises(ValueError):
+        collect.youtube_talk(page(), collect.WATCH + key, "UCwrong")
+    with pytest.raises(ValueError):
+        collect.youtube_talk(page(), collect.WATCH + "1234567890b")
+    info["videoPrimaryInfoRenderer"]["dateText"]["simpleText"] = "5 days ago"
+    with pytest.raises(ValueError):
+        collect.youtube_talk(page(), collect.WATCH + key)
