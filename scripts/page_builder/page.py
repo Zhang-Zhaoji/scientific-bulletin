@@ -161,6 +161,7 @@ def render_page(title: str, body: str, root_prefix: str = "", cover_src: str | N
       <nav class="nav">
         <a href="{root_prefix}search.html">搜索</a>
         <a href="{root_prefix}dashboard.html">统计</a>
+        <a href="{root_prefix}resources.html">Resources</a>
         <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/issues">Reports</a>
         <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/">GitHub</a>
       </nav>

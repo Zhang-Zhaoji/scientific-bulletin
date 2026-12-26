@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources · 报告录像 | Neuroscience Bulletin</title>
+  <link rel="stylesheet" href="assets/style.css">
+  
+<style>.resources { overflow-wrap: anywhere; }
+.resources .intro { padding: 24px 26px; background: #edf5fc; border-left: 4px solid var(--accent); }
+.resources .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #145c92; }
+.resources h1 { margin: 10px 0; }
+.resources p { margin: 8px 0; }
+.resources a { color: #125f9b; text-decoration: none; }
+.resources a:hover { text-decoration: underline; }
+.resources form:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.resources input, .resources select, .resources button {
+  min-width: 0; font: inherit; font-size: 15px; padding: 8px 12px; color: inherit;
+  background: white; border: 1px solid #bdcbd8; border-radius: 6px;
+}
+.resources input { flex: 1 1 250px; }
+.resources button { cursor: pointer; color: var(--accent); }
+.resources .count { margin: 16px 0 6px; font-size: 14px; color: var(--muted); }
+.resources .recordings { list-style: none; padding: 0; margin: 0; }
+.recordings li:not([hidden]) {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr) 150px;
+  gap: 18px; padding: 24px 0; border-top: 1px solid var(--line);
+}
+.recordings .when, .recordings .byline, .recordings .original, .recordings .watch {
+  color: var(--muted); font-size: 14px;
+}
+.recordings time { display: block; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.recordings b { color: #006863; margin-right: 8px; }
+.recordings h3 { font-size: 21px; margin: 7px 0 4px; }
+.recordings h3 a { color: var(--ink); }
+.recordings p { margin: 10px 0 0; line-height: 1.75; }
+.recordings .watch { display: flex; align-items: center; flex-direction: column; gap: 6px; }
+.recordings .play { padding: 8px 16px; border-radius: 6px; color: white; background: #1466a3; }
+.recordings .play:hover { background: #0c4b7b; text-decoration: none; }
+.resources .directory { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); }
+.directory dt { font-weight: 600; }
+.directory dd { margin: 4px 0 18px; color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) {
+  .resources .intro { padding: 16px; }
+  .resources h1 { font-size: clamp(18px, 5.5vw, 24px); text-wrap: balance; }
+  .recordings li:not([hidden]), .resources .directory { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .recordings time { display: inline; }
+  .recordings .watch { flex-flow: row wrap; gap: 10px; margin-top: 6px; }
+  .resources form:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .resources input { grid-column: 1 / 3; }
+  .resources button { grid-column: 3; grid-row: 1; }
+  .resources select { padding: 6px; }
+  .resources select:nth-of-type(2) { grid-column: 2 / 4; }
+  .resources select:last-of-type { grid-column: 1 / 4; }
+  .resources .intro p { font-size: 14px; }
+  .resources .watch { padding-right: 52px; }
+}
+.recordings .bio { color: #455565; font-size: 14px; }
+.resources summary { cursor: pointer; font-size: 19px; font-weight: 700; padding: 16px 0; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap site-head">
+      <a class="brand" href="index.html">Neuroscience Bulletin</a>
+      <nav class="nav">
+        <a href="search.html">搜索</a>
+        <a href="dashboard.html">统计</a>
+        <a href="resources.html">Resources</a>
+        <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/issues">Reports</a>
+        <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <button class="favorite-tray-button" type="button" data-favorite-open aria-label="打开收藏夹">
+    <img src="assets/icons/folder.svg" alt="">
+    <span data-favorite-count>0</span>
+  </button>
+  <aside class="favorite-drawer" data-favorite-drawer hidden aria-label="收藏夹">
+    <div class="favorite-drawer-head">
+      <div>
+        <strong>收藏夹</strong>
+        <span data-favorite-summary>暂无收藏</span>
+      </div>
+      <button class="favorite-close" type="button" data-favorite-close aria-label="关闭收藏夹">×</button>
+    </div>
+    <div class="favorite-list" data-favorite-list></div>
+    <div class="favorite-actions">
+      <button type="button" data-favorite-copy>复制 Markdown</button>
+      <button type="button" data-favorite-download>下载 .md</button>
+      <button type="button" data-favorite-clear>清空</button>
+    </div>
+  </aside>
+
+  <aside class="floating-toc" aria-label="目录">
+    <div class="floating-toc-title">
+      <span>目录</span>
+      <span class="reading-progress-percent">0%</span>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-value"></span></div>
+    <nav>
+      <a class="toc-level-2" href="#sources" data-target="sources">来源目录</a>
+    </nav>
+  </aside>
+  <main class="wrap">
+    <article class="paper">
+
+<div class="resources">
+  <div class="intro">
+    <div class="eyebrow">RESOURCES　 /　 2026-12-26 更新</div>
+    <h1>神经科学与生物学报告录像</h1>
+    <p>按报告日或视频发布日排序。导读依据主办方介绍和视频说明撰写。</p>
+    <p><a href="resources_2026-12-26.html">2026-12-26　从一条脑连接到一个可检验的假说 →</a></p><p><a href="resources_2026-12-23.html">2026-12-23　从基底节细胞图谱到快速眼动睡眠，七场值得看的报告 →</a></p>
+    <a href="#sources">浏览 30 个 YouTube 频道和 9 个机构与专题入口 ↓</a>
+  </div>
+  <form id="filters" hidden>
+    <input type="search" aria-label="搜索录像" placeholder="搜标题、讲者或机构">
+    <select aria-label="研究主题"><option value="">全部主题</option><option>免疫学</option><option>内感受与情绪</option><option>分子神经科学</option><option>微生物学</option><option>数据方法</option><option>显微成像</option><option>生物物理</option><option>睡眠与环路</option><option>神经免疫</option><option>神经发育</option><option>神经数据与工具</option><option>神经调控</option><option>脑图谱与细胞类型</option><option>脑成像与分析</option><option>脑连接与解剖</option><option>视觉科学</option><option>认知与计算</option></select>
+    <select aria-label="播放平台"><option value="">全部播放平台</option>
+      <option value="other">无需 YouTube</option>
+      <option>YouTube</option><option>Internet Archive</option><option>NIH VideoCast</option>
+    </select>
+    <select aria-label="内容类型"><option value="">全部类型</option>
+      <option>工作坊</option><option>研究报告</option><option>访谈</option><option>课程</option>
+    </select>
+    <button type="reset">重置</button>
+  </form>
+  <div class="count" role="status">共 27 场</div>
+  <ul class="recordings">
+<li data-format="课程" data-host="YouTube" data-topic="神经调控">
+  <div class="when"><time datetime="2026-12-21">2026-12-21</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>神经调控 · 课程</b> Zhi-De Deng · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=Q4MovZX696k">同样的刺激，到达每个人大脑的电场一样吗？</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Zhi-De Deng | Individualized Head Modeling and Electric Field Simulation in tDCS, ECT, and TMS: Current and Emerging Approaches</div>
+    <p>给两个人设定相同的刺激参数，头部形状和组织分布却各不相同。Deng 把经颅直流电刺激、电休克治疗和经颅磁刺激放在一起，介绍个体化头部建模与电场模拟。可以对照着看，哪些量由设备给出，哪些需要从个人影像和模型中估计。</p>
+    <p class="bio"><a href="https://www.nimh.nih.gov/news/media/2020/zhi-de-deng-transcranial-magnetic-stimulation-physics-devices-and-modeling">讲者介绍 ↗</a>　研究脑刺激的物理原理、设备和电场建模。美国国家精神卫生研究所的教学录像中，他也专门讲解过经颅磁刺激的物理机制。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=Q4MovZX696k" aria-label="观看同样的刺激，到达每个人大脑的电场一样吗？">▶　观看录像</a>
+    <span>YouTube · 0:42:37</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="脑连接与解剖">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>脑连接与解剖 · 课程</b> Stephanie Forkel · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=lfhby47-d0s">两块脑区之间，究竟连着什么？</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Stephanie Forkel | Introduction to connectional neuroanatomy and tools for its study</div>
+    <p>看一张语言网络图，先挑一条线，问它的两个端点在哪里。再想想，描出这条线的工具能看到什么？Forkel 从连接解剖学入门，介绍研究脑区之间通路的工具。听完可以回到那张图，试着分清解剖通路和信号相关性各自需要什么证据。</p>
+    <p class="bio"><a href="https://www.ru.nl/en/people/forkel-s">讲者介绍 ↗</a>　荷兰拉德堡德大学副教授，在 Donders 研究所研究语言的临床神经解剖学，关注脑连接的个体差异与语言功能。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=lfhby47-d0s" aria-label="观看两块脑区之间，究竟连着什么？">▶　观看录像</a>
+    <span>YouTube · 0:34:36</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>脑成像与分析 · 课程</b> Daniel Handwerker · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=n1_cRorwEG8">同一次激发，为什么要多听几次回波？</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Daniel Handwerker | Introduction to multi-echo fMRI and tedana</div>
+    <p>功能磁共振图上有一片信号随时间起伏。若在不同回波时间各读一次，这些起伏会怎样变化？这堂课从多回波 fMRI 讲到分析工具 tedana。值得留意的是，多次读出提供了哪些线索，帮助研究者判断哪些成分可能来自噪声。</p>
+    <p class="bio"><a href="https://fim.nimh.nih.gov/members/handwerker/">讲者介绍 ↗</a>　美国国家精神卫生研究所功能成像方法组研究员，研究血流动力学反应的差异，并利用多回波信息改善功能磁共振数据质量。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=n1_cRorwEG8" aria-label="观看同一次激发，为什么要多听几次回波？">▶　观看录像</a>
+    <span>YouTube · 0:48:17</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>认知与计算 · 课程</b> Dan Goodman · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=XA4hAMorDLE">怎样让神经网络检验一个脑科学假说？</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Dan Goodman | An introduction to Neuro-AI and how it can help with testing neuroscience hypotheses</div>
+    <p>假如两套模型都能认出同一种声音，怎样判断哪一套更接近听觉系统？Goodman 以用模型检验神经科学假说为切入点，介绍 Neuro-AI。听课时不妨先写下一个能让两套模型给出不同预测的条件，再考虑用什么实验去区分它们。</p>
+    <p class="bio"><a href="https://profiles.imperial.ac.uk/d.goodman">讲者介绍 ↗</a>　伦敦帝国理工学院研究者，研究神经元放电的精确时间如何参与信息处理，尤其关注生物听觉和机器听觉。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=XA4hAMorDLE" aria-label="观看怎样让神经网络检验一个脑科学假说？">▶　观看录像</a>
+    <span>YouTube · 0:38:54</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="神经数据与工具">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>神经数据与工具 · 课程</b> Benjamin Dichter · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=8e3EdwyPnAA">怎样从影像库里找出做过同一种任务的人？</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Benjamin Dichter | LLM for annotating and searching Neuroimaging data</div>
+    <p>同一种任务在不同项目里可能有不同的名字。Dichter 讨论如何用大语言模型给神经影像数据做标注和检索。可以带着一个具体问题听这堂课：检索到一个样本时，能否回到原始任务说明，核实受试者实际做了什么？</p>
+    <p class="bio"><a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者介绍 ↗</a>　CatalystNeuro 创始人，参与 Neurodata Without Borders 数据标准和 DANDI 数据归档平台的建设，长期从事神经科学数据共享工作。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=8e3EdwyPnAA" aria-label="观看怎样从影像库里找出做过同一种任务的人？">▶　观看录像</a>
+    <span>YouTube · 0:32:23</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>脑成像与分析 · 课程</b> Angela Laird · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=7E6Lk7tayUQ">大语言模型能帮荟萃分析做什么</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Angela Laird | How to use – and not misuse – LLMs to do meta-analyses</div>
+    <p>一篇论文可能报告多组实验和多个对比条件。让模型提取信息时，怎样确认它把坐标、任务和受试者对应到了同一组实验？这是听这堂 OHBM 课程时值得带上的问题。</p>
+    <p class="bio"><a href="https://www.reprorehab.usc.edu/angela-laird">讲者介绍 ↗</a>　佛罗里达国际大学物理学教授，研究如何用功能磁共振和跨研究整合方法理解脑功能。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=7E6Lk7tayUQ" aria-label="观看大语言模型能帮荟萃分析做什么">▶　观看录像</a>
+    <span>YouTube · 0:29:37</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="脑成像与分析">
+  <div class="when"><time datetime="2026-12-20">2026-12-20</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>脑成像与分析 · 课程</b> Dora Hermes · Organization for Human Brain Mapping</div>
+    <h3><a href="https://www.youtube.com/watch?v=RI_uBSdTkGY">从颅内刺激理解人脑解剖</a></h3>
+    <div class="original" lang="en">OHBM 2026 | Dora Hermes | Learning about human neuroanatomy with intracranial brain stimulation</div>
+    <p>脑区之间的连接可以从影像中估计，也可以从刺激后其他位置的信号变化来考察。这节 OHBM 课程讨论颅内刺激能为人脑解剖提供哪些信息。</p>
+    <p class="bio"><a href="https://www.mayo.edu/research/faculty/hermes-miller-dora-ph-d/bio-20471548">讲者介绍 ↗</a>　梅奥诊所研究人员，研究活体人脑信号，以及不同测量方法记录到的活动之间有什么关系。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=RI_uBSdTkGY" aria-label="观看从颅内刺激理解人脑解剖">▶　观看录像</a>
+    <span>YouTube · 0:38:12</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-17">2026-12-17</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=BnVnfeIuQZQ">微生物如何辨认邻居</a></h3>
+    <div class="original" lang="en">Interactions between microorganisms</div>
+    <p>细菌如何区分同伴与竞争者？从远距离化学信号到细胞直接接触，这堂课把微生物的合作、竞争和防御放在同一幅生态图景里。讲座页另有音频。</p>
+    <p class="bio"><a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者介绍 ↗</a>　法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=BnVnfeIuQZQ" aria-label="观看微生物如何辨认邻居">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/interactions-between-microorganisms">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="工作坊" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-16">2026-12-16</time> 报告日 · 2026-12-17 发布</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 工作坊</b> Germana Baldi · EMBL&#x27;s European Bioinformatics Institute EMBL-EBI</div>
+    <h3><a href="https://www.youtube.com/watch?v=-b9Z6XrdWWM">如何从 DNA 条形码读出微生物群落</a></h3>
+    <div class="original" lang="en">Who’s there? Reading microbial communities through DNA barcodes with MGnify</div>
+    <p>同一份样本换一段标记序列，看到的微生物可能就变了。这场培训用 MGnify 介绍 16S、18S 和 ITS 等标记适合观察哪些类群，以及如何读懂分类结果。</p>
+    <p class="bio"><a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲者介绍 ↗</a>　来自欧洲生物信息学研究所（EMBL-EBI），担任本期 MGnify 微生物群落分析培训的讲师。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=-b9Z6XrdWWM" aria-label="观看如何从 DNA 条形码读出微生物群落">▶　观看录像</a>
+    <span>YouTube · 0:40:28</span><a href="https://www.ebi.ac.uk/training/events/whos-there-reading-microbial-communities-through-dna-barcodes-mgnify/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="微生物学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>微生物学 · 课程</b> Tâm Mignot · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=RyBIKP3sYO0">生命之树上看不见的分支</a></h3>
+    <div class="original" lang="en">The dark matter of biodiversity and the tree of life</div>
+    <p>如果只统计实验室中能培养的微生物，我们会遗漏多少生命形式？这节课介绍宏基因组学如何改变人们对物种多样性和生命之树的认识。讲座页附讲义。</p>
+    <p class="bio"><a href="https://www.college-de-france.fr/fr/personne/tam-mignot">讲者介绍 ↗</a>　法国国家科学研究中心（CNRS）研究员，研究单个细菌的分子机制怎样塑造群体行为。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=RyBIKP3sYO0" aria-label="观看生命之树上看不见的分支">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/new-microbiology-from-molecules-to-ecosystems/the-dark-matter-of-biodiversity-and-the-tree-of-life">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="视觉科学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>视觉科学 · 研究报告</b> David M. Gamm · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769">视网膜研究需要怎样的干细胞模型</a></h3>
+    <div class="original" lang="en">Sayer Vision Research Lecture and Award</div>
+    <p>研究病变与开发细胞替代疗法对模型的要求有何不同？这场 Sayer 讲座聚焦如何根据研究目标选择视网膜干细胞模型。</p>
+    <p class="bio"><a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲者介绍 ↗</a>　威斯康星大学麦迪逊分校眼科与视觉科学教授，研究如何用人多能干细胞构建视网膜细胞和类器官。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/99fc118d-d9fb-11f1-82c0-124f0a52e769" aria-label="观看视网膜研究需要怎样的干细胞模型">▶　观看录像</a>
+    <span>NIH VideoCast</span><a href="https://www.nei.nih.gov/research-and-training/vision-research-events/sayer-vision-research-lecture-award-developing-fit-purpose-stem-cell-model-systems-advance-retinal">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="免疫学">
+  <div class="when"><time datetime="2026-12-10">2026-12-10</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>免疫学 · 研究报告</b> Carol Feghali-Bostwick、Victoria Shanmugam · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769">不同自身免疫病中的纤维化有何共性</a></h3>
+    <div class="original" lang="en">ScienceTALKS Series - Fibrotic Fingerprints: Shared Signatures across Autoimmune Diseases</div>
+    <p>以硬皮病为切入点，探讨自身免疫病与罕见病中的纤维化。值得留意的是，哪些特征在多种疾病中重复出现，哪些仍需放回特定组织中理解。</p>
+    <p class="bio"><a href="https://researchers.hcc.musc.edu/ProfilePage?id=feghalib">讲者介绍 ↗</a>　主讲人 Carol Feghali-Bostwick 在南卡罗来纳医科大学研究硬皮病与纤维化。NIH 活动页还列出了 Victoria Shanmugam。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/7291dfa5-b1fd-11f1-82c0-124f0a52e769" aria-label="观看不同自身免疫病中的纤维化有何共性">▶　观看录像</a>
+    <span>NIH VideoCast</span>
+  </div>
+</li>
+<li data-format="课程" data-host="YouTube" data-topic="生物物理">
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>生物物理 · 课程</b> Jean-François Joanny · Collège de France</div>
+    <h3><a href="https://www.youtube.com/watch?v=CDzQ2YprehY">体型与代谢率如何一起变化</a></h3>
+    <div class="original" lang="en">Metabolic scaling laws. Kleiber’s law</div>
+    <p>从小鼠到大型哺乳动物，体重增长十倍，能量消耗也会增长十倍吗？这节课讨论克莱伯定律。可对照讲义、课堂笔记和附录，分清整体代谢率与单位体重代谢率。</p>
+    <p class="bio"><a href="https://www.college-de-france.fr/fr/chaire/jean-francois-joanny-matiere-molle-et-biophysique-chaire-statutaire/biography">讲者介绍 ↗</a>　法兰西公学院软物质与生物物理学教授，从物理学角度研究生命系统。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=CDzQ2YprehY" aria-label="观看体型与代谢率如何一起变化">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.college-de-france.fr/en/agenda/lecture/bioenergetics-and-metabolism/metabolic-scaling-laws-kleiber-law">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>认知与计算 · 研究报告</b> Anil Seth · UT Liberal Arts</div>
+    <h3><a href="https://www.youtube.com/watch?v=DJBNCJsmu3c">意识科学能怎样研究人工智能</a></h3>
+    <div class="original" lang="en">Anil Seth Keynote: The Science of Consciousness and Artificial Intelligence</div>
+    <p>什么样的证据能支持一个系统具有主观体验？在这场主旨报告中，意识科学家 Anil Seth 把脑科学与人工智能放到一起讨论。观看时可以区分两件事，一是系统能描述体验，二是它是否有体验。</p>
+    <p class="bio"><a href="https://www.sussex.ac.uk/research/centres/sussex-centre-for-consciousness-science/people">讲者介绍 ↗</a>　萨塞克斯大学意识科学研究中心主任，研究大脑活动如何产生主观体验。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=DJBNCJsmu3c" aria-label="观看意识科学能怎样研究人工智能">▶　观看录像</a>
+    <span>YouTube · 1:09:05</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-12-07">2026-12-07</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>认知与计算 · 研究报告</b> ZiYoung Kang · McGovern Institute</div>
+    <h3><a href="https://www.youtube.com/watch?v=f_U2ZPuNVmc">把正念拆成可检验的认知过程</a></h3>
+    <div class="original" lang="en">Mindfulness in Action: A Testable Process Model of Mindfulness Bridging Buddhist and Contemporary Perspectives</div>
+    <p>不同研究对正念的定义并不一致。Kang 结合对 120 篇文献的梳理，把觉察、判断和行动等过程放进同一个模型，讨论如何用反应抑制和工作记忆等任务检验它。</p>
+    <p class="bio"><a href="https://calendar.mit.edu/event/mcgovern-institute-special-seminar-with-ziyoung-kang">讲者介绍 ↗</a>　杜肯大学心理咨询教育项目助理教授，受过心理学和佛教研究训练，研究不同传统如何界定正念。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=f_U2ZPuNVmc" aria-label="观看把正念拆成可检验的认知过程">▶　观看录像</a>
+    <span>YouTube · 1:05:40</span><a href="https://calendar.mit.edu/event/mcgovern-institute-special-seminar-with-ziyoung-kang">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="访谈" data-host="YouTube" data-topic="内感受与情绪">
+  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>内感受与情绪 · 访谈</b> Josef Parvizi · Wu Tsai Neurosciences Institute, Stanford</div>
+    <h3><a href="https://www.youtube.com/watch?v=z2ab-6JkcIw">我们怎样感到自己的心跳</a></h3>
+    <div class="original" lang="en">Mapping the internal world: new insights on interoception, emotion, and our mental lives</div>
+    <p>心跳加快可能伴随焦虑，也可能来自运动。岛叶怎样参与身体感觉和情绪体验？这场访谈围绕人脑岛叶的精细功能图谱展开。</p>
+    <p class="bio"><a href="https://neuroscience.stanford.edu/news/mapping-internal-world-new-insights-interoception-emotion-and-our-mental-lives">讲者介绍 ↗</a>　斯坦福大学神经科医生，借助人脑颅内记录和刺激研究脑区的功能组织。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=z2ab-6JkcIw" aria-label="观看我们怎样感到自己的心跳">▶　观看录像</a>
+    <span>YouTube · 0:48:45</span><a href="https://neuroscience.stanford.edu/news/mapping-internal-world-new-insights-interoception-emotion-and-our-mental-lives">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
+  <div class="when"><time datetime="2026-12-04">2026-12-04</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>显微成像 · 研究报告</b> Andres Jäschke · MRC Laboratory of Molecular Biology</div>
+    <h3><a href="https://www.youtube.com/watch?v=9JtfpMhPJyw">让单个 RNA 分子在显微镜下亮起来</a></h3>
+    <div class="original" lang="en">NGBS2026: RNA Aptamers for Super-resolution and Single-molecule Imaging - Andres Jäschke</div>
+    <p>标记太大可能改变 RNA 的行为，背景荧光又会淹没信号。报告介绍结合小分子染料后才发光的 RNA 适配体，以及怎样利用染料的反复结合和解离进行单分子定位。</p>
+    <p class="bio"><a href="https://www.ipmb.uni-heidelberg.de/en/research/department-pharmaceutical-and-bioorganic-chemistry">讲者介绍 ↗</a>　海德堡大学研究人员，研究 RNA 的化学生物学以及在活细胞中观察 RNA 的方法。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=9JtfpMhPJyw" aria-label="观看让单个 RNA 分子在显微镜下亮起来">▶　观看录像</a>
+    <span>YouTube · 0:34:57</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="睡眠与环路">
+  <div class="when"><time datetime="2026-12-02">2026-12-02</time> 报告日 · 2026-12-04 发布</div>
+  <div class="talk">
+    <div class="byline"><b>睡眠与环路 · 研究报告</b> Christian Burgess · Michigan Medicine</div>
+    <h3><a href="https://www.youtube.com/watch?v=nWPYWJX9yF4">大脑如何切换到快速眼动睡眠</a></h3>
+    <div class="original" lang="en">Neural Circuits Regulating Entrance into REM Sleep</div>
+    <p>经典模型把睡眠阶段的切换比作脑干中的开关。Burgess 从神经元亚群的连接、活动和功能入手，追问哪些细胞参与从非快速眼动睡眠到快速眼动睡眠的转换。</p>
+    <p class="bio"><a href="https://medschool.umich.edu/profile/5003/christian-r-burgess">讲者介绍 ↗</a>　密歇根大学分子与整合生理学副教授，也是密歇根神经科学研究所研究人员，研究调控行为和睡眠状态的神经回路。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=nWPYWJX9yF4" aria-label="观看大脑如何切换到快速眼动睡眠">▶　观看录像</a>
+    <span>YouTube · 1:04:17</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="脑图谱与细胞类型">
+  <div class="when"><time datetime="2026-12-01">2026-12-01</time> 报告日 · 2026-12-01 发布</div>
+  <div class="talk">
+    <div class="byline"><b>脑图谱与细胞类型 · 研究报告</b> Michael Hawrylycz、Nelson Johansen、Shu (Daisy) Dan 等 · allen institute</div>
+    <h3><a href="https://www.youtube.com/watch?v=fdXlLlCl4K4">跨越四个物种，怎样对齐基底节细胞类型</a></h3>
+    <div class="original" lang="en">cell types of the basal ganglia, a multimodal view from the BICAN package</div>
+    <p>同名脑区里的细胞在不同物种中如何对应？这场报告把人、猕猴、小鼠和狨猴的单细胞数据、空间转录组和表观基因组放在一起比较，讨论怎样建立跨物种的细胞分类。</p>
+    <p class="bio"><a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲者介绍 ↗</a>　Allen Institute 组织的联合报告。主办方列出十位讲者，分别介绍 BICAN 基底节研究中的细胞分类、空间图谱与人群差异等工作。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=fdXlLlCl4K4" aria-label="观看跨越四个物种，怎样对齐基底节细胞类型">▶　观看录像</a>
+    <span>YouTube · 1:31:47</span><a href="https://alleninstitute.org/events/neuroscience-cell-types-webinars-2027">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="工作坊" data-host="YouTube" data-topic="数据方法">
+  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>数据方法 · 工作坊</b> Ben Dichter · Neuromatch</div>
+    <h3><a href="https://www.youtube.com/watch?v=1qBS6alu_R8">用 Python 读取开放神经电生理数据</a></h3>
+    <div class="original" lang="en">DANDI and Neurodata Without Borders Workshop: Working with Open Neurophysiology Data</div>
+    <p>想复用公开神经记录，又不想先下载整个数据集？这场工作坊带你在 DANDI 查找数据、按需读取记录，并在 Python 中处理 NWB 文件。适合第一次接触这两种工具的读者。</p>
+    <p class="bio"><a href="https://nwb.org/nwb_hackathons/Workshop_2025_UNAM/">讲者介绍 ↗</a>　CatalystNeuro 创始人，参与开发 NWB 数据标准与 DANDI 档案，长期帮助实验室共享神经生理数据。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=1qBS6alu_R8" aria-label="观看用 Python 读取开放神经电生理数据">▶　观看录像</a>
+    <span>YouTube · 1:53:37</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="显微成像">
+  <div class="when"><time datetime="2026-11-30">2026-11-30</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>显微成像 · 研究报告</b> Peter Dedecker · HHMI&#x27;s Janelia Research Campus</div>
+    <h3><a href="https://www.youtube.com/watch?v=JYop_bS9JAw">怎样把显微镜实验保存成可复用的程序</a></h3>
+    <div class="original" lang="en">Peter Dedecker: &quot;A DSL for fluorescence imaging enables accessible, FAIR, and smart microscopy.&quot;</div>
+    <p>只留下图像，别人能复现当时的采集过程吗？Dedecker 用显微镜控制软件 Imager 展示如何把实验步骤写成结构化描述，让实验逻辑和硬件控制分开保存。</p>
+    <p class="bio"><a href="https://peterdedecker.be/">讲者介绍 ↗</a>　比利时鲁汶大学化学系研究组负责人，团队开发荧光成像与显微技术。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=JYop_bS9JAw" aria-label="观看怎样把显微镜实验保存成可复用的程序">▶　观看录像</a>
+    <span>YouTube · 1:01:29</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="神经免疫">
+  <div class="when"><time datetime="2026-11-04">2026-11-04</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>神经免疫 · 研究报告</b> Daniel Mucida · Simons Foundation</div>
+    <h3><a href="https://www.youtube.com/watch?v=DeOv-OolYYs">肠道神经怎样感知感染</a></h3>
+    <div class="original" lang="en">Gut Feelings: How Our Nervous and Immune Systems Communicate</div>
+    <p>肠道遇到病原体时，哪些信息会传给神经系统？报告从内感受讲起，介绍肠道神经回路如何感知微生物信号，以及这些信号与免疫防御、组织恢复的关系。</p>
+    <p class="bio"><a href="https://www.rockefeller.edu/our-scientists/heads-of-laboratories/983-daniel-mucida/">讲者介绍 ↗</a>　洛克菲勒大学黏膜免疫实验室负责人，研究肠道免疫系统如何应对外来信号并维持组织稳态。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=DeOv-OolYYs" aria-label="观看肠道神经怎样感知感染">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/gut-feelings-how-our-nervous-and-immune-systems-communicate/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="分子神经科学">
+  <div class="when"><time datetime="2026-10-29">2026-10-29</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>分子神经科学 · 研究报告</b> Baldomero Olivera · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769">从芋螺毒液到神经信号研究</a></h3>
+    <div class="original" lang="en">WALS: Fish-Hunting Cone Snail Venoms: Exploring New Dimensions of Natural Products Biology</div>
+    <p>捕食鱼类的芋螺为何会引起神经科学家的兴趣？这场讲座介绍芋螺肽与离子通道、受体之间的关系，串起天然产物研究和分子神经科学。</p>
+    <p class="bio"><a href="https://www.biology.utah.edu/faculty/baldomero-olivera/">讲者介绍 ↗</a>　犹他大学生物学家，长期研究芋螺毒液中的活性肽及其作用靶点。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/94987b4b-b76d-11f1-82c0-124f0a52e769" aria-label="观看从芋螺毒液到神经信号研究">▶　观看录像</a>
+    <span>NIH VideoCast</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-10-22">2026-10-22</time> 发布日</div>
+  <div class="talk">
+    <div class="byline"><b>认知与计算 · 研究报告</b> Michael J. Tarr · Neuromatch</div>
+    <h3><a href="https://www.youtube.com/watch?v=02LYdvefbS0">大脑从哪些先天偏好开始学习</a></h3>
+    <div class="original" lang="en">AISS Seminar - Inductive Biases in Natural Systems</div>
+    <p>为什么不同脑区会发展出不同的功能？Tarr 从感觉通路、局部连接与长程连接出发，讨论发育过程中已有的结构如何影响经验驱动的学习。</p>
+    <p class="bio"><a href="https://www.cmu.edu/dietrich/psychology/directory/core-training-faculty/tarr-michael.html">讲者介绍 ↗</a>　卡内基梅隆大学认知与脑科学教授，研究视觉系统如何学习和表征物体。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=02LYdvefbS0" aria-label="观看大脑从哪些先天偏好开始学习">▶　观看录像</a>
+    <span>YouTube · 1:05:06</span>
+  </div>
+</li>
+<li data-format="研究报告" data-host="Internet Archive" data-topic="认知与计算">
+  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>认知与计算 · 研究报告</b> Blaise Agüera y Arcas · Berkeley Redwood</div>
+    <h3><a href="https://archive.org/details/redwood-center-2026-10-21-blaise-aguera-y-arcas">预测能力与智能是什么关系</a></h3>
+    <div class="original" lang="en">What is Intelligence?</div>
+    <p>语言模型预测下一个词，大脑也不断预期接下来会发生什么。这两种预测能解释多少智能行为？这场报告从预测脑假说切入，适合与 Anil Seth 的意识报告对读。</p>
+    <p class="bio"><a href="https://research.google/people/106776/">讲者介绍 ↗</a>　Google 研究员，创立了研究智能基本原理的 Paradigms of Intelligence 团队。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://archive.org/details/redwood-center-2026-10-21-blaise-aguera-y-arcas" aria-label="观看预测能力与智能是什么关系">▶　观看录像</a>
+    <span>Internet Archive</span><a href="https://redwood.berkeley.edu/seminars/blaise-aguera-y-arcas-oct-2026/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="YouTube" data-topic="生物物理">
+  <div class="when"><time datetime="2026-10-21">2026-10-21</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>生物物理 · 研究报告</b> Sonya Hanson · Simons Foundation</div>
+    <h3><a href="https://www.youtube.com/watch?v=D7Vkp1OpVe4">蛋白质怎样感知温度</a></h3>
+    <div class="original" lang="en">Biomolecules Aren’t Rocks: Temperature Sensing and Protein Dynamics</div>
+    <p>一张结构图能告诉我们蛋白质长什么样，却很难展现它如何随温度起伏而改变构象。报告以温度感知为例，讨论实验与计算如何捕捉分子的动态变化。</p>
+    <p class="bio"><a href="https://www.simonsfoundation.org/people/sonya-hanson/">讲者介绍 ↗</a>　Flatiron Institute 计算生物学中心研究人员，研究结构与分子生物物理，尤其关注分子建模。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://www.youtube.com/watch?v=D7Vkp1OpVe4" aria-label="观看蛋白质怎样感知温度">▶　观看录像</a>
+    <span>YouTube</span><a href="https://www.simonsfoundation.org/events/biomolecules-arent-rocks-temperature-sensing-and-protein-dynamics/">讲座详情 ↗</a>
+  </div>
+</li>
+<li data-format="研究报告" data-host="NIH VideoCast" data-topic="神经发育">
+  <div class="when"><time datetime="2026-10-09">2026-10-09</time> 报告日</div>
+  <div class="talk">
+    <div class="byline"><b>神经发育 · 研究报告</b> Timothy Petros · NIH VideoCast</div>
+    <h3><a href="https://videocast.nih.gov/watch/71c93cdc-b2c9-11f1-82c0-124f0a52e769">中间神经元如何获得不同身份</a></h3>
+    <div class="original" lang="en">NIH Director&#x27;s Seminar Series: Mechanisms Regulating Interneuron Fate and Maturation</div>
+    <p>胚胎脑中的细胞何时走上不同的发育路径？报告将小鼠胚胎脑的基因表达与染色质组织放在一起考察，介绍研究者如何追踪抑制性中间神经元的命运和成熟过程。</p>
+    <p class="bio"><a href="https://irp.nih.gov/pi/timothy-petros">讲者介绍 ↗</a>　美国国立卫生研究院研究员，研究抑制性中间神经元的发育及其对脑功能的影响。</p>
+  </div>
+  <div class="watch">
+    <a class="play" href="https://videocast.nih.gov/watch/71c93cdc-b2c9-11f1-82c0-124f0a52e769" aria-label="观看中间神经元如何获得不同身份">▶　观看录像</a>
+    <span>NIH VideoCast</span>
+  </div>
+</li></ul>
+  <h2 id="sources">来源目录</h2>
+  <p>从这些入口继续找报告。部分目录需手动浏览，主办方网站也可能使用 YouTube 播放器。</p>
+  <div class="directory"><section><h3>机构与研究中心</h3><dl><dt><a href="https://videocast.nih.gov/past-events">NIH VideoCast ↗</a></dt><dd>神经发育、视觉、免疫等研究报告。留意仅限内部访问和等待回放的场次。</dd><dt><a href="https://redwood.berkeley.edu/seminars/">Berkeley Redwood ↗</a></dt><dd>理论神经科学、学习与计算。沿 Recording 查找录像，部分托管于 Internet Archive。</dd><dt><a href="https://www.simonsfoundation.org/event-series/presidential-lectures-2026/">Simons Foundation ↗</a></dt><dd>神经科学、自闭症与生物学专题。活动页有讲者简介，部分嵌入 YouTube。</dd><dt><a href="https://www.college-de-france.fr/en/audio-video">Collège de France ↗</a></dt><dd>按讲席追踪系列课。部分页面同时提供视频、独立音频、课件和参考文献。</dd></dl></section><section><h3>专题与课程</h3><dl><dt><a href="https://world-wide.org/comp-neuro/seminars">World Wide · 计算神经科学 ↗</a></dt><dd>按研究方向发现不同实验室的报告，从 Recent recordings 进入并回查主办方。</dd><dt><a href="https://nwb.org/events/hck26-2026-janelia-ndrh/">NWB · NeuroDataReHack ↗</a></dt><dd>按日程找神经数据分析实操，涉及 DANDI、神经电生理和开放数据集。</dd><dt><a href="https://www.ibiology.org/biology-topics/">iBiology · 研究报告 ↗</a></dt><dd>适合按主题补背景，也可查看神经科学、细胞生物学和成像专题。</dd><dt><a href="https://www.embl.org/ells/insight-lecture/">EMBL · Insight Lectures ↗</a></dt><dd>面向初学者的生命科学讲座，适合跨方向入门和教学选材。</dd><dt><a href="https://www.bilibili.com/video/BV1ftFhzeEVP/">NeuReport · 哔哩哔哩 ↗</a></dt><dd>中文神经科学报告。以第 85 期观察学习为入口，可继续查找同系列。</dd></dl></section></div>
+  <details open><summary>YouTube 频道 · 30</summary>
+    <div class="directory"><section><h3>神经科学与生命科学</h3><dl><dt><a href="https://www.youtube.com/channel/UCGkP8eCPut_4mW-KEKKnzqw">Allen Institute ↗</a></dt><dd>脑图谱与细胞类型</dd><dt><a href="https://www.youtube.com/channel/UC4LoD4yNBuLKQwDOV6t-KPw">Neuromatch ↗</a></dt><dd>计算神经科学与数据实操</dd><dt><a href="https://www.youtube.com/channel/UCIWTT30C_MXMgz1A_S81t2g">iBiology Science Stories ↗</a></dt><dd>生命科学访谈</dd><dt><a href="https://www.youtube.com/channel/UC-TonrUZ07YT4FSjz1UOomA">HHMI&#x27;s Janelia Research Campus ↗</a></dt><dd>成像、神经环路与实验技术</dd><dt><a href="https://www.youtube.com/channel/UCDqKkRpDCSqPx8kGn0aTIZw">McGovern Institute ↗</a></dt><dd>认知神经科学与脑疾病</dd><dt><a href="https://www.youtube.com/channel/UCZVjCmJOQRpAQ_EruAIPqXg">Simons Foundation ↗</a></dt><dd>神经科学、生物学及交叉报告</dd><dt><a href="https://www.youtube.com/channel/UCeMUZN7Q0zIaseLQUSZzqpA">Cold Spring Harbor Laboratory ↗</a></dt><dd>基因组学与神经科学</dd><dt><a href="https://www.youtube.com/channel/UCD9DEs_xzfF7HDlbXBFAcVg">Sainsbury Wellcome Centre ↗</a></dt><dd>系统神经科学与行为</dd><dt><a href="https://www.youtube.com/channel/UCwMM4wEFi_hx2_6wVVoPBJA">Organization for Human Brain Mapping ↗</a></dt><dd>人脑成像与分析课程</dd><dt><a href="https://www.youtube.com/channel/UC09tkerGeKBOC3ummtENfJw">Society for Neuroscience ↗</a></dt><dd>神经科学学会报告</dd></dl></section><section><h3>技术与交叉研究</h3><dl><dt><a href="https://www.youtube.com/channel/UCyd8h6EUXckAJh7xKN1d28g">European Molecular Biology Laboratory (EMBL) ↗</a></dt><dd>分子生物学与成像</dd><dt><a href="https://www.youtube.com/channel/UCimxROEIlNsiRqT9X5tg2XQ">iBiology Techniques ↗</a></dt><dd>生物实验技术教学</dd><dt><a href="https://www.youtube.com/channel/UCUWJVAgUcpvWwKJXba5XoxQ">Howard Hughes Medical Institute (HHMI) ↗</a></dt><dd>生命科学前沿与教学</dd><dt><a href="https://www.youtube.com/channel/UC6FYCVath84rVzs99Ecfxyw">INCF ↗</a></dt><dd>神经信息学与数据标准</dd><dt><a href="https://www.youtube.com/channel/UC_muVZ3XF1aCNtM_YfcCyyg">BRAIN Initiative ® ↗</a></dt><dd>脑科学研究计划与工具</dd><dt><a href="https://www.youtube.com/channel/UCGoxKRfTs0jQP52cfHCyyRQ">MITCBMM ↗</a></dt><dd>脑、认知与机器智能</dd><dt><a href="https://www.youtube.com/channel/UCsLLBNhtcV-wL8cCZWveDCA">DANDI ↗</a></dt><dd>开放神经生理数据</dd><dt><a href="https://www.youtube.com/channel/UC_RHsfTLVXWnIvL8nnp-jHw">NeuroTechX ↗</a></dt><dd>神经技术与脑机接口</dd><dt><a href="https://www.youtube.com/channel/UC2aqMBNMpvgp8mbRAzJfOkA">Flatiron Institute ↗</a></dt><dd>计算生物学与跨学科计算</dd><dt><a href="https://www.youtube.com/channel/UCZmMwrvkQwGKrdnXjzoZI8w">NSF-Simons NITMB ↗</a></dt><dd>数学生物学与神经建模</dd></dl></section><section><h3>研究机构与学术社群</h3><dl><dt><a href="https://www.youtube.com/channel/UC-6iaRuDk6vbi_R6KgzsQqQ">Wu Tsai Neurosciences Institute, Stanford ↗</a></dt><dd>脑科学研究与访谈</dd><dt><a href="https://www.youtube.com/channel/UCkfbcgMdQbCeAVhwuBjPXPg">EMBL&#x27;s European Bioinformatics Institute EMBL-EBI ↗</a></dt><dd>生物信息学数据与分析实操</dd><dt><a href="https://www.youtube.com/channel/UCvTYrHvCaObq1ilUqCRBtDQ">American Society for Cell Biology ↗</a></dt><dd>细胞生物学</dd><dt><a href="https://www.youtube.com/channel/UCE9qmW1E5I0Lv0WKryRMylA">British Neuroscience Association ↗</a></dt><dd>英国神经科学学会报告</dd><dt><a href="https://www.youtube.com/channel/UCyGreAnHimLxZ998pI91PoA">Harvard Brain Science Initiative ↗</a></dt><dd>跨学科脑科学</dd><dt><a href="https://www.youtube.com/channel/UCujzLsIPEUY3k7oCm8Nu5tw">MRC Laboratory of Molecular Biology ↗</a></dt><dd>结构生物学与单分子研究</dd><dt><a href="https://www.youtube.com/channel/UCcB2FFeJkF4LBxToiD-guNQ">The Francis Crick Institute ↗</a></dt><dd>遗传、发育与基础生命科学</dd><dt><a href="https://www.youtube.com/channel/UCLk-mLm3F6oyLbE8FTWNlaA">HBP Education ↗</a></dt><dd>脑模拟与计算神经科学课程</dd><dt><a href="https://www.youtube.com/channel/UCiBWAKR7VwiuAp9dh2QechA">Neuromorphic Workshop Telluride ↗</a></dt><dd>神经形态计算</dd><dt><a href="https://www.youtube.com/channel/UCfD_mU-EFz135a9TpNFJP5A">Neurodata Without Borders ↗</a></dt><dd>神经生理数据标准与工作坊</dd></dl></section></div>
+  </details>
+  <a href="#top">返回顶部 ↑</a>
+</div>
+<script>(() => {
+  const form = document.querySelector('#filters');
+  const search = form.querySelector('input');
+  const [topic, host, format] = form.querySelectorAll('select');
+  const rows = Array.from(document.querySelectorAll('.recordings > li'));
+  const count = document.querySelector('.resources .count');
+  function filter() {
+    const words = search.value.toLowerCase().trim().split(/\s+/);
+    let total = 0;
+    for (const row of rows) {
+      const platform = row.dataset.host;
+      const matches = host.value === 'other' ? platform !== 'YouTube' : !host.value || platform === host.value;
+      const text = row.textContent.toLowerCase();
+      row.hidden = !(matches && (!format.value || format.value === row.dataset.format) && (!topic.value || topic.value === row.dataset.topic)
+        && words.every(word => text.includes(word)));
+      if (!row.hidden) total++;
+    }
+    count.textContent = total ? '显示 ' + total + ' / ' + rows.length + ' 场' : '没有匹配的录像，请换个关键词或重置筛选。';
+  }
+  form.hidden = false;
+  form.addEventListener('input', filter);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => requestAnimationFrame(filter));
+  filter();
+})();
+</script>
+
+    </article>
+  </main>
+  <script>
+    (function () {
+      var toc = document.querySelector(".floating-toc");
+      if (!toc) return;
+      var progressBar = toc.querySelector(".reading-progress-value");
+      var progressText = toc.querySelector(".reading-progress-percent");
+      var links = Array.prototype.slice.call(toc.querySelectorAll("a[data-target]"));
+      var headings = links
+        .map(function (link) { return document.getElementById(link.dataset.target); })
+        .filter(Boolean);
+
+      function updateToc() {
+        var doc = document.documentElement;
+        var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+        progressBar.style.width = pct.toFixed(0) + "%";
+        progressText.textContent = pct.toFixed(0) + "%";
+
+        var active = headings[0];
+        headings.forEach(function (heading) {
+          if (heading.getBoundingClientRect().top <= 130) active = heading;
+        });
+        links.forEach(function (link) {
+          link.classList.toggle("active", active && link.dataset.target === active.id);
+        });
+      }
+
+      updateToc();
+      window.addEventListener("scroll", updateToc, { passive: true });
+      window.addEventListener("resize", updateToc);
+    })();
+  </script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "scientific-bulletin:favorites";
+      var drawer = document.querySelector("[data-favorite-drawer]");
+      var list = document.querySelector("[data-favorite-list]");
+      var countNodes = Array.prototype.slice.call(document.querySelectorAll("[data-favorite-count]"));
+      var summary = document.querySelector("[data-favorite-summary]");
+      if (!drawer || !list) return;
+
+      function loadFavorites() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveFavorites(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function favoriteFromCard(card) {
+        return {
+          id: card.dataset.favoriteId,
+          title: card.dataset.favoriteTitle || "Untitled",
+          url: card.dataset.favoriteUrl || location.href,
+          pageTitle: document.title.replace(/\s+\|\s+Neuroscience Bulletin$/, ""),
+          pageUrl: location.href.split("#")[0],
+          markdown: card.dataset.favoriteMarkdown || card.innerText.trim()
+        };
+      }
+
+      function toMarkdown(items) {
+        if (!items.length) return "# 神经科学快讯收藏\n\n暂无收藏。\n";
+        var lines = ["# 神经科学快讯收藏", ""];
+        items.forEach(function (item, index) {
+          lines.push("## " + (index + 1) + ". " + item.title);
+          lines.push("");
+          if (item.url) lines.push("- 链接: " + item.url);
+          if (item.pageTitle) lines.push("- 来源报告: [" + item.pageTitle + "](" + item.pageUrl + ")");
+          lines.push("");
+          lines.push(item.markdown || item.title);
+          lines.push("");
+          lines.push("---");
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function downloadText(filename, text) {
+        var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function updateButtons(items) {
+        var ids = new Set(items.map(function (item) { return item.id; }));
+        document.querySelectorAll("[data-favorite-toggle]").forEach(function (button) {
+          var card = button.closest(".article-card");
+          var active = card && ids.has(card.dataset.favoriteId);
+          button.classList.toggle("active", Boolean(active));
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+          button.querySelector("span").textContent = active ? "已收藏" : "收藏";
+        });
+      }
+
+      function renderFavorites() {
+        var items = loadFavorites();
+        countNodes.forEach(function (node) { node.textContent = String(items.length); });
+        if (summary) summary.textContent = items.length ? items.length + " 篇文章" : "暂无收藏";
+        if (!items.length) {
+          list.innerHTML = '<p class="favorite-empty">还没有收藏文章。</p>';
+        } else {
+          list.innerHTML = items.map(function (item) {
+            return '<article class="favorite-item">'
+              + '<a href="' + escapeHtml(item.url || item.pageUrl || "#") + '">' + escapeHtml(item.title) + '</a>'
+              + '<button type="button" data-favorite-remove="' + escapeHtml(item.id) + '">移除</button>'
+              + '</article>';
+          }).join("");
+        }
+        updateButtons(items);
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+        });
+      }
+
+      document.addEventListener("click", function (event) {
+        var open = event.target.closest("[data-favorite-open]");
+        if (open) {
+          drawer.hidden = false;
+          renderFavorites();
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-close]")) {
+          drawer.hidden = true;
+          return;
+        }
+
+        var toggle = event.target.closest("[data-favorite-toggle]");
+        if (toggle) {
+          var card = toggle.closest(".article-card");
+          if (!card) return;
+          var items = loadFavorites();
+          var existingIndex = items.findIndex(function (item) { return item.id === card.dataset.favoriteId; });
+          if (existingIndex >= 0) {
+            items.splice(existingIndex, 1);
+          } else {
+            items.push(favoriteFromCard(card));
+          }
+          saveFavorites(items);
+          renderFavorites();
+          return;
+        }
+
+        var remove = event.target.closest("[data-favorite-remove]");
+        if (remove) {
+          saveFavorites(loadFavorites().filter(function (item) { return item.id !== remove.dataset.favoriteRemove; }));
+          renderFavorites();
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-copy]")) {
+          navigator.clipboard.writeText(toMarkdown(loadFavorites()));
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-download]")) {
+          downloadText("favorites.md", toMarkdown(loadFavorites()));
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-clear]")) {
+          saveFavorites([]);
+          renderFavorites();
+        }
+      });
+
+      renderFavorites();
+    })();
+  </script>
+</body>
+</html>

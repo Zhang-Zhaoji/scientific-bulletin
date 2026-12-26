@@ -15,6 +15,7 @@ from .articles import render_markdown_with_article_cards
 from .core import DEFAULT_TITLE, report_date_from_name, slugify
 from .markdown_render import require_markdown
 from .page import render_page
+from .resources import render_resources_page
 from .search_index import build_search_index, render_search_page
 from .dashboard import render_dashboard_page
 from .sources import report_article_url_maps_by_order
@@ -373,6 +374,7 @@ def build_site(input_dir: Path, output_dir: Path) -> None:
     build_search_index(input_dir, output_dir, regular_reports)
     render_search_page(output_dir)
     render_dashboard_page(output_dir)
+    render_resources_page(output_dir)
 
     # 构建精简数据库（用于 Dashboard 可视化）
     try:

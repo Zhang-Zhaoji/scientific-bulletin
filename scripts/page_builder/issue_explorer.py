@@ -59,6 +59,9 @@ def explorer_payload(input_dir: Path, report_path: Path, markdown: str) -> dict 
         return None
     source, results = aligned
     expanded = report_titles(markdown)
+    # Keep issue-specific editorial corrections separate from the model output.
+    edits_path = report_path.with_suffix('.summaries.json')
+    edits = json.loads(edits_path.read_text(encoding='utf-8')) if edits_path.exists() else {}
     rows = []
     for item in results:
         if item.get('domain') == '域外局限':
@@ -74,12 +77,14 @@ def explorer_payload(input_dir: Path, report_path: Path, markdown: str) -> dict 
         tags = item.get('cross_tags') or []
         if not isinstance(tags, list):
             tags = []
+        doi = str(raw.get('doi') or '').strip().lower()
+        summary = edits.get(doi) if doi and normalize_title_key(title) in expanded else None
         rows.append({
             'title': title, 'titleZh': item.get('title_zh') or title,
             'url': article_link_from_raw_data(raw, title), 'score': score,
             'field': str(field), 'tier': item.get('recommendation_tier') or '未分级',
             'tags': sorted({str(tag).strip() for tag in tags if str(tag).strip()}),
-            'summary': item.get('recommendation_text') or item.get('feature_angle') or '',
+            'summary': summary or item.get('recommendation_text') or item.get('feature_angle') or '',
             'expanded': normalize_title_key(title) in expanded,
         })
     return {'source': source.name, 'date': report_date_from_name(report_path),

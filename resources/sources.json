@@ -1,0 +1,57 @@
+[
+  [
+    "机构与研究中心",
+    [
+      [
+        "NIH VideoCast",
+        "https://videocast.nih.gov/past-events",
+        "神经发育、视觉、免疫等研究报告。留意仅限内部访问和等待回放的场次。"
+      ],
+      [
+        "Berkeley Redwood",
+        "https://redwood.berkeley.edu/seminars/",
+        "理论神经科学、学习与计算。沿 Recording 查找录像，部分托管于 Internet Archive。"
+      ],
+      [
+        "Simons Foundation",
+        "https://www.simonsfoundation.org/event-series/presidential-lectures-2026/",
+        "神经科学、自闭症与生物学专题。活动页有讲者简介，部分嵌入 YouTube。"
+      ],
+      [
+        "Collège de France",
+        "https://www.college-de-france.fr/en/audio-video",
+        "按讲席追踪系列课。部分页面同时提供视频、独立音频、课件和参考文献。"
+      ]
+    ]
+  ],
+  [
+    "专题与课程",
+    [
+      [
+        "World Wide · 计算神经科学",
+        "https://world-wide.org/comp-neuro/seminars",
+        "按研究方向发现不同实验室的报告，从 Recent recordings 进入并回查主办方。"
+      ],
+      [
+        "NWB · NeuroDataReHack",
+        "https://nwb.org/events/hck26-2026-janelia-ndrh/",
+        "按日程找神经数据分析实操，涉及 DANDI、神经电生理和开放数据集。"
+      ],
+      [
+        "iBiology · 研究报告",
+        "https://www.ibiology.org/biology-topics/",
+        "适合按主题补背景，也可查看神经科学、细胞生物学和成像专题。"
+      ],
+      [
+        "EMBL · Insight Lectures",
+        "https://www.embl.org/ells/insight-lecture/",
+        "面向初学者的生命科学讲座，适合跨方向入门和教学选材。"
+      ],
+      [
+        "NeuReport · 哔哩哔哩",
+        "https://www.bilibili.com/video/BV1ftFhzeEVP/",
+        "中文神经科学报告。以第 85 期观察学习为入口，可继续查找同系列。"
+      ]
+    ]
+  ]
+]

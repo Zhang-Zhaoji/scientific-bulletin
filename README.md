@@ -1,6 +1,6 @@
 # Neuroscience Bulletin
 
-**English** · [中文](README_zh.md) · [Read online](https://zhang-zhaoji.github.io/scientific-bulletin/) · [Weekly reports and special issues](LLM_Results/) · [Zhihu column](https://www.zhihu.com/column/c_2016331747525157941)
+**English** · [中文](README_zh.md) · [Read online](https://zhang-zhaoji.github.io/scientific-bulletin/) · [Weekly reports and special issues](LLM_Results/) · [Recorded talks and sources](resources/README.md) · [Zhihu column](https://www.zhihu.com/column/c_2016331747525157941)
 
 Neuroscience Bulletin curates journal articles and preprints for a weekly Chinese-language digest. Browse research by topic, follow links to the original papers, save a reading list, or compare publication patterns across regions and journals. The repository includes the source metadata, model evaluations, retrieval audits and tools used to produce the digest.
 

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-26",
+  "date_range": [
+    "2026-12-20",
+    "2026-12-26"
+  ],
+  "merged_count": 708,
+  "source_counts_after_merge": {
+    "Brain": 12,
+    "bioRxiv": 169,
+    "Cell": 5,
+    "Cell Reports": 31,
+    "Current Biology": 17,
+    "PNAS": 44,
+    "Science": 10,
+    "eLife": 11,
+    "arXiv": 113,
+    "Nature Communications": 89,
+    "Cell Systems": 3,
+    "Journal of Neurophysiology": 2,
+    "PLOS": 162,
+    "Nature": 14,
+    "Nature BME": 3,
+    "Nature Method": 12,
+    "Neuron": 4,
+    "Journal of Neuroscience": 2,
+    "Nature Neuroscience": 1,
+    "Nature Human Behavior": 4
+  },
+  "input_counts": {
+    "publisher_and_index": 312,
+    "pubmed": 369,
+    "bioRxiv": 171,
+    "arXiv": 113
+  },
+  "sources": {
+    "Brain": {
+      "count": 12
+    },
+    "bioRxiv": {
+      "count": 169
+    },
+    "Cell": {
+      "count": 5
+    },
+    "Cell Reports": {
+      "count": 31
+    },
+    "Current Biology": {
+      "count": 17
+    },
+    "PNAS": {
+      "count": 44
+    },
+    "Science": {
+      "count": 10
+    },
+    "eLife": {
+      "count": 11
+    },
+    "arXiv": {
+      "count": 113
+    },
+    "Nature Communications": {
+      "count": 89
+    },
+    "Cell Systems": {
+      "count": 3
+    },
+    "Journal of Neurophysiology": {
+      "count": 2
+    },
+    "PLOS": {
+      "count": 162
+    },
+    "Nature": {
+      "count": 14
+    },
+    "Nature BME": {
+      "count": 3
+    },
+    "Nature Method": {
+      "count": 12
+    },
+    "Neuron": {
+      "count": 4
+    },
+    "Journal of Neuroscience": {
+      "count": 2
+    },
+    "Nature Neuroscience": {
+      "count": 1
+    },
+    "Nature Human Behavior": {
+      "count": 4
+    }
+  },
+  "missing_abstract_count": 2,
+  "source_audit": "D:\\working\\scientific bulletin\\getfiles\\source_audit_2026-12-26.json"
+}

@@ -1,6 +1,6 @@
 # 神经科学快讯
 
-[English](README.md) · **中文** · [在线阅读](https://zhang-zhaoji.github.io/scientific-bulletin/) · [常规周报与专题](LLM_Results/) · [知乎专栏](https://www.zhihu.com/column/c_2016331747525157941)
+[English](README.md) · **中文** · [在线阅读](https://zhang-zhaoji.github.io/scientific-bulletin/) · [常规周报与专题](LLM_Results/) · [报告录像与来源](resources/README.md) · [知乎专栏](https://www.zhihu.com/column/c_2016331747525157941)
 
 《神经科学快讯》每周从期刊和预印本中筛选神经科学相关研究。读者可以按领域浏览中文解读、打开原文、收藏论文，或用交互图表比较不同地区和期刊的研究分布。仓库同时保存了文献元数据、模型评估、来源审计和生成工具。
 

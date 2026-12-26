@@ -37,6 +37,16 @@ class IssueExplorerTests(unittest.TestCase):
         self.write('LLM_results_20261107_alternate.json')
         self.assertIsNone(explorer_payload(self.root, self.report, self.markdown))
 
+    def test_editorial_summaries_only_apply_to_published_dois_in_this_issue(self):
+        self.values[0]['paper']['raw_data'] = {'doi': '10.1234/AB'}
+        self.values[1]['paper']['raw_data'] = {'doi': '10.1234/cd'}
+        self.values[0]['recommendation_text'] = 'Model text'
+        self.write()
+        edits = {'10.1234/ab': 'Checked', '10.1234/cd': 'Not selected'}
+        self.report.with_suffix('.summaries.json').write_text(json.dumps(edits), encoding='utf-8')
+        rows = explorer_payload(self.root, self.report, self.markdown)['rows']
+        self.assertEqual([row['summary'] for row in rows], ['Checked', ''])
+
     def test_legacy_date_offset_requires_identity_match(self):
         self.write('LLM_results_20261106.json')
         self.assertEqual(explorer_payload(self.root, self.report, self.markdown)['source'], 'LLM_results_20261106.json')
