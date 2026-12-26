@@ -438,6 +438,9 @@ img {
   border-left: 2px solid #d7e5f2;
   font-size: 12px;
 }
+@media (min-width: 1281px) {
+  body:has(.floating-toc) .wrap { max-width: calc(100% - 420px); }
+}
 @media (max-width: 1280px) {
   .floating-toc {
     display: none;

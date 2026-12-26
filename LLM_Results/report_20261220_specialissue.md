@@ -1,2403 +1,8375 @@
-# 从脑电到视觉解码｜ICLR 2027 神经科学专题
+# 从动物行为到神经解码｜ICLR 2027 神经科学专题
 
-生成日期　2026-12-20
+初版 2026-12-20　修订 2026-12-24　主会 2027 年 4 月 26–28 日
 
 ## 📊 本期概览 {#overview}
 
-把人看到的东西从脑活动中还原出来时，模型究竟读到了多少脑信号？本期可以从两篇论文读起。BiSURE 尝试让图像到脑活动、脑活动到图像两个方向共享表征。Bit Budget 反过来追问，在语言模型已经能猜出下一个词的情况下，脑电还提供多少额外信息？这两个问题也适合用来读后面的跨被试迁移和神经解码研究。
+当训练集里没有出现过一只动物、一个物种，甚至一种记录设备时，模型还能认出什么？本期从两种跨对象测试读起。VastMAT 把动物类别分开，衡量追踪器遇到未见类别时损失多少精度。BrainWideBench 把神经记录按动物分开，检验跨个体迁移。两项任务都值得追问训练和测试之间究竟共享了哪些信息。
 
-[会议日程](https://iclr.cc/Conferences/2027/Dates) · [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Conference) · [数据快照](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/8d94772af773e1a3ec1ab4736a8192954e797f4c)
+[八篇导读](#featured) · [按方向找论文](#field-distribution) · [实验与数据选读](#reading-guide) · [逐篇索引](#contents) · [筛选依据](#coverage)
 
-主会定于 2027 年 4 月 26–28 日举行，研讨会为 4 月 29–30 日。官方日程论文接口返回空列表，OpenReview API 返回 429。本次依据 nielsr 整理的公开论坛快照（CC BY 4.0），按论坛 ID 对齐决定和评审。42,762 条投稿中有 7,561 条撤稿、2,250 条直接拒稿。其余 32,951 条各有一项决定，明确录用 10,876 篇、有条件录用 19 篇、拒稿 22,056 篇。未核实最终日程、展示类型和作者单位，暂不统计地区。
+- **全会筛查**　10,876 篇明确录用，559 篇进入摘要复核，最终保留 237 篇。
+- **专题相关性**　A 级 58 篇，B 级 141 篇，C 级 38 篇。
+- **周报评估**　136 篇深度解读、79 篇简要提及、22 篇不推送。为方便核查，全部入选条目均列于下文。
+- **分域评分**　187 篇核心域、45 篇域外高影响，共 232 篇有分。另 5 篇域外局限只分类。
 
-沿用 NeurIPS 2026 的标题与摘要规则，明确录用中有 169 篇核心候选、298 篇扩展候选。19 篇有条件录用均未命中。关键词筛选可能漏检，ICLR 的领域标签也无法直接套用 NeurIPS 专题标签。467 篇均由 deepseek-flash 按周报流程评估，深度解读 135 篇，简要提及 163 篇，不推送 169 篇。以下按领域和等级排列。周报分与匿名评审均分独立，解读依据摘要。
+![周报分布与同行评审散点图](../Imgs/conf_visualization/iclr_2027/score_distribution.png)
 
-## 核心域 · 深度解读（135 篇）
+左图按未舍入周报总分分箱，左闭右开。右图每点对应同一篇论文，横轴是周报分，纵轴是该文正式评审均分。两种评价的线性相关很弱。样本经过会议录用和专题筛选，不能用这个结果判断审稿质量。
 
-### BiSURE：迈向视觉编码与解码的统一神经表征
+## 会议全景 {#conference-geography}
 
-[BiSURE: Toward a Unified Neural Representation for Visual Encoding and Decoding](https://openreview.net/forum?id=UFhrCgyAS1) · 周报 8.64 分 · [决定](https://openreview.net/forum?id=UFhrCgyAS1&noteId=2DWRdP6tHF)
+### 全会与专题的作者机构覆盖
 
-该研究提出BiSURE框架，将图像与EEG、MEG、fMRI响应映射到统一潜在空间，实现双向编码与解码，并保留各模态与被试的私有接口。其核心创新在于通过一致性约束连接图像与脑衍生表征，使一个被试的神经响应可经潜在空间预测另一被试的响应。这为视觉表征的跨模态、跨被试可交换性提供了可检验的计算范式，对脑机接口与群体神经编码建模具有方法学意义。
+本期以 12 月 20 日快照中明确录用的 10,876 篇主会论文为全会分母。另有 19 篇有条件录用，未计入。神经科学子集按论坛 ID 从全会清单提取，保留全部 237 篇专题论文。
 
-**局限**　依赖预训练CLIP特征和特定模型架构，在更复杂自然任务、更多被试及临床群体上的泛化性有待验证；翻译精度虽高但仍低于直接图像编码。
+| 覆盖指标 | 全会正式录用 | 神经科学专题 |
+|---|---:|---:|
+| 正式录用论文 | 10,876 | 237 |
+| 尚缺可核验署名的论文 | 10,876 | 237 |
+| 至少一位作者可定位的论文 | 0 | 0 |
+| 全部署名可定位的论文 | 0 | 0 |
+| 部分署名可定位的论文 | 0 | 0 |
+| 国家与地区数 | 待核 | 待核 |
+| 作者—论文人次 | 待核 | 待核 |
+| 可定位人次 | 待核 | 待核 |
+| 单位无法定位人次 | 待核 | 待核 |
+| 单位空缺人次 | 待核 | 待核 |
+| 官方作者档案数 | 待核 | 待核 |
+| 规范化姓名数 | 待核 | 待核 |
 
-### 比特预算：脑电信号在冻结语言先验之外能提供多少信息？
+表中 0 表示目前能核验并定位的论文数。署名缺失时作者人数及地区数未知。全会和专题的作者机构统计均未完成，暂不绘制地区地图或排名。预印本作者和档案现职不直接用于会议署名统计。
 
-[BIT BUDGET: HOW MUCH INFORMATION DOES EEG ADD BEYOND A FROZEN LANGUAGE PRIOR?](https://openreview.net/forum?id=AvTHamK9hj) · 周报 8.52 分 · [决定](https://openreview.net/forum?id=AvTHamK9hj&noteId=5Ee77fOhjK)
+[原始快照](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/8d94772af773e1a3ec1ab4736a8192954e797f4c)未提供署名字段。[Paper Copilot](https://huggingface.co/datasets/papercopilot/openreview)的 12 月 20 日存档中，10,876 篇明确录用记录的作者和机构字段均空。[另一份公开数据](https://huggingface.co/datasets/ngocquanofficial/iclr2027-submissions)中有一篇的作者栏含档案线索，未能独立核实论文署名，暂未计入。[官方日程接口](https://iclr.cc/static/virtual/data/iclr-2027-orals-posters.json)尚未返回论文条目。
 
-该研究提出Bit Budget框架，将EEG到文本的解码视为通信信道问题，量化了神经信号超越冻结语言先验的文本特异性信息。在ZuCo数据集上，眼动提供了显著的信息下界（0.271比特/词元），而EEG的增量信息有限。这项工作对脑机接口和语言解码领域具有重要方法学意义，警示了语言模型先验可能掩盖神经信号的真实贡献，并提供了评估解码器性能的校准工具。
+### 正式录用论文的投稿主领域
 
-**局限**　结论基于特定EEG特征（带功率）和数据集（ZuCo、COFETT），可能不适用于其他神经信号或解码范式；未探索其他特征表示或更高密度EEG的潜在信息。
+基础或前沿模型（含大语言模型）有 1,797 篇，视觉、音频、语言及其他模态应用有 1,455 篇，生成模型有 926 篇，数据集与基准有 828 篇。下图按投稿主领域列出录用论文数最多的 12 个领域。
 
-### 从成对不可约交互中学习脑超图
+![ICLR 2027 正式录用论文的投稿主领域分布](../Imgs/conf_visualization/iclr_2027/geo_primary_areas.png)
 
-[Learning Brain Hypergraphs from Pairwise-Irreducible Interactions](https://openreview.net/forum?id=43WxhCxz0w) · 周报 8.50 分 · [决定](https://openreview.net/forum?id=43WxhCxz0w&noteId=v009ICbCvU)
+## 公开同行评审评分
 
-该研究提出HyPI框架，从数据中实证定义而非预先构造脑区间的更高阶交互，解决了当前脑超图模型无法证明其捕捉了超越 pairwise 统计的信息这一根本问题。方法对三/四脑区组合量化其偏离 pairwise 可解释性的程度，为功能连接分析提供了更严格的高阶交互检测工具，有望提升对多脑区协同编码的理解，并推动脑网络建模从结构定义转向证据驱动。
+以 OpenReview 快照中的投稿论坛 ID 为单位，涵盖公开记录中的撤稿和桌拒。每篇论文的评审均分由公开正式评审的 overall rating 等权平均。置信度是同一论文公开正式评审的 confidence 平均值。缺少公开评审的投稿计入覆盖率分母。
 
-**局限**　计算复杂度随组规模增长可能限制全脑应用，且当前最高仅验证到四阶交互；主要基于静息态功能连接，未涉及任务态或跨模态验证。
+| 范围 | 投稿 | 有分 | 公开评审份数 | 论文均分的平均值 | 中位数 | 平均置信度 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全会议公开投稿 | 42,762 | 40,777 | 126,407 | 2.22 | 2.25 | 2.83 |
+| 全会议正式录用 | 10,876 | 10,876 | 33,717 | 2.86 | 3.00 | 2.79 |
+| 神经科学专题筛选 | 237 | 237 | 734 | 2.83 | 3.00 | 2.80 |
 
-### 基于分层高斯滤波器的闭式预测编码
+| 论文评审均分 | [1, 2) | [2, 3) | [3, 4) | 4 |
+| --- | ---: | ---: | ---: | ---: |
+| 全会议公开投稿 | 11,043（27.1%） | 23,211（56.9%） | 6,484（15.9%） | 39（0.1%） |
+| 全会议正式录用 | 13（0.1%） | 4,981（45.8%） | 5,843（53.7%） | 39（0.4%） |
+| 神经科学专题筛选 | 0（0.0%） | 115（48.5%） | 121（51.1%） | 1（0.4%） |
 
-[Closed-form predictive coding via hierarchical Gaussian filters](https://openreview.net/forum?id=bI5Ipzccvt) · 周报 8.46 分 · [决定](https://openreview.net/forum?id=bI5Ipzccvt&noteId=OO3HIG2OPD)
+同行评审总体分在该快照中取 1–4。周报分取 0–10，来自面向神经科学读者的编辑评估，两种分数分别解释。全会议录用组供对照筛选条件，组间差异只描述这批记录。
 
-该研究将预测编码网络重新表述为深度层级高斯滤波器，恢复了变分推导所要求的精度加权预测误差，从而解决了预测编码在训练深度网络时速度慢、性能随深度增加而急剧下降的痛点。它不仅在理论上统一了预测编码与贝叶斯滤波框架，还提供了局部、快速且生物学合理的训练算法，为理解皮层层次推断和开发类脑计算模型提供了新路径。
+按论坛 ID 配对并排除周报判定为「域外局限」的记录后，共 232 篇。这些论文的同行评审均分平均为 2.83，周报分平均为 7.34。 Pearson r = 0.052。
 
-**局限**　核心实证以FashionMNIST为主，虽扩展至卷积和注意力架构，但缺少ImageNet、大规模语言或多模态任务验证；所谓神经网络可扩展性证据仍受基准规模限制，与反向传播的最终性能差距在更深网络上的稳健性也需检验。
+同期参照采用最近一期常规周报（20261219），排除「域外局限」后有 711 条数值评分，均值 7.17，中位数 7.43。这一参照的文献来源与会议专题不同。
 
-### 过程比输出更能区分人类与机器
+同行评审的分布按每篇论文等权统计。每篇卡片的「综合评审与复现建议」由 deepseek-flash 结合标题、摘要、全部公开正式评审及领域主席综合意见独立撰写。237 篇共覆盖 734 份正式评审、237 份综合意见。复现建议属于编辑分析。未单独纳入完整讨论串，作者回应以评审材料明确提及的内容为限。原周报评分保持独立，未使用审稿信息。
 
-[Process Matters more than Output for Distinguishing Humans from Machines](https://openreview.net/forum?id=5rpUaMPD3a) · 周报 8.44 分 · [决定](https://openreview.net/forum?id=5rpUaMPD3a&noteId=sM8lpt48oQ)
+本次再次查询 OpenReview 时，公开论文和账号登录接口均返回 HTTP 429。专题 237 篇尚未核实正式署名单位，暂不绘制地区地图。作者档案中的任职记录只可作为机构核验线索。
 
-该研究挑战了以输出论英雄的图灵测试范式，转而从认知过程视角区分人类与机器。通过设计行为实验并建模决策 dynamics，作者证明过程特征比最终输出更能稳健地鉴别人类与AI系统。这一工作为认知神经科学提供了新的理论框架和实验范式，对理解人类认知独特性及评估AI的类人程度具有重要启示，并为人机交互与神经伦理学开辟了新方向。
+## 📈 各领域文章分布 {#field-distribution}
 
-**局限**　过程特征的定义与任务选择仍依赖特定认知范式，对神经机制的直接解释有限；P-SFT的跨任务优势消失也提示结论受任务绑定效应影响。
+| 方向 | 篇数 | A / B / C | 有周报评分 | 同行评审均分 |
+|---|---:|---:|---:|---:|
+| [动物行为、姿态与形态](#topic-1) | 3 | 3 / 0 / 0 | 3 | 2.78 |
+| [神经记录、解码与动力学](#topic-2) | 18 | 15 / 3 / 0 | 18 | 2.97 |
+| [脑电、脑磁与脑机接口](#topic-3) | 74 | 15 / 59 / 0 | 74 | 2.75 |
+| [脑影像、连接组与神经病学](#topic-4) | 42 | 8 / 32 / 2 | 42 | 2.84 |
+| [神经回路与计算模型](#topic-5) | 31 | 9 / 15 / 7 | 31 | 2.92 |
+| [认知、感知与行为实验](#topic-6) | 15 | 3 / 12 / 0 | 15 | 2.82 |
+| [脑启发计算与神经形态](#topic-7) | 39 | 0 / 13 / 26 | 36 | 2.88 |
+| [影像、姿态与实验方法迁移](#topic-8) | 15 | 5 / 7 / 3 | 13 | 2.77 |
 
-### 自主智能体的内在目标：分层探索捕获果蝇未来意志行动
+每篇按主要贡献归入一个方向。论文卡的研究领域和关键词沿用周报评估中实际出现的分类。A 表示有直接证据的神经科学贡献，B 表示关联明确且实验、数据或方法值得关注，C 表示证据有限但有具体应用或机制。评审均分先在论文内平均，再在方向内平均。
 
-[Intrinsic Goals for Autonomous Agents: Hierarchical Exploration Captures Future Volitional Action in Drosophila](https://openreview.net/forum?id=ImKOctG8Ly) · 周报 8.38 分 · [决定](https://openreview.net/forum?id=ImKOctG8Ly&noteId=KOWxtJHAVK)
+## 🔥 专题导读（8 篇） {#featured}
 
-该研究将果蝇全脑记录与神经力学数字孪生相结合，首次在计算层面揭示了内在目标如何驱动无外部线索的自发探索行为。作者通过分层强化学习框架，成功预测了10秒后的自主决策，为理解生物自主性的涌现机制提供了可检验的理论模型。这项工作不仅 bridging 了强化学习与系统神经科学，也为构建具有内在动机的自主智能体提供了生物学启示，对计算神经科学和机器人学均有重要参考价值。
+### 动物行为、姿态与形态
 
-**局限**　依赖虚拟拴系球范式与固定运动基元库，未在自由行为或更复杂生态任务中验证；果蝇全脑记录的因果性及模型泛化到其他物种仍需检验。
+- **VastMAT｜多动物追踪进入跨类别评测。** 数据集包含 2,947 段视频、约 100 万个标注帧、337 个动物类别及 22,895 条身份轨迹。八种追踪基线中，已见类别和未见类别的最高 HOTA 分别为 66.37% 和 52.90%。可用这种类别互斥的划分测试追踪器是否依赖训练对象的外形。若用于小鼠群体行为，需要另外测量同色个体接触和遮挡后的身份恢复。摘要承诺公开基准和代码。 [查看本篇评估](#paper-Z4dlVT9XRr) · [原文](https://openreview.net/forum?id=Z4dlVT9XRr)
 
-### 重新评估反向传播的生物学合理性
+### 神经记录、解码与动力学
 
-[Reassessing the Biological Plausiblity of Backpropagation](https://openreview.net/forum?id=vB03LB7mFv) · 周报 8.35 分 · [决定](https://openreview.net/forum?id=vB03LB7mFv&noteId=JhLEprsqYx)
+- **BrainWideBench｜跨鼠迁移需要同时看行为、活动和解剖。** 基准使用 IBL 数据中的 139 只小鼠和 276 个脑区，分别测试行为解码、遮盖或未来神经活动预测，以及解剖组织恢复。论文比较下游微调与未见动物上的零样本迁移，发现预训练收益取决于训练目标与任务的匹配程度，各任务组的领先方法并不相同。适合用来设置跨鼠对照，尤其是避免用一个行为解码指标代替对动力学和解剖结构的检验。主要数据来自感觉引导决策范式。 [查看本篇评估](#paper-n4jJegAcQz) · [原文](https://openreview.net/forum?id=n4jJegAcQz) · [IBL 数据入口](https://www.internationalbrainlab.com/brainwide-map)
 
-本文重新审视了反向传播的生物合理性争议，指出传统批评基于对BP的狭隘定义（前馈/DAG架构）。作者引入拉格朗日乘子方法，将BP推广到更一般的循环网络和约束优化框架，表明生物合理性的评估需区分算法与网络拓扑。这一工作为理解大脑学习机制提供了更灵活的理论视角，并弥合了神经科学与机器学习在信用分配问题上的分歧，对计算神经科学和神经形态工程具有重要启示。
+### 脑电、脑磁与脑机接口
 
-**局限**　作为会议论文，文献整合的广度和深度可能受篇幅限制，对最新替代算法（如预测编码、反馈对齐）的覆盖不够全面，实验仅限特定网络拓扑。
+- **Removing Timing Shortcuts｜先用合成信号排查词时长捷径。** 一起编码整句中相互重叠的词窗，会暴露词间隔。原方法在无脑信息的合成信号上获得 22.0% 平衡准确率，真实神经记录为 22.3%。作者改用逐窗编码，并结合重复观测和语言模型先验，在感知语音基准上以每词五次观测达到 36.6% 词错误率。复现实验时可把合成信号和单次观测都列为对照，尤其要区分听到语音与自发产出语音的场景。 [查看本篇评估](#paper-Gz6H1YZtjC) · [原文](https://openreview.net/forum?id=Gz6H1YZtjC)
 
-### 环形预测编码模型释放测试时计算能力
+### 脑影像、连接组与神经病学
 
-[Circular Predictive Coding Models Unlock Test-Time Computation](https://openreview.net/forum?id=l8cRwOCaUt) · 周报 8.28 分 · [决定](https://openreview.net/forum?id=l8cRwOCaUt&noteId=9WvG4KFc1g)
+- **SABER｜把跨婴儿一致性和皮层边界放进同一个分区目标。** 方法在皮层顶点上融合结构和功能特征，用空间加权同质性损失抑制分区碎片，再用局部梯度约束边界。作者在 Baby Connectome Project 数据上比较既有分区与下游任务，并使用空间零模型检查组织结构能否由随机空间模式解释。阅读时可重点看消融是否分别支持两个损失的作用，以及换年龄段或成像协议后分区稳定性如何。 [查看本篇评估](#paper-nH30NJqLzs) · [原文](https://openreview.net/forum?id=nH30NJqLzs) · [BCP 数据说明](https://cmn.nimh.nih.gov/dsst/datasets/bcp/)
 
-该研究将预测编码与平衡传播从训练工具拓展为测试时推理引擎，通过闭环前馈网络实现迭代算法推理。其核心创新在于利用能量最小化的连续松弛产生有效循环计算，使模型在测试时具备自适应计算能力。这为理解皮层循环计算的能量基础提供了新视角，也为构建高效神经形态计算模型开辟了新路径。
+### 神经回路与计算模型
 
-**局限**　实验规模限于中等复杂度任务（如图像分类和NLP），缺乏与大规模预训练模型的直接比较；环形结构的训练稳定性和收敛性未充分探讨。
+- **A Group-Theoretic Perspective on Neural Path Integration｜从运动组合推导航向和网格编码。** 作者将离散空间中的路径积分写成连续应用的群运算，构造能够精确实现该运算的循环网络。角度模型产生类似果蝇 EPG 至 Δ7 连接的正弦权重，二维模型重现六边形网格调谐、不同空间尺度及环面群体几何。三维模型进一步预测局部有组织但整体不规则的调谐，可作为记录分析的假设。论文的精确性结论依赖设定的有限离散空间，生物部分主要比较编码特征。 [查看本篇评估](#paper-XADFmfQ4xU) · [原文](https://openreview.net/forum?id=XADFmfQ4xU)
 
-### EEG基础模型的承诺与风险：论预训练的作用
+### 认知、感知与行为实验
 
-[Promises and Perils of EEG Foundation Models: On the Role of  Pretraining](https://openreview.net/forum?id=1BgLPiFs5i) · 周报 8.27 分 · [决定](https://openreview.net/forum?id=1BgLPiFs5i&noteId=Ag7gJI3U9t)
+- **RF-DiVE / RF-GO｜在体素感受野内设计视觉刺激。** 两种方法使用受群体感受野约束的编码模型，分别以潜空间扩散和正则化梯度优化生成刺激。作者使用 Natural Scenes Dataset 的人类 fMRI，在 V1 至 hV4 比较模型合成刺激与天然图像。用独立编码模型验证时，合成刺激的预测反应更强，且生成框架与编码骨干会改变纹理和结构解释。应用上可把两种模型生成的刺激配成对照，下一步需要以受试者实测反应检验选择性。 [查看本篇评估](#paper-TEk0otWLkb) · [原文](https://openreview.net/forum?id=TEk0otWLkb) · [NSD 数据入口](https://naturalscenesdataset.org/)
 
-该研究系统评估了EEG基础模型中预训练的实际贡献，通过跨23个编码器配置的严格实验，区分了预训练表征与编码器架构及适配协议的影响。研究发现预训练收益具有任务依赖性，且预训练任务与下游任务的对齐程度决定了迁移效果。这项工作为EEG基础模型的评估建立了方法学基准，对神经科学中自监督学习的应用具有重要指导意义。
+### 脑启发计算与神经形态
 
-**局限**　研究局限于EEG模态和特定预训练范式（掩码预测），未探索其他自监督目标（如对比学习）或跨模态（如EEG-fMRI）的泛化性；且未提供改进目标的具体设计方案。
+- **Neuro-Dist｜用猕猴运动皮层活动蒸馏控制器。** 方法使用三套猕猴数据对齐 GRU 和 Transformer 控制器内态与皮层群体几何，部署时只需控制器。模拟机械臂实验中，18 项比较有 10 项达到最低中位误差，并观察到轨迹缠绕程度下降及更接近教师的旋转平面。复用时可保留用运动学蒸馏的对照，检验收益是否来自皮层群体结构。现有证据来自模拟机械臂。 [查看本篇评估](#paper-XrSLdoaBAk) · [原文](https://openreview.net/forum?id=XrSLdoaBAk)
 
-### 感官几何结构决定了多模态空间编码的参考系
+### 影像、姿态与实验方法迁移
 
-[Sensory Geometry Sets the Reference Frame of Multimodal Spatial Codes](https://openreview.net/forum?id=JduaNIDbtl) · 周报 8.25 分 · [决定](https://openreview.net/forum?id=JduaNIDbtl&noteId=eRnuNFFuQy)
+- **Neurodata Without Boredom｜把复用神经数据的细小错误变成评测对象。** 作者取八篇大规模小鼠神经群体记录论文，让编程代理依据原数据、代码与正文构建统一解码输入。两名人工评估者独立按参考实现评分，发现代理多能完成单项操作，但处理全流程时常留下足以影响科学解释的错误。可借鉴其参考实现和过程评分来检查试次、信号和行为变量是否正确对齐。结论限于所选数据和统一解码任务。 [查看本篇评估](#paper-nMfoOlJcm6) · [原文](https://openreview.net/forum?id=nMfoOlJcm6)
 
-该研究通过训练循环神经网络预测多感官输入（视觉与双耳听觉），揭示了感觉信号的几何特性如何决定空间表征的参考系。模型自发形成了类似海马体的世界中心（异我中心）地图，且听觉线索的方位依赖性促进了这一过程。这项工作将多感官整合、预测学习与空间认知联系起来，为理解海马空间编码的起源提供了计算原则，并强调了感觉环境在塑造认知地图中的关键作用。
+## 📚 精选文献（按领域分类，237 篇） {#all-papers}
 
-**局限**　基于循环网络的虚拟仿真，与真实海马生理尚有距离；allocentricity指标仅基于朝向一致性，未覆盖完整位置野特性；且未考察多感官整合随训练时程的动态变化。
+### 动物行为、姿态与形态（3 篇） {#topic-1}
 
-### 预训练神经元级表征实现跨被试神经解码器的零样本迁移
+### [Spherical Recognition-Parameterized State Space Models for Learning Shared Neural and Behavioral Dynamics](<https://openreview.net/forum?id=HVz5y26OP3>) {#paper-HVz5y26OP3}
 
-[Pretrained Neuron-Level Representations Enable Across-Subject Zero-Shot Transfer of Neural Decoders](https://openreview.net/forum?id=JzDxBbSw8L) · 周报 8.18 分 · [决定](https://openreview.net/forum?id=JzDxBbSw8L&noteId=4EyLCxeTDe)
+**中文标题**: 用于学习共享神经与行为动力学的球面识别参数化状态空间模型
 
-该研究提出Zen框架，通过预训练的神经元级编码器为每个神经元生成可迁移的表示，从而将解码器参数与具体记录解耦。这解决了电生理记录中神经元群体无序且无共享输入空间的难题，实现了跨被试零样本解码。方法学创新显著，为脑机接口和神经群体编码研究提供了可泛化的新范式。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　零样本解码的评估局限于特定任务（奖励、视觉行为），跨脑区及更复杂行为范式的泛化性尚待验证；对神经元表示的可解释性分析不足。
+**研究领域**: 计算与理论神经科学 / 方法学
 
-### 扰动传播：无需权重传输的可扩展局部学习
+**专题方向**: 动物行为、姿态与形态
 
-[Perturbation Propagation: Scalable Local Learning without Weight Transport](https://openreview.net/forum?id=5T4cPwU3Nh) · 周报 8.17 分 · [决定](https://openreview.net/forum?id=5T4cPwU3Nh&noteId=RwUgsCzAaB)
+**相关性**: A · 小鼠神经与3D姿态同步记录，共享动力学提升跨模态检索与关键点解码
 
-该研究提出“扰动传播”学习算法，旨在解决反向传播的两个核心生物不可行性：精确导数与权重传输。通过局部扰动信号传播误差，算法在保持可扩展性的同时，仅需前向权重和局部可塑性，为模拟神经形态硬件上的低能耗学习提供了新路径。其理论框架连接了计算神经科学与机器学习，对理解大脑学习规则及设计节能AI硬件具有重要启示。
+**推荐等级**: 深度解读
 
-**局限**　模拟硬件的能效优势主要基于组件级估计而非全系统实测，且与反向传播的性能差距在复杂任务上仍需进一步评估。
+**关键词**: 状态空间模型、多模态、神经行为同步、潜在动力学、对比学习、小鼠
 
-### BOLDFlow：基于条件流匹配从脑电重建网络水平fMRI功能连接
+**评分**: 7.88/10
 
-[BOLDFlow: Network-Level Recovery of fMRI Connectivity from EEG via Conditional Flow Matching](https://openreview.net/forum?id=JdSRS0BDoS) · 周报 8.17 分 · [决定](https://openreview.net/forum?id=JdSRS0BDoS&noteId=Pd7VZFfeRZ)
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.00
 
-该研究提出BOLDFlow，利用条件流匹配从EEG推断全脑BOLD功能连接，克服了传统回归方法因坍缩至条件均值而丢失跨区域协方差的局限。其核心创新在于对分区BOLD活动的条件分布进行生成式建模，而非仅做逐点预测，从而更忠实地恢复网络级连接模式。这一方法为在缺乏fMRI的场景下大规模获取类fMRI连接组提供了新途径，对脑网络研究和临床转化具有重要价值。
+**亮点**: 用球面识别参数化状态空间模型从神经与行为记录中分离共享动力学，实现无需重构观测的跨模态表征学习。
 
-**局限**　仅在静息和睡眠数据上验证，缺乏任务态数据；计算成本较高；EEG-fMRI映射的神经生物学可解释性有限。
+**核心优势**: 将球面几何、对比学习与概率状态空间模型统一于可扩展的训练目标，使跨模态和跨时间证据以简单相加方式融合，并在自由活动小鼠的神经-3D姿态同步记录中验证了检索、预测和解码增益。
 
-### 用语言模型中的稀疏特征解释大脑对语言的反应
+**研究局限**: 主要验证集中于单一自由活动小鼠范式与特定行为段（如站立），跨脑区、跨物种及更长时程的泛化性，以及共享/私有变异分解的可识别性仍需更广泛验证。
 
-[Interpreting Brain Responses to Language with Sparse Features from Language Models](https://openreview.net/forum?id=ocT8JYyJ19) · 周报 8.17 分 · [决定](https://openreview.net/forum?id=ocT8JYyJ19&noteId=8EA81l6VFA)
+**目标读者**: 计算神经科学、系统神经科学、多模态行为分析及概率动力学建模研究者
 
-该研究提出增强稀疏编码模型，用层次化稀疏自编码器特征替代语言模型的稠密隐藏状态，并显式纳入 surprisal 作为预测变量，从而在人类语言皮层反应与语言模型表征之间建立更可解释的映射。它回应了“黑箱对黑箱”的批评，为认知神经科学提供了一种可解释的建模框架，有望揭示语言加工中层次化特征的表征机制。
+**推荐理由**: 该研究提出sRP-SSM，一种球面识别参数化的状态空间模型，能够从神经活动与行为的多模态时间序列中联合学习共享表征和随机潜在动力学，同时分离各模态的私有变异。其创新在于将对比学习与状态空间模型结合，无需显式重构即可捕获跨模态动力学结构，为神经行为同步记录的分析提供了新的生成式框架。
 
-**局限**　样本量较小（8名被试），且仅使用200个句子，特征可解释性和泛化性有待更大数据集验证；稀疏自编码器的解释仍依赖人工标注。
+**综合评审与复现建议**: 最有证据支持的发现来自合成实验：sRP-SSM在共享状态恢复、跨模态检索与动态恢复上优于生成式和对比基线，其优势依赖球面隐状态、vMF识别潜力相加融合与循环滤波；真实小鼠LFP与3D姿态数据仅支持单只动物的跨模态检索提升（35%对CLIP后处理33%，差距在误差内）、未来预测和 rearing 相关模式。评审主要分歧在于真实数据增益小、关键点到LFP解码CLIP后处理反而更优，以及去掉显式转移项后结果几乎不变，提示收益可能主要来自循环滤波而非概率动态；此外小批量目标与ELBO的近似差距未量化，且缺少PSID等动态基线与多动物验证。编辑建议做一项针对性复现检查：在多只动物上按固定数据划分比较“仅滤波”“完整sRP-SSM”“CLIP加后处理滤波”三者的双向检索与解码，并同时报告显式转移项的独立贡献。
 
-### 用语言教学神经解码器
+[论文与公开讨论](https://openreview.net/forum?id=HVz5y26OP3) · [PDF](https://openreview.net/pdf?id=HVz5y26OP3) · [返回索引](#contents)
 
-[Teaching Neural Decoders with Language](https://openreview.net/forum?id=lwPX4Nyq8J) · 周报 8.10 分 · [决定](https://openreview.net/forum?id=lwPX4Nyq8J&noteId=0ez5FMAwAE)
+### [Modeling Fly Social Behavior with Agent-Centric Pose Forecasting](<https://openreview.net/forum?id=qoFdybfMUk>) {#paper-qoFdybfMUk}
 
-该研究提出语言监督（LaS）框架，利用自然语言类描述作为监督信号，取代传统的类标签监督，通过学习的投影将神经特征与文本原型对齐，从而进行解码。在视觉、运动和语音解码任务上，LaS在七种编码器架构上均优于基线，语音解码准确率最高提升9.33个百分点。该方法增强了类间关系的可解释性，为脑机接口解码提供了新范式，并展示了语言模型与神经数据结合的潜力。
+**中文标题**: 以个体为中心的姿态预测建模果蝇社会行为
 
-**局限**　语言描述的质量和覆盖面可能影响性能，且未与大规模预训练语言模型进行端到端微调对比；理论分析基于简化假设，实际场景中的配对成本问题仍需更广泛的实证检验。
+**期刊**: ICLR 2027 · 主会录用
 
-### 用与人类对齐的视觉-语言模型闭合感知-行动环路
+**研究领域**: 计算与理论神经科学 / 方法学
 
-[Closing the Perception-Action Loop with Human-Aligned Vision-Language Models](https://openreview.net/forum?id=HhzviI53Cr) · 周报 8.08 分 · [决定](https://openreview.net/forum?id=HhzviI53Cr&noteId=c4NNowwVAx)
+**专题方向**: 动物行为、姿态与形态
 
-该研究将视觉语言模型置于类似人类的注视约束下，迫使模型通过选择注视点来主动采样视觉信息，从而在部分观察条件下完成感知-行动闭环。这为理解人类主动视觉的算法基础提供了可计算模型，并揭示了注视策略与信息整合之间的权衡。研究不仅连接了认知神经科学与人工智能，也为探索视觉注意、眼动控制及感知决策的神经机制提供了新范式。
+**相关性**: A · 果蝇社交行为姿态预测，含MABe基准与损伤实验，直接动物行为建模
 
-**局限**　微调依赖特定人类注视数据集，跨任务、跨物种的泛化性未充分验证；神经对齐分析主要基于相关性，因果机制探索有限。
+**推荐等级**: 深度解读
 
-### TRIM：基于矩的时间子空间重建用于脉冲神经网络的训练后结构化剪枝
+**关键词**: 果蝇、社会行为、生成模型、Transformer、自我中心表征、姿态预测、行为建模
 
-[TRIM: Temporal-subspace Reconstruction Induced by Moments for Post-Training Structured Pruning of Spiking Neural Networks](https://openreview.net/forum?id=meVGXdnvk6) · 周报 8.07 分 · [决定](https://openreview.net/forum?id=meVGXdnvk6&noteId=BB3Kmb41uk)
+**评分**: 7.22/10
 
-该研究提出了首个无需重训练或微调的脉冲神经网络（SNN）训练后结构化剪枝框架TRIM。通过基于少量校准集的膜电位重建代理基线，并利用矩诱导的时间子空间重建，TRIM在保持模型性能的同时显著压缩SNN规模。这项工作为神经形态计算和脑启发模型的高效部署提供了新思路，对计算神经科学中大规模脉冲网络的分析与模拟具有重要方法学意义。
+**同行评审**: 3、2、4 分 · 均分 3.00/4 · 平均置信度 3.00
 
-**局限**　仅使用均值和线性趋势作为时间子空间可能无法捕捉SNN中更复杂的高阶时间动态；实验主要基于视觉SNN和脉冲语言模型，跨任务和跨模态的泛化性有待验证；与需要微调的方法相比，在极端压缩比下的性能优势可能有限。
+**亮点**: 以主体中心表征和生成模型预测果蝇社交行为，在MABe 2022-fly基准上达到SOTA，并通过损伤实验系统评估表征特性。
 
-### BrainPFN：基于先验数据拟合网络的摊销脑-行为预测
+**核心优势**: 将主体中心视角与Transformer结合，模拟生物约束（自我中心感知-运动），并通过损伤实验和新型通用库系统评估行为表征的关键特性，在MABe 2022-fly上取得最优性能。
 
-[BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks](https://openreview.net/forum?id=NXCIy3ulhn) · 周报 8.05 分 · [决定](https://openreview.net/forum?id=NXCIy3ulhn&noteId=t5Sny6UApv)
+**研究局限**: 研究聚焦于计算建模，与真实神经机制的直接联系有限；仅针对果蝇社交行为，跨物种泛化性未验证；损伤实验虽系统但依赖于模型内部表征，与生物可解释性的对应仍需进一步工作。
 
-该研究提出BrainPFN，利用先验数据拟合网络实现摊销式脑-行为预测，克服了传统KRR需逐数据集调参、难以迁移且小样本性能骤降的局限。其核心创新在于将大量模拟或已有队列的先验知识编码进Transformer，从而对新队列仅需少量受试者即可快速适配，为临床与认知神经科学中常见的小样本研究提供了高效、可迁移的预测框架，有望推动脑基础模型在行为表型预测中的实际落地。
+**目标读者**: 计算神经科学、神经行为学、系统生物学以及从事动物行为建模与生成模型的研究者
 
-**局限**　仍需依赖标注上下文进行推理，且主要针对连续行为分数；对更高维或跨模态行为表型的泛化能力及可解释性尚未充分验证。
+**推荐理由**: 该研究将Transformer与自我中心表征相结合，构建了输入自我中心感觉、输出自我中心运动的生成模型，模拟果蝇的社会行为。模型无需显式社会线索，仅通过个体间相互感知与响应即可涌现出社交互动，为理解动物行为的算法基础提供了新思路。其自我中心视角与生物约束一致，展示了生成模型在神经行为学中的潜力，并为社会行为的计算建模设立了新基准。
 
-### DANCE：在脑电图中检测并分类事件
+**综合评审与复现建议**: 最有力的证据来自受控消融：作者报告，以自我中心感官输入与运动输出建模的agent-centric框架在MABe 2022-fly任务表现优于world-centric基线，六种变体分析显示离散化概率输出与agent-centric表示是关键，而姿态角分解并非必要；该模型训练于150段视频、约72M果蝇帧的增强全量数据。审稿人主要指出，agent-centric与world-centric的关键比较同时改变了输入、输出和姿态参数化，难以归因；所谓SOTA使用了超出MABe原始User-train的额外数据且是否遵守测试集划分未说明，故可比性存疑；长时域仿真保真度有限，速度判别器在前4帧即约0.92准确率，主要评估也限于前64帧。编辑建议复现时在同一架构与训练协议下独立替换感官输入和动作输出两个因素，并仅用基准训练数据或对基线做同数据量重训。
 
-[DANCE: Detect and Classify Events in EEG](https://openreview.net/forum?id=falM6GwzJq) · 周报 8.03 分 · [决定](https://openreview.net/forum?id=falM6GwzJq&noteId=KsQoSXzVpu)
+[论文与公开讨论](https://openreview.net/forum?id=qoFdybfMUk) · [PDF](https://openreview.net/pdf?id=qoFdybfMUk) · [返回索引](#contents)
 
-DANCE将神经解码重构为集合预测问题，直接从连续、未对齐的EEG信号中联合检测并分类事件，突破了传统方法依赖已知事件起始点的限制。在十个跨领域数据集上的评估表明，该方法对毫秒至秒级事件均具有稳健性能，为真实世界连续脑电监测（如癫痫发作检测、睡眠分期、脑机接口）提供了通用且可扩展的解决方案。其核心创新在于将事件检测与分类统一到端到端深度学习框架，显著提升了临床与自然场景下神经信号解码的实用性。
+### [VastMAT: A Large-Scale Multi-Category Benchmark for Multi-Animal Tracking](<https://openreview.net/forum?id=Z4dlVT9XRr>) {#paper-Z4dlVT9XRr}
 
-**局限**　仅在EEG模态上验证，未涉及其他神经记录（如钙成像、电生理）；计算复杂度与实时性未充分讨论；跨数据集泛化依赖大规模训练，小样本场景性能未知。
+**中文标题**: VastMAT：大规模多类别多动物追踪基准
 
-### NeuroLens：从慢性记录中学习神经语义的潜在嵌入
+**期刊**: ICLR 2027 · 主会录用
 
-[NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings](https://openreview.net/forum?id=lEfFuKX6oA) · 周报 8.03 分 · [决定](https://openreview.net/forum?id=lEfFuKX6oA&noteId=h1Ix7VUuZ3)
+**研究领域**: 方法学
 
-NeuroLens针对慢性神经记录中群体变化导致表征难以追踪的痛点，基于LeJEPA自监督架构，将跨天变化的神经群体映射到统一潜在空间，并用时间预测器捕捉潜在状态动态。该模型为研究学习与认知过程中神经表征的长期演变提供了稳健的计算工具，有望推动跨会话解码与表征漂移机制的研究。
+**专题方向**: 动物行为、姿态与形态
 
-**局限**　模型依赖于大规模多天预训练数据，在数据稀缺或行为范式快速变化的场景下泛化能力未充分验证；且当前证据主要基于解码性能与表征几何分析，对潜在空间的因果解释仍有限。
+**相关性**: A · 大规模多动物追踪基准，含行为与形态标注，直接服务动物行为研究
 
-### CAPT：一种多任务连续自回归Transformer，实现钙群体动态的跨数据集与跨物种迁移
+**推荐等级**: 不推送
 
-[CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics](https://openreview.net/forum?id=SpaUF4wO1r) · 周报 8.03 分 · [决定](https://openreview.net/forum?id=SpaUF4wO1r&noteId=k1ANgpBJfo)
+**关键词**: 多动物追踪、大规模基准、计算机视觉、行为分析、视频数据、深度学习
 
-CAPT提出了一种连续自回归Transformer，直接建模钙成像的连续迹线，并通过多任务学习实现跨数据集、跨物种的群体动态迁移。该工作解决了钙成像数据碎片化、模型难以复用的问题，为大规模神经群体分析提供了可扩展的通用表征框架，有望推动系统神经科学中跨实验室、跨物种的比较研究。
+**评分**: 7.00/10
 
-**局限**　预训练仅基于小鼠数据，跨物种迁移性能虽优于基线但绝对精度未报告；且仅评估了预测和解码任务，未涉及神经科学机制发现或闭环干预验证。
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.00
 
-### 神经数据不再枯燥：面向数据复用的智能体AI基准测试
+**亮点**: 面向多动物追踪的迄今最大规模多类别基准，并揭示跨类别泛化这一被忽视的关键瓶颈。
 
-[Neurodata Without Boredom: Benchmarking Agentic AI for Data Reuse](https://openreview.net/forum?id=nMfoOlJcm6) · 周报 8.02 分 · [决定](https://openreview.net/forum?id=nMfoOlJcm6&noteId=XhGYBQLVco)
+**核心优势**: 同时提供337个动物类别、约366万标注框和22,895条身份轨迹，并设置类别不相交的Unseen-category协议，系统量化了跨物种追踪的泛化落差；CDA模块无需训练即可带来约1.3-1.6个点的HOTA提升，工程实用性强。
 
-该研究针对神经科学数据高度碎片化、复用成本高的痛点，构建了首个评估智能体AI（Agentic AI）自动化数据复用能力的基准测试。作者选取八篇大规模小鼠神经群体记录论文，涵盖多样记录模态与实验范式，系统量化了LLM在解析代码、文档与数据格式上的表现。这项工作为神经科学数据生态的自动化与标准化提供了关键方法学工具，有望显著降低数据复用的门槛，推动跨实验室协作与可重复研究。
+**研究局限**: 本质上是数据集与基准论文，方法创新有限（CDA为轻量启发式模块）；虽声明公开，但动物追踪基准与神经科学核心问题之间仍需中介性验证，且对遮挡、群体密集场景的鲁棒性分析不够深入。
 
-**局限**　基准仅涵盖八篇近期小鼠神经群体记录论文，数据模态和任务类型有限，结论的普适性仍需在更广泛的数据集和物种中验证。
+**目标读者**: 计算机视觉与多目标追踪研究者、动物行为学/行为神经科学研究者，以及需要大规模动物运动与身份关联数据的计算、系统生物学家。
 
-### fMRI编码模型是否保持跨被试迁移？诊断并弥合脑-模型迁移差距
+**分类依据**: VastMAT 是一个大规模多类别多动物追踪基准，包含 2,947 个视频、超过 100 万标注帧和 27.85 小时数据，覆盖广泛的动物类别和视频内多实例关联。该资源为开发鲁棒的动物追踪算法提供了标准化测试平台，对神经科学中动物行为量化、社会交互分析和群体运动研究具有重要支撑价值，有望推动计算行为学与神经环路研究的结合。
 
-[Do fMRI Encoding Models Preserve Cross-Subject Transfer? Diagnosing and Reducing the Brain--Model Transfer Gap](https://openreview.net/forum?id=RX2UGTRAKz) · 周报 8.00 分 · [决定](https://openreview.net/forum?id=RX2UGTRAKz&noteId=v5X1lyyJ5e)
+**综合评审与复现建议**: 最有证据支持的发现是VastMAT的规模与类别覆盖：2,947段视频、337个动物类别、约366万框与22,895条身份轨迹，且八种MOT方法在 Seen/Unseen 协议下最高HOTA为66.37%与52.90%，显示跨类别跟踪明显更难。审稿人主要分歧在于：有评审认为独立审计仅覆盖短片段，无法验证整段视频的长时遮挡与身份连续性；另有评审指出跨类别ID标注错误，以及CDA相对匹配IoU对照的增益很小、置信区间含零，自适应加权还增加ID切换。编辑建议复现时用真值检测固定关联阶段，并在同一原始视频切分下报告逐视频HOTA、IDSW及长遮挡轨迹连续性。
 
-该研究首次系统评估了fMRI编码模型预测的跨被试迁移能力，揭示了模型预测与实测脑响应之间的“迁移鸿沟”：训练模型预测源被试响应并不能保证其预测能像实测响应一样迁移到新被试。作者在NSD数据集上比较了4种骨干网络与3种预测器，并进一步诊断了该鸿沟的来源，提出了减少鸿沟的策略。这项工作对基于编码模型的脑机接口、跨被试解码以及认知神经科学中的模型泛化性评估具有重要方法学意义，提醒研究者不能简单将模型预测等同于脑响应。
+[论文与公开讨论](https://openreview.net/forum?id=Z4dlVT9XRr) · [PDF](https://openreview.net/pdf?id=Z4dlVT9XRr) · [返回索引](#contents)
 
-**局限**　主要基于NSD和BOLD5000数据集，跨数据集和跨任务泛化性仍需验证；PSS仅关注源群体子空间，可能忽略其他重要表征维度。
+### 神经记录、解码与动力学（18 篇） {#topic-2}
 
-### MindLoop：面向fMRI到图像重建的闭环大脑监督
+### [Pretrained Neuron-Level Representations Enable Across-Subject Zero-Shot Transfer of Neural Decoders](<https://openreview.net/forum?id=JzDxBbSw8L>) {#paper-JzDxBbSw8L}
 
-[MindLoop: Closed-Loop Brain Supervision for fMRI-to-Image Reconstruction](https://openreview.net/forum?id=cokrboeKon) · 周报 7.98 分 · [决定](https://openreview.net/forum?id=cokrboeKon&noteId=j3C71A3DfO)
+**中文标题**: 预训练神经元级表征实现跨被试神经解码器的零样本迁移
 
-该研究针对fMRI-to-image重建中的监督不对称问题，提出MindLoop闭环脑监督框架，将试次特异的脑响应直接作为监督信号，而不仅作为输入。这种方法学创新使解码表征更受脑活动约束，有望提升重建的神经保真度，并为理解视觉表征提供更可靠的脑-机接口工具。对计算神经科学家和神经影像研究者具有重要参考价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　仅在 Natural Scenes Dataset 上验证，跨数据集、跨物种及跨脑区泛化性未知；计算开销与实时闭环可行性未充分讨论；缺乏与侵入式电生理数据的直接对照。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### PHASE：一种用于颅内脑电的生理学引导分层基础模型
+**专题方向**: 神经记录、解码与动力学
 
-[PHASE: A Physiology-Guided Hierarchical Foundation Model for Intracranial EEG](https://openreview.net/forum?id=mALVTjwHBq) · 周报 7.98 分 · [决定](https://openreview.net/forum?id=mALVTjwHBq&noteId=XrX5iKfP9k)
+**相关性**: A · 跨被试零样本神经解码，IBL与Allen Neuropixels数据验证
 
-该研究提出PHASE，一种生理引导的分层基础模型，用于颅内脑电（iEEG）分析。针对现有基础模型依赖重建/预测任务、生理特征保留隐式且在下游任务（如认知解码和癫痫检测）中表现不及专用模型的问题，PHASE通过显式融入可测量的生理特征（如频带功率、相位同步等）构建分层表示，在Omni-iEEG等临床相关基准上超越了任务特异性模型。这项工作的核心创新在于将神经生理学先验与自监督学习相结合，为iEEG提供了一种可解释、可迁移的表征框架，对癫痫灶定位、脑机接口和认知神经科学研究具有重要价值。
+**推荐等级**: 深度解读
 
-**局限**　预训练数据规模有限（222名参与者），且仅在iEEG模态上验证；生理特征标注依赖人工或半自动流程，可能引入偏差并限制可扩展性。
+**关键词**: 神经解码、跨被试迁移、零样本学习、电生理、神经元表征、预训练模型
 
-### 超越站点一致性：面向脑网络泛化的重估计
+**评分**: 8.18/10
 
-[Beyond Site Agreement: Re-estimation for Brain Network Generalization](https://openreview.net/forum?id=zV3mnmHXGQ) · 周报 7.97 分 · [决定](https://openreview.net/forum?id=zV3mnmHXGQ&noteId=P3dL7yZP59)
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.67
 
-该论文针对静息态fMRI功能连接（FC）估计中因有限且时间相关的BOLD序列导致的跨站点泛化问题，提出了一种考虑FC重估计的OOD泛化方法。它挑战了传统上仅追求跨站点不变性的做法，强调预测证据应在同一扫描内的FC重估计下保持稳定。这项工作为脑网络分析的可复现性和泛化性提供了新的方法学视角，对多中心神经影像研究具有重要参考价值。
+**亮点**: 预训练神经元级表示实现跨被试零样本神经解码，无需目标被试微调即可直接泛化。
 
-**局限**　依赖rs-fMRI FC重估计的可靠性，且提升幅度有限（最高3.8%），跨站点泛化问题仍未根本解决。
+**核心优势**: 提出可迁移的神经元表示空间，结合Time-Patch解码器在多个大规模电生理数据集上实现零样本解码，并展示数据高效微调能力。
 
-### PhysioTRACE：面向生理基础模型的数据溯源感知压力测试
+**研究局限**: 零样本解码的评估局限于特定任务（奖励、视觉行为），跨脑区及更复杂行为范式的泛化性尚待验证；对神经元表示的可解释性分析不足。
 
-[PhysioTRACE: Provenance-Aware Stress Tests for Physiological Foundation Models](https://openreview.net/forum?id=KJQOfdoqqI) · 周报 7.96 分 · [决定](https://openreview.net/forum?id=KJQOfdoqqI&noteId=rNvGYne1xE)
+**目标读者**: 计算神经科学、脑机接口、神经电生理数据分析及机器学习交叉领域研究者
 
-该研究针对生理基础模型中的采集源偏倚（provenance shortcut）问题，提出了PhysioTRACE四轴行为审计框架，巧妙区分了探针可解码性与固定任务头的实际依赖。通过恢复、压力测试和干预等操作，它能检测模型是否利用记录条件等非生理线索进行预测，这对可穿戴和临床生理信号分析中的泛化性与公平性至关重要。方法学严谨且通用，为神经科学中日益增多的基础模型评估提供了可立即使用的诊断工具，强烈推荐给关注计算神经科学和生物医学AI的读者。
+**推荐理由**: 该研究提出Zen框架，通过预训练的神经元级编码器为每个神经元生成可迁移的表示，从而将解码器参数与具体记录解耦。这解决了电生理记录中神经元群体无序且无共享输入空间的难题，实现了跨被试零样本解码。方法学创新显著，为脑机接口和神经群体编码研究提供了可泛化的新范式。
 
-**局限**　证据主要来自受控诱导捷径与观察性设备关联数据，观察性ECG结论无法区分硬件效应与人群/采集地混杂；线性补救在CLEF-Small上全部失效也提示方法适用范围受模型与数据特性限制。
+**综合评审与复现建议**: 最有证据支持的发现是：在IBL Brain-Wide Map与Allen Visual Behavior Neuropixels两项小鼠急性记录、被试分离的评测中，Zenith（NuCLR表征+Time-Patch）零样本解码优于SPINT等基线，IBL奖励平衡准确率由0.708升至约0.828，Allen跑速R²由0.311升至0.611，且仅用25%目标试次微调即可超过全量微调基线。审稿人分歧集中在增益来源与可比性：各编码器输入、架构与训练目标同时变化，无法分离群体上下文与单神经元统计的贡献；预训练数据与时间窗未明确，目标记录20秒上下文的可用范围和刷新方式不清，缺少失败案例与按动物统计的稳健性分析。编辑建议做一项控制：用与基线相同的训练被试和试次窗口预训练编码器，并在不重叠、评测前固定的上下文下按动物配对重算Zenith与SPINT的零样本指标。
 
-### BrainExplore：大规模发现人脑可解释视觉表征
+[论文与公开讨论](https://openreview.net/forum?id=JzDxBbSw8L) · [PDF](https://openreview.net/pdf?id=JzDxBbSw8L) · [返回索引](#contents)
 
-[BrainExplore: Large-Scale Discovery of Interpretable Visual Representations in the Human Brain](https://openreview.net/forum?id=sQHRHjOQ7m) · 周报 7.96 分 · [决定](https://openreview.net/forum?id=sQHRHjOQ7m&noteId=EJsyycP7xp)
+### [CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics](<https://openreview.net/forum?id=SpaUF4wO1r>) {#paper-SpaUF4wO1r}
 
-该研究提出了一个大规模自动化框架，用于发现和解释人类大脑中的视觉表征。通过结合fMRI与计算方法，它克服了传统研究小规模、手动检查的局限，能够系统地在全脑范围内探索可解释的视觉概念。这项工作为认知神经科学提供了可扩展的表征发现工具，并有望推动视觉表征研究从假设驱动转向数据驱动，对理解概念在脑中的组织方式具有重要方法学意义。
+**中文标题**: CAPT：一种多任务连续自回归Transformer，实现钙群体动态的跨数据集与跨物种迁移
 
-**局限**　依赖fMRI信号和自然图像数据集，解释的可靠性评分缺乏独立神经生理验证，且因果性证据不足。
+**期刊**: ICLR 2027 · 主会录用
 
-### 多视角视频与3D姿态捕捉多任务帕金森病评估及脑深部电刺激治疗效果
+**研究领域**: 方法学 / 系统与环路神经科学
 
-[Multi-perspective videos and 3D poses capturing multi-task Parkinson’s disease assessments and deep brain stimulation treatment effects](https://openreview.net/forum?id=qVSLfPnTVM) · 周报 7.95 分 · [决定](https://openreview.net/forum?id=qVSLfPnTVM&noteId=HP59BQDHKs)
+**专题方向**: 神经记录、解码与动力学
 
-该研究推出TULIP-Bench，首个整合多视角视频、无标记三角化3D姿态真值、精细与粗大运动任务及临床评分的帕金森病运动数据集与基准。它突破了传统手动标注严重程度量表的瓶颈，为自动化运动特征提取和DBS疗效预测提供了高质量数据基础，有望推动PD临床评估的客观化与精准化。
+**相关性**: A · 钙成像群体动力学跨物种迁移，预测与行为解码，直接神经记录建模
 
-**局限**　作为会议论文，数据集规模与多样性未明确，且缺乏与其它PD数据集的系统性泛化验证；DBS反应评分模型依赖非DBS患者表征学习，其临床效用需前瞻性验证。
+**推荐等级**: 深度解读
 
-### 注意力在运动想象脑电解码器中重要吗？诊断与修复注意力失效
+**关键词**: 钙成像、Transformer、多任务学习、跨物种、群体动力学、计算建模、迁移学习、小鼠、斑马鱼
 
-[Does Attention Matter in Motor Imagery EEG Decoders? Diagnosing and Repairing Attention Failure](https://openreview.net/forum?id=VcgYbGuRnf) · 周报 7.94 分 · [决定](https://openreview.net/forum?id=VcgYbGuRnf&noteId=6kyVpESyfT)
+**评分**: 8.03/10
 
-该研究对混合运动想象EEG解码器中广泛使用的注意力机制进行了严格诊断，发现注意力权重并未真正贡献于分类性能，且通过替换为跨样本或均匀权重即可达到相当效果。这一发现挑战了注意力机制在MI-BCI中的必要性和可解释性假设，为设计更简洁、鲁棒的解码器提供了方法学依据，对脑机接口和神经工程领域具有重要警示意义。
+**同行评审**: 3、3、2、3 分 · 均分 2.75/4 · 平均置信度 2.75
 
-**局限**　仅针对运动想象EEG范式，跨任务和跨模态泛化性未知；SOAMNet的架构复杂度增加可能限制其在实际BCI系统中的部署。
+**亮点**: 连续自回归Transformer实现钙成像群体动态的跨数据集、跨物种零样本迁移，并揭示跨物种共享功能空间。
 
-### 利用变分薛定谔桥推断神经动力学
+**核心优势**: 首次将连续自回归建模与patch tokenization结合，在冻结主干下通过轻量适配实现跨小鼠、斑马鱼和线虫的钙信号预测与行为解码，且利用NeuroPAL注释验证了嵌入空间的细胞身份结构。
 
-[Inferring Neural Dynamics with Variational Schrödinger Bridges](https://openreview.net/forum?id=HgbFRA7qA5) · 周报 7.93 分 · [决定](https://openreview.net/forum?id=HgbFRA7qA5&noteId=4UIuNVADpI)
+**研究局限**: 预训练仅基于小鼠数据，跨物种迁移性能虽优于基线但绝对精度未报告；且仅评估了预测和解码任务，未涉及神经科学机制发现或闭环干预验证。
 
-NeuBridge将变分薛定谔桥扩展到神经群体活动，从大规模Neuropixels记录中推断自发活动的随机潜动力学，无需重复试次或已知输入。该方法能捕捉内部生成与外部驱动状态间的连续转换，为研究无任务约束下的神经计算提供了新工具，并展示了生成模型在神经动力学推断中的潜力。
+**目标读者**: 计算神经科学家、系统神经生物学家、钙成像数据分析方法开发者及跨物种比较神经科学研究者
 
-**局限**　证据主要来自特定脑区（脑干）和睡眠-觉醒状态的Neuropixels记录，缺乏跨脑区、多任务及真实外部输入时序的直接验证，且与现有潜动态方法相比的统计比较深度有限。
+**推荐理由**: CAPT提出了一种连续自回归Transformer，直接建模钙成像的连续迹线，并通过多任务学习实现跨数据集、跨物种的群体动态迁移。该工作解决了钙成像数据碎片化、模型难以复用的问题，为大规模神经群体分析提供了可扩展的通用表征框架，有望推动系统神经科学中跨实验室、跨物种的比较研究。
 
-### 为图像到fMRI编码器训练选择哪些刺激？小图像集选择方法
+**综合评审与复现建议**: 最有证据支持的发现是冻结的鼠源预训练骨干经适配神经元/会话嵌入后，在八个小鼠、斑马鱼和线虫数据集上预测与解码优于POCO、CalM等基线，且Tseng留出会话相关达0.4677（CalM 0.3383）；NeuroPAL跨数据集细胞类别平衡准确率约36%/35%（随机4.35%）。评审主要分歧在于预训练贡献未被隔离：缺少目标数据从零训练、随机冻结骨干及与CalM受控对比，且部分统计以会话而非动物为重复单位。建议复现时用同预算目标数据训练CAPT及随机冻结骨干对照，并按动物汇总不确定性。
 
-[Which Stimuli to Scan? Small Image-Set Selection for Image-to-fmri Encoder Training](https://openreview.net/forum?id=57B7QuQIk6) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=57B7QuQIk6&noteId=7kYJoFPAGJ)
+[论文与公开讨论](https://openreview.net/forum?id=SpaUF4wO1r) · [PDF](https://openreview.net/pdf?id=SpaUF4wO1r) · [返回索引](#contents)
 
-该研究针对图像到fMRI编码器训练数据昂贵的问题，提出小图像集选择方法，以显著减少所需训练图像数量同时保持预测精度。方法结合图像特征选择与编码模型训练，为视觉神经科学研究中高效的数据采集提供了实用方案，尤其适用于参与者有限或扫描成本高的场景，有望推动大规模个体差异研究。
+### [NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings](<https://openreview.net/forum?id=lEfFuKX6oA>) {#paper-lEfFuKX6oA}
 
-**局限**　依赖已有大规模fMRI数据集（如NSD）进行刺激选择，对于全新参与者或新实验范式的适用性仍需前瞻性验证；计算成本较高。
+**中文标题**: NeuroLens：从慢性记录中学习神经语义的潜在嵌入
 
-### 表征相似性分析：以功能神经元组织弥补其不完整性
+**期刊**: ICLR 2027 · 主会录用
 
-[Representational Similarity Analysis: Countering Incompleteness with Functional Neuronal Organization](https://openreview.net/forum?id=B17yL0u5sl) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=B17yL0u5sl&noteId=QKnz0ALm0d)
+**研究领域**: 计算与理论神经科学 / 方法学
 
-本文对表征相似性分析（RSA）等基于表征几何的比较方法提出了根本性挑战：仅凭表征几何可能无法反映神经元群体的整体计算，而可能由少数神经元主导。作者通过理论建模与仿真，揭示了当神经元功能组织不均匀时，RSA等对齐指标会产生误导性结论，并提出了结合功能神经元组织进行修正的思路。这项工作为跨脑区、跨物种和跨模型比较提供了更严谨的方法学基础，对计算神经科学和机器学习领域均有重要警示意义。
+**专题方向**: 神经记录、解码与动力学
 
-**局限**　未提出具体的编码流形构建与比较方法，且主要基于相关性证据，缺乏对编码流形因果作用的直接验证。
+**相关性**: A · 慢性神经记录自监督表征，跨天稳定解码并追踪学习变化
 
-### BrainWideBench：大规模预训练与跨动物迁移在多区域神经记录中的基准评测
+**推荐等级**: 深度解读
 
-[BrainWideBench: Benchmarking large-scale pretraining and across-animal transfer in multi-region neural recordings](https://openreview.net/forum?id=n4jJegAcQz) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=n4jJegAcQz&noteId=s8BACx01dH)
+**关键词**: 自监督学习、表征漂移、慢性记录、小鼠、潜在嵌入、运动皮层
 
-该研究针对大规模多脑区神经记录，构建了首个评估跨动物迁移能力的基准BrainWideBench，基于IBL脑图谱数据系统比较了预训练策略与下游任务表现。它填补了神经数据基础模型评估的空白，为开发可泛化的神经表征学习提供了标准化平台，对计算神经科学家和神经数据分析方法开发者具有重要参考价值。
+**评分**: 8.03/10
 
-**局限**　基准目前仅涵盖小鼠感觉引导决策单一行为范式，跨物种、跨任务泛化能力未知；且未提出新的预训练方法，仅对现有方法进行评估。
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.00
 
-### 展平连接组频谱：一种针对功能连接的光谱滤波器为fMRI编码器诱导预训练目标
+**亮点**: 自监督潜变量模型NeuroLens首次实现跨慢性记录追踪神经表征的渐进演化与稳定解码。
 
-[Flattening the Connectome Spectrum: A Spectral Filter for FC Induces a Pretraining Target for fMRI Encoders](https://openreview.net/forum?id=AzKzbKycKI) · 周报 7.89 分 · [决定](https://openreview.net/forum?id=AzKzbKycKI&noteId=mLr81YFmwM)
+**核心优势**: 将LeJEPA架构创新性地应用于跨天神经群体动态建模，在多项任务（包括FALCON基准）中实现领先的跨天稳定解码，并揭示学习过程中神经表征的渐进正交化与多时间尺度重组。
 
-该研究揭示了功能连接（FC）矩阵的谱特性在表型预测中的关键作用：传统核岭回归（KRR）因FC特征值校准偏差而性能受限，而通过谱滤波可有效校正这一偏差，并为fMRI编码器的自监督预训练提供更优目标。这不仅解释了KRR为何在个体表型预测中优于脑基础模型，还提出了一种简单高效的谱滤波方法，有望提升脑基础模型的预训练效果与跨队列泛化能力。对计算神经科学和神经影像方法学读者具有重要参考价值。
+**研究局限**: 模型依赖于大规模多天预训练数据，在数据稀缺或行为范式快速变化的场景下泛化能力未充分验证；且当前证据主要基于解码性能与表征几何分析，对潜在空间的因果解释仍有限。
 
-**局限**　方法主要针对功能连接矩阵的谱特性进行改进，未深入探索其他模态（如结构连接）或更复杂的脑网络动态；预训练数据虽多但编码器规模较小，泛化到临床样本仍需验证。
+**目标读者**: 计算神经科学家、脑机接口研究者、系统神经科学及机器学习交叉领域研究者
 
-### 可预测性不等于溯源：重新审视基于大语言模型的下词预测神经编码
+**推荐理由**: NeuroLens针对慢性神经记录中群体变化导致表征难以追踪的痛点，基于LeJEPA自监督架构，将跨天变化的神经群体映射到统一潜在空间，并用时间预测器捕捉潜在状态动态。该模型为研究学习与认知过程中神经表征的长期演变提供了稳健的计算工具，有望推动跨会话解码与表征漂移机制的研究。
 
-[Predictability Is Not Provenance: Rethinking Next-Word Prediction in LLM-Based Neural Encoding](https://openreview.net/forum?id=8HyrzEICxi) · 周报 7.88 分 · [决定](https://openreview.net/forum?id=8HyrzEICxi&noteId=uZBfSiec9k)
+**综合评审与复现建议**: 最有证据支持的是跨天解码的稳定性提升：在慢性小鼠视觉决策任务中，以39天预训练、64次校准试验为条件，作者报告留出未来日的选择平衡准确率0.83、运动R² 0.40，高于最强基线0.78和0.37，并在FALCON M2上领先，人类记录句意检索亦有改善。评审分歧集中在：这些稳定表示究竟保留了真实学习相关的表征几何变化，还是同时抑制了变化；作者未做配对统计检验，也未系统考察预训练天数、目标日标注量依赖和在线推断时延；领域主席还指出与既有JEPA类、通道可变模型比较不足。编辑建议：在已知学习进程中独立刻画表征正交化的纵向数据上，做预训练前后跨天神经几何的复现检验，并同步报告数据量—性能曲线与配对显著性。
 
-本文对LLM-based神经编码中的一个关键推断提出方法学质疑：目标对齐的滞后相关曲线中，预测性表现可能源于历史词贡献的统计依赖与信号重叠，而非真正的神经预测。作者揭示了传统编码模型在溯源上的模糊性，并提出了区分预测性与来源的思考框架。对使用LLM研究语言预测的神经科学家而言，这是一篇重要的方法学警示，提醒在解释预启动效应时需谨慎控制上下文依赖与响应重叠。
+[论文与公开讨论](https://openreview.net/forum?id=lEfFuKX6oA) · [PDF](https://openreview.net/pdf?id=lEfFuKX6oA) · [返回索引](#contents)
 
-**局限**　方法主要针对词级语义编码，未直接检验更细粒度的神经预测机制；结论依赖于特定模型假设，且未提供开源工具或标准化流程，可复现性受限。
+### [Visual Representations in the Human Medial Temporal Lobe During Naturalistic Movie Viewing](<https://openreview.net/forum?id=Gwb4cEKt4W>) {#paper-Gwb4cEKt4W}
 
-### 用于学习共享神经与行为动力学的球面识别参数化状态空间模型
+**中文标题**: 自然观影过程中人内侧颞叶的视觉表征
 
-[Spherical Recognition-Parameterized State Space Models for Learning Shared Neural and Behavioral Dynamics](https://openreview.net/forum?id=HVz5y26OP3) · 周报 7.88 分 · [决定](https://openreview.net/forum?id=HVz5y26OP3&noteId=CZNVkESi2k)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出sRP-SSM，一种球面识别参数化的状态空间模型，能够从神经活动与行为的多模态时间序列中联合学习共享表征和随机潜在动力学，同时分离各模态的私有变异。其创新在于将对比学习与状态空间模型结合，无需显式重构即可捕获跨模态动力学结构，为神经行为同步记录的分析提供了新的生成式框架。
+**研究领域**: 认知神经科学 / 方法学
 
-**局限**　主要验证集中于单一自由活动小鼠范式与特定行为段（如站立），跨脑区、跨物种及更长时程的泛化性，以及共享/私有变异分解的可识别性仍需更广泛验证。
+**专题方向**: 神经记录、解码与动力学
 
-### 自然游戏过程中视觉-语言模型与动作模型推理和动作表征的脑对齐
+**相关性**: A · 颅内MTL神经元解码视觉表征，直接神经记录证据
 
-[Brain alignment of reasoning and action representations from vision–language and action models during naturalistic gameplay](https://openreview.net/forum?id=Kh9cce1kjv) · 周报 7.88 分 · [决定](https://openreview.net/forum?id=Kh9cce1kjv&noteId=B0RU9jrTgR)
+**推荐等级**: 深度解读
 
-该研究将视觉-语言模型与动作基础模型对齐到自然游戏过程中的人脑活动，突破了以往仅用强化学习智能体或理论模型进行交互式脑对齐的局限。它揭示了不同AI基础模型在预测推理与动作规划时与大脑表征的对应关系，为理解人脑如何基于多模态信息进行交互决策提供了计算框架，并展示了基础模型作为认知计算模型的新潜力。
+**关键词**: 内侧颞叶、自然观看、颅内电生理、视觉表征、视觉模型、人类
 
-**局限**　仅基于单一Atari类游戏范式和有限被试的fMRI数据，脑区ROI划分与因果解释仍较粗粒度，且LAM与VLM的架构和训练数据不完全匹配，结果向真实复杂动作序列及其他物种、任务推广仍需验证。
+**评分**: 7.93/10
 
-### 神经状态预测：阻断EEG基础模型中的捷径学习
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
 
-[Neural State Prediction: Obstructing Shortcut Learning in EEG Foundation Models](https://openreview.net/forum?id=XFjtmKHspO) · 周报 7.87 分 · [决定](https://openreview.net/forum?id=XFjtmKHspO&noteId=McuvYdf8xB)
+**亮点**: 在自然观影中解码人类内侧颞叶的连续视觉表征，揭示海马旁回对场景信息的丰富编码超越预设标签。
 
-该研究针对EEG基础模型掩码预测中的捷径学习问题，提出神经状态预测框架，通过约束预测目标和上下文，迫使模型整合分布式神经信息而非依赖局部线索。这为EEG表征学习提供了更可靠的自监督范式，有望提升跨数据集、跨任务的泛化能力，对脑机接口和临床神经生理学应用具有重要价值。
+**核心优势**: 利用大规模颅内记录（29名患者、2286个单元）和自然电影范式，首次系统证明MTL群体活动可解码连续视觉模型表征，并揭示PHC在场景内精细区分和场景间上下文整合中的独特优势。
 
-**局限**　主要在TUEG单一预训练语料上验证，跨数据集、跨物种及跨模态的泛化性尚未充分探索；计算成本较高，且对临床实时部署的可行性未评估。
+**研究局限**: 研究为观察性，无法确立因果机制；电影刺激的生态效度高但实验控制有限；解码性能仍受限于视觉模型与神经表征之间的差距。
 
-### 思维世界模型：运动脑电表征与动作条件世界动态的联合学习
+**目标读者**: 系统神经科学、认知神经科学、计算神经科学和脑机接口研究者，以及对自然刺激下海马功能感兴趣的读者。
 
-[Mind World Models: Joint Learning of Motor EEG Representations and Action-Conditioned World Dynamics](https://openreview.net/forum?id=3i4lkzke7g) · 周报 7.86 分 · [决定](https://openreview.net/forum?id=3i4lkzke7g&noteId=Vp72CFe2tt)
+**推荐理由**: 该研究利用人类颅内电生理记录，在自然观看完整电影的过程中，首次系统解码了内侧颞叶（MTL）神经元对连续视觉场景的表征。通过视觉模型提供无标签的连续特征，研究突破了传统孤立图像和预定义标签的局限，揭示了MTL在自然情境下对复杂视觉信息的动态编码机制。这不仅为理解记忆相关脑区如何表征现实世界提供了新视角，也为自然刺激下的神经解码方法学树立了标杆。
 
-该研究提出“心智世界模型”（MWM），创新性地将运动脑电视为世界模型的潜在动作，从可扩展的自然场景EEG与第一人称视频中联合学习运动表征与动作条件世界动力学，无需动作标注或线索试次。这为无创脑机接口提供了更接近真实使用的解码框架，并展示了自监督世界模型在神经信号建模中的潜力，对计算神经科学与BCI方法学具有重要推动意义。
+**综合评审与复现建议**: 最具证据支持的发现是：基于29名患者、2286个单位的SUMMER数据，在保持角色、场景、转场标签或影片场景身份不变时，MTL群体活动仍能识别保留帧并优于时间匹配基线，性能随群体规模继续上升；PHC群体在特征白化至128维后，优于单元数、发放率匹配的其余MTL对照及两倍规模对照，即使限于同一场景优势仍存在但减弱。审稿人主要分歧在于：这是否提供超出既有标签解码的新神经科学信息，场景/叙事状态是否混淆视觉内容，以及PHC优势是否依赖少数患者；模型排序还受目标空间几何与预处理影响，训练数据规模结论被指过度概括。编辑建议复现时逐患者留一、重配单元数与发放率，并同时报告限定同场景、10–30秒候选窗口下的帧识别与直接特征预测，核对CLIP分数差异。
 
-**局限**　闭环正确性依赖“EEG至当前帧”与未来帧表征之间的对齐假设，跨被试世界模型误差改善从23.2%降至11.0%仍显有限；评测以任务平均指标为主，缺乏EEG非侵入信号噪声、伪迹、长期泛化和真实BCI在线闭环的系统验证。
+[论文与公开讨论](https://openreview.net/forum?id=Gwb4cEKt4W) · [PDF](https://openreview.net/pdf?id=Gwb4cEKt4W) · [返回索引](#contents)
 
-### 通过侧向回路在预测编码中实现自然梯度学习
+### [Inferring Neural Dynamics with Variational Schrödinger Bridges](<https://openreview.net/forum?id=HgbFRA7qA5>) {#paper-HgbFRA7qA5}
 
-[Natural Gradient Learning in Predictive Coding through Lateral Circuits](https://openreview.net/forum?id=BEwseckHht) · 周报 7.86 分 · [决定](https://openreview.net/forum?id=BEwseckHht&noteId=Wmn8lQuRPs)
+**中文标题**: 利用变分薛定谔桥推断神经动力学
 
-该研究提出Natural PC，通过侧向回路在预测编码框架中实现精确且高效的自然梯度学习，显著提升了推理阶段的利用效率。它解决了预测编码长期存在的计算成本过高问题，为局部学习算法替代反向传播提供了新思路，对理解大脑高效学习机制及设计类脑算法具有重要价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　仅在图像重建任务上验证，尚未涉及分类、强化学习等更广泛的机器学习任务；与神经科学实验数据的直接联系较弱，生物可解释性仍有待检验。
+**研究领域**: 计算与理论神经科学 / 方法学
 
-### 面向线性注意力的海马体：为循环状态遗忘的内容提供精确记忆
+**专题方向**: 神经记录、解码与动力学
 
-[A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets](https://openreview.net/forum?id=pUmxcBYyHZ) · 周报 7.86 分 · [决定](https://openreview.net/forum?id=pUmxcBYyHZ&noteId=xV6aF5TAeG)
+**相关性**: A · Neuropixels睡眠小鼠神经群体动力学推断，含光遗传扰动
 
-该研究从互补学习系统理论出发，为线性注意力与状态空间模型设计了一个精确的“海马体”记忆模块，以弥补循环状态对远程事实的遗忘。工作将神经科学中的记忆巩固与提取原理转化为可计算的架构，在语言建模任务上验证了其有效性。对神经科学读者而言，这不仅为海马-新皮层交互提供了新的计算解释，也为理解生物记忆的压缩与精确召回权衡提供了可检验的模型框架。
+**推荐等级**: 深度解读
 
-**局限**　实验规模限于1B参数和50B token，未与更大规模模型或更多检索任务对比；神经科学理论验证仅停留在概念类比层面，缺乏与生物数据的直接对照。
+**关键词**: Neuropixels、小鼠、潜变量建模、随机动力学、自发性活动、变分推断、全脑
 
-### 脑基础模型的连接组解释器：从直接到有向连接
+**评分**: 7.93/10
 
-[A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity](https://openreview.net/forum?id=wcPaLT8GKW) · 周报 7.86 分 · [决定](https://openreview.net/forum?id=wcPaLT8GKW&noteId=OT0OQSkl2w)
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-该研究针对脑基础模型（BFM）的“黑箱”问题，提出了一个数据驱动的连接组解释器。通过在大规模人类 lifespan fMRI 数据上训练带有无偏可学习嵌入 token 的典型 BFM，作者揭示了全脑时空自注意力机制与生物连接组之间的对应关系，并发现自注意力能自然涌现出从直接到有向连接的表征。这项工作不仅为理解 BFM 的内部表示提供了可解释性工具，也为连接组学与深度学习理论的融合开辟了新途径，对计算神经科学家和脑成像研究者具有重要参考价值。
+**亮点**: NeuBridge用变分薛定谔桥从无试次自发睡眠活动中同时推断随机潜动态与外部光遗传控制输入，为解析内源/外源神经动态混合提供了新工具。
 
-**局限**　依赖大规模fMRI数据集和计算资源，可解释性仍基于相关性而非因果机制，且跨物种泛化性需进一步验证。
+**核心优势**: 方法原创性强，将薛定谔桥变分扩展到神经群体动力学，并在不依赖激光时间标签的情况下从自发活动里分离出控制成本与潜空间位置，验证了推断外部控制输入的能力。
 
-### EEG并不能拼出你所读的内容：面向开放词汇EEG-to-Text的语义邻域合成
+**研究局限**: 证据主要来自特定脑区（脑干）和睡眠-觉醒状态的Neuropixels记录，缺乏跨脑区、多任务及真实外部输入时序的直接验证，且与现有潜动态方法相比的统计比较深度有限。
 
-[EEG Does Not Spell What You Read: Semantic Neighbourhood Synthesis for Open-Vocabulary EEG-to-Text](https://openreview.net/forum?id=b72UtULvGP) · 周报 7.85 分 · [决定](https://openreview.net/forum?id=b72UtULvGP&noteId=WEBehj7dGt)
+**目标读者**: 计算神经科学、系统神经科学、神经群体动力学建模与脑机接口/神经扰动分析研究者
 
-本文对开放词汇EEG-to-文本解码提出了关键反思：逐字复现的评估目标与阅读EEG的信号特性不匹配，n-gram指标可能掩盖模型未超越无信息基线的真相。作者将任务重构为语义重建，并提出语义邻域合成（SNS）方法，将EEG映射到CLIP文本嵌入空间进行检索。这项工作为脑机接口和语言解码提供了更合理的评估框架与建模思路，对计算神经科学和临床转化具有重要参考价值。
+**推荐理由**: NeuBridge将变分薛定谔桥扩展到神经群体活动，从大规模Neuropixels记录中推断自发活动的随机潜动力学，无需重复试次或已知输入。该方法能捕捉内部生成与外部驱动状态间的连续转换，为研究无任务约束下的神经计算提供了新工具，并展示了生成模型在神经动力学推断中的潜力。
 
-**局限**　被试特异性强、跨读者迁移需校准，且逐字重建能力仍有限，尚未证明能推广至更自然或跨语言的阅读场景。
+**综合评审与复现建议**: 最有证据支持的发现是：NeuBridge在合成数据中能准确预测Lorenz系统轨迹，并在小鼠脑干睡眠期Neuropixels记录中比现有潜动力学方法更准确地重建放电率；在未提供激光时间信息的条件下，控制代价在光遗传扰动期间显著升高，并能定位潜空间中额外控制发生的位置。审稿人主要分歧在于“推断输入”的新颖性与充分性：有人认为结合流场推断与输入推断很有价值，也有人指出LFADS早已具备此能力却未比较，且合成数据未检验恢复的控制信号是否对应真实外部刺激。尚存局限包括神经数据细节不足（动物数、每次记录神经元数、记录时长均未报告）、与ILQR-VAE、MR-LFADS等方法比较缺失，以及无试次结构设计相对LFADS的具体优势不清。建议复现检查：在含已知外部输入的合成数据上，用相同神经元子集分别拟合NeuBridge与带输入的LFADS，比较其重建精度与控制信号和真实刺激的时间对应关系，并报告训练与推断耗时及所需数据量。
 
-### 中心化核距离：比较神经表征的无维误差界
+[论文与公开讨论](https://openreview.net/forum?id=HgbFRA7qA5) · [PDF](https://openreview.net/pdf?id=HgbFRA7qA5) · [返回索引](#contents)
 
-[Centered Kernel Distance: Dimension-Free Error Bounds for Comparing Neural Representations](https://openreview.net/forum?id=S7QxxP5hFE) · 周报 7.85 分 · [决定](https://openreview.net/forum?id=S7QxxP5hFE&noteId=ijxC4xPU77)
+### [BrainWideBench: Benchmarking large-scale pretraining and across-animal transfer in multi-region neural recordings](<https://openreview.net/forum?id=n4jJegAcQz>) {#paper-n4jJegAcQz}
 
-该论文针对神经表征比较中广泛使用的CKA和RSA，提出了其度量对应物——中心化核距离（CKD），并首次给出了同时考虑神经元数量（N）和实验条件数（M）的有限样本误差界。CKD具有无偏估计量，而CKA等常用相似性度量则不存在无偏估计。这项工作为神经科学中表征相似性分析提供了更严格的统计基础，尤其适用于小样本、高维神经群体数据的可靠比较，对计算神经科学和系统神经科学的方法学发展具有重要价值。
+**中文标题**: BrainWideBench：大规模预训练与跨动物迁移在多区域神经记录中的基准评测
 
-**局限**　理论假设（如核函数有界、样本独立性）在真实神经数据中可能不完全满足；实证验证仍限于特定网络架构和视觉皮层数据集，跨脑区与跨任务泛化性有待检验；对非计算背景读者的可读性一般。
+**期刊**: ICLR 2027 · 主会录用
 
-### 比较神经网络表征与贝叶斯先验预测分布
+**研究领域**: 计算与理论神经科学 / 方法学
 
-[Comparing Neural Network Representations with Bayesian Prior Predictive Distributions](https://openreview.net/forum?id=A5KRtiuXOO) · 周报 7.84 分 · [决定](https://openreview.net/forum?id=A5KRtiuXOO&noteId=1NcXxbgnFH)
+**专题方向**: 神经记录、解码与动力学
 
-该论文提出BayesCompare，一种基于贝叶斯先验预测分布比较神经网络内部表征的新方法。不同于传统的表征相似性度量（如CKA、RSA），该方法通过线性读出的概率分布差异来评估表征相似性，并引入贝叶斯视角处理不确定性。在6种主流架构上的广泛实验表明，该方法能更敏感地捕捉表征差异，为神经科学中比较生物与人工神经网络提供了更稳健的工具，对理解大脑计算机制具有重要方法学意义。
+**相关性**: A · IBL多脑区神经记录基准，139只小鼠276脑区，直接神经解码与动力学
 
-**局限**　评估主要局限于ImageNet训练的视觉模型，未涉及神经科学实验数据，且与现有方法的理论联系和差异仍需深入分析。
+**推荐等级**: 深度解读
 
-### 反向传播与大脑图像响应层级的不对齐
+**关键词**: 大规模电生理、跨动物迁移、预训练模型、基准测试、全脑记录、IBL
 
-[Backpropagation Misaligns with the Hierarchy of Brain Responses to Images](https://openreview.net/forum?id=zW1rC1dm94) · 周报 7.84 分 · [决定](https://openreview.net/forum?id=zW1rC1dm94&noteId=ogczqLMwcS)
+**评分**: 7.90/10
 
-该研究首次系统检验了反向传播梯度与人类大脑视觉响应层级之间的对应关系，利用fMRI和MEG记录自然图像诱发的大脑活动，发现前向激活与皮层层级对齐良好，而反向梯度则出现错位。这一结果对“大脑是否实现反向传播”的争论提供了关键证据，提示反向传播可能并非大脑视觉学习的主导机制，并强调了前向与反向信号在神经编码中的分离。研究为计算神经科学和类脑学习算法提供了重要的理论约束。
+**同行评审**: 3、4、4 分 · 均分 3.67/4 · 平均置信度 2.67
 
-**局限**　研究仅基于相关性的编码分析，无法直接因果推断学习机制；且未考虑其他生物合理学习算法（如局部学习规则）的对比。
+**亮点**: 首个跨动物、多脑区神经记录的统一基准，揭示预训练模型在行为解码、神经预测和解剖组织恢复三大任务上的迁移异质性。
 
-### ReLIF：利用脉冲神经网络中的有限时间状态合并实现时间并行性
+**核心优势**: 基于IBL大规模脑图谱数据集（139只小鼠、276个脑区）构建了多任务评估套件，系统比较了预训练方法在微调和零样本迁移下的表现，并指出当前方法在不同下游任务间存在显著性能差异。
 
-[ReLIF: Exploiting Temporal Parallelism through Finite-Time Coalescence in Spiking Neural Networks](https://openreview.net/forum?id=avqoWQM7j2) · 周报 7.83 分 · [决定](https://openreview.net/forum?id=avqoWQM7j2&noteId=63zILsKhMY)
+**研究局限**: 基准目前仅涵盖小鼠感觉引导决策单一行为范式，跨物种、跨任务泛化能力未知；且未提出新的预训练方法，仅对现有方法进行评估。
 
-该研究针对脉冲神经网络（SNN）因递归状态导致的时序串行瓶颈，提出ReLIF模型与Coalescent Chunking算法，通过有限时间状态合并实现时间并行化。这一创新不仅显著提升SNN仿真效率，为大规模脑模拟提供新工具，也深化了对神经元状态动态与计算并行性的理论理解，对计算神经科学和神经形态工程具有重要参考价值。
+**目标读者**: 计算神经科学、系统神经科学、机器学习与神经数据科学研究者
 
-**局限**　主要针对LIF类神经元模型，对更复杂神经元动力学（如自适应阈值、多室模型）的适用性未验证；加速比依赖于输入序列的负值程度，实际工作负载下可能波动。
+**推荐理由**: 该研究针对大规模多脑区神经记录，构建了首个评估跨动物迁移能力的基准BrainWideBench，基于IBL脑图谱数据系统比较了预训练策略与下游任务表现。它填补了神经数据基础模型评估的空白，为开发可泛化的神经表征学习提供了标准化平台，对计算神经科学家和神经数据分析方法开发者具有重要参考价值。
 
-### 预训练领域跨物种塑造听觉神经预测性
+**综合评审与复现建议**: 最有证据支持的发现是：在IBL Brainwide Map数据（139只小鼠、276个脑区，126只动物423次会话用于预训练，13只保留动物29次会话用于评估）上，预训练模型作为初始化进行有监督微调时，往往优于单会话基线，但增益强烈依赖预训练目标与下游任务的匹配；三个任务套件（行为解码、神经活动遮蔽/预测、脑区识别）中没有方法一致领先。审稿人主要分歧在：缺多少样本下的少样本/零样本解码与跨行为任务泛化；将负R²/D²截断为0、排序是否能代表显著性比较；脑区识别任务的动机；以及部分比较未隔离预训练与架构或输出头差异。编辑建议复现时用未截断分数重算排名，并额外检查固定架构、容量和下游条件后预训练相对从零训练在13只保留动物上的净增益。
 
-[Pretraining Domain Shapes Auditory Neural Predictivity Differently Across Species](https://openreview.net/forum?id=P9qGwc6an8) · 周报 7.83 分 · [决定](https://openreview.net/forum?id=P9qGwc6an8&noteId=s6cBhNYiQu)
+[论文与公开讨论](https://openreview.net/forum?id=n4jJegAcQz) · [PDF](https://openreview.net/pdf?id=n4jJegAcQz) · [返回索引](#contents)
 
-该研究通过系统比较自监督与监督模型在不同训练域（人类语音 vs. 动物叫声）下对动物和人类听觉神经反应的预测能力，揭示了预训练域对神经预测性的物种特异性影响。动物任务中模型编码精度趋同，而人类条件下则出现领域分离，表明人类听觉表征可能依赖物种特异的语音统计结构。这一发现挑战了深度学习模型跨物种泛化的简单假设，为理解听觉皮层的物种差异和构建更生物合理的计算模型提供了关键约束。
+### [Scryer: A scalable framework for forecasting neural population activity](<https://openreview.net/forum?id=GPDuKKavPF>) {#paper-GPDuKKavPF}
 
-**局限**　仅以语音为案例，且动物神经数据覆盖物种和任务有限，结论的普适性需更多感觉域和物种验证。
+**中文标题**: Scryer：一种可扩展的神经群体活动预测框架
 
-### CANDLE：用于无创脑源成像的皮层零空间分解
+**期刊**: ICLR 2027 · 主会录用
 
-[CANDLE: Cortical Null-Space Decomposition for Noninvasive Brain Source Imaging](https://openreview.net/forum?id=GQawqCzvfq) · 周报 7.81 分 · [决定](https://openreview.net/forum?id=GQawqCzvfq&noteId=k9ZVNWubmR)
+**研究领域**: 计算与理论神经科学 / 方法学
 
-CANDLE针对非侵入式脑电源成像的欠定性与跨个体泛化难题，提出基于皮层零空间分解的学习框架，将源空间先验与个体皮层几何解耦。该方法在保持数据驱动优势的同时，显著提升了跨被试源定位的稳健性，为EEG源成像在认知与临床研究中的可靠应用提供了新思路。
+**专题方向**: 神经记录、解码与动力学
 
-**局限**　完全依赖仿真数据训练，仿真与真实EEG之间的域差距可能限制实际性能；实证任务样本量未明确，且缺乏与金标准（如颅内记录）的全面定量比较。
+**相关性**: A · 神经群体活动预测，多物种电生理与钙成像验证
 
-### 脉冲何时重要？超越发放率的时序编码
+**推荐等级**: 深度解读
 
-[When Do Spikes Matter? Timing Beyond Rates](https://openreview.net/forum?id=szwn5MfjXy) · 周报 7.80 分 · [决定](https://openreview.net/forum?id=szwn5MfjXy&noteId=EZIXyU0wWx)
+**关键词**: 群体编码、神经预测、机器学习、电生理、跨会话泛化、计算建模
 
-该研究深入探讨了脉冲神经网络中发放率与时间编码的边界问题，通过宽LIF网络的高斯权重假设，推导出脉冲序列的核函数，为理解脉冲神经网络何时能简化为率模型、何时必须保留时间信息提供了理论框架。这项工作不仅对计算神经科学中编码理论有重要贡献，也为类脑计算和脉冲神经网络的设计提供了严谨的数学基础，有望指导未来神经形态计算和脑机接口中的信息解码策略。
+**评分**: 7.43/10
 
-**局限**　理论分析局限于宽LIF网络与高斯权重，未涉及训练动态或生物真实约束；反例为构造性，缺乏大规模任务验证。
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.33
 
-### MOST-OPSD：基于双层语音先验蒸馏的高性能语言脑机接口
+**亮点**: 神经预测新范式：SCRYER通过检索单个神经元级别的信息，实现跨记录、跨物种的群体活动预测，并揭示嵌入空间中的解剖结构。
 
-[MOST-OPSD: Dual-Level Speech-Prior Distillation for High-Performance Language BCIs](https://openreview.net/forum?id=8OuDiCC4lw) · 周报 7.79 分 · [决定](https://openreview.net/forum?id=8OuDiCC4lw&noteId=eoRAHHSNyk)
+**核心优势**: 在多个物种（小鼠、线虫、斑马鱼）和多模态记录（电生理、钙成像）上验证了神经元级检索机制的有效性，预测性能超越先前方法，且学到的嵌入具有解剖学意义。
 
-该研究提出MOST-OPSD框架，通过双层次语音先验蒸馏，利用混合语音教师模型提供连续语音动态和音素间渐变相似性的显式引导，克服了离散音素标签的局限性。在神经记录有限的条件下，显著提升了语言脑机接口的解码性能和泛化能力，为恢复沟通功能提供了更可靠的转化路径。方法学创新与临床转化价值并重，值得神经工程与临床神经科学读者关注。
+**研究局限**: 方法本质上是现有注意力/检索机制的创新应用，而非全新计算范式；预测性能提升幅度未与强基线充分对比；跨记录泛化能力在更复杂行为任务中仍需检验。
 
-**局限**　核心创新仍属对现有蒸馏范式的组合与改进，而非全新解码范式；实验主要依赖两个特定基准，跨被试、跨语言及长期稳定性验证不足；与语言模型结合后的端到端可解释性有限。
+**目标读者**: 计算神经科学家、系统神经科学家、机器学习与神经数据分析研究者
 
-### 认知专家语言模型与相应脑系统更对齐
+**推荐理由**: Scryer提出了一种可扩展的神经群体活动预测框架，通过检索条件化架构让每个目标神经元直接访问单个源神经元的信息，解决了跨记录中神经元身份、解剖覆盖和群体动态变化带来的挑战。该模型结合身份嵌入与活动特征，动态加权候选预测，在多种记录条件下实现了稳健的预测性能。这项工作为理解神经群体编码提供了新视角，并为脑机接口和神经假体的实时解码提供了可迁移的计算工具。
 
-[Cognitive Expert Language Models Better Align with the Corresponding Brain Systems](https://openreview.net/forum?id=MpWfEs4E4v) · 周报 7.79 分 · [决定](https://openreview.net/forum?id=MpWfEs4E4v&noteId=xicVVda51m)
+**综合评审与复现建议**: 最有证据支持的发现是SCRYER在IBL多区域电生理及小鼠、线虫、斑马鱼钙成像数据上取得一致但幅度有限的预测提升，作者报告多数相对最强基线约1–5%，且学习到的神经元身份嵌入可在未用解剖标签训练的情况下解码脑区。审稿人主要分歧在于：候选生成与群体条件选择的独立贡献未被消融充分隔离，脑区解码较ISI基线无优势，图5的历史/群体依赖分析存在非对称掩码和分布偏移，尚不能区分生物属性与模型效应。建议复现时保持原数据划分，补做统一权重选择与仅校正网络对照，并报告训练集内拟合归一化、逐神经元相关系数及POCO同预算比较。
 
-该研究挑战了“一个模型通吃所有脑区”的惯例，通过提示和微调构建面向特定认知域的专家语言模型，并检验其与对应脑系统的对齐程度。结果揭示功能特化的脑区需要功能特化的模型才能更好预测，为理解脑区功能分工和构建更生物合理的语言模型提供了新视角，对认知神经科学和计算建模均有重要启示。
+[论文与公开讨论](https://openreview.net/forum?id=GPDuKKavPF) · [PDF](https://openreview.net/pdf?id=GPDuKKavPF) · [返回索引](#contents)
 
-**局限**　本质为预测性关联研究，fMRI区域定义与认知域映射较粗糙，未提供因果机制；专家模型均为同一LLM的变体，领域特异性可能部分来自训练数据的表层差异。
+### [BiXformer: A Bidirectional Cross Attention Transformer for Disentangling Inter-Regional Neural Dynamics](<https://openreview.net/forum?id=OF4BXL8CpL>) {#paper-OF4BXL8CpL}
 
-### EvoBrain：跨异构BCI任务的EEG基础模型持续学习
+**中文标题**: BiXformer：用于解耦脑区间神经动力学的双向交叉注意力Transformer
 
-[EvoBrain: Continual Learning of EEG Foundation Models Across Heterogeneous BCI Tasks](https://openreview.net/forum?id=n6UYUuQcyI) · 周报 7.78 分 · [决定](https://openreview.net/forum?id=n6UYUuQcyI&noteId=QfXK16XhR8)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出EvoBrain框架，通过持续学习策略实现EEG基础模型在异构BCI任务间的知识迁移，克服了传统任务隔离微调的局限。其核心创新在于动态适应不同任务分布，显著提升模型可扩展性与泛化能力，为通用脑解码提供了新范式。对神经科学读者而言，这不仅推动了BCI解码方法学，也为理解跨任务脑状态表征提供了计算视角。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　实验主要基于离线数据集，缺乏在线闭环BCI场景的验证；任务异质性虽覆盖六类但神经生理多样性有限，且未深入探讨模型在临床或真实部署中的计算开销与延迟约束。
+**专题方向**: 神经记录、解码与动力学
 
-### 通过几何建模与掩码的潜空间预测学习用于EEG基础模型
+**相关性**: A · 双向交叉注意力解耦跨脑区神经动态，多区域记录验证
 
-[Latent-Space Predictive Learning for EEG Foundation Models via Geometric Modeling and Masking](https://openreview.net/forum?id=NehFZdk5Jv) · 周报 7.77 分 · [决定](https://openreview.net/forum?id=NehFZdk5Jv&noteId=SKTgU0tIsr)
+**推荐等级**: 深度解读
 
-该论文针对EEG基础模型在冻结表征下迁移性能不足的问题，提出潜空间预测学习框架，通过几何建模整合电极空间关系并设计掩码策略，有效学习可迁移的上下文表征。其方法在多个下游任务上提升了冻结表征的泛化能力，为脑电解码与脑机接口提供了更高效的自监督预训练范式，对神经工程与计算神经科学具有重要参考价值。
+**关键词**: Transformer、跨脑区通信、多脑区记录、计算建模、神经动力学、电生理
 
-**局限**　模型架构与训练策略的组合创新居多，缺乏与最新EEG基础模型（如LaBraM、EEGPT）在同等预训练规模下的严格对比；且未深入探讨所学表征的神经生理可解释性。
+**评分**: 7.40/10
 
-### 面向语音脑机接口的通用通信度量标准
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-[A Common Measure of Communication for Speech Brain-Computer Interfaces](https://openreview.net/forum?id=ttj5xR0Agb) · 周报 7.77 分 · [决定](https://openreview.net/forum?id=ttj5xR0Agb&noteId=tTRwqpUBtJ)
+**亮点**: 用方向性掩码注意力把脑区间通信拆成前馈与反馈两条时间流，从多脑区记录中直接读出有向延迟动态。
 
-该文针对语音脑机接口领域缺乏统一评估标准的痛点，提出一个基于信息论与语言模型的可量化通信度量框架，并系统论证了目标词分布应如何界定。这一工作为比较不同数据集、记录方式和词汇表下的解码性能提供了共同基准，有望推动语音BCI从碎片化报告走向可复现、可比较的工程化评估，对临床转化与自然交互应用具有重要方法学意义。
+**核心优势**: 将时间先后约束嵌入双向交叉注意力的注意力头内，使前馈/反馈叠加信号可分离，并在已知真值延迟的合成数据上先做定量验证，概念清晰且计算效率优于现有方法。
 
-**局限**　OVMI依赖于用户预期词汇的参考分布选择，该分布的主观性和领域依赖性可能影响跨研究比较的绝对公平性；实验主要基于离线数据集分析，缺乏在线闭环BCI验证。
+**研究局限**: 证据仍以合成数据和单一运动任务的示例性分析为主，真实 recordings 中缺乏延迟真值与因果验证，方向性掩码对弱耦合或高度同步信号的可辨识性及跨数据集泛化尚未系统检验。
 
-### 将神经群体几何蒸馏到Transformer和GRU中以实现运动控制
+**目标读者**: 系统神经科学、多脑区电生理与钙成像分析、计算神经科学及神经时间序列建模研究者
 
-[Distilling Neural Population Geometry into Transformers and GRUs for Motor Control](https://openreview.net/forum?id=XrSLdoaBAk) · 周报 7.76 分 · [决定](https://openreview.net/forum?id=XrSLdoaBAk&noteId=k9JsIv0f9j)
+**推荐理由**: BiXformer利用双向交叉注意力机制，将脑区间通信分解为时间上领先与滞后的成分，有效分离前馈与反馈信号。该方法针对多脑区同时记录数据中双向且时间偏移的交互特性，为解析大规模神经动力学提供了可解释的计算框架。其创新在于将Transformer架构适配于神经科学问题，有望推动脑区间信息流研究从描述性分析走向机制性建模，对系统神经科学和计算方法学均具重要价值。
 
-本文提出Neuro-Dist方法，将猕猴运动皮层的神经群体几何结构蒸馏到人工控制器（GRU和Transformer）中，使控制器在部署时无需神经数据即可实现高精度运动控制。该方法在模拟臂控制任务中优于包括运动蒸馏在内的五种基线，展示了神经群体结构作为归纳偏置的价值。这项工作为理解皮层群体编码的计算优势提供了新视角，并为脑机接口和神经假肢的控制器设计开辟了神经数据驱动的新途径。
+**综合评审与复现建议**: 最有证据支持的发现来自合成数据：在含已知真值延迟的非线性混合数据上，BiXformer能较准确恢复低维潜结构和跨区时延，且剔除零滞后注意力后S1–M1分解仍持续，审稿人认为这缓解了核心疑虑。主要局限是真实数据中所有注意力剖面均峰值于零滞后，共享输入或行为锁时响应可产生前导/滞后假象，且缺少试次打乱对照；定标仅覆盖线性平稳GP，时变延迟与非线性场景未充分验证。建议复现时在保留任务锁时的条件匹配试次打乱数据上重跑重建与流分解，并报告相对真实数据的R²、时延估计及初始化间子空间稳定性。
 
-**局限**　仅在模拟臂控制和有限数据集上验证，尚未在真实物理系统或更复杂任务中测试；与行为蒸馏相比优势幅度有限，且依赖侵入式神经数据。
+[论文与公开讨论](https://openreview.net/forum?id=OF4BXL8CpL) · [PDF](https://openreview.net/pdf?id=OF4BXL8CpL) · [返回索引](#contents)
 
-### 基于纵向皮层数据的分数衍生谱耦合用于阿尔茨海默病分类
+### [FreeCAB: A Benchmark for Neural Encoding and Decoding from Freely Moving Hippocampal Calcium Imaging](<https://openreview.net/forum?id=X5SIoxj5CC>) {#paper-X5SIoxj5CC}
 
-[Alzheimer's Disease Classification via Score-Derived Spectral Coupling from Longitudinal Cortical Data](https://openreview.net/forum?id=ia58NSYkwT) · 周报 7.75 分 · [决定](https://openreview.net/forum?id=ia58NSYkwT&noteId=W6gAYb0is8)
+**中文标题**: FreeCAB：自由移动海马钙成像的神经编码与解码基准
 
-本文提出一种基于球面得分扩散模型的纵向皮层数据分类框架，通过球面谐波表示区间归一化的皮层变化，并学习类条件耦合表示，有效处理了纵向神经影像稀疏、不规则采样的难题。该方法在阿尔茨海默病分类中展现出潜力，为疾病进展的个体化监测提供了新的计算工具，对神经影像方法学和临床转化研究具有参考价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　方法依赖于配对纵向数据，对稀疏且不规则采样的数据可能敏感；可解释性仍有限，且未与金标准生物标志物进行充分关联分析。
+**研究领域**: 方法学 / 系统与环路神经科学
 
-### 利用非线性干预状态空间模型识别神经动力学
+**专题方向**: 神经记录、解码与动力学
 
-[Identifying Neural Dynamics Using Nonlinear Interventional State Space Models](https://openreview.net/forum?id=tVPpEk8Sfp) · 周报 7.75 分 · [决定](https://openreview.net/forum?id=tVPpEk8Sfp&noteId=4onJ6tU4cH)
+**相关性**: A · 自由移动海马钙成像与行为同步基准，神经编码解码，3D姿态
 
-该研究将干预状态空间模型（iSSM）的可识别性理论从线性推广到非线性动力学与更一般的观测模型，为从神经扰动数据中可靠恢复低维潜在动力学提供了理论保证。由于光遗传学等干预实验日益普及，这一进展使计算模型能更准确地对应真实神经回路机制，对系统神经科学的数据建模具有直接方法学价值。
+**推荐等级**: 深度解读
 
-**局限**　实证验证仍限于少数数据集和刺激范式，且对噪声和模型误设的鲁棒性缺乏系统评估。
+**关键词**: 钙成像、海马CA1、自由活动、神经解码、行为建模、基准测试
 
-### FMD-IMHF：面向不完整多模态数据的神经退行性疾病诊断的基础模型蒸馏与超图融合
+**评分**: 7.38/10
 
-[FMD-IMHF: Foundation Model Distillation and Hypergraph Fusion for Neurodegenerative Disease Diagnosis with Incomplete Multimodal Data](https://openreview.net/forum?id=xluHvDanmo) · 周报 7.75 分 · [决定](https://openreview.net/forum?id=xluHvDanmo&noteId=li8yDmophk)
+**同行评审**: 4、2、2 分 · 均分 2.67/4 · 平均置信度 3.67
 
-该研究针对神经退行性疾病诊断中多模态数据不完整和标注样本少的临床痛点，提出FMD-IMHF框架，通过基础模型蒸馏与超图融合，在缺失模态下实现sMRI、PET和临床数据的有效整合。其创新在于利用预训练医学基础模型的知识蒸馏降低计算成本，并借助超图建模高阶模态交互，为AD/PD的早期精准诊断提供了可扩展的转化工具，对临床神经科学和多模态机器学习具有重要参考价值。
+**亮点**: 首个面向自由活动小鼠海马钙成像的神经编码-解码双向基准，系统揭示行为表征与行为状态对神经-行为建模的影响。
 
-**局限**　创新主要是在现有技术（知识蒸馏、超图学习、不完整多模态学习）上的集成与改进，尚未提出颠覆性范式；机制解释性较弱，且对临床工作流的前瞻性验证不足。
+**核心优势**: 构建了58个配对自由活动CA1钙成像与多视角行为的大规模基准，统一接口评估2D位置与3D姿态的双向序列任务，并引入追踪质量控制，系统比较了五种基线模型在多种条件下的表现。
 
-### 当好脑预测器成为差脑控制器：预测-控制分离的回归理论
+**研究局限**: 仅为基准论文，未提出新的神经编码/解码方法或理论突破；结论多基于相关性与可解码性，因果机制阐释有限；3D姿态重建的误差传播可能影响部分结论的稳健性。
 
-[When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction–Control Dissociation](https://openreview.net/forum?id=yYLwwxqwDv) · 周报 7.75 分 · [决定](https://openreview.net/forum?id=yYLwwxqwDv&noteId=heo5ma7R1i)
+**目标读者**: 计算神经科学、系统神经科学、神经工程及行为分析研究者，尤其是关注自由活动动物神经-行为建模的学者。
 
-该研究针对深度神经网络在视觉皮层编码与控制任务中的预测-控制分离现象，提出了一个几何与分析框架。作者在线性教师-学生模型中揭示，控制性能的差异并非源于预测精度，而是由输入梯度结构决定，且控制过程会创造自生成分布。这一理论为理解神经编码模型与神经调控之间的鸿沟提供了新视角，对设计更有效的脑机接口和神经刺激策略具有重要启示。
+**推荐理由**: FreeCAB构建了首个面向自由活动海马钙成像的神经编码与解码基准，包含58个配对多视角行为的session级记录，统一了2D位置与3D姿态的双向序列任务。该工作填补了连续自然行为下神经-行为建模评估的空白，为方法比较提供了标准化平台，对系统神经科学和计算建模社区具有重要参考价值。
 
-**局限**　核心理论证明基于线性师生模型及固定线性特征映射，虽然初步在非线性网络和活体实验中得到验证，但普适性仍受限于模型假设和实验规模，对任意深度网络和复杂任务的可推广性需进一步检验。
+**综合评审与复现建议**: 最有证据支持的发现是位置解码比位置到神经活动的编码更可靠，且对全部五个通用基线，3D姿态作编码输入的Pearson相关高于2D位置；在领域主席提及的空间占用匹配后，五个模型在运动期间的平均位置解码仍更好。主要分歧在于：作者（对评审质疑的回应）报告称，在相同十场会话上与CEBRA和NeuroFormer作了比较，但全套表格覆盖不同会话池，三位评审均指出跨会话划分多为同动物，且编码任务出现负R²、缺乏place-field或GLM等神经基线及对齐误差量化。编辑建议优先复现运动状态优势：在相同空间占用与目标方差条件下比较绝对误差，并报告配对会话与按动物分组的留出结果。
 
-### 仅从奖励中学习肌肉协同基
+[论文与公开讨论](https://openreview.net/forum?id=X5SIoxj5CC) · [PDF](https://openreview.net/pdf?id=X5SIoxj5CC) · [返回索引](#contents)
 
-[Learning a Synergy Basis from Reward Alone](https://openreview.net/forum?id=AU3xgZmeHw) · 周报 7.72 分 · [决定](https://openreview.net/forum?id=AU3xgZmeHw&noteId=OufZC3C4AC)
+### [Concept-Aligned Neuronal Representation Transfer Across Brain States](<https://openreview.net/forum?id=qZzjRVKN17>) {#paper-qZzjRVKN17}
 
-该研究提出Plexus方法，首次实现仅从奖励信号中联合学习肌肉协同基与潜在策略，解决了肌肉骨骼系统高维冗余带来的强化学习难题。其核心创新在于将动作约束为非负协同组合，并使基向量随策略优化端到端更新，无需预先发现或生理先验。这不仅为运动控制的冗余问题提供了新的计算框架，也为理解神经系统如何通过低维协同简化控制提供了可检验的假设，对计算神经科学与运动康复工程均有启示。
+**中文标题**: 跨脑状态的概念对齐神经元表征迁移
 
-**局限**　证据仅限MyoSuite六项运动控制任务，缺乏神经生理数据或真实肌电验证；对神经科学机制的直接启示有限，且与已有协同RL基线的比较未充分展开。
+**期刊**: ICLR 2027 · 主会录用
 
-### 拓扑软匹配距离（TSMD）：比较神经调谐空间组织的框架
+**研究领域**: 计算与理论神经科学 / 方法学
 
-[Topographic Soft Matching Distance (TSMD): A Framework for Comparing the Spatial Organization of Neural Tuning](https://openreview.net/forum?id=CqEHkct4Dm) · 周报 7.72 分 · [决定](https://openreview.net/forum?id=CqEHkct4Dm&noteId=OugrAd8G29)
+**专题方向**: 神经记录、解码与动力学
 
-该文提出拓扑软匹配距离（TSMD），一种比较神经调谐空间组织跨个体一致性的无监督框架。它绕过了预设调谐变量的限制，可直接处理复杂自然刺激下的高维响应，通过软匹配与最优传输思想量化皮层功能拓扑的相似性。TSMD为系统神经科学提供了可扩展的跨个体比较工具，有望推动对皮层功能组织保守性与变异性的定量理解。
+**相关性**: A · 跨脑状态神经元表征迁移，颅内单神经元记录验证睡眠重激活
 
-**局限**　方法依赖神经元匹配的准确性，对噪声和记录稀疏性敏感；生物学结论多为相关性，缺乏因果机制解析。
+**推荐等级**: 深度解读
 
-### 可视化不可见之物：生成式视觉锚定赋能多模态大模型的通用脑电理解
+**关键词**: 表征迁移、单次学习、睡眠巩固、海马、计算建模、机器学习、记忆重放、人类
 
-[Visualizing the Invisible: Generative Visual Grounding Empowers Universal EEG Understanding in MLLMs](https://openreview.net/forum?id=7Hlf4ThBes) · 周报 7.70 分 · [决定](https://openreview.net/forum?id=7Hlf4ThBes&noteId=Xig07uAm4G)
+**评分**: 7.37/10
 
-该研究提出生成式视觉对齐（GVG）框架，利用多模态大模型的生成能力，将EEG信号与视觉内容对齐，克服了视觉诱发EEG数据稀缺的瓶颈。通过生成式视觉监督，GVG为EEG理解提供了细粒度、类别内变化的显式指导，显著提升了跨任务、跨数据集的泛化性能。这项工作为脑信号解码与脑机接口提供了新的方法论，并展示了生成模型在神经科学中的潜力。
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.00
 
-**局限**　依赖 EEG-to-Image 生成模型的质量，且代理图像可能引入生成伪影；仅在有限数据集上验证，跨数据集和临床场景的泛化性有待检验。
+**亮点**: 利用睡眠中概念选择性神经元的再激活作为无标签验证信号，实现跨脑状态的概念对齐表征迁移。
 
-### 自适应循环神经网络中振荡相位编码的涌现及其在灵活工作记忆中的作用
+**核心优势**: 提出RASA框架，结合睡眠域对齐与回忆语义正则化，在无行为标签的睡眠状态下验证概念表征的再激活，方法设计巧妙且具有原创性。
 
-[Oscillatory Phase Coding Emerges in Adaptive RNNs for Flexible Working Memory](https://openreview.net/forum?id=eLLVmc3fat) · 周报 7.70 分 · [决定](https://openreview.net/forum?id=eLLVmc3fat&noteId=t1CV0NoPog)
+**研究局限**: 样本量有限（13名参与者，62个概念选择性神经元），且睡眠验证依赖于稀疏记录单元，结论的泛化性和统计效力有待更大规模数据支持。
 
-该研究通过训练适应性递归神经网络（RNN）执行可变延迟的序列工作记忆任务，发现振荡相位编码（OPC）自发涌现：振荡幅度编码项目身份，相位编码序列顺序。消融实验进一步揭示了OPC的计算必要性。这项工作为长期观察到的神经振荡相位编码现象提供了机制性解释，将计算模型与认知功能（工作记忆）紧密联系，并展示了适应性动力学在形成结构化神经表征中的关键作用，对理解大脑时序信息处理具有重要理论意义。
+**目标读者**: 计算神经科学家、系统神经科学家、脑机接口与神经解码研究者
 
-**局限**　证据完全基于计算模型和模拟，缺乏与生物神经数据的直接对比验证；任务范式较为简化，向更复杂认知功能的推广需进一步研究。
+**推荐理由**: 该研究针对单次自然体验后神经表征在脑状态间（如清醒到睡眠）的迁移与评估难题，提出概念对齐的表征迁移框架，利用稀疏神经数据检测内部生成的重激活。方法学上融合计算建模与机器学习，为人类记忆巩固研究提供了新工具，并深化了对海马重放机制的理解，对计算与系统神经科学具有重要价值。
 
-### 交叉注意力编码模型揭示人类高级视觉皮层的动态时空路由
+**综合评审与复现建议**: 最具证据支持的发现是：在13名参与者452个整理单元中，62个电影观看期概念选择性神经元被整根导线排除后，RASA仍使睡眠期概念分数更集中于匹配的概念选择性事件、时间对齐更精确，优于电影训练基线和替代解码器；双向对齐和错配概念对照支持概念特异性，但同一导线源信号及睡眠生理共同变化仍可能造成关联。评审分歧在于：BECA的百分位特异性不等同睡眠概念解码准确率，召回蒸馏主要证明表征一致性而非语义正确性；睡眠对齐单独使用还略降低汇总时间对齐中位数，且基线未接受同等适配。建议按参与者做嵌套交叉验证，在时间隔离的训练/测试分块上，对每参与者逐一留出概念选择性导线并加错配概念与生理事件分层，报告参与者层面的效应量及区间。
 
-[Cross-attention encoding models reveal dynamic spatiotemporal routing across human higher visual cortex](https://openreview.net/forum?id=vI9sDMoXj0) · 周报 7.69 分 · [决定](https://openreview.net/forum?id=vI9sDMoXj0&noteId=fwVQwQ3jCi)
+[论文与公开讨论](https://openreview.net/forum?id=qZzjRVKN17) · [PDF](https://openreview.net/pdf?id=qZzjRVKN17) · [返回索引](#contents)
 
-该研究提出基于交叉注意力机制的fMRI编码模型，突破了传统线性映射的局限，能够捕捉自然视频中复杂的时空动态，显著提升了对人类高级视觉皮层单个体素反应的预测精度。这项工作不仅为理解大脑如何解析动态自然输入提供了新的计算框架，也展示了深度学习与神经影像结合在揭示动态神经表征方面的潜力，对计算神经科学和脑机接口研究具有重要启示。
+### [FILM: A Dataset of Flexible-Electrode Intracortical Recordings for Longitudinal Motor Decoding](<https://openreview.net/forum?id=6NOzuabYdr>) {#paper-6NOzuabYdr}
 
-**局限**　仅基于短视频片段的fMRI数据，时空分辨率有限；模型依赖预训练视频特征，因果性解释不足。
+**中文标题**: FILM：用于纵向运动解码的柔性电极皮层内记录数据集
 
-### 基于平均场流的一步式无潜空间脑电生成
+**期刊**: ICLR 2027 · 主会录用
 
-[One-Step Latent-free EEG Generation with Mean-Field Flow](https://openreview.net/forum?id=vGevyOeTXG) · 周报 7.68 分 · [决定](https://openreview.net/forum?id=vGevyOeTXG&noteId=8qxJEdT4Cb)
+**研究领域**: 方法学 / 系统与环路神经科学
 
-该研究提出Mean-Field Flow，一种无潜变量、单步采样的EEG生成模型，直接生成波形以避免潜变量压缩导致的信息丢失，并利用均值场先验显式建模跨电极相关性。这为缓解EEG数据稀缺、增强跨被试与跨条件泛化提供了高效生成方案，对脑机接口、临床EEG分析等数据受限场景具有重要应用价值。
+**专题方向**: 神经记录、解码与动力学
 
-**局限**　主要依赖现有EEG基准的定量指标，缺少对真实神经生理机制（如振荡相位耦合、癫痫样瞬变）的机制性验证；下游BCI增益2.80个百分点来自合成数据增强，其跨中心、跨范式泛化及与先进EEG生成模型的严格消融对比仍不充分。
+**相关性**: A · 512通道柔性电极纵向记录与运动解码数据集，直接服务iBCI
 
-### 消除时间捷径可改进非侵入式脑到文本解码
+**推荐等级**: 深度解读
 
-[Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text](https://openreview.net/forum?id=Gz6H1YZtjC) · 周报 7.64 分 · [决定](https://openreview.net/forum?id=Gz6H1YZtjC&noteId=W3pfmPbcHd)
+**关键词**: iBCI、柔性电极、纵向记录、运动解码、非人灵长类、神经解码、长期稳定性、512通道
 
-该研究尖锐指出，近期非侵入式脑到文本解码的显著进展可能主要源于时间信息泄漏：固定长度滑动窗口的分割方式隐式编码了词间间隔与词长，使模型无需脑数据即可复现大部分性能。这一发现对脑机接口与神经解码领域具有警示意义，强调必须严格区分真实神经信号与实验设计带来的捷径，并呼吁采用更严谨的评估框架。
+**评分**: 7.35/10
 
-**局限**　目前主要针对单一基准和特定解码架构，修复策略在更广泛数据集、跨被试泛化及临床植入式场景中的普适性仍需验证。
+**同行评审**: 2、2、4 分 · 均分 2.67/4 · 平均置信度 2.67
 
-### 一次组织，高效适配：面向小样本运动想象脑电适配的目标条件超图检索
+**亮点**: 首个512通道柔性电极纵向iBCI数据集，揭示跨天运动解码稳定性优于Utah阵列。
 
-[Organize Once, Adapt Efficiently: Target-Conditioned Hypergraph Retrieval for Few-Shot Motor Imagery EEG Adaptation](https://openreview.net/forum?id=f1oZ3j4ojP) · 周报 7.62 分 · [决定](https://openreview.net/forum?id=f1oZ3j4ojP&noteId=z1lNqgD2Ze)
+**核心优势**: 大规模、长时程（277天）的512通道柔性电极记录，与同步行为数据配对，并建立了校准免费解码的标准化基准。
 
-该研究针对运动想象脑机接口在新用户少样本校准下的解码难题，提出目标条件超图检索方法，将源试次迁移效用建模为目标依赖的结构量而非逐点属性。方法创新性地利用试次间高阶关系，在预算约束下实现源试次检索，为跨被试EEG迁移提供了新思路，有望提升BCI实际部署的鲁棒性与效率。
+**研究局限**: 仅基于两只非人灵长类，任务范式有限；未提供组织学验证或电极长期生物相容性数据；解码器性能仍有显著下降。
 
-**局限**　评测限于运动想象脑电及少量公开数据集，未系统评估跨范式、跨模态泛化、源池扩展时的可扩展性，以及与深度端到端微调方法的公平比较。
+**目标读者**: 脑机接口、神经工程、计算神经科学和系统神经科学研究者
 
-### 从静态描述到状态动力学：面向脑电迁移的多尺度预训练
+**推荐理由**: FILM数据集提供了两个非人灵长类在512通道柔性皮层内电极下的纵向神经记录与同步二维光标运动学数据，旨在评估运动解码器跨天稳定性。该资源填补了高通道柔性电极长期解码稳定性研究的空白，为开发无需重校准的即插即用脑机接口提供了关键基准数据，对神经工程与系统神经科学交叉领域具有重要价值。
 
-[From Static Descriptions to State Dynamics: Multi-Scale Pretraining for EEG Transfer](https://openreview.net/forum?id=GHdqwWT2Rp) · 周报 7.62 分 · [决定](https://openreview.net/forum?id=GHdqwWT2Rp&noteId=MtLGZNaBMF)
+**综合评审与复现建议**: 最有证据支持的发现是：在统一评估协议下，FILM的两只非人灵长类512通道柔性电极记录（178个会话、最长277天）相比已发表Utah阵列数据集，任务相关通道中位数更高（167对16），匹配通道数时运动调谐漂移更慢，冻结跨天解码性能更高、源日性能保留比例更大，且随训练—测试间隔衰减更缓；但现有解码器在长间隔下仍明显退化。审稿人分歧主要在于增量贡献是否超出LINK、基线与基线比较是否充分，以及仅保留WF和GRU组内R²≥0.3会话可能损害长期稳定性表征；两受试者记录脑区不完全一致、长期结论主要依赖MA、缺乏跨电极类型对照也限制可复用性。建议复现时在相同会话与通道匹配条件下，用冻结WF/GRU对比FILM与LINK，并报告被剔除会话数量、位置及纳入/剔除后的跨天性能。
 
-该研究提出了一种多尺度预训练框架，用于EEG信号的迁移学习。传统方法依赖任务特定监督或简单的掩码重建，而该框架通过显式耦合亚秒级事件与持续节律，实现了对EEG状态动态的更全面建模。这不仅提升了跨任务、跨数据集的泛化能力，也为EEG基础模型的设计提供了新思路，对临床和认知神经科学中EEG数据的有效利用具有重要方法学意义。
+[论文与公开讨论](https://openreview.net/forum?id=6NOzuabYdr) · [PDF](https://openreview.net/pdf?id=6NOzuabYdr) · [返回索引](#contents)
 
-**局限**　模型参数量较小（5M编码器），预训练数据量相对有限（2115小时），且主要依赖OmniEEG-Bench基准，跨数据集泛化仅展示了睡眠分期任务，在更广泛的临床或认知任务上的有效性仍需验证。
+### [Poisson Sparse Component Analysis: A method to parse single-trial neural population activity into factors reflecting distinct neural processes](<https://openreview.net/forum?id=L0aAEhQKo6>) {#paper-L0aAEhQKo6}
 
-### 神经运动层级网络：用于可泛化前臂表面肌电解码的生理归纳偏置
+**中文标题**: 泊松稀疏成分分析：一种将单试次神经群体活动解析为反映不同神经过程的因子的方法
 
-[Neuromotor Hierarchy Network: Physiological Inductive Biases for Generalizable Forearm sEMG Decoding](https://openreview.net/forum?id=ORoshkNHjF) · 周报 7.62 分 · [决定](https://openreview.net/forum?id=ORoshkNHjF&noteId=R2v2eRbEl6)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出神经运动层级网络（NHN），通过学习紧凑的神经运动潜表征，将记录变异性与协调运动活动显式分离，从而提升前臂sEMG跨用户、跨会话的运动解码泛化能力。其核心创新在于引入生理归纳偏置，使模型动力学与多尺度神经肌肉控制层级对齐，为 wearable 神经接口的群体规模应用提供了可解释且可迁移的建模范式。对运动控制、肌电接口及计算神经科学读者均有参考价值。
+**研究领域**: 方法学 / 系统与环路神经科学
 
-**局限**　生理机制的理论分析较为简化，且实验仅基于两个公开数据集，缺乏对神经肌肉疾病人群或更广泛任务（如假肢控制）的验证。
+**专题方向**: 神经记录、解码与动力学
 
-### LENS：连接音素、词与句子监督的脑到文本解码
+**相关性**: A · 无监督分解单试次群体脉冲活动，恢复与任务行为对齐的潜在因子
 
-[LENS: Linking Phoneme, Word, and Sentence Supervision for Brain-to-Text Decoding](https://openreview.net/forum?id=aBDrWF4tpW) · 周报 7.61 分 · [决定](https://openreview.net/forum?id=aBDrWF4tpW&noteId=9rOSCDxFW0)
+**推荐等级**: 深度解读
 
-LENS通过将音素、词和句子级语言监督统一连接到神经表征，解决了传统CTC仅做音素级对齐、难以直接监督词句级特征的瓶颈。其无需词级时间标注即可将预训练语言表示与神经特征对齐，为脑到文本解码提供了可迁移的层次化监督框架。对BCI与语言神经科学研究而言，这一方法有望提升解码准确性与表征可解释性，并推动语音意图解码从音素拼装走向语言层级建模。
+**关键词**: 群体编码、单试次分析、脉冲活动、无监督学习、稀疏成分分析、计算建模
 
-**局限**　仅在Brain-to-Text基准上验证，泛化到其他模态（如ECoG、fMRI）及跨被试/跨语言场景尚未评估；方法依赖预训练语言模型的质量，且计算复杂度较高。
+**评分**: 7.03/10
 
-### SAIL：用于人类视觉与多模态大语言模型可解释对齐的稀疏自编码器
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
 
-[SAIL: Sparse Autoencoders for Interpretable Alignment of Human Vision and Multimodal Large Language Models](https://openreview.net/forum?id=QrdC1Pq5Q1) · 周报 7.61 分 · [决定](https://openreview.net/forum?id=QrdC1Pq5Q1&noteId=W6N9waG1cn)
+**亮点**: 无监督泊松稀疏成分分析将单试次群体脉冲活动解混为反映不同神经过程的稀疏正交因子。
 
-该研究提出SAIL框架，利用稀疏自编码器（SAE）解析多模态大语言模型（MLLM）的内部表征，并将其与人类fMRI视觉表征进行稀疏语义对应，从而克服了传统表征相似性分析（RSA）难以揭示对应内容语义的局限。这不仅为理解人脑高级视觉皮层与AI模型之间的信息处理共性提供了可解释的工具，也为计算神经科学中模型-脑对齐研究开辟了新的方法学路径。
+**核心优势**: 提出了一种结合卷积自编码器与掩码训练的无监督解混框架，能够从单试次脉冲数据中同时实现去噪和稀疏正交因子分解，并在多物种、多数据集上验证了因子与任务事件及行为变量的对齐。
 
-**局限**　对齐分析本质上是相关性而非因果性，且依赖NSD数据集和特定MLLM架构，跨模型和跨数据集的泛化性以及语义单元与神经机制的直接对应关系仍需进一步验证。
+**研究局限**: 缺乏与现有方法（如PCA、FA、LFADS等）的全面定量比较；仅在有限数据集上验证，跨脑区、跨任务泛化性及对超参数（如稀疏度、正交性权重）的敏感性未充分探讨；计算成本与可扩展性未明确。
 
-### 内在时间尺度放置塑造循环网络中的时间计算与学习
+**目标读者**: 计算神经科学、系统神经科学及机器学习方法学研究者
 
-[Intrinsic timescale placement shapes temporal computation and learning in recurrent networks](https://openreview.net/forum?id=pfzlSEhvqC) · 周报 7.60 分 · [决定](https://openreview.net/forum?id=pfzlSEhvqC&noteId=xGRrV3yANu)
+**推荐理由**: 该论文提出Poisson稀疏成分分析（pSCA），一种无监督方法，用于从单试次神经群体脉冲活动中解析反映不同神经过程的潜在因子。其核心创新在于同时解决两个挑战：分离混合在单个神经元中的不同信号，以及对大规模群体中的随机脉冲进行去噪。pSCA为在无约束行为下研究神经群体动力学提供了新的计算工具，有望推动系统神经科学从试次平均向单试次解析的转变。
 
-该研究通过固定循环网络图结构、权重和内在时间尺度集合，仅改变其在节点上的分配，系统揭示了内在时间尺度的空间放置如何塑造有效时间计算库和学习能力。这一发现挑战了“异质性本身即有益”的简化观点，表明循环动力学可压缩或重塑时间异质性的计算优势，为理解皮层区域时间尺度层级如何支持时序计算提供了机制性框架，对计算神经科学和网络动力学研究具有重要理论意义。
+**综合评审与复现建议**: 最有证据支持的发现是：在带已知潜因子的合成脉冲计数数据上，pSCA的Poisson观测、卷积自编码器、协调dropout与自适应稀疏正则组合能恢复去噪因子，且消融显示时间滤波与dropout的作用；在猕猴手摇车记录中，所得因子可对齐准备/运动等任务阶段，预测表现与LFADS相当而训练时间更短。主要分歧在于：评审认为方法对SCA扩展较直接，真实数据的行为选择性多用同批标签描述，尚不能证明因子对应独立神经过程，且对并发或相似子空间过程的稳健性主要靠合成检验。编辑建议做一项针对性复现检查：固定留在的试次完全排除于全部潜模型拟合与超参选择之外，在不按最大转换选择性挑例的连续记录上量化皮质—纹状体差异。
 
-**局限**　实证部分仅为相关性且依赖MEG源定位的准确性；计算任务较为简化，向更复杂认知功能和生物物理细节的泛化仍需验证。
+[论文与公开讨论](https://openreview.net/forum?id=L0aAEhQKo6) · [PDF](https://openreview.net/pdf?id=L0aAEhQKo6) · [返回索引](#contents)
 
-### SPAN：面向连续生物信号事件解码的集合预测适应方法
+### [SPIRE: Shared-Private Representation Learning for Continuous Multi-Region LFP under Perturbation](<https://openreview.net/forum?id=ChOPovfJX1>) {#paper-ChOPovfJX1}
 
-[SPAN: Set-Prediction Adaptation for Continuous Biosignal Event Decoding](https://openreview.net/forum?id=WIgQUeXY6v) · 周报 7.60 分 · [决定](https://openreview.net/forum?id=WIgQUeXY6v&noteId=rDuKEMPJ8i)
+**中文标题**: SPIRE：扰动下连续多区域LFP的共享-私有表征学习
 
-该研究指出预训练生物信号基础模型的适配接口（逐窗分类 vs 事件级预测）是决定事件解码质量的关键因素，并提出了SPAN框架，将异构生物信号token映射为时间事件集合，直接输出类别、起止时间。在癫痫监测、睡眠分析、运动想象等任务上，SPAN显著优于传统的阈值-平滑-合并流水线。这项工作为神经电生理信号的连续事件解码提供了新的适配范式，对脑机接口和临床监测具有重要方法学意义。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　在密集重叠的伪迹标注上边界定位和碎片化问题仍未解决，且方法主要针对EEG，跨模态泛化性有待验证。
+**研究领域**: 方法学
 
-### 在循环神经网络中学习并动态部署用于序列工作记忆的序数图式
+**专题方向**: 神经记录、解码与动力学
 
-[Learning and Dynamically Deploying Ordinal Schemas for Sequence Working Memory in RNNs](https://openreview.net/forum?id=6v4Si7sR7o) · 周报 7.58 分 · [决定](https://openreview.net/forum?id=6v4Si7sR7o&noteId=qBlkOSF1eo)
+**相关性**: A · 提出多区域LFP共享/私有表征学习，含人类GPi-STN与DBS数据验证
 
-该研究构建循环神经网络模型，重现了猕猴前额叶皮层序列工作记忆中的因子化几何结构——不同序数秩的表征占据近似正交的低维子空间。更重要的是，它揭示了这种几何如何动态部署以支持编码、维持和提取的完整计算过程，为理解工作记忆的神经编码机制提供了可检验的计算框架，并 bridging 了实验观察与理论模型之间的鸿沟。
+**推荐等级**: 简要提及
 
-**局限**　纯计算建模与模拟扰动，缺乏与生物神经数据的直接定量拟合或电生理验证；序列长度和任务多样性有限，仅限RNN架构。
+**评分**: 6.87/10
 
-### CANDI：面向神经影像数据的连续摊销隐式神经表示
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.00
 
-[CANDI: Continuous Amortized Implicit Neural Representations for Neuroimaging Data](https://openreview.net/forum?id=ZgM6N1hmsW) · 周报 7.56 分 · [决定](https://openreview.net/forum?id=ZgM6N1hmsW&noteId=wNSAg70Dd6)
+**亮点**: 首次将共享-私有表示学习框架系统应用于连续多区域LFP，并揭示DBS扰动效应在跨区域共享表征中优先表达。
 
-CANDI提出了一种基于隐式神经表征的连续摊销框架，将神经活动建模为连续时空场，克服了传统离散采样（如体素网格、固定电极）的局限性。其核心创新在于通过摊销推理实现跨被试的快速解码，无需测试时优化，显著提升了神经影像分析的泛化性与效率。该方法为fMRI、EEG/MEG等多模态数据提供了统一的连续场表示，有望推动脑活动解码从离散几何向连续场范式的转变。
+**核心优势**: 方法学设计严谨：结合区域特异性序列编码器、约束时间对应、共享重构与方差正则化，在合成数据与真实人脑GPi-STN记录上验证，并展示DBS下共享表征的优先变化。
 
-**局限**　实验主要基于特定数据集（4D fMRI和EEG），跨模态泛化能力及在更多神经影像模态（如MEG、PET）上的有效性尚未充分验证。
+**研究局限**: 真实数据证据仍限于GPi-STN配对记录，且共享/私有分离的功能性意义（非严格统计分离）需更多脑区与任务范式验证；对DBS因果机制的解读有限。
 
-### 超越准确率：EEG基础模型的鲁棒性、可解释性与表达力
+**目标读者**: 计算神经科学、系统神经科学、脑机接口与神经调控（DBS）研究者，以及表示学习与时间序列分析领域的方法学专家。
 
-[Beyond Accuracy: Robustness, Interpretability and Expressiveness of EEG Foundation Models](https://openreview.net/forum?id=HGxmIPIXBk) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=HGxmIPIXBk&noteId=8a63ltCf92)
+**推荐理由**: 该研究提出从多区域局部场电位中分离共享与区域特异表征的计算框架，直接服务于系统与环路神经科学的数据建模。
 
-该研究系统评估了六种EEG基础模型在噪声、通道缺失等扰动下的鲁棒性、可解释性与表达力，揭示了现有模型在非理想条件下的性能边界。其多维度分析框架为EEG基础模型的开发与选型提供了关键基准，对推动稳健、可信的脑电解码方法具有重要方法学意义。
+**综合评审与复现建议**: 最有证据支持的发现来自已知真值的合成LFP基准：在非线性观测映射、时变延迟与谱混杂下，SPIRE把共享与私有因子更准确分配到对应潜空间（完整恢复矩阵中两分支的特异性边际均为正）。但审稿人 LeWS 与 DZcG 认为方法新颖性相对CTAE有限、部分消融仅用CCA评价，且CTAE在简单D0条件下大幅失败，公平调参存疑；DZcG指出人类数据未报告跨区私有—共享混合矩阵。领域主席认可合成实验，但认为DBS效应未达患者层面显著，建议限定于半球层面。编辑建议：在严格按刺激序列或记录块留出的测试集上，用归一化或白化坐标重算共享与私有质心位移并比较选择性，同时核对CTAE基线调参。
 
-**局限**　研究以评估和基准测试为主，未提出新的模型架构或训练方法；鲁棒性扰动类型有限，且未涵盖所有可能的现实噪声场景。
+[论文与公开讨论](https://openreview.net/forum?id=ChOPovfJX1) · [PDF](https://openreview.net/pdf?id=ChOPovfJX1) · [返回索引](#contents)
 
-### 潜在预测在感觉诱发fMRI中产生跨被试可对齐的表征
+### [Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series](<https://openreview.net/forum?id=RJjgy3e1fh>) {#paper-RJjgy3e1fh}
 
-[Latent Prediction Yields Cross-Subject Alignable Representations in Sensory-Evoked fMRI](https://openreview.net/forum?id=iohlEQGDm5) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=iohlEQGDm5&noteId=XgfBmHnmi1)
+**中文标题**: 多模态神经时间序列中行为相关神经动力学的结构化学习
 
-该研究首次将联合嵌入预测架构（JEPA）应用于fMRI数据，通过自监督学习在无刺激图像条件下训练被试特异性编码器，成功获得可跨被试对齐的脑表征。这不仅为解码感觉诱发fMRI提供了新范式，也展示了自监督学习在神经影像分析中的潜力，对理解脑表征的个体差异与共性具有重要价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　仅在NSD单一数据集上验证，且对齐后性能仍有下降；缺乏与其他自监督方法的系统比较和神经科学理论层面的深入阐释。
+**研究领域**: 计算与理论神经科学
 
-### 基于感受野约束的人类早期与中级视觉皮层刺激优化
+**专题方向**: 神经记录、解码与动力学
 
-[Receptive-field-constrained stimulus optimization for human early and intermediate visual cortex](https://openreview.net/forum?id=TEk0otWLkb) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=TEk0otWLkb&noteId=hOsOI3VnNI)
+**相关性**: A · 多模态神经时序融合，分离行为相关与残差神经动力学，公开数据验证
 
-该研究针对人类早期和中级视觉皮层小感受野的挑战，提出了两种新的MEI生成框架（感受野约束的扩散模型等），解决了传统方法难以在视网膜拓扑区域合成有效最兴奋刺激的问题。这项工作将计算建模与fMRI结合，为探测皮层特征选择性提供了更精确的工具，对理解视觉编码机制具有重要意义，并推动了方法学在感官神经科学中的应用。
+**推荐等级**: 简要提及
 
-**局限**　证据主要基于计算模型的in-silico验证，缺乏实际神经生理数据（如fMRI或电生理）的直接验证；MEI的生物学可解释性仍依赖模型假设。
+**评分**: 6.85/10
 
-### 先对齐，再适应：面向新被试的少样本fMRI视觉重建
+**同行评审**: 3、3、3、3 分 · 均分 3.00/4 · 平均置信度 2.25
 
-[Align, Then Adapt: Few-Shot fMRI Visual Reconstruction for New Subjects](https://openreview.net/forum?id=VsfKX3cZm9) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=VsfKX3cZm9&noteId=l3HC5VhVnl)
+**亮点**: 多模态神经动力学解耦：同时分离行为相关与残余神经动态，并兼容异步多分辨率记录。
 
-该研究针对fMRI视觉图像重建中数据与算力有限的现实瓶颈，提出“先对齐，后适应”的分阶段训练策略。通过轻量级被试特异性适配器在少量数据上显式对齐预训练参考被试的表征空间，实现了跨被试的高效迁移。该方法架构无关，为临床和认知神经科学中个体化脑解码提供了实用工具，尤其适用于罕见病患者或任务配合困难人群的少样本场景。
+**核心优势**: 提出结构化学习框架，在统一模型中融合行为与多种神经模态（LFP、脉冲计数），并能处理异步、不同时间分辨率的真实记录挑战。
 
-**局限**　方法本质上是适配策略的改进而非全新范式，且主要基于特定重建架构和数据集，泛化到更多任务和临床场景仍需验证。
+**研究局限**: 仅在两套公开数据集上验证，缺乏对新记录条件（如跨被试、跨任务）的泛化测试；与现有单模态潜变量模型的系统性消融比较不够充分。
 
-### 超越层级对齐：为大脑视觉解码提炼教师多样性
+**目标读者**: 计算神经科学、系统神经科学、神经工程及多模态数据融合研究者
 
-[Beyond Hierarchical Alignment: Distilling Teacher Diversity for Brain Visual Decoding](https://openreview.net/forum?id=YXMCrebFiU) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=YXMCrebFiU&noteId=FF4PGNU6l9)
+**推荐理由**: 该研究开发多模态神经动力学模型整合行为与多种神经信号，直接服务于脑-行为关系建模，属于计算神经科学核心。
 
-该研究提出BHA框架，突破传统脑解码中单一目标空间的限制，通过联合学习脑编码器与多视觉空间融合，保留教师模型的互补结构。其核心创新在于超越层级对齐，利用教师多样性蒸馏，显著提升脑视觉解码性能。对计算神经科学而言，BHA为理解大脑视觉表征的多重几何提供了新视角，并为脑机接口与神经假体中的解码算法设计提供了可迁移的方法学思路。
+**综合评审与复现建议**: 最有证据支持的发现是：在两组独立的公开多模态神经数据（非人灵长类，含尖峰计数与LFP，数据源自钙成像和Neuropixels记录）中，BREM-NET能学出足以解码行为的低维行为相关潜空间，同时单独建模残差神经动态以改善神经预测，且在三阶段训练下优于联合训练消融版本。评审主要分歧在于：方法被视为既有思路的组合，增益多体现为预测精度提升，对潜变量的功能意义与时间尺度差异的验证不足；另有评审希望澄清NLL损失假设，并指出“10ms同步采样、异步性由人工降采样或丢弃样本引入”削弱了多时间分辨率主张。编辑建议复现检查时保留原始采样率，仅用缺失掩码处理异步性，并在合成数据上直接比较学得的真值因子与潜变量。
 
-**局限**　主要基于EEG/MEG的视觉解码，缺乏侵入性神经记录验证；教师模型的选择与融合策略可能影响泛化性，跨数据集和跨任务评估有限。
+[论文与公开讨论](https://openreview.net/forum?id=RJjgy3e1fh) · [PDF](https://openreview.net/pdf?id=RJjgy3e1fh) · [返回索引](#contents)
 
-### NeuroAccord：时空频引导的脑电大模型持续学习
+### [BURST: Generator-First Spike-Count Generation with Adaptive Dispersion for Cross-Day Neuroprosthesis Calibration](<https://openreview.net/forum?id=RzS0d7tlJP>) {#paper-RzS0d7tlJP}
 
-[NeuroAccord: Time–Space–Frequency Guided Continual Learning for Large EEG Models](https://openreview.net/forum?id=6UekdpgCft) · 周报 7.54 分 · [决定](https://openreview.net/forum?id=6UekdpgCft&noteId=SvrjxX8Ehl)
+**中文标题**: BURST：生成器优先的放电计数生成与自适应离散度用于跨天神经假体校准
 
-该文针对大型EEG基础模型在持续学习中面临的灾难性遗忘问题，提出NeuroAccord框架。其核心创新在于从时间、空间、频率三个维度引导知识保留：动态评估参数重要性以应对表征漂移，并基于时频特征选择代表性样本回放，从而更高效地覆盖历史知识。这项工作为EEG解码模型的跨数据集、跨范式持续适应提供了新思路，对推动脑电基础模型的实用化具有重要方法学意义，尤其适合关注神经工程与机器学习交叉的研究者。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　关键在于“无回放”是否在所有协议下严格成立——摘要仍提到使用冻结的先前模型特征与当前任务描述符，跨阶段计算成本与可扩展到更多任务的长期行为未充分展示；此外TSF描述子由人工设计且对具体范式/电极布局的依赖可能限制跨被试、跨设备的泛化，消融尚不足以厘清TSF约束与知识蒸馏各自的贡献。
+**研究领域**: 方法学
 
-### 利用时间建模与多模态对齐从fMRI中解码自然言语
+**专题方向**: 神经记录、解码与动力学
 
-[Decoding Naturalistic Speech from fMRI with Temporal Modeling and Multimodal Alignment](https://openreview.net/forum?id=CJ5flUjgS0) · 周报 7.54 分 · [决定](https://openreview.net/forum?id=CJ5flUjgS0&noteId=fZFZ0bpap6)
+**相关性**: A · 皮层内语音解码跨日校准，生成脉冲计数替代真实数据
 
-该研究提出NOEMA，一种结合时间卷积与多模态刺激嵌入的fMRI解码器，用于从自然语音刺激下的大脑活动中重建语音内容。其创新在于有效处理fMRI的时间模糊性，并融合文本、音频和语音特征，显著提升了自然语音解码的准确性。这项工作为语言理解的神经表征研究提供了强大的计算工具，并推动了脑机接口与认知神经科学的交叉。
+**推荐等级**: 简要提及
 
-**局限**　仅在两个数据集上验证，且检索准确率（Top-10检索率42%）仍有较大提升空间；未与更先进的生成式解码方法进行充分比较；fMRI的时间分辨率限制可能制约时序建模的收益。
+**评分**: 6.76/10
 
-### GLAFE：基于全局–局部建模的全脑EEG到fMRI预测
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-[GLAFE: Whole-Brain EEG-to-FMRI Prediction via Global–Local Modeling](https://openreview.net/forum?id=HcMQvlIC8F) · 周报 7.54 分 · [决定](https://openreview.net/forum?id=HcMQvlIC8F&noteId=5jo6ynxzqx)
+**亮点**: 利用生成模型合成目标日脉冲计数，以数据高效方式实现跨日神经假体校准。
 
-该研究提出GLAFE框架，通过全局-局部建模实现从EEG到fMRI的全脑活动预测。其核心创新在于同时保证时间动态的精确重建与空间结构的保持，为低成本、便携的EEG提供了接近fMRI的空间细节映射能力。这项工作不仅为多模态神经影像融合提供了新思路，也为大规模脑活动监测和临床转化应用开辟了可行路径。
+**核心优势**: 提出生成器优先的桥匹配框架，显式控制脉冲计数的离散度，并利用少量样本自适应调整跨日变化。
 
-**局限**　依赖EEG-fMRI配对数据训练，跨数据集泛化虽经零样本测试但绝对性能仍需提升；计算复杂度较高，且未在临床或认知任务中验证其神经科学解释力。
+**研究局限**: 仅在单一皮层语音数据集上验证，缺乏多数据集、多脑区及在线闭环实验的泛化证据；生成数据替代真实校准的长期稳定性未评估。
 
-### 重新思考颅内脑电的自监督学习：电极起源预测
+**目标读者**: 神经工程、脑机接口、计算神经科学及生成模型应用研究者
 
-[Rethinking Self-Supervised Learning for Intracranial EEG: Electrode-Origin Prediction](https://openreview.net/forum?id=JRCs5DMSdV) · 周报 7.54 分 · [决定](https://openreview.net/forum?id=JRCs5DMSdV&noteId=yE617uttMR)
+**推荐理由**: 该研究针对皮层内语音解码器的跨天校准问题，提出基于生成式脉冲计数合成的方法，直接服务于神经假体与神经解码，属于神经科学方法学核心问题。
 
-本文重新思考了颅内EEG（iEEG）自监督预训练的目标，提出电极溯源预测（Electrode-Origin Prediction）任务，利用iEEG中持续植入电极的稳定身份作为监督信号。PUPPET模型采用浅层编码器（一个主Transformer块加轻量局部上下文模块），在多项下游任务上达到最先进性能。该方法摆脱了对其他模态预训练目标的简单移植，为iEEG基础模型提供了更贴合数据特性的自监督范式，对跨被试、跨任务、跨机构的神经表征学习具有重要方法学意义。
+**综合评审与复现建议**: 最有证据支持的发现是：在皮层内语音数据集的两个跨天迁移窗口中，按相同记录预算将真实句与生成的音素条件脉冲计数等量混合，均优于仅用真实数据校准，并接近使用两倍真实句的校准效果；生成计数也复现了高发放率下低于泊松的变异性及其随会话变化的Fano—发放率关系。审稿人分歧主要在证据外推：有评审肯定逐试次随机生成和消融，但指出高音素错误率、仅用单一解码器和单一数据集、未生成对解码重要的尖峰频带功率，也未量化生成数据的真实度；另有评审认为增益有限、方法复杂。编辑建议开展针对性复现：在同一会话划分下，对固定真实句预算逐级增加合成句数量，并以独立于解码器的计数统计（均值—Fano关系、跨通道相关和音素条件响应）核对生成数据。
 
-**局限**　性能提升幅度相对有限（AUROC 0.661 vs 0.645），且依赖电极身份这一iEEG特有属性，向其他模态或更广泛神经科学问题的泛化性尚未验证；四个外部数据集中仅三个显著最优。
+[论文与公开讨论](https://openreview.net/forum?id=RzS0d7tlJP) · [PDF](https://openreview.net/pdf?id=RzS0d7tlJP) · [返回索引](#contents)
 
-### CortexLink：通过事件级语义一致性与连续几何从fMRI重建长视频
+### [Improving geometric consistency of neuronal functional embeddings](<https://openreview.net/forum?id=1lPQ5rtf7r>) {#paper-1lPQ5rtf7r}
 
-[CortexLink: Reconstructing Long Videos from fMRI with Event-Level Semantic Consensus and Continuous Geometry](https://openreview.net/forum?id=8XSTiawhII) · 周报 7.52 分 · [决定](https://openreview.net/forum?id=8XSTiawhII&noteId=mW5WWSRf27)
+**中文标题**: 提高神经元功能嵌入的几何一致性
 
-CortexLink针对fMRI到视频重建中忽略事件结构的问题，提出事件对齐框架，通过语义共识锚定和连续几何约束，显著提升了长视频重建的语义一致性与视觉连贯性。该方法将神经信号解码从片段级推向事件级，为理解自然视觉体验的神经表征提供了新视角，同时也为脑机接口中的视觉解码应用提供了更鲁棒的技术路径。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　依赖预定义的刺激镜头边界，缺乏对自然连续事件的自适应分割；实验仅在有限数据集上验证，跨被试和跨场景泛化性未知。
+**研究领域**: 方法学
 
-### 在原生坐标中学习EEG结构：算子预处理的多视图预训练
+**专题方向**: 神经记录、解码与动力学
 
-[Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining](https://openreview.net/forum?id=vXtOh1O1xt) · 周报 7.52 分 · [决定](https://openreview.net/forum?id=vXtOh1O1xt&noteId=k4A4JmK2X1)
+**相关性**: B · 小鼠视觉皮层神经元功能嵌入的几何一致性，属神经记录解码
 
-该研究针对EEG基础模型中的特征空间失配问题，提出算子预处理的多视图预训练框架，通过确定性坐标变换使任务相关结构更易被有限学习者捕获。尽管变换不增加信息，但能显著提升预训练效率与表征质量，为EEG解码、脑机接口和临床神经生理学提供了一种可推广的通用表征学习方法。
+**推荐等级**: 简要提及
 
-**局限**　核心洞见具有一般性（确定性变换不增加信息），且当前实例主要基于EEG，跨模态、跨任务族的泛化与算子设计可扩展性仍需系统验证。
+**评分**: 6.75/10
 
-### 从潜在环路到更优导航：理解基于扩散的世界模型与认知地图启发的动力学
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.00
 
-[From Latent Loops to Better Navigation: Understanding Diffusion-Based World Models with Cognitive-Map-Inspired Dynamics](https://openreview.net/forum?id=mzgHh8GjeF) · 周报 7.50 分 · [决定](https://openreview.net/forum?id=mzgHh8GjeF&noteId=S4VTRaPykM)
+**亮点**: 通过白化和新型读出机制提升神经元功能嵌入的几何一致性，增强跨模型可重复性。
 
-本文通过认知地图理论视角，利用持久同调分析扩散式导航世界模型的潜空间结构，发现其自发形成低维空间表征，但该结构在层级和长时程自回归中不稳定。这一工作架起了计算神经科学与人工智能的桥梁，为理解导航中的地图样表征提供了新工具，并提示稳定性是未来模型优化的关键方向。
+**核心优势**: 系统识别并解决了功能嵌入中的三个不一致性来源，提出的白化和ReFL读出有效且互补，显著提升了嵌入的跨模型一致性。
 
-**局限**　实验主要基于真实世界导航数据集，缺乏与神经生理数据的直接对比；因果性证据有限，且模型规模与泛化能力未充分探讨。
+**研究局限**: 主要基于小鼠视觉皮层数据，缺乏跨脑区、跨物种验证；计算成本与分析复杂度较高，生物学可解释性依赖后续工作。
 
-### BrainDyn：用于预测和生成大脑动态的层神经微分方程
+**目标读者**: 计算神经科学家、系统神经科学家、神经编码与解码研究者、机器学习与神经科学交叉领域学者
 
-[BrainDyn: A Sheaf Neural ODE for Forecasting and Generating Brain Dynamics](https://openreview.net/forum?id=JOrZJOce7d) · 周报 7.49 分 · [决定](https://openreview.net/forum?id=JOrZJOce7d&noteId=H3UNQ50niq)
+**推荐理由**: 该研究开发了改进小鼠视觉皮层神经元功能嵌入几何一致性的计算方法，直接服务于神经科学数据分析，属于方法学核心领域。
 
-BrainDyn 将层论（sheaf）与神经常微分方程（Neural ODE）结合，为脑网络动力学建模提供了新范式。传统图消息传递将所有节点置于同一特征空间，难以刻画不同脑区间的异质通信；该模型通过层结构学习节点特异性特征空间，并以连续时间动力学捕捉脑活动的演化。在预测与生成脑动力学任务上，BrainDyn 展现出优于标准图网络的性能，为计算神经科学提供了兼具可解释性与灵活性的工具。
+**综合评审与复现建议**: 最有证据支持的发现是：在共享核心-读出模型中，对核心通道所张成的非正交功能基做白化，可校正朴素欧氏距离的几何畸变，并在不同随机初始化下提高局部邻域与全局结构一致性，且不改变模型预测； rebuttal 中视网膜数据恢复已知细胞类型的结果进一步支持这一点。审稿人分歧主要在：白化是否只是退化为直接比较神经元对图像的预测响应、是否优于该基线；一致性提高是否等同生物学效度；以及读出位置差异更像来自共享的视网膜拓扑映射而非ReFL独有。编辑建议做针对性复现：在同一冻结核心和同批初始化下，比较白化嵌入与直接响应相似性，并用配对检验确认局部KNN一致性及已知细胞类型恢复的提升。
 
-**局限**　缺乏与真实神经生理机制的定量对比验证，且动态限制映射的计算开销和可扩展性未充分讨论，临床转化证据不足。
+[论文与公开讨论](https://openreview.net/forum?id=1lPQ5rtf7r) · [PDF](https://openreview.net/pdf?id=1lPQ5rtf7r) · [返回索引](#contents)
 
-### SCoRE：面向跨被试EEG解码的可学习反射等变性
+### [Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings](<https://openreview.net/forum?id=XJM5zCwMcm>) {#paper-XJM5zCwMcm}
 
-[SCoRE: Learnable Reflection Equivariance for Cross-Subject EEG Decoding](https://openreview.net/forum?id=XwbL97Ct2Z) · 周报 7.47 分 · [决定](https://openreview.net/forum?id=XwbL97Ct2Z&noteId=C4usgz1CSl)
+**中文标题**: 用于人类颅内记录紧凑时空表征的摘要标记方法
 
-SCoRE针对跨被试EEG解码中的个体差异难题，提出可学习的反射等变模块，使模型在保持紧凑的同时显式编码被试不变结构。相比依赖大规模预训练的高容量模型，该方法降低了计算与推理成本，并提升了跨被试泛化性能与可解释性。其核心思想有望推广至其他生物信号解码任务，为脑机接口的实用化提供新思路。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　反射等变性假设主要基于运动控制生理学，其在非运动任务、非对称脑活动或不同脑状态下的普适性仍需广泛验证；实验证据局限于EEG数据集，缺乏多模态（如fMRI）或更精细的神经生理学验证。
+**研究领域**: 方法学
 
-### 神经纤维算子：在对跖对称球面纤维函数上学习
+**专题方向**: 神经记录、解码与动力学
 
-[Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions](https://openreview.net/forum?id=enNFbX4WOc) · 周报 7.45 分 · [决定](https://openreview.net/forum?id=enNFbX4WOc&noteId=OjUrCXa5AI)
+**相关性**: B · 颅内EEG时空摘要表征预训练，跨任务迁移解码实验
 
-该论文将扩散磁共振中的纤维取向分布（FOD）角超分辨率问题重新定义为球面算子学习，并提出了基于对跖对称性的神经纤维算子（NFO）。该方法首次显式利用FOD的球面-native几何特性，克服了传统回归方法忽略几何结构的局限，在临床白质完整性评估中具有重要潜力。对神经科学读者而言，这不仅提供了一种高效高精度的FOD预测工具，也展示了几何深度学习在神经影像分析中的新范式。
+**推荐等级**: 简要提及
 
-**局限**　临床转化证据仍限于方法学验证，缺乏大规模前瞻性临床效用评估；对非dMRI专家而言，球面算子概念的理解门槛较高。
+**评分**: 6.75/10
 
-### 分数广播与去相关：一种基于广播的信用分配的通用框架
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.00
 
-[Score Broadcast and Decorrelation: A General Framework for Broadcast-Based Credit Assignment](https://openreview.net/forum?id=k4jC1dafsQ) · 周报 7.45 分 · [决定](https://openreview.net/forum?id=k4jC1dafsQ&noteId=yRDhDcR1MU)
+**亮点**: 通过时空摘要令牌在预训练中显式聚合通道内与通道间信息，提升iEEG跨任务迁移能力。
 
-该研究提出了Score Broadcast and Decorrelation (SBD)框架，将基于广播的信用分配机制从均方误差损失推广到一般可微损失函数。SBD通过最优估计量的随机正交性实现隐藏层误差广播，无需反馈权重与前向权重匹配，为理解大脑如何解决信用分配问题提供了新的理论视角。该框架不仅深化了生物合理学习算法的理论基础，还为设计更高效的神经网络训练方法提供了可能，对计算神经科学和机器学习交叉领域具有重要价值。
+**核心优势**: 提出因子化时空掩码自编码器，利用信息瓶颈强制摘要令牌捕获时序与群体结构，下游解码可解释性强。
 
-**局限**　实验仅在CIFAR-10和Tiny ImageNet上验证，缺乏更复杂任务和神经生理数据支持；理论假设较强，实际生物合理性待进一步检验。
+**研究局限**: 证据强度有限：任务覆盖范围、基线对比的全面性以及跨被试泛化能力未充分展示，且缺乏与神经科学理论假设的直接联系。
 
-### 利用大语言模型增强脑机接口解码
+**目标读者**: 计算神经科学、脑机接口、iEEG分析与自监督学习研究者
 
-[Empowering Brain-Computer Interface Decoding with Large Language Models](https://openreview.net/forum?id=i8mS0RauMb) · 周报 7.44 分 · [决定](https://openreview.net/forum?id=i8mS0RauMb&noteId=9g4ss3HDrF)
+**推荐理由**: 该研究针对人类颅内脑电（iEEG）开发跨被试跨任务的时空表征模型，属于神经科学数据分析方法学核心工作。
 
-该研究提出UniMind，利用大语言模型构建统一的多任务脑解码框架，克服了传统脑机接口中任务特定预测头与适配流程的割裂问题。其核心创新在于将不同脑状态、神经模式与输出空间的任务整合到共享知识表示中，显著提升了跨任务泛化能力。对神经科学读者而言，这项工作展示了LLM作为通用解码引擎的潜力，为认知、运动与临床BCI应用提供了可扩展的方法学基础，并推动了脑信号解码从任务专用向统一框架的范式转变。
+**综合评审与复现建议**: 最有证据支持的发现是：在跨通道与跨时间信息聚合上，预训练阶段引入信息瓶颈可显著提升下游解码，Fig.3报告宏F1由0.532升至0.638，并在8个iEEG数据集的多数任务上优于既有基础模型。但评审分歧集中于证据边界：瓶颈增益在AJILE12、ds004752等数据集不一致；仅29小时、10名儿童癫痫患者的预训练数据限制异质性泛化；Du-IN的按受试者归一化及随机划分可能引入测试数据泄漏，通道选择亦可能继承原研究而抬高结果。编辑建议复现时采用按会话/受试者隔离划分、仅在训练集估计归一化参数，并在等容量下对比均值池化、注意力池化与CLS令牌。
 
-**局限**　缺乏与最新脑基础模型的系统性对比，且未深入分析模型的可解释性及在临床或实时BCI场景中的适用性；跨模态验证仅限于非人灵长类脉冲数据，尚未扩展到人类颅内记录。
+[论文与公开讨论](https://openreview.net/forum?id=XJM5zCwMcm) · [PDF](https://openreview.net/pdf?id=XJM5zCwMcm) · [返回索引](#contents)
 
-### Scryer：一种可扩展的神经群体活动预测框架
+### [Exploring Diffusion Transformers for Cross-Modal Augmentation in Multimodal Brain State Decoding](<https://openreview.net/forum?id=3dOXrNy9Hh>) {#paper-3dOXrNy9Hh}
 
-[Scryer: A scalable framework for forecasting neural population activity](https://openreview.net/forum?id=GPDuKKavPF) · 周报 7.43 分 · [决定](https://openreview.net/forum?id=GPDuKKavPF&noteId=nERe66h16z)
+**中文标题**: 探索扩散Transformer用于多模态脑状态解码中的跨模态增强
 
-Scryer提出了一种可扩展的神经群体活动预测框架，通过检索条件化架构让每个目标神经元直接访问单个源神经元的信息，解决了跨记录中神经元身份、解剖覆盖和群体动态变化带来的挑战。该模型结合身份嵌入与活动特征，动态加权候选预测，在多种记录条件下实现了稳健的预测性能。这项工作为理解神经群体编码提供了新视角，并为脑机接口和神经假体的实时解码提供了可迁移的计算工具。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　方法本质上是现有注意力/检索机制的创新应用，而非全新计算范式；预测性能提升幅度未与强基线充分对比；跨记录泛化能力在更复杂行为任务中仍需检验。
+**研究领域**: 方法学
 
-### Delta SNN：脉冲神经网络中学习时变突触权重用于事件视觉
+**专题方向**: 神经记录、解码与动力学
 
-[Delta SNN: Learning Time-Variant Synaptic Weights in Spiking Neural Networks for Event Vision](https://openreview.net/forum?id=rTpoNzwXu1) · 周报 7.42 分 · [决定](https://openreview.net/forum?id=rTpoNzwXu1&noteId=4Htm0xqqmv)
+**相关性**: B · 多模态脑状态解码（听觉注意、情绪）的跨模态增强方法，有明确实验增益
 
-本文针对脉冲神经网络（SNN）处理事件相机数据时权重共享的局限性，提出Delta SNN框架，通过学习时变突触权重来捕捉事件流的时空异质性。该工作将神经科学中的突触可塑性思想与深度学习相结合，为事件视觉任务提供了更灵活的计算模型，有望推动神经形态计算和生物 plausible 网络设计的发展。
+**推荐等级**: 简要提及
 
-**局限**　实验仅在三个事件视觉任务上验证，缺乏与其他时序自适应方法（如时间注意力、动态权重）的系统比较；理论分析局限于表达能力，未涉及学习动态或泛化保证；实际硬件部署的能效优势尚未实测。
+**评分**: 6.72/10
 
-### CoFlu-Brain：基于共波动预训练的fMRI连接性基础模型
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
 
-[CoFlu-Brain: An fMRI Connectivity Foundation Model with Cofluctuation-Based Pretraining](https://openreview.net/forum?id=EyfLgNSMJk) · 周报 7.41 分 · [决定](https://openreview.net/forum?id=EyfLgNSMJk&noteId=wBIF4MONdg)
+**亮点**: 将配对模态从融合输入转变为相互生成监督，通过扩散Transformer的跨模态潜在增强提升脑状态解码。
 
-CoFlu-Brain 针对传统功能连接（FC）仅用单次相关系数矩阵概括扫描、忽略帧间动态的局限，提出以帧级共波动为基本单元的自监督预训练基础模型。该方法将保留与丢弃的共波动观测组织为预训练任务，学习可迁移的脑功能连接表征，为静息态与任务态 fMRI 分析提供了超越单矩阵估计的新范式。其价值在于将计算神经科学的动态连接理论与深度学习基础模型结合，有望提升个体差异刻画、脑状态解码及跨数据集泛化的稳健性，对脑连接组学与临床影像分析具有方法学推动意义。
+**核心优势**: 提出双向跨模态扩散Transformer（CoMA-DiT），利用配对模态间的生成监督构建可靠性门控残差增强，在听觉注意解码和情感识别中稳定超越20余个基线，且包含系统的消融与可解释性分析。
 
-**局限**　预训练目标依赖于对BOLD帧的随机划分，这种划分方式虽能产生多视图，但可能引入人工噪声；且模型可解释性不足，未能直接揭示共波动动态与神经生理机制的联系。
+**研究局限**: 核心仍属现有多模态融合与扩散增强的交叉应用，范式突破有限；仅在两个解码任务上验证，缺乏跨数据集、跨脑状态类型及临床场景的泛化证据，与神经科学机制的直接联系较弱。
 
-### 潜在脑状态引导的专家混合模型用于EEG到fMRI重建
+**目标读者**: 脑机接口、多模态神经解码、计算神经科学及扩散模型应用研究者
 
-[Latent Brain State-Guided Mixture-of-Experts for EEG-to-fMRI Reconstruction](https://openreview.net/forum?id=i6WMPcoUB4) · 周报 7.40 分 · [决定](https://openreview.net/forum?id=i6WMPcoUB4&noteId=RD63a48FqZ)
+**推荐理由**: 该研究提出跨模态扩散Transformer方法，直接应用于多模态脑状态解码（听觉注意与情绪识别），属于神经科学方法学核心进展。
 
-该研究提出E2fMoE框架，利用潜脑状态引导的混合专家模型，从EEG重建fMRI信号。针对神经血管耦合的时空异质性，模型分离共享血流动力学与区域特异性解码，在推理时仅需EEG即可估计BOLD动力学和功能连接，有望降低fMRI采集成本，为脑功能成像提供可扩展的替代方案。方法创新性强，对计算神经科学和多模态融合有重要参考价值。
+**综合评审与复现建议**: 最有证据支持的发现是：以EEG–EOG配对为条件的跨模态残差增强可在训练阶段使用、推理阶段移除，作者报告其在AVGC听觉注意解码与DEAP情绪识别任务上相对无增强基线分别提升4.28和6.70个百分点（准确率与宏F1），且附有超过20个基线与消融、可视化分析。评审分歧集中在扩散机制：增广潜变量由单次前向的Transformer隐状态经残差头直接得到，而非反向扩散或流积分，速度预测损失更像辅助正则；去掉该损失后AVGC仍达79.65%（完整80.52%、DARNet 76.24%），故增益可能主要来自普通学习残差增强。另有评审指出附录D.4将36个被试–种子对当作独立观测，可能高估跨被试显著性；所有评估均为被试内EEG–EOG，泛化到未见被试及其他模态组合尚未确立。编辑建议补做一项与同架构、同样本预算下的无速度预测、同幅度潜空间噪声/Mixup的对照，并按被试聚类重算显著性。
 
-**局限**　方法依赖于同步EEG-fMRI训练数据，且模型的可解释性及跨数据集泛化能力仍需进一步验证；计算复杂度较高，可能限制实时应用。
+[论文与公开讨论](https://openreview.net/forum?id=3dOXrNy9Hh) · [PDF](https://openreview.net/pdf?id=3dOXrNy9Hh) · [返回索引](#contents)
 
-### BiXformer：用于解耦脑区间神经动力学的双向交叉注意力Transformer
+### 脑电、脑磁与脑机接口（74 篇） {#topic-3}
 
-[BiXformer: A Bidirectional Cross Attention Transformer for Disentangling Inter-Regional Neural Dynamics](https://openreview.net/forum?id=OF4BXL8CpL) · 周报 7.40 分 · [决定](https://openreview.net/forum?id=OF4BXL8CpL&noteId=GhRAMS2puF)
+### [Teaching Neural Decoders with Language](<https://openreview.net/forum?id=lwPX4Nyq8J>) {#paper-lwPX4Nyq8J}
 
-BiXformer利用双向交叉注意力机制，将脑区间通信分解为时间上领先与滞后的成分，有效分离前馈与反馈信号。该方法针对多脑区同时记录数据中双向且时间偏移的交互特性，为解析大规模神经动力学提供了可解释的计算框架。其创新在于将Transformer架构适配于神经科学问题，有望推动脑区间信息流研究从描述性分析走向机制性建模，对系统神经科学和计算方法学均具重要价值。
+**中文标题**: 用语言教学神经解码器
 
-**局限**　证据仍以合成数据和单一运动任务的示例性分析为主，真实 recordings 中缺乏延迟真值与因果验证，方向性掩码对弱耦合或高度同步信号的可辨识性及跨数据集泛化尚未系统检验。
+**期刊**: ICLR 2027 · 主会录用
 
-### NeuroEvolve：学习生成何种脑电数据以适配基础模型
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[NeuroEvolve: Learning What EEG to Generate for Foundation Model Adaptation](https://openreview.net/forum?id=30iIfyLndS) · 周报 7.39 分 · [决定](https://openreview.net/forum?id=30iIfyLndS&noteId=p8x9sr1De8)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究挑战了合成EEG生成中以高保真度为目标的传统范式，提出应生成对下游模型适应“有益”的EEG数据。NeuroEvolve通过反馈驱动机制学习生成符合模型需求的数据，为EEG基础模型的少样本适应提供了新思路。这项工作不仅对脑电解码方法学有直接推动，也为其他神经模态的合成数据生成与模型适配提供了可借鉴的框架。
+**相关性**: A · 语言监督神经解码，覆盖视觉运动语音及头皮颅内记录
 
-**局限**　缺乏与真实EEG生成保真度指标的对照分析，闭环策略发现依赖多智能体交互，计算成本与可复现性存疑；实验主要在特定EEG任务上验证，跨模态（如fMRI、 spike）泛化性未探讨。
+**推荐等级**: 深度解读
 
-### NeuroAct：通过双环自主研究推进脑电分析与解码
+**关键词**: 脑机接口、语言监督、神经解码、颅内记录、头皮脑电、深度学习、视觉解码、运动解码、语音解码
 
-[NeuroAct: Advancing EEG Analysis and Decoding via Dual-Loop Autonomous Research](https://openreview.net/forum?id=JvtsUUXYk2) · 周报 7.38 分 · [决定](https://openreview.net/forum?id=JvtsUUXYk2&noteId=3gm2XhwLRJ)
+**评分**: 8.10/10
 
-NeuroAct将自主研究智能体引入EEG分析与解码，通过双环搜索联合优化EEG基础模型、任务特异预测器及其组合，并显式区分信号结构、表征、预测器行为与训练动态对性能和泛化差距的贡献。这为脑机接口、认知评估和睡眠监测中常见的固定流水线与奖励驱动搜索提供了可解释、可复用的自动化替代方案。其价值在于把方法学选择从经验试错推进到系统化机制归因，对关心EEG建模稳健性与跨数据集泛化的研究者具有直接参考意义。
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
 
-**局限**　主要与基于LLM的基线BrainAgent对比，缺乏与经典EEG解码方法（如EEGNet、DeepConvNet）及更广泛自主研究框架的系统比较；证据局限于EEG解码任务，未涉及神经科学机制验证或跨模态泛化。
+**亮点**: 用自然语言描述作为监督信号，让神经解码器学会类间关系并实现零样本迁移
 
-### FreeCAB：自由移动海马钙成像的神经编码与解码基准
+**核心优势**: 在多种脑信号模态（视觉、运动、语音）和七种编码器架构上系统验证，语言监督不仅提升闭集解码精度，还能泛化到新受试者和未见类别，并提供了双向对齐的理论解释。
 
-[FreeCAB: A Benchmark for Neural Encoding and Decoding from Freely Moving Hippocampal Calcium Imaging](https://openreview.net/forum?id=X5SIoxj5CC) · 周报 7.38 分 · [决定](https://openreview.net/forum?id=X5SIoxj5CC&noteId=7bI7DC9exC)
+**研究局限**: 语言描述的质量和覆盖面可能影响性能，且未与大规模预训练语言模型进行端到端微调对比；理论分析基于简化假设，实际场景中的配对成本问题仍需更广泛的实证检验。
 
-FreeCAB构建了首个面向自由活动海马钙成像的神经编码与解码基准，包含58个配对多视角行为的session级记录，统一了2D位置与3D姿态的双向序列任务。该工作填补了连续自然行为下神经-行为建模评估的空白，为方法比较提供了标准化平台，对系统神经科学和计算建模社区具有重要参考价值。
+**目标读者**: 脑机接口、神经解码、计算神经科学和自然语言处理交叉领域的研究者
 
-**局限**　仅为基准论文，未提出新的神经编码/解码方法或理论突破；结论多基于相关性与可解码性，因果机制阐释有限；3D姿态重建的误差传播可能影响部分结论的稳健性。
+**推荐理由**: 该研究提出语言监督（LaS）框架，利用自然语言类描述作为监督信号，取代传统的类标签监督，通过学习的投影将神经特征与文本原型对齐，从而进行解码。在视觉、运动和语音解码任务上，LaS在七种编码器架构上均优于基线，语音解码准确率最高提升9.33个百分点。该方法增强了类间关系的可解释性，为脑机接口解码提供了新范式，并展示了语言模型与神经数据结合的潜力。
 
-### 跨脑状态的概念对齐神经元表征迁移
+**综合评审与复现建议**: 最有证据支持的发现是语音解码：四个编码器上LaS均优于CLS基线，作者报告均值提升最高9.33个百分点（评审提及CNN-BiGRU最高17.15个百分点），且SSVEP中打乱文本描述使未见频率识别降至接近随机、而闭集准确率变化不大，提示语言描述主要支撑候选间泛化而非闭集拟合。审稿人一致认为主要局限在基线不公平：CLS用sigmoid交叉熵、LaS用温度缩放余弦相似度，读出方式、dropout与参数量也不同，且缺少随机或可学习原型对照及与EEG-PRIME等文本原型方法的比较；另有评审指出MI和SSVEP适配中用同一数据选择检查点/轮次再报告结果。编辑建议做一项受控复现：在CNN-BiGRU语音任务上，用原始logit交叉熵、匹配读出与dropout，并加入固定随机文本嵌入对照，在独立测试划分上重测增益。
 
-[Concept-Aligned Neuronal Representation Transfer Across Brain States](https://openreview.net/forum?id=qZzjRVKN17) · 周报 7.37 分 · [决定](https://openreview.net/forum?id=qZzjRVKN17&noteId=tjzzr6TZV3)
+[论文与公开讨论](https://openreview.net/forum?id=lwPX4Nyq8J) · [PDF](https://openreview.net/pdf?id=lwPX4Nyq8J) · [返回索引](#contents)
 
-该研究针对单次自然体验后神经表征在脑状态间（如清醒到睡眠）的迁移与评估难题，提出概念对齐的表征迁移框架，利用稀疏神经数据检测内部生成的重激活。方法学上融合计算建模与机器学习，为人类记忆巩固研究提供了新工具，并深化了对海马重放机制的理解，对计算与系统神经科学具有重要价值。
+### [DANCE: Detect and Classify Events in EEG](<https://openreview.net/forum?id=falM6GwzJq>) {#paper-falM6GwzJq}
 
-**局限**　样本量有限（13名参与者，62个概念选择性神经元），且睡眠验证依赖于稀疏记录单元，结论的泛化性和统计效力有待更大规模数据支持。
+**中文标题**: DANCE：在脑电图中检测并分类事件
 
-### 学习（与遗忘）即存储与压缩
+**期刊**: ICLR 2027 · 主会录用
 
-[Learning (and Forgetting) as Storage and Compression](https://openreview.net/forum?id=USw9ykuPYE) · 周报 7.36 分 · [决定](https://openreview.net/forum?id=USw9ykuPYE&noteId=4NE4U1Sa9R)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-本文提出SCT框架，将神经网络学习统一为存储关联、压缩表征与对齐局部目标三者的交互，并证明反向传播、预测编码和目标传播均为其特例。该框架为理解特征学习与灾难性遗忘提供了新的理论视角，对计算神经科学中信用分配问题的研究具有重要启发意义。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　实证验证主要局限于类增量学习场景下的重放方法改进，缺乏多模态、多任务和跨架构的广泛验证；理论假设（如局部目标的存在性）在生物合理性上仍需进一步探讨。
+**相关性**: A · 连续EEG事件检测与分类，癫痫监测SOTA，异步神经解码
 
-### FILM：用于纵向运动解码的柔性电极皮层内记录数据集
+**推荐等级**: 深度解读
 
-[FILM: A Dataset of Flexible-Electrode Intracortical Recordings for Longitudinal Motor Decoding](https://openreview.net/forum?id=6NOzuabYdr) · 周报 7.35 分 · [决定](https://openreview.net/forum?id=6NOzuabYdr&noteId=XWhhm2qRLR)
+**关键词**: EEG、深度学习、事件检测、事件分类、连续信号、无对齐解码、时间序列分析、临床监测
 
-FILM数据集提供了两个非人灵长类在512通道柔性皮层内电极下的纵向神经记录与同步二维光标运动学数据，旨在评估运动解码器跨天稳定性。该资源填补了高通道柔性电极长期解码稳定性研究的空白，为开发无需重校准的即插即用脑机接口提供了关键基准数据，对神经工程与系统神经科学交叉领域具有重要价值。
+**评分**: 8.03/10
 
-**局限**　仅基于两只非人灵长类，任务范式有限；未提供组织学验证或电极长期生物相容性数据；解码器性能仍有显著下降。
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.67
 
-### CHIME：成年小鼠脑细胞类型中组蛋白修饰谱的多模态预测
+**亮点**: DANCE：首个端到端异步神经解码框架，从连续EEG中联合检测与分类事件，无需已知起始点，在多项任务上达到SOTA。
 
-[CHIME: Multimodal Prediction of Histone Modification Profiles across Adult Mouse Brain Cell Types](https://openreview.net/forum?id=RaooFcPDMg) · 周报 7.34 分 · [决定](https://openreview.net/forum?id=RaooFcPDMg&noteId=gEkojbccAF)
+**核心优势**: 提出集合预测范式解决EEG事件检测与分类的联合问题，在十个多样数据集上验证，涵盖从毫秒到分钟的事件，并在癫痫监测和BCI任务上表现优异。
 
-CHIME利用染色质可及性、DNA甲基化、RNA表达和序列特征，预测成年小鼠脑多种细胞类型的组蛋白修饰图谱，弥补了现有单细胞表观组图谱在脑区覆盖上的不足。该方法为在缺乏直接测量时推断活跃与抑制性染色质状态提供了高效计算框架，对扩展脑细胞类型表观遗传注释、理解细胞类型特异性调控具有重要价值，并展示了多模态整合在神经表观基因组学中的潜力。
+**研究局限**: 仅在EEG模态上验证，未涉及其他神经记录（如钙成像、电生理）；计算复杂度与实时性未充分讨论；跨数据集泛化依赖大规模训练，小样本场景性能未知。
 
-**局限**　细胞类型间相关性较低（平均0.192），跨细胞类型泛化能力有限；且模型依赖训练细胞类型的参考谱，对完全无参考的细胞类型预测效果未充分验证。
+**目标读者**: 计算神经科学家、脑机接口研究者、临床神经电生理专家、机器学习与信号处理研究者
 
-### 元学习有状态可塑性：面向在线学习的局部规则
+**推荐理由**: DANCE将神经解码重构为集合预测问题，直接从连续、未对齐的EEG信号中联合检测并分类事件，突破了传统方法依赖已知事件起始点的限制。在十个跨领域数据集上的评估表明，该方法对毫秒至秒级事件均具有稳健性能，为真实世界连续脑电监测（如癫痫发作检测、睡眠分期、脑机接口）提供了通用且可扩展的解决方案。其核心创新在于将事件检测与分类统一到端到端深度学习框架，显著提升了临床与自然场景下神经信号解码的实用性。
 
-[Meta-Learned Stateful Plasticity: Local Rules for Online Learning](https://openreview.net/forum?id=Xc6fDpUQEP) · 周报 7.31 分 · [决定](https://openreview.net/forum?id=Xc6fDpUQEP&noteId=f78KEPNbtQ)
+**综合评审与复现建议**: 最有证据支持的发现来自消融实验与新增对照：在DANCE框架中引入事件预测解码器并采用混合训练目标后，事件级F1由稠密读出0.161、仅集合损失0.326升至0.398；在预训练REVE上加入该解码器亦提升表现，支持“事件预测架构”本身的价值。审稿人分歧集中在比较公平性：基线通过合并连续同类预测生成事件，可能难以分离相接或重叠的同类事件，且缺少与DOSED、EventNet的直接比较；领域主席认为 rebuttal 后补做的全记录评估及临床相关误报率下的癫痫检测已基本回应。尚存局限包括绝对事件F1仅0.39、跨任务需独立训练（联合训练未获益）、固定0.5 IoU阈值对0.08秒至数十秒事件严格度不一，以及窗口边界事件处理与推理时延（未计EEG采集时间）说明不足。建议复现时在同一预训练主干和相同后处理下，于相接同类事件较多的语音任务上比较“解码器”与“稠密预测合并”的事件级F1，并报告按事件时长分层的检出率与边界误差。
 
-该研究提出元学习状态可塑性（MLSP）框架，用共享MLP参数化局部学习规则，仅依赖突触局部信息（前后激活、权重、广播信号）实现在线分类。它弥合了生物可解释性与任务优化之间的鸿沟，为理解神经环路如何在线学习提供了计算模型，并为设计高效、可解释的脉冲神经网络学习算法提供了新思路。
+[论文与公开讨论](https://openreview.net/forum?id=falM6GwzJq) · [PDF](https://openreview.net/pdf?id=falM6GwzJq) · [返回索引](#contents)
 
-**局限**　主要在小型前馈网络和在线分类任务上验证，与反向传播仍有差距，且未在真实神经环路或更复杂任务（如强化学习、时序信用分配）中检验；多项式拟合结果的可解释性有限。
+### [PHASE: A Physiology-Guided Hierarchical Foundation Model for Intracranial EEG](<https://openreview.net/forum?id=mALVTjwHBq>) {#paper-mALVTjwHBq}
 
-### 文本与语音表征的模态无关大脑微调
+**中文标题**: PHASE：一种用于颅内脑电的生理学引导分层基础模型
 
-[Modality-agnostic brain-tuning of text and speech representations](https://openreview.net/forum?id=0WCcHHgrvl) · 周报 7.30 分 · [决定](https://openreview.net/forum?id=0WCcHHgrvl&noteId=y91zTWYs8v)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究首次将脑调优（brain-tuning）扩展到多模态文本-语音模型，利用自然阅读和聆听时的fMRI数据微调模型，探索跨模态共享的语言表征。它证明了脑调优能使多模态模型学习到与大脑更一致的跨模态表征，为理解语言处理的模态通用性提供了计算证据，并展示了如何利用神经数据改进人工智能模型，为认知神经科学与人工智能的交叉研究提供了新范式。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　仅基于fMRI自然阅读/聆听数据，样本量和被试间变异性未充分说明，且未与大规模预训练基线或其它对齐方法进行广泛对比。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 基于脑条件的动作策略用于神经运动解码
+**相关性**: A · iEEG基础模型，生理引导预训练，多临床任务SOTA，明确神经生理证据
 
-[Brain-Conditioned Action Policies for Neural Motor Decoding](https://openreview.net/forum?id=2rS4h4KlVA) · 周报 7.30 分 · [决定](https://openreview.net/forum?id=2rS4h4KlVA&noteId=7cyu4fNVXf)
+**推荐等级**: 深度解读
 
-BrainVLA提出了一种基于预训练视觉-语言-动作（VLA）模型的神经运动解码框架，通过语言介导的对齐，将稀缺的神经-动作配对数据与大规模VLA策略知识相结合，显著缓解了脑机接口中数据不足的瓶颈。该方法在运动解码任务上展示了跨模态迁移的潜力，为临床BCI的实用化提供了可扩展的新范式，值得神经工程与转化神经科学读者关注。
+**关键词**: iEEG、基础模型、生理先验、癫痫检测、认知解码、自监督学习、临床转化、人类
 
-**局限**　依赖语言作为中间表征可能丢失细粒度运动信息；仅在两个数据集上验证，跨被试和跨任务泛化性需进一步检验；与端到端神经解码基线的全面对比不足。
+**评分**: 7.98/10
 
-### SNAP：基于超体素与成对亲和度的神经元分割
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.33
 
-[SNAP: Neuron Segmentation from Supervoxels and Pairwise Affinities](https://openreview.net/forum?id=Tp6EgV7NEH) · 周报 7.30 分 · [决定](https://openreview.net/forum?id=Tp6EgV7NEH&noteId=IKsmMShaI5)
+**亮点**: 以生理特征为显式监督的iEEG基础模型，在多项临床任务上超越任务专用模型，并展现出对未标注生理特征的涌现理解。
 
-SNAP提出了一种联合预测超体素及其相互亲和力的神经元分割方法，将推理简化为基于亲和力的凝聚过程，避免了复杂的后处理调参。在AC3/AC4和FIB-25基准上达到最先进性能，推理时间与传统方法相当。该方法为连接组学中大规模神经元重建提供了高效、可扩展的解决方案，对理解神经环路结构具有重要价值。
+**核心优势**: 首次将临床可解释的生理特征作为显式预训练目标，在跨站点、多任务的iEEG基准上取得一致提升，且模型自发编码了癫痫发作传播和脑区身份等生理信息。
 
-**局限**　核心仍是基于亲和力的分割范式内的务实改进而非概念颠覆；仅在两套电子显微连接组基准上验证，跨模态（如光学成像）与更复杂神经纤维追踪场景的泛化尚未充分证明；缺少与近期基于Transformer/图神经网络的神经分割方法的直接比较。
+**研究局限**: 预训练数据规模有限（222名参与者），且仅在iEEG模态上验证；生理特征标注依赖人工或半自动流程，可能引入偏差并限制可扩展性。
 
-### 神经表征相异性度量的流匹配框架
+**目标读者**: 计算神经科学、临床神经生理学、脑机接口和医学人工智能研究者
 
-[A Flow Matching Framework for Neural Representational Dissimilarity](https://openreview.net/forum?id=ytGJC4pIq7) · 周报 7.28 分 · [决定](https://openreview.net/forum?id=ytGJC4pIq7&noteId=zzxB29MqVc)
+**推荐理由**: 该研究提出PHASE，一种生理引导的分层基础模型，用于颅内脑电（iEEG）分析。针对现有基础模型依赖重建/预测任务、生理特征保留隐式且在下游任务（如认知解码和癫痫检测）中表现不及专用模型的问题，PHASE通过显式融入可测量的生理特征（如频带功率、相位同步等）构建分层表示，在Omni-iEEG等临床相关基准上超越了任务特异性模型。这项工作的核心创新在于将神经生理学先验与自监督学习相结合，为iEEG提供了一种可解释、可迁移的表征框架，对癫痫灶定位、脑机接口和认知神经科学研究具有重要价值。
 
-该研究提出基于流匹配的统一框架来估计神经表征相异性，将多种常用距离度量纳入同一理论体系，并揭示它们在不同速度约束下对应Jeffreys散度。这为比较神经编码、脑区与模型提供了更灵活且具有理论保证的工具，有助于解决高维、复杂分布下神经表征比较的难题，对系统与计算神经科学具有广泛方法学价值。
+**综合评审与复现建议**: 最有证据支持的发现是：在匹配消融中显式生理监督确实提升了表征质量，如冻结HFO宏F1由仅潜变量预测的0.63升至0.81；222名受试者、9个站点的预训练下，冻结PHASE-T在Omni-iEEG五项临床任务上优于所比基础模型，微调后超过任务专用模型，并在少/无本地标签时跨机构迁移。评审分歧集中在增益归因：PHASE与基线预训练语料不同，JEPA目标未见消融，两阶段冻结的必要性未澄清；另有下游训练Split与预训练高度重叠、探针设置是否一致、目标计算是否引入未来上下文、PHASE-ST在缺通道与通道置换下的稳健性、以及临床结局仅属回顾性代理指标等局限。编辑建议优先复现同一语料与训练预算下仅潜变量、波形重建、生理监督三组对照，并加入目标打乱/损坏控制，按站点分层报告结果。
 
-**局限**　摘要未提供实验验证细节，证据强度存疑；框架在真实神经数据上的鲁棒性和计算成本有待检验。
+[论文与公开讨论](https://openreview.net/forum?id=mALVTjwHBq) · [PDF](https://openreview.net/pdf?id=mALVTjwHBq) · [返回索引](#contents)
 
-### CALIPER：从临床快照进行多模态疾病分期与速度估计
+### [Mind World Models: Joint Learning of Motor EEG Representations and Action-Conditioned World Dynamics](<https://openreview.net/forum?id=3i4lkzke7g>) {#paper-3i4lkzke7g}
 
-[CALIPER: Multimodal Disease Staging and Velocity Estimation from Clinical Snapshots](https://openreview.net/forum?id=dUPhKzzejI) · 周报 7.27 分 · [决定](https://openreview.net/forum?id=dUPhKzzejI&noteId=21a6WvAUGQ)
+**中文标题**: 思维世界模型：运动脑电表征与动作条件世界动态的联合学习
 
-CALIPER针对阿尔茨海默病等神经退行性疾病临床数据稀疏、不规则的特点，提出了一种生成式多模态疾病分期与进展速度估计框架。它能够从零散的临床快照中推断个体在淀粉样蛋白、tau和神经退行性变等维度上的特异性阶段与变化速率，并显式建模状态依赖的响应敏感性和残差变异。该方法为利用真实世界不完整数据量化疾病异质性提供了新工具，对推动精准医学和临床试验设计具有重要价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　真实数据验证主要基于ADNI和NACC的回顾性队列，且仅部分模态对显示排序增益；模型假设（如共享疾病时钟）的普适性及临床实用性需前瞻性研究验证。
+**研究领域**: 计算与理论神经科学 / 方法学
 
-### 基于自适应时间重校准的脑对齐视觉表征学习用于EEG视觉解码
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Learning Brain-Aligned Visual Representation with Adaptive Temporal Recalibration for EEG-Based Visual Decoding](https://openreview.net/forum?id=IpaGueuAft) · 周报 7.24 分 · [决定](https://openreview.net/forum?id=IpaGueuAft&noteId=NIIjfEf8Vd)
+**相关性**: A · 运动EEG表征与动作条件世界模型，9分类7回归任务验证
 
-该研究提出BEAT框架，通过脑对齐视觉表征与自适应时间重校准，解决了EEG视觉解码中机器视觉与人类感知的表征失配和时间稀疏性两大瓶颈。方法在零样本泛化上表现突出，为理解视觉感知的神经表征提供了可解释的计算工具，并推动了基于EEG的脑机接口实用化。其创新在于将预训练视觉模型与EEG动态特性深度结合，对计算神经科学和神经工程读者均有重要参考价值。
+**推荐等级**: 深度解读
 
-**局限**　实验主要基于特定EEG数据集和视觉刺激范式，跨被试、跨任务及跨模态的泛化性尚未充分验证；且与神经科学理论的直接关联较弱，更多是工程性改进。
+**关键词**: EEG、运动解码、世界模型、自监督学习、脑机接口、自然范式
 
-### CaMBRAIN：基于因果状态空间模型的实时连续脑电推断
+**评分**: 7.86/10
 
-[CaMBRAIN: Real-time, Continuous EEG Inference with Causal State Space Models](https://openreview.net/forum?id=vOYhrGXdrQ) · 周报 7.23 分 · [决定](https://openreview.net/forum?id=vOYhrGXdrQ&noteId=aqte59vNNV)
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 1.67
 
-该研究提出CaMBRAIN框架，利用因果状态空间模型实现EEG信号的实时连续推理，解决了传统Transformer因二次复杂度无法处理数小时长程EEG的瓶颈。其核心创新在于将因果性与状态空间建模结合，支持无限长度序列的在线推断，为睡眠分期、癫痫监测等临床场景提供了可部署的实时解决方案。方法学上，它规避了注意力机制的 quadratic 缩放，显著降低计算开销，同时保持时序依赖性。对神经科学读者而言，这项工作展示了如何将前沿序列建模技术适配于非平稳、高噪声的脑电信号，推动了可穿戴与床旁监测的实用化，并为闭环神经调控提供了低延迟推断基础。
+**亮点**: 把运动EEG当作世界模型中的潜在动作，用未来帧预测构建免标注的运动表征预训练目标。
 
-**局限**　实验主要基于公开EEG基准，缺乏与临床金标准或大规模前瞻性队列的验证；因果性假设虽合理但未充分讨论罕见双向神经事件的影响
+**核心优势**: 将EEG运动解码重构为动作条件世界模型学习，提出无需动作标签的自然视频-EEG联合预训练框架，并设计侧化感知Transformer编码半球对应关系，在9个分类和7个回归任务上相对最强单基线分别提升5.9%平衡准确率和16.2%皮尔逊相关。
 
-### 效率与鲁棒性对循环网络记忆解空间的划分
+**研究局限**: 闭环正确性依赖“EEG至当前帧”与未来帧表征之间的对齐假设，跨被试世界模型误差改善从23.2%降至11.0%仍显有限；评测以任务平均指标为主，缺乏EEG非侵入信号噪声、伪迹、长期泛化和真实BCI在线闭环的系统验证。
 
-[Efficiency and robustness partition the solution space for memory in recurrent networks](https://openreview.net/forum?id=M9cjZO1K9C) · 周报 7.22 分 · [决定](https://openreview.net/forum?id=M9cjZO1K9C&noteId=pysMPaiIcU)
+**目标读者**: 脑机接口、运动神经科学、计算神经科学、表征学习与具身智能研究者
 
-该研究通过系统刻画循环神经网络在权重效率、活动效率与鲁棒性约束下的解空间，揭示了这些生物物理约束如何塑造网络实现记忆功能的机制。它不仅为理解生物循环回路在效率与鲁棒性权衡下的设计原则提供了理论框架，也展示了任务训练RNN作为探索神经计算解空间的强大工具，对计算与系统神经科学具有重要启示。
+**推荐理由**: 该研究提出“心智世界模型”（MWM），创新性地将运动脑电视为世界模型的潜在动作，从可扩展的自然场景EEG与第一人称视频中联合学习运动表征与动作条件世界动力学，无需动作标注或线索试次。这为无创脑机接口提供了更接近真实使用的解码框架，并展示了自监督世界模型在神经信号建模中的潜力，对计算神经科学与BCI方法学具有重要推动意义。
 
-**局限**　主要基于简化任务和模型网络，缺乏与生物实验数据的直接定量对比；理论预测的实验验证尚不充分。
+**综合评审与复现建议**: 最有证据支持的发现是：在参与者不重叠划分、冻结编码器并采用统一线性探针下，MWM 在9项分类任务上均取得最高平均平衡准确率，在7项回归任务中6项相关系数最高；剔除未来帧之后采集的IMU后，留出被试的预测误差仍最低，且打乱IMU使误差增幅最大。审稿人主要分歧在于增益来源：消融显示去掉EEG–视频对齐损失性能降17.6%，去掉未来预测损失仅降2.6%，领域主席亦认为多数增益来自对齐而非未来预测；LAT的对称性保证未获公式证明，且缺少当前状态复制基线与同预算无动作预测器。编辑建议补做一项复现检查：在表4中联合报告当前视觉特征复制基线和无动作预测器，并对匹配与打乱IMU的误差差给出跨被试不确定度。
 
-### 以个体为中心的姿态预测建模果蝇社会行为
+[论文与公开讨论](https://openreview.net/forum?id=3i4lkzke7g) · [PDF](https://openreview.net/pdf?id=3i4lkzke7g) · [返回索引](#contents)
 
-[Modeling Fly Social Behavior with Agent-Centric Pose Forecasting](https://openreview.net/forum?id=qoFdybfMUk) · 周报 7.22 分 · [决定](https://openreview.net/forum?id=qoFdybfMUk&noteId=1DvMlGheyh)
+### [CANDLE: Cortical Null-Space Decomposition for Noninvasive Brain Source Imaging](<https://openreview.net/forum?id=GQawqCzvfq>) {#paper-GQawqCzvfq}
 
-该研究将Transformer与自我中心表征相结合，构建了输入自我中心感觉、输出自我中心运动的生成模型，模拟果蝇的社会行为。模型无需显式社会线索，仅通过个体间相互感知与响应即可涌现出社交互动，为理解动物行为的算法基础提供了新思路。其自我中心视角与生物约束一致，展示了生成模型在神经行为学中的潜力，并为社会行为的计算建模设立了新基准。
+**中文标题**: CANDLE：用于无创脑源成像的皮层零空间分解
 
-**局限**　研究聚焦于计算建模，与真实神经机制的直接联系有限；仅针对果蝇社交行为，跨物种泛化性未验证；损伤实验虽系统但依赖于模型内部表征，与生物可解释性的对应仍需进一步工作。
+**期刊**: ICLR 2027 · 主会录用
 
-### PACE：面向脑电基础模型的渐进式情感对齐
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[PACE: PROGRESSIVE AFFECTIVE ALIGNMENT FOR EEG FOUNDATION MODELS](https://openreview.net/forum?id=9QdMLgXMOk) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=9QdMLgXMOk&noteId=FsVX2E75Qq)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该论文针对EEG情感基础模型跨被试、跨数据集迁移困难的问题，提出渐进式情感对比增强（PACE）后训练框架。通过诊断四个EEG基础模型的冻结表征，作者发现情感关系在个体内远比跨数据集稳定，揭示了可恢复情感信息与可迁移情感组织之间的鸿沟。PACE通过渐进式对比学习对齐情感表征，有效提升了跨域泛化性能。这项工作为EEG基础模型的情感解码提供了可迁移的表征学习方案，对脑机接口和情感神经科学具有重要方法学价值。
+**相关性**: A · 学习式EEG源成像，含1100个体皮层几何与癫痫灶定位实证任务
 
-**局限**　方法本质是对比学习的扩展应用，创新性有限；未涉及神经科学机制解释，且依赖大量标注数据。
+**推荐等级**: 深度解读
 
-### EntiNeuro：基于脑电信号的多实体视觉解码与视频重建
+**关键词**: EEG、源成像、非侵入式、皮层几何、泛化能力、计算建模
 
-[EntiNeuro: Multi-Entity Visual Decoding and Video Reconstruction from EEG Signals](https://openreview.net/forum?id=BBbDsl4JxS) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=BBbDsl4JxS&noteId=5oNRHqWYMq)
+**评分**: 7.81/10
 
-该研究构建了首个显式控制多实体视觉场景的EEG数据集EntiNeuro（624个样本），并提出了多实体视觉解码与视频重建框架。它突破了以往仅关注单一主导语义或整体场景的局限，证明从EEG中可同时解码多个语义实体的信息并支持视频重建。这项工作为理解自然视觉中多实体表征的神经机制提供了新范式，也为脑机接口和视觉神经假体开发了可迁移的方法学工具，对计算神经科学和脑解码领域具有重要推动意义。
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
 
-**局限**　被试量仍有限（20人），跨被试和跨场景泛化性未充分验证；视频重建质量与自然场景的复杂性仍有差距，且方法依赖眼动辅助，限制了纯EEG解码的适用性。
+**亮点**: 利用零空间分解在个体化皮层几何上学习源先验，实现跨被试泛化的非侵入脑源成像。
 
-### OmniBrain：一种经验驱动的智能体用于基于证据的临床脑电图诊断
+**核心优势**: 方法学创新突出：将源成像的零空间先验学习与个体化皮层几何结合，并构建了大规模仿真训练集（1100+几何、26000+统计图），在仿真和两项实证任务上均超越现有方法。
 
-[OmniBrain: An Experience-Driven Agent for Evidence-Grounded Clinical EEG Diagnosis](https://openreview.net/forum?id=NFMLqAiQOE) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=NFMLqAiQOE&noteId=BNgxVlRcoK)
+**研究局限**: 完全依赖仿真数据训练，仿真与真实EEG之间的域差距可能限制实际性能；实证任务样本量未明确，且缺乏与金标准（如颅内记录）的全面定量比较。
 
-OmniBrain针对临床EEG诊断中“预测结果缺乏可核查依据”的关键痛点，提出一个无需更新模型权重、可从诊断反馈中学习解释与验证策略的智能体框架。它把模糊的EEG判读转化为可追溯的证据核查流程，在临床语境中提示哪些发现需要进一步检查以及如何评估。该工作将基础模型的预测能力与临床可解释性、质量控制需求结合，对癫痫等EEG相关疾病的辅助诊断落地具有直接转化价值，也为医学AI的可信部署提供了可借鉴的方法学范式。
+**目标读者**: 计算神经科学、脑成像方法学、癫痫术前评估和脑机接口研究者
 
-**局限**　证据完全基于冻结基础模型，缺乏与临床医生前瞻性对照；跨疾病泛化仅验证帕金森病，且DIG提取依赖LLM可能引入偏差。
+**推荐理由**: CANDLE针对非侵入式脑电源成像的欠定性与跨个体泛化难题，提出基于皮层零空间分解的学习框架，将源空间先验与个体皮层几何解耦。该方法在保持数据驱动优势的同时，显著提升了跨被试源定位的稳健性，为EEG源成像在认知与临床研究中的可靠应用提供了新思路。
 
-### 从音素到句子：组合神经基元用于语音数据合成
+**综合评审与复现建议**: 最有证据支持的具体发现是：在1,113个个体皮层几何、26,273张统计脑图生成的仿真训练下，CANDLE在个体划分仿真中Dice约0.48（最佳基线0.33）、HD95最低，并在32例291段颅内刺激定位与22例术后良好患者的切除区定位中具整体优势；但作者已报告刺激任务与sLORETA/GBF总体差异不显著，EZ任务仅部分对照显著。评审分歧在于：去除null-space投影后整体学习模块一并移除，无法区分几何约束与同容量网络、训练分布的贡献；真实数据仅验证定位，未验证幅值与时序，且ConvDip/DeepSIF是否同数据、同预算训练未说明。部分评审还指出真实数据从257/204导联映射至64导、500 Hz/500点、参考与z-score是否同步作用于L，以及±5 ms去噪处理未交代。建议复现时以“保留L、仅去除( I−L†L )投影”的等容量解剖条件网络为对照，并在同一真实EEG预处理链条上核对方程(2)的尺度一致性与刺激窗处理。
 
-[From Phonemes to Sentences in the Brain: Composing Neural Primitives for Speech Data Synthesis](https://openreview.net/forum?id=VwJQinKGlB) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=VwJQinKGlB&noteId=uASIyhLu5T)
+[论文与公开讨论](https://openreview.net/forum?id=GQawqCzvfq) · [PDF](https://openreview.net/pdf?id=GQawqCzvfq) · [返回索引](#contents)
 
-该研究将运动控制中的神经组合性原理拓展至言语产生，提出前运动皮层通过组合可重用的神经轨迹（音素、双音素、音节、词）来构建句子级动力学。模型简单可解释，并与能捕捉长时程非线性交互的时序卷积网络（TCN）对比，验证了层级组合假设。这项工作为理解大脑如何从离散音素生成连续言语提供了计算框架，对言语神经假体和语言障碍的机制研究具有重要启示。
+### [MOST-OPSD: Dual-Level Speech-Prior Distillation for High-Performance Language BCIs](<https://openreview.net/forum?id=8OuDiCC4lw>) {#paper-8OuDiCC4lw}
 
-**局限**　模型基于线性动力学假设，可能无法完全捕捉语音产生中复杂的非线性神经交互；且验证仅限于特定数据集和解码任务，跨被试和跨脑区泛化性未知。
+**中文标题**: MOST-OPSD：基于双层语音先验蒸馏的高性能语言脑机接口
 
-### NeuroProp：面向记忆高效脉冲Transformer的生物启发局部STBP
+**期刊**: ICLR 2027 · 主会录用
 
-[NeuroProp: Bio-Inspired Local STBP for Memory-Efficient Spiking Transformers](https://openreview.net/forum?id=5ylJYMtX3n) · 周报 7.14 分 · [决定](https://openreview.net/forum?id=5ylJYMtX3n&noteId=8ArK49I3iU)
+**研究领域**: 临床与转化神经科学 / 方法学
 
-NeuroProp提出了一种生物启发的局部化STBP框架，通过将脉冲Transformer划分为连续单元并阻断单元间的梯度传播，在保持代用梯度STBP训练能力的同时，将深度-时间激活图的内存需求从全局耦合降低为局部。该方法为直接训练深度脉冲神经网络提供了可扩展的工程路径，对计算神经科学中探索更符合生物合理性的局部学习规则具有方法学参考价值。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　缺乏与全局长程STBP的全面精度对比，仅在特定脉冲Transformer架构上验证，AdaIP的神经科学合理性有待进一步实验支持。
+**相关性**: A · 语言BCI语音解码，Brain-to-Text基准WER 3.63%显著提升
 
-### NeuroWeave：面向掩码脑电预训练的频率因子化多槽离散目标
+**推荐等级**: 深度解读
 
-[NeuroWeave: Frequency-Factorized Multi-Slot Discrete Targets for Masked EEG Pre-Training](https://openreview.net/forum?id=BMFkVzbSsO) · 周报 7.13 分 · [决定](https://openreview.net/forum?id=BMFkVzbSsO&noteId=82RyX58r5a)
+**关键词**: 语言BCI、语音解码、知识蒸馏、神经解码、深度学习、ECoG
 
-NeuroWeave针对EEG自监督预训练中离散目标设计的关键瓶颈，提出按delta、theta、alpha频带分解并采用多槽离散表示，避免了单一宽带码对异质节律的压缩。其分阶段评估揭示了目标结构与容量对表征质量的影响，为EEG基础模型提供了更可解释的预训练范式，对脑电信号解码与临床转化具有方法学推动价值。
+**评分**: 7.79/10
 
-**局限**　下游频段选择实验主要基于TUAB和TUEV验证集，且beta/gamma频段无一致收益的结论可能受限于数据集和任务范式；频段划分（delta/theta/alpha）采用固定先验，未探索自适应频段分解。
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.00
 
-### DANCE：用于无坐标颅内脑电表征学习的域感知网络耦合编码器
+**亮点**: 双层级语音先验蒸馏框架将连续语音动力学注入神经解码，在语言脑机接口基准上实现3.63%的词错误率。
 
-[DANCE: Domain-Aware Network-Coupling Encoder for Coordinate-Free Intracranial EEG Representation Learning](https://openreview.net/forum?id=LaGB9LEo2J) · 周报 7.13 分 · [决定](https://openreview.net/forum?id=LaGB9LEo2J&noteId=DyguaJNYWC)
+**核心优势**: 在Brain-to-Text Benchmark '24隐藏测试集上取得3.63% WER的SOTA，并在独立数据集'25上验证了泛化性；方法上结合混合语音教师与在线自蒸馏，在表征和预测两个层面传递语音先验。
 
-DANCE 将功能连接直接嵌入自监督预训练目标，通过通道无关编码器学习电极间耦合关系，克服了传统 iEEG 模型依赖电极静态位置或隐式学习交互的局限。该方法在多种行为状态下的 iEEG 数据中展现出对脑网络动态的表征能力，为颅内电生理信号的表征学习提供了新范式，并有望推广至其他模态的神经信号分析。
+**研究局限**: 核心创新仍属对现有蒸馏范式的组合与改进，而非全新解码范式；实验主要依赖两个特定基准，跨被试、跨语言及长期稳定性验证不足；与语言模型结合后的端到端可解释性有限。
 
-**局限**　在最强基线BaRISTA表现最弱的场景下仅提升16% ROC-AUC，且未在更多任务和更大规模多中心数据上验证泛化性；与现有方法相比，创新性属于改进型而非范式颠覆。
+**目标读者**: 语言脑机接口、神经解码、语音表征学习及计算神经科学研究者
 
-### 面向非侵入式序列运动解码的层次潜变量分解
+**推荐理由**: 该研究提出MOST-OPSD框架，通过双层次语音先验蒸馏，利用混合语音教师模型提供连续语音动态和音素间渐变相似性的显式引导，克服了离散音素标签的局限性。在神经记录有限的条件下，显著提升了语言脑机接口的解码性能和泛化能力，为恢复沟通功能提供了更可靠的转化路径。方法学创新与临床转化价值并重，值得神经工程与临床神经科学读者关注。
 
-[Hierarchical Latent Factorization for Non-invasive Sequential Motor Decoding](https://openreview.net/forum?id=whosb2J6SI) · 周报 7.10 分 · [决定](https://openreview.net/forum?id=whosb2J6SI&noteId=tREHPK1qgk)
+**综合评审与复现建议**: 最有证据支持的发现是：在固定同一骨干的对照下，仅用CTC的验证音素错误率（PER）为14.90%，加入MOST-OPSD后降至10.66%，且推理时不需语音模块；Brain-to-Text '24提交件据称复现了3.63%隐藏测试WER。评审分歧主要在机制归因：OPSD消融同时去掉特权CTC与KL项，教师视图消融同时改变教师多样性与监督阶段，未单独分离各组分贡献；另有把3.63%误作单一神经模型成绩、与结论3.91%不一致、GRU基线方向描述冲突、融合训练与提交筛选未详述，以及“on-policy”命名与实现不符等问题。复现检查应固定同一骨干、教师与激活计划，先做β=0.25、μ=0的单因子消融，并在相同WFST/OPT融合流程下报告CTC-only与完整系统的隐藏测试WER及多随机种子系统级不确定性。
 
-该研究针对非侵入式神经解码中因上下文依赖导致的表征漂移问题，提出了层次化潜在因子分解框架HiLa。通过利用层次化标签作为监督，HiLa能够分离不同时间尺度的变异来源，稳定解码序列运动中的手指运动。该方法在多个参与者、序列和位置条件下均表现出优越性能，为脑机接口和运动神经假肢提供了鲁棒的解码方案，对推动非侵入式神经解码的实际应用具有重要价值。
+[论文与公开讨论](https://openreview.net/forum?id=8OuDiCC4lw) · [PDF](https://openreview.net/pdf?id=8OuDiCC4lw) · [返回索引](#contents)
 
-**局限**　仅在非侵入式神经信号（如EEG/fNIRS）上验证，解码精度（62.02%和50.44%）仍远低于侵入式方法；缺乏与更多基线方法的全面比较及神经生理学机制的直接证据。
+### [Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text](<https://openreview.net/forum?id=Gz6H1YZtjC>) {#paper-Gz6H1YZtjC}
 
-### Wallbreaker：通过皮层层次驱动的神经解码打破视觉-心理表象屏障
+**中文标题**: 消除时间捷径可改进非侵入式脑到文本解码
 
-[Wallbreaker: Breaking the Vision-Imagery Barrier through Cortical Hierarchy-Driven Neural Decoding](https://openreview.net/forum?id=6kMvoKMrX3) · 周报 7.08 分 · [决定](https://openreview.net/forum?id=6kMvoKMrX3&noteId=77yUEnByl1)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究指出视觉感知与心理意象之间的解码鸿沟并非简单的信噪比问题，而是源于视觉皮层层级表征的系统性偏移：感知由自下而上输入驱动，意象则由自上而下生成塑造。作者提出层级驱动的解码框架Wallbreaker，有效缓解了跨状态泛化时的分布偏移。这项工作为理解意象的神经机制提供了新视角，也为脑机接口和认知解码提供了可迁移的方法学思路。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　核心证据主要来自fMRI重建基准和单一视觉皮层层级假设，缺少多模态或侵入性记录验证；意象“真值”与重建指标本身依赖主观报告和生成模型，因果性与跨数据集泛化仍不足。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 朗之万时间预测编码：从点估计到后验分布
+**相关性**: A · 揭示脑到文本解码时间捷径，改进非侵入解码
 
-[Langevin Temporal Predictive Coding: From Point Estimates to Posterior Distributions](https://openreview.net/forum?id=qYLljrZmmE) · 周报 7.08 分 · [决定](https://openreview.net/forum?id=qYLljrZmmE&noteId=nPPWK4VSSj)
+**推荐等级**: 深度解读
 
-本文在时序预测编码（tPC）框架中引入Langevin噪声，将确定性点估计推广为后验分布采样，并基于涨落-耗散定理设定噪声尺度，从而赋予模型局部贝叶斯推断能力。作者比较了单位矩阵与转移协方差两种预条件子，推导了逐方向步长，为序列记忆的神经实现提供了更灵活的理论工具。该工作深化了预测编码与随机动力学的联系，对理解大脑如何表征不确定性及实现局部学习具有重要理论意义。
+**关键词**: 脑机接口、脑电解码、机器学习、时间信息泄漏、语音解码、可重复性
 
-**局限**　核心贡献仍是预测编码框架内的噪声化扩展，基准主要依赖合成目标和有限时间序列任务，真实高维神经数据与跨脑区泛化证据不足。
+**评分**: 7.64/10
 
-### 神经群体模型的响应校准
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
 
-[RESPONSE CALIBRATION FOR NEURAL POPULATION MODELS](https://openreview.net/forum?id=D22zAVF9SH) · 周报 7.07 分 · [决定](https://openreview.net/forum?id=D22zAVF9SH&noteId=PC5uh85DKx)
+**亮点**: 揭露脑到文本解码中的时间捷径，证明移除窗口重叠可让模型真正依赖脑信号并显著提升解码表现。
 
-该论文针对神经群体模型在预测刺激效应时的校准问题，提出了一个通用的额外训练损失函数，无需电路重置即可无偏估计刺激-空白差异。方法在多种模型家族和模拟回路中验证有效，显著提升了模型对刺激效应的预测准确性。这项工作为计算神经科学中模型评估与训练提供了新思路，尤其适用于光遗传学等刺激实验的预测建模，具有重要的方法学价值。
+**核心优势**: 通过合成无脑数据信号与真实脑数据的对比，直接证明原方法存在可利用的计时捷径，并给出极简有效的修复方案。
 
-**局限**　实验验证限于小鼠光刺激和模拟电路，缺乏大规模活体神经记录或跨脑区/任务泛化证据；与高斯预测器的对比仍较初步，临床或神经技术应用价值尚未直接展示。
+**研究局限**: 目前主要针对单一基准和特定解码架构，修复策略在更广泛数据集、跨被试泛化及临床植入式场景中的普适性仍需验证。
 
-### PairCal：用于跨被试脑电到图像检索的无训练配对支持校准
+**目标读者**: 脑机接口、语音解码、计算神经科学及机器学习公平性/可解释性研究者
 
-[PairCal: Training-Free Paired-Support Calibration for Cross-Subject EEG-to-Image Retrieval](https://openreview.net/forum?id=46Fo90wuC2) · 周报 7.06 分 · [决定](https://openreview.net/forum?id=46Fo90wuC2&noteId=w7x1giyNbs)
+**推荐理由**: 该研究尖锐指出，近期非侵入式脑到文本解码的显著进展可能主要源于时间信息泄漏：固定长度滑动窗口的分割方式隐式编码了词间间隔与词长，使模型无需脑数据即可复现大部分性能。这一发现对脑机接口与神经解码领域具有警示意义，强调必须严格区分真实神经信号与实验设计带来的捷径，并呼吁采用更严谨的评估框架。
 
-该研究针对跨被试EEG-图像检索中的个体差异难题，提出了一种无需训练的配对支持校准框架（PairCal），仅需少量配对样本即可适配预训练检索模型至新被试。其核心创新在于通过双分支校准策略同时调整EEG查询和图像候选的表征，有效缓解了跨被试分布偏移。该方法为脑机接口和神经解码提供了一种低成本的即插即用解决方案，对推动EEG-based视觉解码的实用化具有重要意义。
+**综合评审与复现建议**: 最有证据支持的发现是：起始于每个词的对齐脑活动窗相互重叠，隐含了词间间隔，模型可借词长约数信息在无脑信号时达到22.0%平衡准确率，接近真实MEG的22.3%；去重叠后合成信号降至5.8%，说明联合成句解码存在时序捷径。审稿人对此机制总体认可，但主要分歧在于：未复现原论文基线数字，改进仅基于单被试，且关节模型约200M与独立模型约20M的架构、容量差异混淆了归因。作者自报SimpleB2T在拼装感知语音基准、每词5次观察下词错率36.6%，尚缺自然完整句与独立泛化验证。编辑建议复现时，在同一200M架构上仅关闭跨词注意力，并在原始自然句、k=1、汇报词汇表与未登录词协议下检验去捷径收益。
 
-**局限**　实验主要基于特定数据集和编码器架构，校准效果对支持集质量和数量的依赖性未充分探讨，且缺乏与现有微调方法的计算效率对比。
+[论文与公开讨论](https://openreview.net/forum?id=Gz6H1YZtjC) · [PDF](https://openreview.net/pdf?id=Gz6H1YZtjC) · [返回索引](#contents)
 
-### 求解器跳过反向传播：连续时间神经网络的高效训练
+### [LENS: Linking Phoneme, Word, and Sentence Supervision for Brain-to-Text Decoding](<https://openreview.net/forum?id=aBDrWF4tpW>) {#paper-aBDrWF4tpW}
 
-[Solver-Skipping Backpropagation: Efficient Training of Continuous-Time Neural Networks](https://openreview.net/forum?id=WngfgqUByS) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=WngfgqUByS&noteId=pOU1e4KnWb)
+**中文标题**: LENS：连接音素、词与句子监督的脑到文本解码
 
-该研究针对连续时间神经网络训练中ODE求解器反向传播带来的计算与内存瓶颈，提出Solver-Skipping Backpropagation（SSBP）方法：前向积分保持不变，但在反向传播中绕过求解器内部步骤，利用积分区间信息构造单步梯度近似。该策略在保持建模表达能力的同时显著降低训练开销，为神经常微分方程、脉冲神经网络等连续时间模型的大规模应用提供了可落地的优化思路，对计算神经科学中复杂动力学系统的拟合与推断具有直接方法学价值。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　一步梯度近似的理论保证可能依赖于特定条件（如求解器平滑性、步长），在更复杂动力学或刚性ODE上的泛化性未充分探讨；实验主要对比BPTT，缺乏与其它高效训练方法的系统比较；神经科学应用深度有限。
+**研究领域**: 方法学 / 临床与转化神经科学
 
-### FoGConcept：从多尺度IMU信号中识别可解释的运动概念用于冻结步态检测
+**专题方向**: 脑电、脑磁与脑机接口
 
-[FoGConcept: Identifying Interpretable Movement Concepts for Freezing-of-Gait Detection from Multi-Scale IMU Signals](https://openreview.net/forum?id=zIwd356WGa) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=zIwd356WGa&noteId=qgHT3Tbv68)
+**相关性**: A · 脑到文本BCI解码，在Brain-to-Text基准取得SOTA词错误率
 
-该研究针对帕金森病步态冻结（FoG）的IMU检测模型缺乏可解释性的问题，首次从多尺度信号中识别出九种人类可理解的运动概念（如步态启动、节律性双侧步态、原地颤抖等），使模型预测能够映射到直观的运动学特征。这不仅提升了FoG检测的透明度和临床可信度，也为可穿戴设备在运动障碍评估中的可解释AI设计提供了可迁移的范式，对临床转化和数字生物标志物开发具有重要价值。
+**推荐等级**: 深度解读
 
-**局限**　概念识别依赖于事后解释方法，其因果性尚未通过干预实验验证；且研究基于特定数据集，跨中心、跨设备泛化能力未知；临床转化价值（如对治疗决策的影响）未充分探讨。
+**关键词**: 脑机接口、语音解码、CTC、语言模型、表征学习、人类、ECoG、计算建模
 
-### 泊松稀疏成分分析：一种将单试次神经群体活动解析为反映不同神经过程的因子的方法
+**评分**: 7.61/10
 
-[Poisson Sparse Component Analysis: A method to parse single-trial neural population activity into factors reflecting distinct neural processes](https://openreview.net/forum?id=L0aAEhQKo6) · 周报 7.03 分 · [决定](https://openreview.net/forum?id=L0aAEhQKo6&noteId=U1ZyrLrWHr)
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
 
-该论文提出Poisson稀疏成分分析（pSCA），一种无监督方法，用于从单试次神经群体脉冲活动中解析反映不同神经过程的潜在因子。其核心创新在于同时解决两个挑战：分离混合在单个神经元中的不同信号，以及对大规模群体中的随机脉冲进行去噪。pSCA为在无约束行为下研究神经群体动力学提供了新的计算工具，有望推动系统神经科学从试次平均向单试次解析的转变。
+**亮点**: 通过音素-词-句多级监督与预训练语言表征对齐，显著提升脑到文本解码的准确率。
 
-**局限**　缺乏与现有方法（如PCA、FA、LFADS等）的全面定量比较；仅在有限数据集上验证，跨脑区、跨任务泛化性及对超参数（如稀疏度、正交性权重）的敏感性未充分探讨；计算成本与可扩展性未明确。
+**核心优势**: 提出无需词级时间标注的软对齐方法，将预训练词/句嵌入与神经特征耦合，在标准CTC框架下实现SOTA词错误率。
 
-### 基于闭式ROI影响后验的可靠神经影像模型解释
+**研究局限**: 仅在Brain-to-Text基准上验证，泛化到其他模态（如ECoG、fMRI）及跨被试/跨语言场景尚未评估；方法依赖预训练语言模型的质量，且计算复杂度较高。
 
-[Reliable Neuroimaging Model Interpretation via Closed-Form ROI Influence Posteriors](https://openreview.net/forum?id=tLa5gXpUyP) · 周报 7.03 分 · [决定](https://openreview.net/forum?id=tLa5gXpUyP&noteId=Q0ROHjorRw)
+**目标读者**: 脑机接口、语音解码、神经工程及计算神经科学研究者
 
-该论文针对神经影像机器学习模型解释中常见的确定性重要性图不可靠问题，提出了闭式影响后验（CFIP）概率框架，能够量化每个ROI效应的稳定性。在样本量有限、队列异质和训练不确定性的现实条件下，CFIP为脑区重要性提供了可信的概率评估，有助于区分稳健的生物标志物与虚假关联。这项工作对基于ROI的脑疾病和老化研究具有重要方法学价值，提升了影像模型解释的严谨性和可重复性。
+**推荐理由**: LENS通过将音素、词和句子级语言监督统一连接到神经表征，解决了传统CTC仅做音素级对齐、难以直接监督词句级特征的瓶颈。其无需词级时间标注即可将预训练语言表示与神经特征对齐，为脑到文本解码提供了可迁移的层次化监督框架。对BCI与语言神经科学研究而言，这一方法有望提升解码准确性与表征可解释性，并推动语音意图解码从音素拼装走向语言层级建模。
 
-**局限**　线性化假设可能低估强非线性模型的不确定性，且验证主要基于结构MRI和fMRI的ROI级特征，对全脑体素级或纵向设计的适用性未充分展示。
+**综合评审与复现建议**: 最有证据支持的发现是：在Brain-to-Text '24和'25上，LENS作为单一模型取得有竞争力的WER（约5.94%与3.28%/3.11%），且推理阶段不改变CTC解码流程；审稿人肯定其多尺度监督动机、消融较充分及可集成性。主要分歧在于增益大小与归因：CAPS对'25的改善很小且显著性未明，词级监督在'25略变差，句子级语义监督对运动区信号的合理性存疑，集成结果还混入独立语言模型，难以隔离CAPS/PMLA贡献。建议补做CTC→PMLA的2×2对照，并在同一编码器、训练预算、选模与解码配置下报告配对置信区间。
 
-### BrainNEST：面向大型EEG模型联邦持续学习的协商共享与路由记忆
+[论文与公开讨论](https://openreview.net/forum?id=aBDrWF4tpW) · [PDF](https://openreview.net/pdf?id=aBDrWF4tpW) · [返回索引](#contents)
 
-[BrainNEST: Negotiated Share with Routed Memory in Federated Continual Learning of Large EEG Models](https://openreview.net/forum?id=X1WIOe5bEj) · 周报 7.03 分 · [决定](https://openreview.net/forum?id=X1WIOe5bEj&noteId=ECyUCvQDjE)
+### [SPAN: Set-Prediction Adaptation for Continuous Biosignal Event Decoding](<https://openreview.net/forum?id=WIgQUeXY6v>) {#paper-WIgQUeXY6v}
 
-该研究首次系统探讨了预训练大规模EEG模型在联邦持续学习场景下的适应性，提出BrainNEST框架，通过证据门控知识巩固与路由记忆机制，在保护数据隐私的同时实现跨机构、跨任务的知识积累与遗忘缓解。对于神经科学领域，尤其是脑电分析与脑机接口应用，该方法为多中心协作建模和模型持续演进提供了可扩展的解决方案，兼具方法学创新与临床转化潜力。
+**中文标题**: SPAN：面向连续生物信号事件解码的集合预测适应方法
 
-**局限**　方法组件较多且机制耦合紧密，缺乏与简单联邦持续学习基线的充分消融和统计检验细节；真实多机构非独立同分布与通信开销场景下的可扩展性仍待验证。
+**期刊**: ICLR 2027 · 主会录用
 
-### RPT：用于无数据持续脑电模型合并的结果功率传输
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[RPT: Resultant-Power Transport for Data-Free Continual EEG Model Merging](https://openreview.net/forum?id=CYaKCtbwGB) · 周报 7.02 分 · [决定](https://openreview.net/forum?id=CYaKCtbwGB&noteId=WFXn896W4I)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出了一种无数据持续EEG模型合并方法（RPT），通过结果功率传输解决跨被试模型合并中的参数冲突问题，无需存储历史EEG数据即可实现知识保留。方法在隐私保护和存储效率上具有显著优势，为脑机接口和神经监测中的跨被试自适应提供了可扩展的解决方案，对临床和日常EEG应用具有重要价值。
+**相关性**: A · 针对EEG等生物信号事件解码，提出集合预测适配，六骨干四任务72组对比显著提升
 
-**局限**　仅在三个EEG任务上验证，缺乏与更大规模基线或跨模态数据的比较；理论分析较浅，且未开源代码或详细消融。
+**推荐等级**: 深度解读
 
-### 先降维后编码：面向脑部MRI中二维基础模型的多尺度体数据降维方法
+**关键词**: 生物信号、事件解码、集合预测、基础模型、时序建模、癫痫监测、运动想象、迁移学习
 
-[Reduce, Then Encode: Multiscale Volumetric Reduction for 2D Foundation Models in Brain MRI](https://openreview.net/forum?id=pgcODLzF8Q) · 周报 7.01 分 · [决定](https://openreview.net/forum?id=pgcODLzF8Q&noteId=xMZOp9DP4p)
+**评分**: 7.60/10
 
-该研究提出MVR框架，通过多尺度体积降维将3D脑MRI压缩为少量2D互补成分，再输入预训练的2D基础模型，有效解决了2D编码器与3D体积数据的不匹配问题。MVR在多个脑结构分割任务上超越传统切片独立编码方法，为利用大规模2D视觉基础模型进行神经影像分析提供了高效、可扩展的途径，对推动临床脑影像的自动化分析具有重要价值。
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
 
-**局限**　本质上是2D-to-3D适配中的特征预处理改进，未挑战3D基础模型范式；多数据集多以线性探测指标评估，缺乏与专用3D预训练/微调方法的系统对照，且跨模态与跨扫描仪细节验证有限。
+**亮点**: 将预训练生物信号模型的适配接口从逐窗分类改为直接的时间集合预测，显著提升事件解码质量。
 
-## 核心域 · 简要提及（53 篇）
+**核心优势**: 通过配对实验在6个EEG基础模型、4个任务上一致验证SPAN优于密集微调，并剖析了设计贡献，证据链严谨。
 
-### PASF：用于睡眠分期测试时适应的持续性感知谱滤波
+**研究局限**: 在密集重叠的伪迹标注上边界定位和碎片化问题仍未解决，且方法主要针对EEG，跨模态泛化性有待验证。
 
-[PASF: Persistence-Aware Spectral Filtering for Test-Time Adaptation in Sleep Staging](https://openreview.net/forum?id=8j6mtcH7np) · 周报 6.98 分 · [决定](https://openreview.net/forum?id=8j6mtcH7np&noteId=nNR7xV4OTh)
+**目标读者**: 生物信号处理、神经工程、脑机接口和临床神经生理学研究者
 
-该文提出面向生理信号（睡眠分期）的测试时谱域自适应方法，直接服务于睡眠脑电等神经信号的跨设备泛化，属于神经科学方法学。
+**推荐理由**: 该研究指出预训练生物信号基础模型的适配接口（逐窗分类 vs 事件级预测）是决定事件解码质量的关键因素，并提出了SPAN框架，将异构生物信号token映射为时间事件集合，直接输出类别、起止时间。在癫痫监测、睡眠分析、运动想象等任务上，SPAN显著优于传统的阈值-平滑-合并流水线。这项工作为神经电生理信号的连续事件解码提供了新的适配范式，对脑机接口和临床监测具有重要方法学意义。
 
-**局限**　应用范围主要局限于睡眠分期，跨任务泛化有限；理论分析以经验观察为主，缺乏严格的泛化保证；与更复杂的测试时自适应方法相比，性能提升幅度中等。
+**综合评审与复现建议**: 最有证据支持的发现来自固定预训练初始化、训练数据和事件评分器的配对比较：在六个EEG基础模型骨干、四类任务和三个随机种子上，SPAN在全部72组种子配对比较中均提高了IoU&gt;0.5的事件F1，任务平均增益为4.5–8.3个百分点，并在癫痫、运动想象和觉醒任务上降低了匹配事件的起始误差；作者报告该优势在改用事件F1选择稠密基线检查点时仍存在。审稿人的主要分歧集中在归因：普通集合解码器与SPAN在解码器宽度、记忆构造、区间参数化和损失上不匹配，且觉醒任务训练时长存在11、12与23小时描述不一致；TUAR的稠密基线采用单标签软最大，可能低估重叠伪迹，SPAN又出现较多同类重复预测（约2.9个候选/匹配参考）并降低21/24组每秒AUPRC。建议复现时先做宽度与训练预算匹配、保留多尺度上下文和Transformer的普通集合解码器，并补做重叠感知多标签稠密基线，记录TUSZ每24小时误报数及重复抑制对事件F1的影响。
 
-### DeepQuest：从知识缺口到阿尔茨海默病科学发现
+[论文与公开讨论](https://openreview.net/forum?id=WIgQUeXY6v) · [PDF](https://openreview.net/pdf?id=WIgQUeXY6v) · [返回索引](#contents)
 
-[DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer's Disease](https://openreview.net/forum?id=Qad1mUrExr) · 周报 6.98 分 · [决定](https://openreview.net/forum?id=Qad1mUrExr&noteId=hDENNJATsw)
+### [EntiNeuro: Multi-Entity Visual Decoding and Video Reconstruction from EEG Signals](<https://openreview.net/forum?id=BBbDsl4JxS>) {#paper-BBbDsl4JxS}
 
-该研究开发AI科学家框架直接应用于阿尔茨海默病研究，提出可检验假设并实验验证，属于临床与转化神经科学核心域。
+**中文标题**: EntiNeuro：基于脑电信号的多实体视觉解码与视频重建
 
-**局限**　论文为ICLR 2027会议投稿且仅有预印本式摘要，缺乏同行评审与完整方法细节；95.24%的“科学发现率”依赖自定义审计标准，存在循环评估风险；所报告发现多为关联性而非机制性因果证据，且基线选择、15项比较的统计显著性和可复现性仍需全文验证。
+**期刊**: ICLR 2027 · 主会录用
 
-### 超越片段级EEG重建：对比预训练与多尺度卷积Transformer用于EEG解码
+**研究领域**: 计算与理论神经科学 / 方法学
 
-[Beyond Patch-Level EEG Reconstruction: Contrastive Pretraining and Multiscale Convolutional Transformer for EEG Decoding](https://openreview.net/forum?id=S1JZfLsLID) · 周报 6.98 分 · [决定](https://openreview.net/forum?id=S1JZfLsLID&noteId=g67ko4M5BG)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究开发了新的EEG自监督预训练与解码方法，直接提升非侵入式脑信号解码性能，属于神经科学方法学核心。
+**相关性**: A · 多实体视觉解码数据集与EEG视频重建，含20被试同步记录
 
-**局限**　作为会议论文，缺乏与最新EEG基础模型的全面对比；机制分析仍以相关性为主，缺乏因果性证据；跨数据集泛化性有待进一步验证。
+**推荐等级**: 深度解读
 
-### 视觉脑编码模型与个体知觉相似性判断的对齐
+**关键词**: EEG、视觉解码、视频重建、多实体、数据集、深度学习
 
-[Alignment of visual brain encoding models with individual perceptual similarity judgments](https://openreview.net/forum?id=ug6avwOfLy) · 周报 6.98 分 · [决定](https://openreview.net/forum?id=ug6avwOfLy&noteId=2bmpHpNnlG)
+**评分**: 7.20/10
 
-该研究通过微调脑编码模型以对齐个体知觉相似性判断，直接涉及视觉脑编码、个体知觉表征及解码，属于计算神经科学核心问题。
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.67
 
-**局限**　仅使用NSD中8名被试的100张图像相似性判断，样本量小且图像集有限；个性化相似性模型依赖于AligNet的迁移，可能引入归纳偏置；未在下游解码任务中验证微调带来的实际收益。
+**亮点**: 首个多实体视觉解码数据集与分层重建框架，将EEG视频重建从单目标推进到多实体场景。
 
-### NeuroAction：将脑电信号对齐到离散动作基元实现连续运动解码
+**核心优势**: 构建了严格控制多实体组成的EEG-视频数据集EntiNeuro（624视频，20被试），并配套基准EntiBench；提出EntiRecon框架，利用眼动注意力引导分层重建，在多实体保真度上优于现有方法。
 
-[NeuroAction: Aligning EEG to Discrete Motion Primitives for Continuous Motion Decoding](https://openreview.net/forum?id=dPVQubEmwg) · 周报 6.96 分 · [决定](https://openreview.net/forum?id=dPVQubEmwg&noteId=7MvATuXs8q)
+**研究局限**: 被试量仍有限（20人），跨被试和跨场景泛化性未充分验证；视频重建质量与自然场景的复杂性仍有差距，且方法依赖眼动辅助，限制了纯EEG解码的适用性。
 
-该研究直接以脑电信号解码多范式连续运动学，属于脑-机接口与神经解码方法学核心问题，对运动系统神经科学研究具有直接价值。
+**目标读者**: 脑机接口、计算神经科学、视觉解码与视频重建、神经工程领域的研究者。
 
-**局限**　证据主要来自最后会话测试协议下的重建指标，缺乏与神经生理学变量的直接联系和跨被试泛化验证；连续运动解码的绝对精度仍受EEG噪声限制。
+**推荐理由**: 该研究构建了首个显式控制多实体视觉场景的EEG数据集EntiNeuro（624个样本），并提出了多实体视觉解码与视频重建框架。它突破了以往仅关注单一主导语义或整体场景的局限，证明从EEG中可同时解码多个语义实体的信息并支持视频重建。这项工作为理解自然视觉中多实体表征的神经机制提供了新范式，也为脑机接口和视觉神经假体开发了可迁移的方法学工具，对计算神经科学和脑解码领域具有重要推动意义。
 
-### 归一化对称正定矩阵学习的黎曼框架
+**综合评审与复现建议**: 最有证据支持的发现是：在EntiNeuro受控六类两实体合成视频中，20名被试三会话同步62通道EEG与250 Hz眼动数据显示，多实体语义可从EEG解码，且早期约400–800 ms、theta/alpha频段信息较稳定；在统一设定下，无眼动的Coarse+Fine在六项共享重建指标上优于三种EEG基线，EEG打乱会降低语义与实体保真度。审稿人主要分歧在于提升是否被充分隔离：Coarse-only已接近完整模型，完整系统还额外使用眼动和冻结生成先验；识别相对“按六种组合均匀猜测”的优势有限，重建仅限小规模合成刺激，统计不确定性未充分报告。建议复现时固定同一Tora检查点和输入模态，做组合感知零分布及同一组合内EEG打乱，并报告多划分、多种子下的不确定性和人评抽样细节。
 
-[A Riemannian Framework for Normalized SPD Matrix Learning](https://openreview.net/forum?id=LVfIUdkJ4K) · 周报 6.95 分 · [决定](https://openreview.net/forum?id=LVfIUdkJ4K&noteId=rr1tDgl5lU)
+[论文与公开讨论](https://openreview.net/forum?id=BBbDsl4JxS) · [PDF](https://openreview.net/pdf?id=BBbDsl4JxS) · [返回索引](#contents)
 
-该研究提出归一化SPD矩阵的黎曼几何学习方法，直接应用于神经科学中的协方差与二阶统计建模，属于神经科学方法学核心进展。
+### [From Phonemes to Sentences in the Brain: Composing Neural Primitives for Speech Data Synthesis](<https://openreview.net/forum?id=VwJQinKGlB>) {#paper-VwJQinKGlB}
 
-**局限**　方法本质上是将已有标量变换推广到SPD矩阵，创新性有限；对神经科学理论的直接贡献较弱，更偏向于通用机器学习工具。
+**中文标题**: 从音素到句子：组合神经基元用于语音数据合成
 
-### 最小表征中认知地图的几何结构
+**期刊**: ICLR 2027 · 主会录用
 
-[Geometry of Cognitive Maps in Minimal Representations](https://openreview.net/forum?id=5zAuIXvciA) · 周报 6.94 分 · [决定](https://openreview.net/forum?id=5zAuIXvciA&noteId=MvExB649ne)
+**研究领域**: 计算与理论神经科学 / 感觉与运动神经科学
 
-该研究通过线性神经网络建模认知地图的几何结构，属于计算神经科学中关于认知地图与表征的理论研究。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　理论基于线性网络和特定正则化假设，与现实神经网络的非线性、噪声和复杂学习动力学存在差距；缺乏大规模神经生理数据的直接验证。
+**相关性**: A · 用神经动力学基元合成语音相关神经活动，提升BCI语音解码，含真实记录
 
-### AdaRelate：学习获取多尺度证据用于脑电情绪识别
+**推荐等级**: 深度解读
 
-[AdaRelate: Learning to Acquire Multiscale Evidence for EEG Emotion Recognition](https://openreview.net/forum?id=WR7MuVZTH0) · 周报 6.94 分 · [决定](https://openreview.net/forum?id=WR7MuVZTH0&noteId=PqwqyrJrIQ)
+**关键词**: 言语产生、前运动皮层、层级组合、神经轨迹、计算建模、时序卷积网络
 
-该研究提出面向脑电情绪识别的多尺度关系证据获取方法，直接处理神经电生理信号与情感计算，属于神经科学方法学核心问题。
+**评分**: 7.20/10
 
-**局限**　当前提升幅度仍属中等（66.81%对65.87%），且核心比较多为单数据集匹配三seed的one-shot/no-RL routing，四数据集完整系统结果与统计检验、跨被试泛化细节披露不足；本质上更接近样本自适应路由/证据选择与分层表征结合的增量式方法，尚不足以构成范式颠覆。
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.00
 
-### Ewen：一种用于生理学解释的协变量感知脑电基础模型
+**亮点**: 可解释的神经组合模型生成合成语音神经活动，显著缓解BCI数据稀缺难题
 
-[Ewen: A Covariate-Aware EEG Foundation Model for Physiological Interpretation](https://openreview.net/forum?id=KvMIeBWgq8) · 周报 6.92 分 · [决定](https://openreview.net/forum?id=KvMIeBWgq8&noteId=tsNqMpQkzg)
+**核心优势**: 将运动控制的组合性原理扩展到语音层级结构，并证明合成数据增强在低数据条件下大幅提升解码性能（最高降低30%音素错误率）。
 
-该研究构建协变量感知的脑电基础模型，直接服务于神经信号解码与生理学解释，属于神经科学方法学核心方向。
+**研究局限**: 模型基于线性动力学假设，可能无法完全捕捉语音产生中复杂的非线性神经交互；且验证仅限于特定数据集和解码任务，跨被试和跨脑区泛化性未知。
 
-**局限**　仅在六个EEG基准上验证，缺乏与更强基线（如纯EEG或EEG-LLM）的全面消融；生成评估偏定性，且未在跨被试、跨任务场景下充分测试泛化性。
+**目标读者**: 脑机接口、语音神经解码、计算神经科学和神经假体研究者
 
-### SPIRE：扰动下连续多区域LFP的共享-私有表征学习
+**推荐理由**: 该研究将运动控制中的神经组合性原理拓展至言语产生，提出前运动皮层通过组合可重用的神经轨迹（音素、双音素、音节、词）来构建句子级动力学。模型简单可解释，并与能捕捉长时程非线性交互的时序卷积网络（TCN）对比，验证了层级组合假设。这项工作为理解大脑如何从离散音素生成连续言语提供了计算框架，对言语神经假体和语言障碍的机制研究具有重要启示。
 
-[SPIRE: Shared-Private Representation Learning for Continuous Multi-Region LFP under Perturbation](https://openreview.net/forum?id=ChOPovfJX1) · 周报 6.87 分 · [决定](https://openreview.net/forum?id=ChOPovfJX1&noteId=eDhbReBJbO)
+**综合评审与复现建议**: 最有证据支持的发现是：在真实数据受限时，向解码器训练集中加入模型生成的活动可提升留出真实神经记录上的音素解码，摘要报告线性模型最高降低24个百分点、TCN最高降低30个百分点，且TCN增强后最多可少用48%真实数据；附录B的受限生成器实验和关闭噪声的控制增强了其应用价值。但审稿人指出，解码表现只是神经保真度的间接指标，残差噪声幅度按验证PER调节，四层加性机制及音节、词层级的作用未被独立证实，测试集是否参与检查点选择在正文与附录间矛盾，且缺少更新次数匹配的对照。编辑建议复现时固定留出测试集，比较等优化更新下重采样真实数据与合成增强，并同时报告解码准确率和留出神经活动的预测指标。
 
-该研究提出从多区域局部场电位中分离共享与区域特异表征的计算框架，直接服务于系统与环路神经科学的数据建模。
+[论文与公开讨论](https://openreview.net/forum?id=VwJQinKGlB) · [PDF](https://openreview.net/pdf?id=VwJQinKGlB) · [返回索引](#contents)
 
-**局限**　真实数据证据仍限于GPi-STN配对记录，且共享/私有分离的功能性意义（非严格统计分离）需更多脑区与任务范式验证；对DBS因果机制的解读有限。
+### [NeuroAction: Aligning EEG to Discrete Motion Primitives for Continuous Motion Decoding](<https://openreview.net/forum?id=dPVQubEmwg>) {#paper-dPVQubEmwg}
 
-### 分段少脉冲神经元：用于可证明且高效ANN-to-SNN转换的非线性函数逼近
+**中文标题**: NeuroAction：将脑电信号对齐到离散动作基元实现连续运动解码
 
-[Piecewise Few-Spikes Neurons: Nonlinear Function Approximation for Provable and Efficient ANN-to-SNN Conversion](https://openreview.net/forum?id=YyzpHfaFn8) · 周报 6.86 分 · [决定](https://openreview.net/forum?id=YyzpHfaFn8&noteId=lUO7TadbUO)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究分析脉冲神经网络转换中的非线性表示与激活分辨率问题，并提出分段少脉冲神经元模型，属于计算神经科学中脉冲神经网络的理论与建模范畴。
+**研究领域**: 方法学
 
-**局限**　实验仅在标准视觉基准上验证，缺乏神经形态硬件部署和跨任务泛化证据；理论假设可能限制实际复杂网络的适用性。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### STRUM：用于生理模态比较的二元组多模态基准
+**相关性**: A · EEG解码连续运动，多数据集验证，直接BCI贡献
 
-[STRUM: A Dyadic Multimodal Benchmark for Comparison of Physiological Modalities](https://openreview.net/forum?id=0eLmEWkKWY) · 周报 6.85 分 · [决定](https://openreview.net/forum?id=0eLmEWkKWY&noteId=h4Q4tG8YZj)
+**推荐等级**: 简要提及
 
-该基准同步采集66人33对的多模态生理信号（含EEG），为跨模态神经生理表征比较提供方法学基础设施，直接服务神经科学与计算建模研究。
+**评分**: 6.96/10
 
-**局限**　任务仅为两项连续回归且未见外部验证，基准广度与理论深度有限；EEG相对身体信号表现较弱可能受范式与目标选择影响。
+**同行评审**: 3、2、3、3 分 · 均分 2.75/4 · 平均置信度 3.00
 
-### BraVista：用于多任务EEG解码的视觉语言框架
+**亮点**: 通过将EEG对齐到离散运动基元，实现跨多范式连续运动解码的框架
 
-[BraVista: A Visual Language Framework for Multi-Task EEG Decoding](https://openreview.net/forum?id=ALuByLcgi0) · 周报 6.85 分 · [决定](https://openreview.net/forum?id=ALuByLcgi0&noteId=iRoYpJnrn5)
+**核心优势**: 提出VQ运动先验和对比对齐目标，在三种异构运动范式（全身、下肢、上肢）上实现了统一的EEG到连续运动解码，并取得最佳平均重建性能。
 
-该研究开发了EEG多任务解码的视觉语言框架，直接服务于脑电信号解析与脑机接口，属于神经科学方法学核心范畴。
+**研究局限**: 证据主要来自最后会话测试协议下的重建指标，缺乏与神经生理学变量的直接联系和跨被试泛化验证；连续运动解码的绝对精度仍受EEG噪声限制。
 
-**局限**　仅在四个EEG数据集上评估，跨数据集、跨任务和跨被试的泛化能力仍需更广泛验证；与端到端EEG专用模型相比的性能优势未充分展示；EEG-to-image表示的选择缺乏理论指导。
+**目标读者**: 脑机接口、EEG解码、运动神经科学和计算神经科学研究者
 
-### 多模态神经时间序列中行为相关神经动力学的结构化学习
+**推荐理由**: 该研究直接以脑电信号解码多范式连续运动学，属于脑-机接口与神经解码方法学核心问题，对运动系统神经科学研究具有直接价值。
 
-[Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series](https://openreview.net/forum?id=RJjgy3e1fh) · 周报 6.85 分 · [决定](https://openreview.net/forum?id=RJjgy3e1fh&noteId=AN9C4LFQOC)
+**综合评审与复现建议**: 最有证据支持的发现是：在末次会话测试协议下，NeuroAction 在三套数据集（全身自由运动、下肢跑步机行走、上肢自由伸手抓握）上的平均重建表现优于所比较的脑电解码基线，全身运动数据上的优势最明显；消融支持脑电—运动基元对齐、token 预测与几何细化三个模块的贡献。评审的主要分歧在于：一位评审指出受试者间变异性大（如 STTransformer 在 FR 上 R²=-0.066±0.533），TM 与 FR 的统计显著性有限，且未充分讨论与 EEG2MOTION 的方法差异；另一位评审认为任务被表述为外部执行器控制，但实际是重建正在进行的运动，且仅用 delta 频段与全频段性能相近，难以排除肌电/传感器运动伪迹的贡献，FBM 上 4/9 名受试者 R² 为负；还有评审指出基线调参与容量不对等、缺少线性/岭回归与 UKF 等基线。领域主席认为 rebuttal 中补充基线与伪迹鲁棒性检验后建议接收。编辑建议做一项针对性复现：在保留全部受试者（含负 R² 者）的末次会话协议下，对同一批数据并行运行 ICA 去伪迹后的全频段与仅 delta 频段解码，并加入"仅预测运动类型/相位再输出类均值运动"的对照，报告逐受试者 R² 与置信区间，以区分神经成分与运动伪迹、以及 EEG 相对运动先验的增量贡献。
 
-该研究开发多模态神经动力学模型整合行为与多种神经信号，直接服务于脑-行为关系建模，属于计算神经科学核心。
+[论文与公开讨论](https://openreview.net/forum?id=dPVQubEmwg) · [PDF](https://openreview.net/pdf?id=dPVQubEmwg) · [返回索引](#contents)
 
-**局限**　仅在两套公开数据集上验证，缺乏对新记录条件（如跨被试、跨任务）的泛化测试；与现有单模态潜变量模型的系统性消融比较不够充分。
+### [NeuroX-EEG: Scalp Field Inpainting for Zero-Shot EEG Super-Resolution](<https://openreview.net/forum?id=ojCFDyIsq6>) {#paper-ojCFDyIsq6}
 
-### 从k空间学习：面向欠采样3D MRI的采集信息自监督预训练与标签高效分割
+**中文标题**: NeuroX-EEG：基于头皮场修复的零样本EEG超分辨率重建
 
-[Learning from K-Space: Acquisition-Informed Pretraining for Label-Efficient Segmentation from Undersampled 3D MRI](https://openreview.net/forum?id=SSc3MnQumR) · 周报 6.85 分 · [决定](https://openreview.net/forum?id=SSc3MnQumR&noteId=ljZMjHB9qa)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出基于k空间的自监督学习框架用于3D脑肿瘤分割，属于神经影像方法学，对临床神经科学和脑肿瘤诊断具有直接价值。
+**研究领域**: 方法学
 
-**局限**　仅在脑肿瘤MRI上验证，跨病灶类型、跨模态泛化性不足；依赖特定采样轨迹，实际部署时对扫描仪协议变化的鲁棒性未充分探讨。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### IESSEEG：用于更好理解婴儿癫痫性痉挛综合征的开放脑电图数据集
+**相关性**: A · 提出零样本EEG超分辨率方法，多数据集验证并提升BCI解码
 
-[IESSEEG: An Open EEG Dataset Towards Better Understanding of Infantile Epileptic Spasms Syndrome](https://openreview.net/forum?id=hphaxV0AGr) · 周报 6.84 分 · [决定](https://openreview.net/forum?id=hphaxV0AGr&noteId=FPYYv5OJi7)
+**推荐等级**: 简要提及
 
-该数据集与EEG基准直接面向婴儿癫痫性痉挛综合征的诊断与治疗反应预测，属于临床神经科学的核心转化研究。
+**评分**: 6.59/10
 
-**局限**　数据集仅含100名参与者，样本量有限；治疗反应预测性能仍具挑战性，且未提供外部验证；作为会议论文，方法学创新偏弱，主要贡献在于数据资源。
+**同行评审**: 1、2、4 分 · 均分 2.33/4 · 平均置信度 3.33
 
-### 脉冲神经网络中的成对感知自对比学习
+**亮点**: 在头皮二维网格上通过扩散修复实现零样本电极位置重建，为低密度EEG的空间超分辨率提供新范式。
 
-[Pair-Aware Self-Contrastive Learning in Spiking Neural Networks](https://openreview.net/forum?id=5NBFbyOBUZ) · 周报 6.82 分 · [决定](https://openreview.net/forum?id=5NBFbyOBUZ&noteId=LXaPlQa6OI)
+**核心优势**: 提出固定晶格电极留出的零样本重建协议，并利用卷积捕捉容积传导的局部平滑性，结合预训练EEG基础模型特征对齐，在多个数据集和密度下验证了头皮网格作为归纳偏置的有效性。
 
-该研究提出脉冲神经网络的新型自监督学习机制，直接关联计算神经科学中的生物合理学习与脉冲编码建模，属于核心域。
+**研究局限**: 仅在单数据集训练场景下验证，跨数据集零样本迁移未涉及；下游BCI解码提升幅度有限，且缺乏对重建信号神经生理保真度的系统评估（如源定位一致性）。
 
-**局限**　方法本质上是SCFF的改进而非全新范式，且实验局限于基准数据集，缺乏对生物合理性或神经科学机制的深入探讨；跨架构泛化性未充分验证。
+**目标读者**: EEG信号处理、脑机接口、计算神经科学及神经影像方法学研究者
 
-### GLANCE：神经与上下文嵌入的全局-局部对齐用于脑-语言句子检索
+**推荐理由**: 该研究提出零样本EEG超分辨率重建方法，直接服务于脑电信号的高密度重构，属于神经科学方法学核心范畴。
 
-[GLANCE: Global–Local Alignment of Neural and Contextual Embeddings for Brain–Language Sentence Retrieval](https://openreview.net/forum?id=bVzQ1Z3T1p) · 周报 6.81 分 · [决定](https://openreview.net/forum?id=bVzQ1Z3T1p&noteId=mRpD5cqU1J)
+**综合评审与复现建议**: 最有证据支持的发现是：在同一套固定网格内严格留出部分电极位置（不参与条件输入、重建损失和验证选模）时，NeuroX-EEG 在 SEED、SEED-V（62 导）和 Mumtaz2016（19 导）及 2×/4×/8× 密度下，于七种数据集-密度设置中的六种取得最低 NMSE，五种的 SNR 最佳，颞叶、顶叶带状留出区的增益最清楚，重建信号在下游 BCI 解码上优于低密度输入。评审对此协议价值和系统性实验普遍认可，但分歧集中在方法新颖性与增益幅度：对坐标条件化基线增益偏小或部分不一致，微调后的 ZUNA1.1 在若干配置中更优；轮廓区卷积重建较弱，2D 投影存在形变，结论实际仅覆盖同一离散导联布局内的固定位置留出，未证明跨导联或连续坐标泛化。编辑建议在完全相同的固定 U 协议下重训可适应坐标查询基线，并报告多个独立 U 配置下各留出点的位置、最近训练电极距离及性能。
 
-该研究提出从sEEG神经活动解码自然语言句子的计算框架，直接面向脑-语言对齐的神经解码问题，属于神经科学方法学核心范畴。
+[论文与公开讨论](https://openreview.net/forum?id=ojCFDyIsq6) · [PDF](https://openreview.net/pdf?id=ojCFDyIsq6) · [返回索引](#contents)
 
-**局限**　被试和记录规模很小（4名参与者、13段记录，且每段独立建模），完全匹配条件下100-way检索的subject-averaged Recall@10仅26.2%，距实用化仍有明显差距，跨被试泛化和基线比较的充分性有限。
+### [Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design](<https://openreview.net/forum?id=NRggRMmx1h>) {#paper-NRggRMmx1h}
 
-### 学习用于控制神经动力学的非线性嵌入
+**中文标题**: 重新思考EEG到图像的解码：从细粒度时间编码到层次一致性设计
 
-[Learning nonlinear embeddings for control of neural dynamics](https://openreview.net/forum?id=tQl7mn9iR0) · 周报 6.79 分 · [决定](https://openreview.net/forum?id=tQl7mn9iR0&noteId=vUrX8rRsQi)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究直接针对神经群体动力学的建模与外部输入控制，属于计算神经科学的核心方法开发。
+**研究领域**: 方法学
 
-**局限**　验证完全基于模拟基准，缺乏真实神经记录或闭环实验验证；对高维真实神经数据的泛化能力及计算可扩展性未充分探讨。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### SpikeEEG-3D：基于脉冲神经网络的EEG三维视觉解码
+**相关性**: A · EEG到图像解码，THINGS-EEG上检索与重建达SOTA
 
-[SpikeEEG-3D: Spiking Neural Networks for 3D Visual Decoding from EEG](https://openreview.net/forum?id=aiLfCzBoHV) · 周报 6.78 分 · [决定](https://openreview.net/forum?id=aiLfCzBoHV&noteId=wsBUW4GEua)
+**推荐等级**: 简要提及
 
-该研究开发了脉冲神经网络框架从EEG信号解码三维视觉内容，属于计算神经科学中脑机接口与神经解码的核心方法研究。
+**评分**: 6.30/10
 
-**局限**　证据高度依赖单一EEG-3D数据集和重建式指标，缺乏跨被试、跨数据集及多模态神经验证；与Neuro-3D的能耗比较和3D重建质量的可重复性、统计严谨性仍不足。
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
 
-### 对抗脑电中时空维度的有害传播
+**亮点**: 系统拆解EEG-to-Image流程，揭示时序编码关键性并设计层级一致解码新方法。
 
-[Counteracting Detrimental Propagation across Space and Time in EEG](https://openreview.net/forum?id=wsfJ3c1ZGt) · 周报 6.77 分 · [决定](https://openreview.net/forum?id=wsfJ3c1ZGt&noteId=6WteXhFLWY)
+**核心优势**: 通过受控比较发现最小MLP优于复杂Transformer编码器，强调细粒度时序编码的重要性，并据此提出互补子空间对齐和层级一致注入，在THINGS-EEG上取得SOTA。
 
-该研究提出EEG信号中任务无关噪声时空传播的抑制方法，直接服务于神经电生理信号分析，属于神经科学方法学核心问题。
+**研究局限**: 主要基于THINGS-EEG单一数据集，跨数据集泛化性未验证；且EEG-to-Image任务本身与真实神经科学应用仍有距离，对神经科学理论的直接贡献有限。
 
-**局限**　摘要未提供具体定量结果或与强基线（如EEGNet、deep learning去噪）的对比细节，且SPDE建模的生物学可解释性及跨数据集泛化性仍需验证。
+**目标读者**: 脑机接口、计算神经科学、计算机视觉与跨模态解码研究者
 
-### NeuroDETR：用于异步脑电事件检测的多尺度离散时空标记化
+**推荐理由**: 该研究系统分析EEG到图像解码的编码器、对齐与解码阶段，揭示细粒度时间编码的关键作用，属于脑机接口与神经解码方法学核心问题。
 
-[NeuroDETR: Multiscale Discrete Spatiotemporal Tokenization for Asynchronous EEG Event Detection](https://openreview.net/forum?id=JNAe5EpbjI) · 周报 6.76 分 · [决定](https://openreview.net/forum?id=JNAe5EpbjI&noteId=lrLdPVFKXE)
+**综合评审与复现建议**: 最有证据支持的发现是编码器的时间粒度效应：在同一TRACE架构内，粗化EEGProject时间分辨率使检索从84.2%降至72.3%（40 ms权重共享）和71.3%（204 ms输入平滑），细化TSConv池化窗口与步长则由79.3%升至84.6%，并在被试5和9上复现；重建方面十个被试平均六项指标较Brain-HIVE改善（仅CLIP下降）。审稿人主要分歧在于：时间干预同时改变自由参数与表征，编码器排序仅在MVNN归一化下成立；双分支的“语义/结构”解释缺少直接验证，分支宽度不同且缺容量匹配的双低层对照；对齐与路由消融多为单次运行且集中于被试8，检索增益还包含增强池化与测试时平均的影响。编辑建议复现检验在相同预处理与容量匹配条件下，比较双低层分支融合与高低分支融合，并报告多种子均值±标准差及无增强池化的单独贡献。
 
-该研究提出面向连续EEG异步事件检测的时空标记化框架，直接服务于脑机接口与EEG解码，属于神经科学方法学核心。
+[论文与公开讨论](https://openreview.net/forum?id=NRggRMmx1h) · [PDF](https://openreview.net/pdf?id=NRggRMmx1h) · [返回索引](#contents)
 
-**局限**　核心组件（VQ、DETR、稀疏注意力）均为已有技术的组合创新，缺乏神经科学机制层面的新发现；跨数据集泛化及临床实用性仍需独立验证。
+### [Instruct, Reason, Decode: Fine-Grained Semantic Instruction and Reasoning for EEG-to-Text Decoding](<https://openreview.net/forum?id=vnnSEgZpnD>) {#paper-vnnSEgZpnD}
 
-### BURST：生成器优先的放电计数生成与自适应离散度用于跨天神经假体校准
+**中文标题**: 指令、推理、解码：面向EEG到文本解码的细粒度语义指令与推理
 
-[BURST: Generator-First Spike-Count Generation with Adaptive Dispersion for Cross-Day Neuroprosthesis Calibration](https://openreview.net/forum?id=RzS0d7tlJP) · 周报 6.76 分 · [决定](https://openreview.net/forum?id=RzS0d7tlJP&noteId=lTNq3jvOig)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究针对皮层内语音解码器的跨天校准问题，提出基于生成式脉冲计数合成的方法，直接服务于神经假体与神经解码，属于神经科学方法学核心问题。
+**研究领域**: 计算与理论神经科学
 
-**局限**　仅在单一皮层语音数据集上验证，缺乏多数据集、多脑区及在线闭环实验的泛化证据；生成数据替代真实校准的长期稳定性未评估。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 提高神经元功能嵌入的几何一致性
+**相关性**: A · EEG到文本解码框架，在ZuCo数据集上验证语义解码提升
 
-[Improving geometric consistency of neuronal functional embeddings](https://openreview.net/forum?id=1lPQ5rtf7r) · 周报 6.75 分 · [决定](https://openreview.net/forum?id=1lPQ5rtf7r&noteId=95NMieLcx2)
+**推荐等级**: 简要提及
 
-该研究开发了改进小鼠视觉皮层神经元功能嵌入几何一致性的计算方法，直接服务于神经科学数据分析，属于方法学核心领域。
+**评分**: 5.72/10
 
-**局限**　主要基于小鼠视觉皮层数据，缺乏跨脑区、跨物种验证；计算成本与分析复杂度较高，生物学可解释性依赖后续工作。
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 3.00
 
-### DualBrain：在脑电基础模型中建模双向时空依赖关系
+**亮点**: 用任务化问答指令和思维链推理为EEG到文本解码提供细粒度语义锚点，抑制大语言模型的语言先验依赖。
 
-[DualBrain: Modeling Bidirectional Spatiotemporal Dependencies in EEG Foundation Models](https://openreview.net/forum?id=1nCeO53bQq) · 周报 6.75 分 · [决定](https://openreview.net/forum?id=1nCeO53bQq&noteId=7E69QyKIox)
+**核心优势**: 将细粒度语义问答与链式推理显式融入自回归解码，使预测语义在生成全程持续可用，并辅以输入配对对照检验EEG—文本对应关系。
 
-该研究提出面向EEG的基础模型架构，直接服务于神经电生理信号建模与跨任务解码，属于神经科学方法学核心范畴。
+**研究局限**: 仅在ZuCo 1.0/2.0两个阅读脑电数据集上验证，受试者和任务规模有限，缺乏跨数据集、跨范式及更自然场景的泛化证据，结论对低信噪比EEG解码的普适性仍待检验。
 
-**局限**　仅在TUH-EEG上预训练，未探索多数据集联合预训练；缺乏消融实验验证各组件贡献；与最新EEG基础模型的比较可能不全面；理论神经科学意义有限。
+**目标读者**: 脑机接口与EEG解码研究者、计算语言模型与多模态对齐研究者、神经工程与认知神经科学交叉方向读者
 
-### 用于人类颅内记录紧凑时空表征的摘要标记方法
+**推荐理由**: 该研究开发EEG到文本的解码框架，直接涉及神经信号语义解码与脑机接口，属于计算神经科学核心方法。
 
-[Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings](https://openreview.net/forum?id=XJM5zCwMcm) · 周报 6.75 分 · [决定](https://openreview.net/forum?id=XJM5zCwMcm&noteId=WXOfII8sB1)
+**综合评审与复现建议**: 最有证据支持的发现是：在按句子身份划分的ZuCo 1.0与2.0合并数据上，细粒度QA监督提升24路语义匹配（无QA 11.07%，细QA无CoT 14.11%，完整SIRE 14.85%），24路匹配由SemKey的11.02%升至14.85%，内容词召回从0.0168升至0.0326；乱序EEG对照支持正确配对EEG依赖。评审分歧主要在：增益主要来自语义监督而非CoT（+0.74个百分点），自适应QA较固定QA仅增1.96个百分点且缺重复训练置信区间；Q6为Q5固定映射，细粒度QA准确度、独立标注及句子簇不确定性仍不足，且仅限ZuCo、依赖Flan-T5-large。编辑建议：用独立标注测试子集报告六类QA逐项准确度与混淆，并做同长度错误QA前缀干预，按唯一句子聚类估计差值区间。
 
-该研究针对人类颅内脑电（iEEG）开发跨被试跨任务的时空表征模型，属于神经科学数据分析方法学核心工作。
+[论文与公开讨论](https://openreview.net/forum?id=vnnSEgZpnD) · [PDF](https://openreview.net/pdf?id=vnnSEgZpnD) · [返回索引](#contents)
 
-**局限**　证据强度有限：任务覆盖范围、基线对比的全面性以及跨被试泛化能力未充分展示，且缺乏与神经科学理论假设的直接联系。
+### [BIT BUDGET: HOW MUCH INFORMATION DOES EEG ADD BEYOND A FROZEN LANGUAGE PRIOR?](<https://openreview.net/forum?id=AvTHamK9hj>) {#paper-AvTHamK9hj}
 
-### SpikeWeave：跨数千时间步的脉冲自注意力
+**中文标题**: 比特预算：脑电信号在冻结语言先验之外能提供多少信息？
 
-[SpikeWeave: Spiking Self-attention across Thousands of Timesteps](https://openreview.net/forum?id=NzTRW1A1Js) · 周报 6.73 分 · [决定](https://openreview.net/forum?id=NzTRW1A1Js&noteId=gcnsQqgBWx)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出利用脉冲神经元内在动力学进行长程序列建模的脉冲自注意力架构，直接属于计算神经科学中的神经形态计算与脉冲网络理论。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　实验仅在长序列建模基准上评估，缺乏与主流Transformer在同等计算预算下的直接比较，且未报告能耗的实测数据；消融实验不够全面，证据强度有限。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 探索扩散Transformer用于多模态脑状态解码中的跨模态增强
+**相关性**: B · EEG-to-text信息量测量，ZuCo/COFETT数据，揭示EEG解码证据缺口
 
-[Exploring Diffusion Transformers for Cross-Modal Augmentation in Multimodal Brain State Decoding](https://openreview.net/forum?id=3dOXrNy9Hh) · 周报 6.72 分 · [决定](https://openreview.net/forum?id=3dOXrNy9Hh&noteId=NQEFQMqDrQ)
+**推荐等级**: 深度解读
 
-该研究提出跨模态扩散Transformer方法，直接应用于多模态脑状态解码（听觉注意与情绪识别），属于神经科学方法学核心进展。
+**关键词**: EEG、语言解码、信息论、语言模型、ZuCo、脑机接口、眼动
 
-**局限**　核心仍属现有多模态融合与扩散增强的交叉应用，范式突破有限；仅在两个解码任务上验证，缺乏跨数据集、跨脑状态类型及临床场景的泛化证据，与神经科学机制的直接联系较弱。
+**评分**: 8.52/10
 
-### RAGMO-Net：面向EEG的状态感知图记忆优化网络
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 3.00
 
-[RAGMO-NET: REGIME-AWARE GRAPH MEMORY OPTIMIZATION NETWORK FOR EEG](https://openreview.net/forum?id=lcoqj6d9OS) · 周报 6.71 分 · [决定](https://openreview.net/forum?id=lcoqj6d9OS&noteId=ufOG5jnDie)
+**亮点**: EEG-to-text解码可能严重依赖语言先验，而非神经信号本身；信息论校准框架揭示真实token级神经信息近乎为零。
 
-该研究提出用于EEG动态功能连接建模的图记忆优化网络，直接服务于脑电信号分析与脑网络表征，属于神经科学方法学范畴。
+**核心优势**: 提出Bit Budget信息论框架，通过合成校准和独立数据集验证，严谨量化神经信号对语言解码的贡献，并揭示高任务解码准确率与零语言信息之间的分离。
 
-**局限**　实验证据主要基于基线对比，缺乏多模态神经科学验证（如同步fMRI或行为数据），对EEG生理意义的解释有限，且“区域感知”在真实神经数据中的有效性尚未充分证明。
+**研究局限**: 结论基于特定EEG特征（带功率）和数据集（ZuCo、COFETT），可能不适用于其他神经信号或解码范式；未探索其他特征表示或更高密度EEG的潜在信息。
 
-### 记忆整合的时机塑造因果不确定性的表征
+**目标读者**: 脑机接口、神经解码、计算神经科学和语言模型研究者
 
-[Timing of memory integration shapes representations of causal uncertainty](https://openreview.net/forum?id=XFPQRE2EWA) · 周报 6.71 分 · [决定](https://openreview.net/forum?id=XFPQRE2EWA&noteId=OkLalhssGI)
+**推荐理由**: 该研究提出Bit Budget框架，将EEG到文本的解码视为通信信道问题，量化了神经信号超越冻结语言先验的文本特异性信息。在ZuCo数据集上，眼动提供了显著的信息下界（0.271比特/词元），而EEG的增量信息有限。这项工作对脑机接口和语言解码领域具有重要方法学意义，警示了语言模型先验可能掩盖神经信号的真实贡献，并提供了评估解码器性能的校准工具。
 
-该研究基于海马体计算模型（ESWM）探讨记忆整合时机对因果不确定性表征的影响，直接涉及海马体功能与认知计算，属于计算神经科学核心问题。
+**综合评审与复现建议**: 最有证据支持的发现是：在ZuCo上，注视（gaze）在留出数据选择的增益下提供约0.271 bits/token的信息下界（固定增益0.107；五个重训模型0.265±0.025），而所评估的EEG频带功率表示在各增益下均未检出超过冻结先验的可靠词级信息；同时EEG仍能以82.1%平衡准确率解码四类任务/会话身份，说明其含结构化信息但未转化为可检出的词级语言证据。评审主要分歧在于检测灵敏度：合成校准显示估计器难以可靠检出约0.25–0.5 bits/token以下的信号，故“近零”不应解读为EEG完全无语言信息；此外结论限于特定频带功率、注视锁定词级表示，COFETT仅两人，候选池效度检验与等效性检验也受质疑。建议做一项针对性复现：在相同ZuCo流程中注入已知容量的合成文本依赖通道，并同步运行注视与EEG的增益校准，检验低于0.25 bits/token时能否稳定区分信号与零假设。
 
-**局限**　纯计算模拟缺乏实证神经数据验证，且模型架构与任务设定可能限制结论的生物学普遍性。
+[论文与公开讨论](https://openreview.net/forum?id=AvTHamK9hj) · [PDF](https://openreview.net/pdf?id=AvTHamK9hj) · [返回索引](#contents)
 
-### EXIST：面向EEG情感识别的显式引导时空监督
+### [Promises and Perils of EEG Foundation Models: On the Role of Pretraining](<https://openreview.net/forum?id=1BgLPiFs5i>) {#paper-1BgLPiFs5i}
 
-[EXIST: Explicit-Guided Spatiotemporal Supervision for EEG Emotion Recognition](https://openreview.net/forum?id=iHej9De1qL) · 周报 6.70 分 · [决定](https://openreview.net/forum?id=iHej9De1qL&noteId=4eZQOK2Kx2)
+**中文标题**: EEG基础模型的承诺与风险：论预训练的作用
 
-该研究提出EEG跨模态蒸馏与时空监督方法用于情感识别，直接面向脑电信号解码与情感神经科学，属于方法学核心域。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　仅在两个数据集上验证，缺乏跨数据集泛化测试和神经生理学机制的直接证据，且与顶刊神经科学研究的深度仍有差距。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### CLAG-SNN：用于高效脉冲三维点云识别的紧凑局部与抽象全局框架
+**专题方向**: 脑电、脑磁与脑机接口
 
-[CLAG-SNN: Compact Local, Abstract Global for Efficient Spiking 3D Point Cloud Recognition](https://openreview.net/forum?id=QQ74GYa5tD) · 周报 6.70 分 · [决定](https://openreview.net/forum?id=QQ74GYa5tD&noteId=GPSvYHsAsq)
+**相关性**: B · 系统评估EEG预训练贡献，34数据集揭示任务依赖性
 
-该研究受生物视觉层级处理机制启发，构建脉冲神经网络的计算框架用于点云识别，属于计算与理论神经科学核心范畴。
+**推荐等级**: 深度解读
 
-**局限**　与纯神经科学发现的直接关联较弱，生物合理性主要停留在概念启发层面，缺乏与真实神经数据的验证；实验仅限于3D点云识别任务，跨领域泛化性未知。
+**关键词**: EEG、基础模型、自监督预训练、表征学习、迁移学习、神经影像
 
-### Theta扫描通过向未访问区域广播信息加速认知地图学习
+**评分**: 8.27/10
 
-[Theta sweeps accelerate cognitive map learning by broadcasting information to unvisited regions](https://openreview.net/forum?id=AL9I4VjoM4) · 周报 6.65 分 · [决定](https://openreview.net/forum?id=AL9I4VjoM4&noteId=QpaU5Uthxi)
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-该研究构建方向-网格-位置细胞网络模型，模拟theta扫描加速认知地图学习，属于计算神经科学核心议题。
+**亮点**: 系统解构EEG基础模型预训练收益：揭示任务依赖性与目标-任务对齐的关键挑战
 
-**局限**　纯计算模拟研究，缺乏直接的实验验证；模型依赖多个自由参数和简化假设，证据强度较弱，且未与现有 theta 序列文献进行充分定量对比。
+**核心优势**: 通过大规模多数据集（34个）和多编码器配置（23种）的严格实验，结合统计控制变换和消融分析，清晰证明了预训练收益的高度任务依赖性，并首次表明重建目标与下游任务对齐的重要性。
 
-### BrainMamba：用于耦合多通道时空演化的可扩展脑电基础模型
+**研究局限**: 研究局限于EEG模态和特定预训练范式（掩码预测），未探索其他自监督目标（如对比学习）或跨模态（如EEG-fMRI）的泛化性；且未提供改进目标的具体设计方案。
 
-[BrainMamba: A Scalable EEG Foundation Model for Coupled Multi-Channel Spatiotemporal Evolution](https://openreview.net/forum?id=QChRzNBzza) · 周报 6.65 分 · [决定](https://openreview.net/forum?id=QChRzNBzza&noteId=PrMdBCFsY2)
+**目标读者**: 计算神经科学、脑机接口、深度学习及 EEG 信号处理领域的研究者与工程师
 
-该研究构建大规模脑电基础模型，直接服务于脑活动表征学习与跨任务解码，属于神经科学方法学核心。
+**推荐理由**: 该研究系统评估了EEG基础模型中预训练的实际贡献，通过跨23个编码器配置的严格实验，区分了预训练表征与编码器架构及适配协议的影响。研究发现预训练收益具有任务依赖性，且预训练任务与下游任务的对齐程度决定了迁移效果。这项工作为EEG基础模型的评估建立了方法学基准，对神经科学中自监督学习的应用具有重要指导意义。
 
-**局限**　方法学上主要是在Mamba架构上的改进与应用，缺乏根本性理论突破；证据主要基于基准测试性能，对神经科学机制的直接解释有限；与现有EEG基础模型的比较可能受预训练数据规模和多样性影响。
+**综合评审与复现建议**: 最有证据支持的发现是：在冻结编码器条件下，对23种已发表编码器配置、34个数据集比较预训练与随机初始化，预训练收益呈任务依赖——睡眠分期和临床EEG明显，运动想象与ERP小或无，加入手工谱与协方差特征后几乎消失。审稿人肯定这一描述性证据及“仅保留谱/互谱即可复现收益”的干预结果，但指出机制结论主要基于REVE和少数数据集、读出头方式会混淆比较、预训练规模有限，且未充分检验微调与扩展。编辑建议复现时按各编码器推荐嵌入做线性探针，报告绝对分数，并补随机编码器加手工特征的对照。
 
-### BrainBench：面向全面EEG理解的大语言模型基准测试
+[论文与公开讨论](https://openreview.net/forum?id=1BgLPiFs5i) · [PDF](https://openreview.net/pdf?id=1BgLPiFs5i) · [返回索引](#contents)
 
-[BrainBench: Benchmarking Large Language Models for Comprehensive EEG Understanding](https://openreview.net/forum?id=xuuGeDYUIb) · 周报 6.65 分 · [决定](https://openreview.net/forum?id=xuuGeDYUIb&noteId=tXLUsuYXAP)
+### [BOLDFlow: Network-Level Recovery of fMRI Connectivity from EEG via Conditional Flow Matching](<https://openreview.net/forum?id=JdSRS0BDoS>) {#paper-JdSRS0BDoS}
 
-该工作构建了评估大语言模型全面理解EEG信号的基准，涉及睡眠评估与神经认知等脑科学任务，属于神经科学方法学核心范畴。
+**中文标题**: BOLDFlow：基于条件流匹配从脑电重建网络水平fMRI功能连接
 
-**局限**　作为基准类工作，方法学原创性有限；任务设计和评估标准可能受限于当前LLM能力，且未提供神经科学新发现或机制性见解。
+**期刊**: ICLR 2027 · 主会录用
 
-### MontageFlow：蒙太奇一致的高保真双极脑电生成
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[MontageFlow: Montage-Consistent High Fidelity Bipolar EEG Generation](https://openreview.net/forum?id=F3joF1TsqO) · 周报 6.64 分 · [决定](https://openreview.net/forum?id=F3joF1TsqO&noteId=b60pUAYskd)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出一种满足双极蒙太奇线性约束的脑电生成模型，直接服务于脑电数据稀缺问题，属于神经科学方法学核心。
+**相关性**: B · EEG推断fMRI功能连接，两个同步EEG-fMRI数据集，明确神经影像任务
 
-**局限**　声称的1.6–3.0× TS-FID提升仅以单一指标为主，缺乏临床下游效用与多模态验证；精确线性恒等式约束也可通过简单后投影实现，核心方法的不可替代性未被充分证明，且生理状态向量的可解释性与跨数据集泛化性存疑。
+**推荐等级**: 深度解读
 
-### ReGraph："What"与"Where"双视觉通路中涌现泛化的计算解释
+**关键词**: EEG、fMRI、功能连接、条件流匹配、生成模型、脑网络
 
-[ReGraph: A Computational Account of Emergent Generalization in the "What" and "Where" Dual Visual Streams](https://openreview.net/forum?id=wYnpdJ6D4c) · 周报 6.60 分 · [决定](https://openreview.net/forum?id=wYnpdJ6D4c&noteId=JqPHsEhl2d)
+**评分**: 8.17/10
 
-该研究用计算模型解释视觉腹侧/背侧通路与内嗅皮层结构-内容分离的涌现机制，直接整合神经科学实验证据与计算建模，属于计算与理论神经科学核心问题。
+**同行评审**: 3、2、4 分 · 均分 3.00/4 · 平均置信度 3.00
 
-**局限**　证据完全来自计算模拟，缺乏与真实神经生理数据（如电生理记录、fMRI）的直接定量对比或预测验证；模型基于动作识别基准（Something-Something V2），其神经生物学合理性及向其他认知领域的推广性有待检验。
+**亮点**: 利用条件流匹配从EEG生成fMRI样功能连接，保留跨区域协方差，实现无创脑连接组推断。
 
-### NeuroX-EEG：基于头皮场修复的零样本EEG超分辨率重建
+**核心优势**: 首次将条件流匹配用于EEG-to-fMRI连接推断，通过生成式建模保留残差协方差，并在两个独立数据集上验证，可扩展至512脑区。
 
-[NeuroX-EEG: Scalp Field Inpainting for Zero-Shot EEG Super-Resolution](https://openreview.net/forum?id=ojCFDyIsq6) · 周报 6.59 分 · [决定](https://openreview.net/forum?id=ojCFDyIsq6&noteId=CalFFRFwyF)
+**研究局限**: 仅在静息和睡眠数据上验证，缺乏任务态数据；计算成本较高；EEG-fMRI映射的神经生物学可解释性有限。
 
-该研究提出零样本EEG超分辨率重建方法，直接服务于脑电信号的高密度重构，属于神经科学方法学核心范畴。
+**目标读者**: 计算神经科学、神经影像方法学、脑连接组学及EEG/fMRI多模态整合研究者
 
-**局限**　仅在单数据集训练场景下验证，跨数据集零样本迁移未涉及；下游BCI解码提升幅度有限，且缺乏对重建信号神经生理保真度的系统评估（如源定位一致性）。
+**推荐理由**: 该研究提出BOLDFlow，利用条件流匹配从EEG推断全脑BOLD功能连接，克服了传统回归方法因坍缩至条件均值而丢失跨区域协方差的局限。其核心创新在于对分区BOLD活动的条件分布进行生成式建模，而非仅做逐点预测，从而更忠实地恢复网络级连接模式。这一方法为在缺乏fMRI的场景下大规模获取类fMRI连接组提供了新途径，对脑网络研究和临床转化具有重要价值。
 
-### ShortEEG-Bench：短时间窗协议下脑电基础模型的综合基准测试
+**综合评审与复现建议**: 最具证据支持的发现是：在两个同步EEG–fMRI数据集、被试不重叠评估中，BOLDFlow把实测FC恢复相关从0.428/0.340提高到0.584/0.528，时间相关也由0.272/0.151升至0.326/0.212；作者称512分区可扩展，并在单参数重校准后集合离散度达到名义覆盖。审稿人肯定这些实证提升和对照，但分歧集中在方法必要性：缺少与条件扩散等概率生成模型的充分比较，跨数据集仅各自重训而未验证迁移，且未标定95%区间实际覆盖仅38.5%，512维输出也未证明恢复独立成分。建议进行一项针对性复现：固定同一预训练模型，比较单次预测与T=4重叠平均，并加入方差保持回归对照，报告FC与时间相关及未校准/校准覆盖。
 
-[ShortEEG-Bench: A Comprehensive Benchmark for EEG Foundation Models under Short-Window Protocols](https://openreview.net/forum?id=qd6JcY55hS) · 周报 6.57 分 · [决定](https://openreview.net/forum?id=qd6JcY55hS&noteId=AtzWm4yZb8)
+[论文与公开讨论](https://openreview.net/forum?id=JdSRS0BDoS) · [PDF](https://openreview.net/pdf?id=JdSRS0BDoS) · [返回索引](#contents)
 
-该研究系统构建了脑电基础模型短期时间窗下的统一基准，直接服务于脑电解码与低延迟脑机接口，属于神经科学方法学核心范畴。
+### [PhysioTRACE: Provenance-Aware Stress Tests for Physiological Foundation Models](<https://openreview.net/forum?id=KJQOfdoqqI>) {#paper-KJQOfdoqqI}
 
-**局限**　基准研究本身缺乏新方法或机制性解释，短窗设定与具体数据/任务强相关，且会议论文的同行评审严谨性尚待确认。
+**中文标题**: PhysioTRACE：面向生理基础模型的数据溯源感知压力测试
 
-### 神经共变性的分解
+**期刊**: ICLR 2027 · 主会录用
 
-[Partitioning Neural Co-Variability](https://openreview.net/forum?id=yL0Llp2CSU) · 周报 6.55 分 · [决定](https://openreview.net/forum?id=yL0Llp2CSU&noteId=ZALeDhJdiB)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究构建神经群体增益波动的统计分解模型，直接服务于神经群体编码与变异性机制的计算神经科学核心问题。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　实验验证仅基于小鼠视觉皮层Neuropixels记录，且增益协方差与活动协方差频谱错位的生物学解释尚不充分；模型假设增益协方差可分解为神经元和时间因子的Kronecker积，可能忽略更复杂的交互结构。
+**相关性**: B · EEG/ECG生理基础模型审计，检测采集来源捷径并验证补救
 
-### 一种用于序列建模的具有分支内非线性调制的树突神经元
+**推荐等级**: 深度解读
 
-[A Dendritic Neuron with Intra-Branch Nonlinear Modulation for Sequence Modeling](https://openreview.net/forum?id=E0fwXNGh5P) · 周报 6.45 分 · [决定](https://openreview.net/forum?id=E0fwXNGh5P&noteId=QvjZzgoDZv)
+**关键词**: 生理基础模型、采集源偏倚、行为审计、压力测试、因果干预、模型鲁棒性、可解码性、EEG/ECG、公平性
 
-该研究受皮层锥体树突的区室化非线性整合启发，构建树突神经元计算模型用于序列建模，属于计算神经科学核心范畴。
+**评分**: 7.96/10
 
-**局限**　生物学合理性主要基于类比而非直接实验验证；与现有树突神经元模型的消融对比不够充分；实验主要依赖基准性能，缺乏对内部机制的系统分析。
+**同行评审**: 1、3、3 分 · 均分 2.33/4 · 平均置信度 3.33
 
-### 基于果蝇启发的脉冲神经网络的无监督稀疏扩展持续学习
+**亮点**: 提出PhysioTRACE四轴行为审计框架，首次将“探针能解码”与“任务头实际依赖”解耦，为生理基础模型的可信评测提供可操作的压力测试标准。
 
-[Unsupervised Sparse Expansion for Continual Learning in Fly-Inspired Spiking Networks](https://openreview.net/forum?id=Fc65UgrsSH) · 周报 6.45 分 · [决定](https://openreview.net/forum?id=Fc65UgrsSH&noteId=aSpvL8Dmpq)
+**核心优势**: 在冻结编码器上系统区分provenance可解码性与预测器对采集来源捷径的真实依赖，并通过应力反转、局部干预与随机对照认证补救措施，在多个EEG/ECG基础模型上给出可复现的机器可读 verdict。
 
-该研究基于果蝇蘑菇体环路构建脉冲神经网络计算模型，探讨持续学习的神经机制，属于计算神经科学核心范畴。
+**研究局限**: 证据主要来自受控诱导捷径与观察性设备关联数据，观察性ECG结论无法区分硬件效应与人群/采集地混杂；线性补救在CLEF-Small上全部失效也提示方法适用范围受模型与数据特性限制。
 
-**局限**　需要访问未来类别的无标签输入，这在实际持续学习场景中可能不现实；与最先进的持续学习方法缺乏全面比较；在嗅觉任务上活跃集重叠增加，表明特征分离并不一致。
+**目标读者**: 生理信号基础模型、EEG/ECG可解释性与可信机器学习、神经工程与计算神经科学研究者和模型评测方法学开发者
 
-### 任务条件下的指令微调多模态大模型探测：自然刺激下区域特异的脑对齐模式
+**推荐理由**: 该研究针对生理基础模型中的采集源偏倚（provenance shortcut）问题，提出了PhysioTRACE四轴行为审计框架，巧妙区分了探针可解码性与固定任务头的实际依赖。通过恢复、压力测试和干预等操作，它能检测模型是否利用记录条件等非生理线索进行预测，这对可穿戴和临床生理信号分析中的泛化性与公平性至关重要。方法学严谨且通用，为神经科学中日益增多的基础模型评估提供了可立即使用的诊断工具，强烈推荐给关注计算神经科学和生物医学AI的读者。
 
-[Task-conditioned probing of instruction-tuned multimodal LLMs: Region-specific brain alignment patterns under naturalistic stimuli](https://openreview.net/forum?id=iQ0n4eljPQ) · 周报 6.40 分 · [决定](https://openreview.net/forum?id=iQ0n4eljPQ&noteId=1EuC0pp4Z2)
+**综合评审与复现建议**: 最有证据支持的发现来自配对EEG受控实验：在诱导记录条件与诊断关联的场景下，PhysioTRACE的Stress能检出固定任务头对provenance的依赖，Intervene移除由配对视图定位的低秩成分后，Verify能相对秩与能量匹配的随机子空间认证补救并保持效用；在观测ECG数据上，它也认证了将ECGFounder超额脆弱性由0.023降至0.002 AUROC的补救，并对CLEF-Small的线性补救均拒绝。审稿人的主要分歧在于：完整四步审计实际只在作者训练的EEGNetSmall上运行，冻结基础模型仅出现在迁移与LPI筛查中；观测ECG的G可能混入患者构成与记录流程差异，仅用年龄、性别和记录年训练的头即达G=0.061；CLEF-Small的拒绝也只针对特定秩一线性干预。编辑建议复现时在配对NMT视图上对LaBraM、BIOT、CBraMod冻结嵌入运行完整Stress–Intervene–Verify流程，并加入仅使用已知生理特征的正对照头以校准G。
 
-该研究用指令微调多模态大模型表征预测自然观影时fMRI响应，直接探讨模型-脑对齐及任务条件表征，属于计算神经科学核心问题。
+[论文与公开讨论](https://openreview.net/forum?id=KJQOfdoqqI) · [PDF](https://openreview.net/pdf?id=KJQOfdoqqI) · [返回索引](#contents)
 
-**局限**　关键的区域特异性任务效应未通过多重比较校正，统计证据薄弱；仅基于一个自然电影数据集，泛化性存疑；未提供因果或机制性解释。
+### [Does Attention Matter in Motor Imagery EEG Decoders? Diagnosing and Repairing Attention Failure](<https://openreview.net/forum?id=VcgYbGuRnf>) {#paper-VcgYbGuRnf}
 
-### RIGS-EEG：基于图-谱重构与加性共参考等变性的脑电缺失通道恢复
+**中文标题**: 注意力在运动想象脑电解码器中重要吗？诊断与修复注意力失效
 
-[RIGS-EEG: Graph-Spectral Reconstruction with Additive Common-Reference Equivariance for Missing EEG Channel Recovery](https://openreview.net/forum?id=4KoN3KmndE) · 周报 6.30 分 · [决定](https://openreview.net/forum?id=4KoN3KmndE&noteId=GY4OYgq86L)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出脑电缺失通道重构的图-谱方法，直接服务于神经电生理信号处理与分析，属于神经科学方法学核心工具。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　证据主要集中于三个公开数据集、固定掩膜与单一随机种子下的重建指标和固定分类器评测，缺少跨被试、跨设备、真实缺失模式及更多随机种子的统计检验；与14个基线的比较未充分说明是否公平调参，且对下游神经科学发现或临床应用的直接验证有限。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 层次化时空世界模型与内容自适应空间寻址
+**相关性**: B · 针对运动想象EEG解码器注意力失效的诊断与修复，在四个MI数据集验证
 
-[Hierarchical Spatiotemporal World Modeling with Content-Adaptive Spatial Addressing](https://openreview.net/forum?id=eZZ1Hqm7Mi) · 周报 6.30 分 · [决定](https://openreview.net/forum?id=eZZ1Hqm7Mi&noteId=Vvy6mG2cXO)
+**推荐等级**: 深度解读
 
-受海马情景记忆与内嗅皮层网格细胞多周期编码启发，构建层次化时空世界模型，属计算神经科学核心的类脑记忆与空间表征建模。
+**关键词**: 运动想象、EEG、注意力机制、脑机接口、可解释性、深度学习
 
-**局限**　属于机制启发式架构改进而非真实神经机制发现；评测主要限于两类导航基准，缺少物理机器人、噪声漂移和多模态任务的系统验证，且与现有分层/记忆Transformer基线的公平对照及消融细节不足。
+**评分**: 7.94/10
 
-### 重新思考EEG到图像的解码：从细粒度时间编码到层次一致性设计
+**同行评审**: 1、3、3 分 · 均分 2.33/4 · 平均置信度 2.67
 
-[Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design](https://openreview.net/forum?id=NRggRMmx1h) · 周报 6.30 分 · [决定](https://openreview.net/forum?id=NRggRMmx1h&noteId=4spPw6YGkE)
+**亮点**: 系统诊断注意力失效并设计强制样本条件注意力的SOAMNet，实现可靠的MI-EEG解码。
 
-该研究系统分析EEG到图像解码的编码器、对齐与解码阶段，揭示细粒度时间编码的关键作用，属于脑机接口与神经解码方法学核心问题。
+**核心优势**: 通过反事实替换探针严谨证明现有注意力解码器缺乏功能依赖性，并据此设计SOAMNet在多个数据集上显著提升性能且验证了注意力的必要性。
 
-**局限**　主要基于THINGS-EEG单一数据集，跨数据集泛化性未验证；且EEG-to-Image任务本身与真实神经科学应用仍有距离，对神经科学理论的直接贡献有限。
+**研究局限**: 仅针对运动想象EEG范式，跨任务和跨模态泛化性未知；SOAMNet的架构复杂度增加可能限制其在实际BCI系统中的部署。
 
-### SemLoop：闭合语义相关性与EEG基础模型效用之间的循环
+**目标读者**: 脑机接口、EEG解码、深度学习可解释性及注意力机制研究者
 
-[SemLoop: Closing the Loop Between Semantic Relevance and EEG Foundation Model Utility](https://openreview.net/forum?id=BAK1Eap6u2) · 周报 6.06 分 · [决定](https://openreview.net/forum?id=BAK1Eap6u2&noteId=944EdXYcjI)
+**推荐理由**: 该研究对混合运动想象EEG解码器中广泛使用的注意力机制进行了严格诊断，发现注意力权重并未真正贡献于分类性能，且通过替换为跨样本或均匀权重即可达到相当效果。这一发现挑战了注意力机制在MI-BCI中的必要性和可解释性假设，为设计更简洁、鲁棒的解码器提供了方法学依据，对脑机接口和神经工程领域具有重要警示意义。
 
-该研究提出面向EEG基础模型的语义适配框架，直接提升神经数据建模与迁移学习能力，属于神经科学方法学核心范畴。
+**综合评审与复现建议**: 最有证据支持的发现是：在冻结参数和当次试验Value张量、仅替换注意力权重的条件下，八个混合MI解码器在BCIC-IV-2b与2a上均未表现出对跨样本或训练集均值替换的联合支持依赖；而SOAMNet在四个数据集、三个随机种子上取得最高平均平衡准确率，替换后平衡准确率下降至少18.61–40.95个百分点，参与者自助法区间均不含零。审稿人主要分歧在于：低替换敏感性是否构成“失败”，以及SOAMNet的大幅下降可能主要来自类别条件全局通路而非局部时间证据选择；此外部分基线实现与3.51–5.22个百分点的非注意力头比较尚不透明。建议针对性复现：在匹配容量与全局类别信息的非注意力读出下，报告干净及替换条件下的平衡准确率、核心路径依赖度与对数分布，并核查基线预处理的统一性。
 
-**局限**　本质是语义提示/适配层面的工程化改进，缺少神经机制层面的新发现；依赖LLM代理与匿名代码，跨数据集复现性和语义反馈的因果归因仍不充分。
+[论文与公开讨论](https://openreview.net/forum?id=VcgYbGuRnf) · [PDF](https://openreview.net/pdf?id=VcgYbGuRnf) · [返回索引](#contents)
 
-### HB-IGCL：基于长时程心电与脑电的心脑实例-全局对比学习情绪识别
+### [Neural State Prediction: Obstructing Shortcut Learning in EEG Foundation Models](<https://openreview.net/forum?id=XFjtmKHspO>) {#paper-XFjtmKHspO}
 
-[HB-IGCL: Heart-Brain Instance-Global Contrastive Learning for Emotion Recognition using Long-duration ECG and EEG](https://openreview.net/forum?id=czygDRL3wv) · 周报 5.99 分 · [决定](https://openreview.net/forum?id=czygDRL3wv&noteId=8gM99dcwda)
+**中文标题**: 神经状态预测：阻断EEG基础模型中的捷径学习
 
-该研究直接使用脑电与心电信号进行情绪识别，并提出心脑多模态对比学习方法，属于神经科学中方法学与情感神经科学的交叉核心问题。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　本质上是面向情绪识别的对比学习框架改进，未提供新的神经科学机制或生理学解释；仅在AMIGOS、DREAMER、MPED三个已有数据集上做被试独立验证，缺乏跨数据集、跨任务泛化与消融细节，且片段级情绪监督缺失这一概念问题是否被真正解决仍待更严格检验。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### 单纯复形上的小波混合模型用于神经退行性疾病脑连接组分析
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Mixture of Wavelets on Simplicial Complex for Analysis of Brain Connectome with Neurodegeneration](https://openreview.net/forum?id=WLQIFZs0pZ) · 周报 5.90 分 · [决定](https://openreview.net/forum?id=WLQIFZs0pZ&noteId=BCE31FKJsT)
+**相关性**: B · EEG基础模型去捷径预训练，30个下游数据集验证，含临床与认知解码
 
-该研究提出用于脑连接组（含神经退行性疾病）的谱单纯复形小波变换与多尺度专家网络，属神经影像计算方法学核心域。
+**推荐等级**: 深度解读
 
-**局限**　实验仅基于基准脑网络数据集，缺乏多模态验证（如影像遗传学、纵向临床数据），且未与最新GNN基线进行充分比较；对神经科学机制的解释仍较初步。
+**关键词**: EEG、基础模型、自监督学习、掩码预测、表征学习、迁移学习
 
-### NeurDuo-EEG：具有持久状态和显式记忆的长序列脑电基础模型
+**评分**: 7.87/10
 
-[NeurDuo-EEG: A Long-Sequence EEG Foundation Model with Persistent State and Explicit Memory](https://openreview.net/forum?id=d3k0gdclVC) · 周报 5.86 分 · [决定](https://openreview.net/forum?id=d3k0gdclVC&noteId=iJnfgIymMk)
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
 
-该研究提出面向长时程连续EEG的基础模型架构，直接服务于脑电信号建模与分析，属于神经科学方法学核心进展。
+**亮点**: 通过双重约束预测目标与上下文，迫使EEG基础模型学习分布式神经表征而非依赖捷径，在30个下游任务上实现稳健提升。
 
-**局限**　仅在5个下游任务上评估，且除癫痫检测外其他任务优势不明显；预训练数据全部来自公开数据集，缺乏对新采集数据的泛化验证；与更简单的线性状态空间基线（如S4）缺少直接消融对比。
+**核心优势**: 针对EEG掩码预测中的捷径学习问题，提出NSP框架，结合EMA目标编码器、身份残差化和拓扑分离上下文，在2.2百万片段上预训练并在14个数据集的多任务微调中超越最强基线2.35个百分点，且通过系统消融和干预实验验证了各机制贡献。
 
-### ACUMEN：面向自适应认知评估的决策感知多模态蒸馏
+**研究局限**: 主要在TUEG单一预训练语料上验证，跨数据集、跨物种及跨模态的泛化性尚未充分探索；计算成本较高，且对临床实时部署的可行性未评估。
 
-[ACUMEN: Decision-Aware Multimodal Distillation for Adaptive Cognitive Assessment](https://openreview.net/forum?id=H1HqsImpwT) · 周报 5.74 分 · [决定](https://openreview.net/forum?id=H1HqsImpwT&noteId=2XyheOWF1p)
+**目标读者**: EEG基础模型、自监督学习、计算神经科学和临床神经生理学研究者
 
-该研究直接针对认知障碍的神经心理评估与PET/CSF/MRI多模态生物标志物整合，属于临床转化神经科学。
+**推荐理由**: 该研究针对EEG基础模型掩码预测中的捷径学习问题，提出神经状态预测框架，通过约束预测目标和上下文，迫使模型整合分布式神经信息而非依赖局部线索。这为EEG表征学习提供了更可靠的自监督范式，有望提升跨数据集、跨任务的泛化能力，对脑机接口和临床神经生理学应用具有重要价值。
 
-**局限**　测试选择策略的实际效果尚未进行实验评估，仅停留在方案描述阶段；诊断性能提升主要基于回顾性数据集，缺乏前瞻性临床验证；模态缺失和时序建模的细节未充分展开。
+**综合评审与复现建议**: 最有证据支持的发现是：NSP在TUEG的220万段EEG上预训练，并在30个下游数据集（覆盖临床诊断、睡眠分期、情绪、运动想象、ERP、认知状态与语言检索）上评估；在14个数据集的EEG-FM-Bench全参数多任务微调中取得63.94宏平均平衡准确率，较最强基线高2.35个百分点。审稿人分歧主要在抗捷径证据：诊断仅用256或512段、单检查点，且未见无动量正则化的对照，难以排除非线性位置泄漏；固定的Ns=2空间屏蔽对高密度波形推广性存疑。建议在扩大样本、多随机种子并加入非线性探针的条件下，同步比较有无动量正则化与自适应空间屏蔽，做有针对性的复现检查。
 
-### 指令、推理、解码：面向EEG到文本解码的细粒度语义指令与推理
+[论文与公开讨论](https://openreview.net/forum?id=XFjtmKHspO) · [PDF](https://openreview.net/pdf?id=XFjtmKHspO) · [返回索引](#contents)
 
-[Instruct, Reason, Decode: Fine-Grained Semantic Instruction and Reasoning for EEG-to-Text Decoding](https://openreview.net/forum?id=vnnSEgZpnD) · 周报 5.72 分 · [决定](https://openreview.net/forum?id=vnnSEgZpnD&noteId=2SSZucMGGv)
+### [EEG Does Not Spell What You Read: Semantic Neighbourhood Synthesis for Open-Vocabulary EEG-to-Text](<https://openreview.net/forum?id=b72UtULvGP>) {#paper-b72UtULvGP}
 
-该研究开发EEG到文本的解码框架，直接涉及神经信号语义解码与脑机接口，属于计算神经科学核心方法。
+**中文标题**: EEG并不能拼出你所读的内容：面向开放词汇EEG-to-Text的语义邻域合成
 
-**局限**　仅在ZuCo 1.0/2.0两个阅读脑电数据集上验证，受试者和任务规模有限，缺乏跨数据集、跨范式及更自然场景的泛化证据，结论对低信噪比EEG解码的普适性仍待检验。
+**期刊**: ICLR 2027 · 主会录用
 
-### 能量驱动的高阶图状态演化用于脑网络分析
+**研究领域**: 计算与理论神经科学 / 方法学
 
-[Energy-Driven Higher-Order Graph State Evolution for Brain Network Analysis](https://openreview.net/forum?id=C7gKNd4S4R) · 周报 5.69 分 · [决定](https://openreview.net/forum?id=C7gKNd4S4R&noteId=F5K0OFgeWX)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出面向脑网络分析的高阶图学习方法，直接服务于脑疾病相关的脑区群体交互建模，属于神经科学方法学核心范畴。
+**相关性**: B · EEG到文本语义重建，开放词汇解码基准与对照验证
 
-**局限**　属于已有高阶图学习与能量模型在脑网络上的方法学进展，并非开辟新领域；实验主要局限于疾病预测基准，缺乏多模态、外部队列与纵向验证，且因子可解释性和收敛性的消融不足，与顶刊神经科学循证标准有差距。
+**推荐等级**: 深度解读
 
-## 域外高影响 · 简要提及（110 篇）
+**关键词**: EEG、语义解码、CLIP嵌入、开放词汇、脑机接口、自然语言处理
 
-### ALICE：上下文内零样本互信息估计基础模型
+**评分**: 7.85/10
 
-[ALICE: In-context, Zero-shot, Mutual Information Estimation](https://openreview.net/forum?id=KNj6jBJPLF) · 周报 8.77 分 · [决定](https://openreview.net/forum?id=KNj6jBJPLF&noteId=LstcIX5XmO)
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
 
-ALICE提出了一种基于基础模型的互信息估计方法，无需针对每个分布重新训练即可在少样本甚至零样本条件下获得竞争性精度。互信息是神经科学中表征信息、神经编码和脑网络连接的核心度量，但传统估计器在小样本和高维数据下偏差大。ALICE的上下文学习能力为神经电生理、功能影像等小样本场景提供了即插即用的估计工具，有望推动神经信息论分析的标准化与普及。
+**亮点**: 用语义邻域合成替代逐字解码，让阅读脑电真正还原句意而非拼写。
 
-**局限**　仅在有限基准和三个领域展示应用，对高维、非平稳或强噪声神经数据的鲁棒性尚未充分验证；理论保证和可解释性较弱。
+**核心优势**: 严格的信息自由对照与独立文本编码器验证，将开放词汇EEG-to-text从虚高的n-gram指标拉回语义重建的现实基准。
 
-### 费舍尔信息量错误预测先验敏感性：曲率相关残差而非噪声所致
+**研究局限**: 被试特异性强、跨读者迁移需校准，且逐字重建能力仍有限，尚未证明能推广至更自然或跨语言的阅读场景。
 
-[Fisher information mispredicts prior sensitivity: curvature-correlated residuals, not noise](https://openreview.net/forum?id=BYfFscESp0) · 周报 8.61 分 · [决定](https://openreview.net/forum?id=BYfFscESp0&noteId=0GRqNHpP7Z)
+**目标读者**: 脑机接口、神经解码、计算神经科学及自然语言处理交叉领域研究者
 
-该研究揭示了Fisher信息在预测先验敏感性时的系统性失败，并给出了基于曲率相关残差的机制解释。对于广泛使用贝叶斯逆模型（如MEG/EEG源定位、fMRI解码、计算神经科学中的参数估计）的神经科学研究者，这一发现具有直接的方法学警示意义：忽视曲率项可能导致对先验贡献的低估。论文提出的修正框架为更可靠的不确定性量化提供了理论基础。
+**推荐理由**: 本文对开放词汇EEG-to-文本解码提出了关键反思：逐字复现的评估目标与阅读EEG的信号特性不匹配，n-gram指标可能掩盖模型未超越无信息基线的真相。作者将任务重构为语义重建，并提出语义邻域合成（SNS）方法，将EEG映射到CLIP文本嵌入空间进行检索。这项工作为脑机接口和语言解码提供了更合理的评估框架与建模思路，对计算神经科学和临床转化具有重要参考价值。
 
-**局限**　主要针对逆问题中的最大后验估计，对更广泛的贝叶斯推断场景（如MCMC、变分推断）的适用性未充分探讨；且修复方案依赖于近零特征方向的存在，在非病态问题中可能不适用。
+**综合评审与复现建议**: 最有证据支持的发现是评测效度问题：在共同测试框架与信息无关对照下，部分文本重叠指标（BLEU-1、ROUGE-1）即使输入EEG被替换为无信息信号仍可偏高，说明逐字解码结论需谨慎。三名评审均认可固定3,166个留出试次、从头重训基线及统一对照的价值；较严格评审认为性能多来自语义检索，合成与重排增益有限，且MPNet兼用于流程和24路检索评估，主指标独立性不足，另有评审指出表1与结论支持不完全、实验细节不足。领域主席报告七路检索相对最佳单路仅小增，合成使24路语义匹配由16.11%升至17.28%。建议复现一项检查：固定同一批生成候选与同一评测脚本，用未参与检索或重排的独立文本编码器，在打乱/噪声EEG对照下复测24路准确率，并单列纯检索、重排和合成各阶段贡献。
 
-### 潜在程序集：语言模型中可执行操作的因果发现与跨任务链接
+[论文与公开讨论](https://openreview.net/forum?id=b72UtULvGP) · [PDF](https://openreview.net/pdf?id=b72UtULvGP) · [返回索引](#contents)
 
-[Latent Assembly: Causal Discovery and Cross-Task Linking of Executable Operations in Language Models](https://openreview.net/forum?id=P3llbp9Dr2) · 周报 8.59 分 · [决定](https://openreview.net/forum?id=P3llbp9Dr2&noteId=ke9977usup)
+### [PI-EMG: Enhancing Surface Electromyographic Decoding using Privileged Information](<https://openreview.net/forum?id=40OL9kOMSX>) {#paper-40OL9kOMSX}
 
-该研究提出一个因果框架，从语言模型中提取可执行操作并组装成新程序，通过因果变换而非物理位置识别操作，并验证操作复用。这为理解复杂神经网络的内部计算结构提供了新视角，与神经科学中环路机制解析和计算建模高度相关。其因果发现方法有望启发对生物神经网络功能模块的识别与操控。
+**中文标题**: PI-EMG：利用特权信息增强表面肌电解码
 
-**局限**　仅在结构化任务上验证，操作类型有限（SELECT/LOAD），在开放任务和更大模型上的可扩展性未充分证明。
+**期刊**: ICLR 2027 · 主会录用
 
-### 模拟而非插值：从离散、不成对快照中恢复连续空间动力学
+**研究领域**: 方法学
 
-[Simulate, Don't Interpolate: Recovering Continuous Spatial Dynamics from Discrete, Unpaired Snapshots](https://openreview.net/forum?id=8bFFxIE314) · 周报 8.56 分 · [决定](https://openreview.net/forum?id=8bFFxIE314&noteId=Oa3UjudsLs)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出REGIS框架，从离散、非配对的时空快照中恢复连续空间动力学，通过模拟而非插值来约束解空间。这对神经科学中破坏性实验（如空间转录组、组织切片）导致的时间序列缺失问题具有重要方法学意义，为研究大脑发育、疾病进展等时空过程提供了新途径。
+**相关性**: B · sEMG手部姿态解码，属肌电人机交互BCI相关
 
-**局限**　方法在真实生物系统中的验证仍局限于单一数据集，且对快照时间标签的依赖和对抗训练的稳定性可能限制其在更复杂、噪声更大的神经科学场景中的泛化。
+**推荐等级**: 简要提及
 
-### 学习用于医学和生物图像中长度测量的折线几何
+**关键词**: sEMG、手部姿态解码、特权信息、运动控制、人机交互、基准测试
 
-[Learning Polyline Geometry for Length Measurement in Medical & Biological Images](https://openreview.net/forum?id=2bOu5RxCkD) · 周报 8.55 分 · [决定](https://openreview.net/forum?id=2bOu5RxCkD&noteId=ApydYRPlzR)
+**评分**: 7.82/10
 
-该研究挑战了生物医学图像分析中“长度测量必须依赖分割”的常规思路，提出用多段线标注直接学习几何特征来测量长度。方法在肿瘤长轴、幼虫生长和肠绒毛高度等任务上验证，表明无需密集分割即可获得准确长度。对神经科学中轴突、树突等形态测量具有直接借鉴意义，为高效、可解释的几何量化提供了新范式。
+**同行评审**: 3、2、4 分 · 均分 3.00/4 · 平均置信度 2.67
 
-**局限**　方法本质是面向特定几何量（主轴长度）的任务专用设计，泛化到复杂拓扑、分支结构或三维曲率等测量目标尚不明确；折线标注本身存在定义模糊与标注者间一致性风险，且与分割相比在需要区域/体积信息的下游任务中难以复用，顶刊级审稿人会追问标注成本核算的公平性与跨中心外推的鲁棒性。
+**亮点**: 利用训练期特权信息（初始姿态、元数据）系统提升因果sEMG解码性能，为神经接口与行为解码提供可迁移的通用训练范式。
 
-### 从零演化灵巧机器人
+**核心优势**: 提出特权信息（PI）训练框架与元数据条件层（McLayers），在emg2pose和emg2qwerty两个基准上均取得显著提升，方法简洁且与模型架构正交，易于推广。
 
-[Evolving Dexterous Robots from Scratch](https://openreview.net/forum?id=O5IYN5whYG) · 周报 8.54 分 · [决定](https://openreview.net/forum?id=O5IYN5whYG&noteId=GGGOjP7hVq)
+**研究局限**: 性能提升幅度多在5%–15%区间，属于工程优化层面；特权信息的选取依赖任务先验，且未深入探讨其神经科学机理或跨数据集泛化边界。
 
-该研究通过进化算法从零开始生成自由形态的机器人，完成抓取、旋转和使用物体等灵巧操作，且不预设任何身体部件的存在、关节或几何形状。这一工作挑战了传统仿生设计的局限，揭示了形态与行为在进化中的协同优化，为理解生物灵巧性的涌现机制提供了计算模型。对神经科学读者而言，它提示了运动控制中形态计算的重要性，并为具身智能和神经假肢设计提供了新思路。
+**目标读者**: 神经工程、肌电接口、计算神经科学及可穿戴人机交互研究者
 
-**局限**　全文为会议投稿且关键细节（如搜索空间规模、实物成功率、与生物操纵器的定量对比）尚未经同行评审；仿真到实物零样本迁移的鲁棒性及计算成本仍待检验，对神经科学的直接机制解释有限。
+**推荐理由**: 该研究针对表面肌电（sEMG）手部姿态解码这一运动神经科学与人机交互的交叉问题，提出了利用特权信息（如初始姿态）来提升解码性能的PI-EMG框架。在emg2pose基准上，该方法显著降低了跟踪误差，并揭示了初始姿态条件对回归任务的价值。这项工作不仅为基于肌肉活动的运动意图解码提供了新思路，也展示了如何通过信息整合策略克服现实场景中传感器噪声和初始状态未知的挑战，对开发更直观的神经假肢和交互接口具有重要参考意义。
 
-### 从缓存到信念：面向长上下文语言模型的在线概率记忆
+**综合评审与复现建议**: 证据最强的具体发现是：在官方划分、多种子、用户级配对检验及验证选参下，PI-EMG对未见用户/动作的因果sEMG手部姿态解码误差较vemg2pose降低8.8%–16.4%，且在emg2qwerty上加入用户级McLayers使beam-search CER下降7.5–13.1%；评审认可协议和跨任务、跨架构的一致性。主要分歧在贡献归因：McLayers单独增益较小，随机用户路由可恢复部分提升，且emg2pose阶段回归中随机路由13.14°略优于真实元数据13.28°，提示正则化成分；作者已补TRAM、DResNet及打乱/随机元数据对照（表R3），并重训匹配梯度裁剪的emg2qwerty基线，但评审仍认为独立贡献约3–6%。建议复现时在相同容量和梯度裁剪条件下，以等组规模固定随机伪用户组与真实用户ID对照，报告所有划分的绝对误差及相对增益区间，并另做未来输入扰动检验上采样时间对齐。
 
-[From Cache to Belief: Online Probabilistic Memory for Long-Context Language Models](https://openreview.net/forum?id=i3Cz8YLmVa) · 周报 8.51 分 · [决定](https://openreview.net/forum?id=i3Cz8YLmVa&noteId=ljjuYFqQpd)
+[论文与公开讨论](https://openreview.net/forum?id=40OL9kOMSX) · [PDF](https://openreview.net/pdf?id=40OL9kOMSX) · [返回索引](#contents)
 
-该论文提出一种在线概率记忆机制，使语言模型能超越注意力窗口，对长程证据进行不确定性感知的压缩存储与更新。其核心创新在于将记忆槽从点估计升级为概率分布，从而区分“多次一致提及”与“单次弱证据”，并动态决定写入、覆盖与信任度。对神经科学读者而言，这为理解生物记忆的证据累积、置信度评估与遗忘机制提供了可计算的形式化框架，尤其适用于海马-新皮层交互中记忆巩固与提取的理论建模。
+### [EvoBrain: Continual Learning of EEG Foundation Models Across Heterogeneous BCI Tasks](<https://openreview.net/forum?id=n6UYUuQcyI>) {#paper-n6UYUuQcyI}
 
-**局限**　仅在语言模型长上下文任务中验证，尚未在神经科学或生物系统实际数据中测试；高斯假设和槽位独立性可能限制对复杂依赖的建模。
+**中文标题**: EvoBrain：跨异构BCI任务的EEG基础模型持续学习
 
-### OmniSheaf：通过高效通用逼近器统一层超图网络
+**期刊**: ICLR 2027 · 主会录用
 
-[OmniSheaf: Unifying Sheaf Hypergraph Networks via Efficient Universal Approximators](https://openreview.net/forum?id=mkkTktP6Y1) · 周报 8.47 分 · [决定](https://openreview.net/forum?id=mkkTktP6Y1&noteId=bBeAJjPx2e)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究提出OmniSheaf框架，将Sheaf超图网络推广为通用逼近器，为建模神经系统中普遍存在的多实体高阶关系（如多脑区协同、群体神经元交互）提供了更灵活且可扩展的拓扑深度学习工具。其理论保证与高效实现有望推动脑网络、连接组及多模态神经数据的表征学习，值得计算神经科学家与方法学研究者关注。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　实验主要集中在节点分类任务，对更复杂的超图任务（如动态超图、异质超图）的泛化能力尚未充分验证；实际神经科学应用案例缺失，迁移效果需进一步实证。
+**相关性**: B · EEG基础模型跨BCI任务持续学习，六个BCI任务评估，属BCI范畴
 
-### CAMOS：用于多模态临床时间序列的耦合振荡状态空间模型
+**推荐等级**: 深度解读
 
-[CAMOS: Coupled Oscillatory State-Space Model for Multimodal Clinical Time-Series](https://openreview.net/forum?id=7LOmFpuhE9) · 周报 8.46 分 · [决定](https://openreview.net/forum?id=7LOmFpuhE9&noteId=gZQ7FJ41ys)
+**关键词**: EEG、脑机接口、持续学习、基础模型、迁移学习、计算建模
 
-CAMOS针对纵向临床队列中多模态、不规则采样和广泛缺失的难题，提出耦合振荡状态空间模型。该工作从理论上证明，传统线性状态空间层若转移算子不依赖模态可用性模式，则潜在状态是可用性指示符的加性函数，从而存在表征局限；CAMOS通过使转移算子随模态可用性动态耦合，突破了这一限制。在ADNI等队列上的实验表明，该方法能有效利用不完整多模态数据，提升疾病进展预测。对神经科学而言，这为分析真实世界临床纵向数据提供了更鲁棒的计算框架，尤其适用于阿尔茨海默病等神经退行性疾病的早期识别与监测。
+**评分**: 7.78/10
 
-**局限**　评估仍局限于特定临床队列（ADNI/OASIS-3）的预测任务，缺乏对潜在生物机制的可解释性分析；模型在多模态更复杂、缺失机制非随机（MNAR）场景下的鲁棒性有待验证。
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.33
 
-### 相关性正在破坏你的梯度下降
+**亮点**: 将EEG基础模型的下游适配重构为跨任务持续学习问题，提出动态任务感知后训练框架，实现单一模型在异构BCI任务上的持续泛化。
 
-[Correlations Are Ruining Your Gradient Descent](https://openreview.net/forum?id=52RWGzTY5B) · 周报 8.35 分 · [决定](https://openreview.net/forum?id=52RWGzTY5B&noteId=9tnfm8bevY)
+**核心优势**: 首次系统性地将持续学习引入EEG基础模型的后训练阶段，通过神经-频谱任务归一化（NSN）和响应亲和蒸馏（RAD）协同解决可塑性-稳定性权衡，并在六个BCI任务上验证了跨骨干网络的通用性。
 
-本文深入剖析了自然梯度下降中预条件子的结构，揭示了其包含的两个独立因素：梯度信号相关性与数据相关性。作者证明后者可视为基变换而非曲率修正，从而可从优化器中移除。这一发现不仅简化了优化过程，还加深了对神经网络训练动力学的理解，对计算神经科学中基于梯度的学习模型（如预测编码、脉冲网络训练）具有直接启示。
+**研究局限**: 实验主要基于离线数据集，缺乏在线闭环BCI场景的验证；任务异质性虽覆盖六类但神经生理多样性有限，且未深入探讨模型在临床或真实部署中的计算开销与延迟约束。
 
-**局限**　实验验证限于卷积和残差网络，规模与任务多样性有限；与生物抑制性学习的对应尚属概念性，缺乏神经生理数据支持；对大规模训练的实际加速效果未充分展示。
+**目标读者**: 脑机接口、EEG信号处理、持续学习与基础模型领域的研究者及计算神经科学家
 
-### 纯潜变量高维结构方程模型的可证明学习保证
+**推荐理由**: 该研究提出EvoBrain框架，通过持续学习策略实现EEG基础模型在异构BCI任务间的知识迁移，克服了传统任务隔离微调的局限。其核心创新在于动态适应不同任务分布，显著提升模型可扩展性与泛化能力，为通用脑解码提供了新范式。对神经科学读者而言，这不仅推动了BCI解码方法学，也为理解跨任务脑状态表征提供了计算视角。
 
-[Provable Guarantees for Learning Pure Latent High-dimensional Structural Equation Models](https://openreview.net/forum?id=OBTQhjU5At) · 周报 8.35 分 · [决定](https://openreview.net/forum?id=OBTQhjU5At&noteId=aRpYsTtiKa)
+**综合评审与复现建议**: 最有证据支持的发现是：作者报告在4个架构不同的EEG基础主干（Transformer与Mamba类）和6–7个真实BCI数据集、3种任务顺序上，EvoBrain的统一主干持续适配平均相对遗忘率RFR低于4%，且在回放预算缩减和多种任务顺序下仍成立；组件消融显示移除SAA/RGD会削弱历史任务保持，支持频谱亲和门控针对负迁移的作用。评审分歧集中于：任务隔离微调“线性存储增长”的批评与RAD保留每任务冻结教师检查点、依赖原始历史样本索引相矛盾，真实优势主要在推理端；与EWC、DER++等CL基线的比较仅以无数字、无显著性检验的图呈现，主表缺多种子方差，1–3点优势及&lt;1点消融差异可能落入噪声；此外SAA由学习中带门参数导出，其结果与中间特征余弦相似度相当，且三种顺序均以ISRUC起始，前向迁移图依赖事后训练的目标分类器。编辑建议做一项定向复现：固定骨干与数据划分，按任务数N记录训练期存储（教师检查点数、回放样本量）与计算开销，在相同回放和预算下以≥3个随机种子报告各CL基线的逐任务B-ACC、RFR均值±标准差及显著性，并加入交换A/B任务顺序和固定离线亲和权重的对照，检验亲和门控与增益是否超出波动。
 
-该研究提出了一种从观测数据中学习纯潜变量高维结构方程模型（SEM）的通用框架，能够在存在未观测混杂因素的情况下恢复精确的有向无环图（DAG）。传统因果发现方法通常只能恢复马尔可夫等价类或受潜变量混杂影响，而该方法通过两阶段求解器实现了对潜变量因果结构的可识别性保证。对于神经科学中常见的复杂系统（如脑网络、基因调控网络），这一方法为从高维观测数据中推断潜在因果机制提供了理论保障和实用工具，有望推动神经科学中的因果机制研究。
+[论文与公开讨论](https://openreview.net/forum?id=n6UYUuQcyI) · [PDF](https://openreview.net/pdf?id=n6UYUuQcyI) · [返回索引](#contents)
 
-**局限**　方法依赖线性SEM假设和特定的两阶段估计，在非线性、非高斯或存在测量噪声的神经科学数据中的稳健性尚待检验；实验规模相对有限。
+### [Latent-Space Predictive Learning for EEG Foundation Models via Geometric Modeling and Masking](<https://openreview.net/forum?id=NehFZdk5Jv>) {#paper-NehFZdk5Jv}
 
-### Sudoku：通过学习生成来理解组织的空间组织
+**中文标题**: 通过几何建模与掩码的潜空间预测学习用于EEG基础模型
 
-[Sudoku: Understanding Spatial Organization of Tissue by Learning to Generate](https://openreview.net/forum?id=kaRKugVrc5) · 周报 8.34 分 · [决定](https://openreview.net/forum?id=kaRKugVrc5&noteId=OfNb9GneSz)
+**期刊**: ICLR 2027 · 主会录用
 
-Sudoku 提出了一种用于空间转录组学的基础模型，通过生成式预训练学习组织的空间组织规律，克服了现有方法依赖固定掩码率或人为自回归顺序的局限。该模型在细胞邻域相互作用和多细胞结构建模上具有创新性，为神经科学中解析脑组织空间架构、细胞微环境及疾病相关空间变化提供了强大的计算工具，有望推动跨尺度神经组织图谱研究。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　作者信息缺失且为会议预印/录用阶段论文，缺乏独立复现与湿实验因果验证；跨模态（如组织学图像、神经电生理）迁移性和对离散空间聚类的敏感性尚未充分评估。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 当弱注意力沉寂：修复脉冲语言模型中语境放大的注意力失真
+**相关性**: B · EEG基础模型几何感知预训练，九数据集六范式，冻结表征迁移
 
-[When Weak Attention Goes Silent: Repairing Context-Amplified Attention Distortion in Spiking Language Models](https://openreview.net/forum?id=0zJ8SGJr0a) · 周报 8.32 分 · [决定](https://openreview.net/forum?id=0zJ8SGJr0a&noteId=uS5uHqryXd)
+**推荐等级**: 深度解读
 
-该研究揭示脉冲神经网络在长上下文语言任务中性能下降的机制瓶颈：post-Softmax注意力的少脉冲编码因零响应区压制了弱但集体显著的注意力概率。通过受控干预定位并修复该失真，不仅提升了SNN语言模型的长程信息利用能力，也为理解生物神经系统中稀疏编码与弱信号整合提供了计算模型。对关注脉冲编码、注意力机制和类脑计算的神经科学家具有重要参考价值。
+**关键词**: EEG、基础模型、自监督学习、表征学习、几何建模、掩码建模、迁移学习、脑电
 
-**局限**　方法局限于转换式SNN的后Softmax阶段，未涉及脉冲训练本身；评估限于语言建模与检索任务，缺少神经科学验证或与生物脉冲机制的对照；对极长上下文（>64K）和不同编码方案的泛化性未充分展示。
+**评分**: 7.77/10
 
-### 以夜间科学强化科学构想中的智能体创造力
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.33
 
-[Reinforcing Agentic Creativity in Scientific Ideation with Night Science](https://openreview.net/forum?id=6Fddxv0uZa) · 周报 8.30 分 · [决定](https://openreview.net/forum?id=6Fddxv0uZa&noteId=mnxKeN2HSg)
+**亮点**: 通过几何感知与潜在空间预测学习，提升EEG基础模型的跨任务 frozen 表征迁移能力
 
-该研究提出AI Night-Scientist框架，利用强化学习教大语言模型在科学构想中模仿“夜间科学”的创造性思维，突破其低熵偏见导致的同质化输出。这项工作根植于认知科学，将创造性探索形式化为智能体的决策问题，为理解人类创造性认知的计算机制提供了新视角，也为神经科学研究中假设生成与实验设计自动化提供了潜在方法。对计算神经科学家和认知科学家而言，它架起了强化学习、认知科学与科学发现之间的桥梁。
+**核心优势**: 系统性地解决了EEG预训练中波形重建、电极几何缺失和局部信息泄漏三大痛点，并在9个数据集上验证了frozen表征的优越性。
 
-**局限**　评估主要基于自动指标和预测引用影响，缺乏真实科研场景下由领域专家进行的大规模盲评；创意多样性的长期科学价值仍需纵向验证，且框架在神经科学等高度依赖实验验证的领域中的可迁移性尚未实证。
+**研究局限**: 模型架构与训练策略的组合创新居多，缺乏与最新EEG基础模型（如LaBraM、EEGPT）在同等预训练规模下的严格对比；且未深入探讨所学表征的神经生理可解释性。
 
-### 学习计算结构以实现样本高效预测
+**目标读者**: 脑机接口、计算神经科学、EEG信号处理及基础模型研究者
 
-[Learning Computational Structure for Sample-Efficient Prediction](https://openreview.net/forum?id=b8O2v5N3uq) · 周报 8.30 分 · [决定](https://openreview.net/forum?id=b8O2v5N3uq&noteId=KHhbWi1nDT)
+**推荐理由**: 该论文针对EEG基础模型在冻结表征下迁移性能不足的问题，提出潜空间预测学习框架，通过几何建模整合电极空间关系并设计掩码策略，有效学习可迁移的上下文表征。其方法在多个下游任务上提升了冻结表征的泛化能力，为脑电解码与脑机接口提供了更高效的自监督预训练范式，对神经工程与计算神经科学具有重要参考价值。
 
-该研究通过CSFRBench基准，系统揭示了梯度训练在利用隐藏组合结构时的局限，并探索了提升样本效率的路径。对神经科学而言，这直接关联大脑如何高效学习结构化世界：组合稀疏性是许多认知与感觉计算的潜在先验，理解其可学习性有助于解释神经表征的泛化机制，并为计算神经科学中的模型设计提供理论约束。
+**综合评审与复现建议**: 最有证据支持的发现是：在九数据集六类任务上，冻结表征下kNN与probe两种读出均在8/9数据集取得最高平衡准确率，且消融显示随机掩码52.9→ST-GFM 42.9（五任务聚合）等组件贡献可复现。主要分歧在于小测试集不确定性：有评审指出Mumtaz仅两名测试被试，另有评审关注kNN未标准化、MLP容量未控、部分数据集为试次级划分。编辑建议做一项针对性复现：用训练集拟合标准化并以匹配容量线性探针重算排名，同时按被试清单核验Mumtaz划分及披露被试级置信区间。
 
-**局限**　基准仍以合成任务为主，真实世界应用验证有限；对平坦低元组合或单高元函数目标优势不明显，且未与最先进的稀疏训练方法进行全面比较。
+[论文与公开讨论](https://openreview.net/forum?id=NehFZdk5Jv) · [PDF](https://openreview.net/pdf?id=NehFZdk5Jv) · [返回索引](#contents)
 
-### RoboFoundry：面向自学习具身智能体的系统即策略进化
+### [A Common Measure of Communication for Speech Brain-Computer Interfaces](<https://openreview.net/forum?id=ttj5xR0Agb>) {#paper-ttj5xR0Agb}
 
-[RoboFoundry: System-as-Policy Evolution for Self-Learning Embodied Agents](https://openreview.net/forum?id=7yegfIsdbX) · 周报 8.29 分 · [决定](https://openreview.net/forum?id=7yegfIsdbX&noteId=d8X1mYrhgO)
+**中文标题**: 面向语音脑机接口的通用通信度量标准
 
-RoboFoundry 提出将具身智能体的支撑系统整体视为可进化策略，通过诊断能力缺口并转化为持久、经过验证的系统变更，实现自我改进。这一框架超越了孤立优化记忆、技能或动作接口的传统思路，为构建能持续学习的自主智能体提供了新范式。对计算神经科学家而言，其“系统即策略”的视角与大脑通过经验重塑自身计算架构的理念高度共鸣，为理解适应性行为与具身认知提供了可计算的理论框架。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　论文依赖仿真基准和有限真实机器人部署，长期自主进化中的安全性和稳定性未充分探讨；系统更新的验证机制可能引入额外计算开销，且跨领域（如神经科学）的直接迁移证据尚缺。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### 鲁棒可操控性：分布偏移下语言模型表征的闭环H∞控制
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Robust Steerability: Closed-Loop $H_\infty$ Control of Language Model Representations Under Distribution Shift](https://openreview.net/forum?id=nV8pZSuGxZ) · 周报 8.29 分 · [决定](https://openreview.net/forum?id=nV8pZSuGxZ&noteId=0DMBCEjjb1)
+**相关性**: B · 语音BCI开放词汇互信息度量，跨系统比较与词汇设计
 
-该研究将神经科学中的闭环神经刺激原理迁移至语言模型激活引导，把Transformer深度方向上的激活干预建模为有限时域反馈控制问题，并利用H∞控制理论应对分布偏移下的动态失配。其核心创新在于识别层间局部动力学并量化模型失配，从而提升引导的鲁棒性。对神经科学读者而言，这项工作不仅为理解神经调控中的状态依赖干预提供了计算框架，也展示了控制论与表征工程交叉的前沿方法，有望启发更稳健的脑机接口与自适应神经刺激策略。
+**推荐等级**: 深度解读
 
-**局限**　方法依赖局部线性化假设，在非线性强或层间耦合复杂的场景下证书可能保守；上下文长度偏移下的增益呈模型依赖性，泛化边界尚不清晰；与神经科学的联系仍以类比和动机为主，缺乏闭环干预的实证验证。
+**关键词**: 语音BCI、评估基准、信息论、语言模型、临床转化、神经解码
 
-### 余像：用于可检视多模态融合的离散适配器
+**评分**: 7.77/10
 
-[Afterimage: A Discrete Adapter for Inspectable Multimodal Fusion](https://openreview.net/forum?id=qhy3yS1iSu) · 周报 8.29 分 · [决定](https://openreview.net/forum?id=qhy3yS1iSu&noteId=I0r1gPnb2g)
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.00
 
-该研究提出了一种可解释的多模态融合方法，通过离散适配器在融合过程中显式记录各模态特征的贡献，从而解决传统MLLMs融合过程不透明的问题。对于神经科学中日益增多的多模态数据（如fMRI-行为、电生理-影像融合），该方法提供了可审计的特征归因工具，有助于区分预测是源于融合质量还是下游解码器，提升高 stakes 场景下的模型可信度。
+**亮点**: 提出开放词汇互信息（OVMI）作为语音脑机接口的统一评估指标，使不同系统在共同参考尺度上可比。
 
-**局限**　仅在部分冻结MLLM与特定基座验证，离散码与基序的语义稳定性、跨模型/跨码本泛化及高维临床场景下的假阳性风险仍缺乏系统评估。
+**核心优势**: 首次从信息论角度形式化语音BCI的通信能力，揭示传统指标（准确率、WER）的高估风险，并提供可操作的词汇设计优化方法（相对提升达16.3%）。
 
-### 罕见却充分：冻结视觉表征中极端稀疏的天然支撑集
+**研究局限**: OVMI依赖于用户预期词汇的参考分布选择，该分布的主观性和领域依赖性可能影响跨研究比较的绝对公平性；实验主要基于离线数据集分析，缺乏在线闭环BCI验证。
 
-[Rare but Sufficient: Extremely Sparse Native Supports in Frozen Vision Representations](https://openreview.net/forum?id=yW1ozHEaaK) · 周报 8.20 分 · [决定](https://openreview.net/forum?id=yW1ozHEaaK&noteId=TcpxVpJRd9)
+**目标读者**: 语音脑机接口研究者、计算神经科学家、信息论与机器学习交叉领域学者
 
-该研究挑战了“稠密表征必然冗余”的常规认知，揭示冻结视觉基础模型中存在极稀疏但性能超常的原生支持子集。通过物理移除通道并重新训练轻量分割头，证明仅保留极少数特征通道即可维持甚至超越全模型的分割表现。这一发现不仅为理解深度视觉表征的稀疏计算原理提供了新视角，也为神经影像分析中高效特征选择与模型压缩提供了可迁移的方法学框架。
+**推荐理由**: 该文针对语音脑机接口领域缺乏统一评估标准的痛点，提出一个基于信息论与语言模型的可量化通信度量框架，并系统论证了目标词分布应如何界定。这一工作为比较不同数据集、记录方式和词汇表下的解码性能提供了共同基准，有望推动语音BCI从碎片化报告走向可复现、可比较的工程化评估，对临床转化与自然交互应用具有重要方法学意义。
 
-**局限**　主要基于相关性搜索与解码器重训练，缺乏对稀疏支持形成机制的理论解释；实验集中于视觉任务，向神经科学等领域的直接迁移仍需验证。
+**综合评审与复现建议**: 有证据支持的具体发现是：作者提出以参考词分布下的开放词表互信息（OVMI）作为跨系统统一尺度，将词表内互信息与词表覆盖率相乘来刻画解码器能传达多少用户意图词汇；在LibriBrain100同一被试、250词候选池和三个语言域的词表选择实验中，按OVMI选词相对按频率选词带来最高16.3%的相对准确率提升，且改变参考语言分布会改变系统间比较结果。审稿人普遍认可该问题的重要性与理论框架，但主要分歧和局限在于：标量估计假设各词准确率相同且错误均匀分布，仅以WER或汇总准确率代入对称信道未必构成真实互信息的下界，微平均与宏平均也不等价；跨参考分布重加权只验证了信道不变假设，缺少多域实测对照；词表优化证据仅来自单一被试和有限候选池，且主文未充分对比验证集准确率选择这一更强基线；对现代语言模型驱动的开放式解码器，词表覆盖率可能接近1而难以区分理论支持与实际验证的词。编辑建议开展一项针对性复现检查：在同一批真实解码输出上并行计算全混淆矩阵、逐词和标量三种OVMI，比较其系统排序稳定性，并用词对齐预测检验从WER到词级信道转换的偏差。
 
-### SigMI：Sigmoid对比模型估计逐点互信息
+[论文与公开讨论](https://openreview.net/forum?id=ttj5xR0Agb) · [PDF](https://openreview.net/pdf?id=ttj5xR0Agb) · [返回索引](#contents)
 
-[SigMI: Sigmoid Contrastive Models Estimate Pointwise Mutual Information](https://openreview.net/forum?id=awUpfbYXXb) · 周报 8.18 分 · [决定](https://openreview.net/forum?id=awUpfbYXXb&noteId=UCJuW6THFV)
+### [Visualizing the Invisible: Generative Visual Grounding Empowers Universal EEG Understanding in MLLMs](<https://openreview.net/forum?id=7Hlf4ThBes>) {#paper-7Hlf4ThBes}
 
-该论文揭示了Sigmoid对比模型（如SigLIP）与点互信息（PMI）之间的理论联系，为基于互信息的医学图像配准提供了新视角。神经科学中多模态数据融合（如fMRI-EEG、结构-功能连接）常依赖互信息度量，本文提出的方法有望提升配准精度与表征学习效率，对脑影像分析具有直接借鉴意义。
+**中文标题**: 可视化不可见之物：生成式视觉锚定赋能多模态大模型的通用脑电理解
 
-**局限**　应用目前局限于医学图像配准，理论假设（如采样类先验校正）在实际复杂分布下的稳健性未充分验证；合成训练数据虽减少标注需求，但可能引入模拟与真实数据间的域偏移，影响更广泛场景的适用性。
+**期刊**: ICLR 2027 · 主会录用
 
-### MemTime：受海马体启发、具有演化记忆的自适应时间序列预测智能体
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[MemTime: Hippocampus-Inspired Agents for Adaptive Time Series Forecasting with Evolving Memory](https://openreview.net/forum?id=ZBxXrGIRAW) · 周报 8.17 分 · [决定](https://openreview.net/forum?id=ZBxXrGIRAW&noteId=2asoj834yD)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究受海马记忆机制启发，构建了具有动态记忆的时间序列基础模型，实现了对分布漂移的自适应持续学习。其创新在于将海马的经验编码、选择性提取和长期巩固过程转化为可计算的记忆模块，为时间序列预测提供了新范式。对神经科学读者而言，这不仅展示了生物记忆原理在人工智能中的成功转化，也为理解海马计算功能提供了新的理论模型和验证平台。
+**相关性**: B · EEG-图像-文本对齐，多任务EEG理解提升
 
-**局限**　作为会议论文，实验主要集中于时间序列预测基准，神经科学启发的计算机制与生物海马体之间的直接对应关系验证不足；此外，记忆代谢机制在极端分布漂移下的鲁棒性仍需更多消融和理论分析。
+**推荐等级**: 深度解读
 
-### EurekaBench：测量智能体发现新科学洞见的能力
+**关键词**: EEG、多模态大模型、生成式视觉对齐、视觉解码、零样本学习、脑机接口、表征学习、人类
 
-[EurekaBench: Measuring Agentic Ability to Discover New Scientific Insights](https://openreview.net/forum?id=AwJ9Lw5Pld) · 周报 8.16 分 · [决定](https://openreview.net/forum?id=AwJ9Lw5Pld&noteId=0fEZMx9w2p)
+**评分**: 7.70/10
 
-EurekaBench 提出了一个跨领域基准，用于衡量 AI 智能体从观测数据中迭代发现科学规律的能力，这直接呼应了神经科学中从高维神经数据提炼机制的计算需求。它可能推动自动化假设生成与模型检验，为系统神经科学和计算神经科学提供新的研究范式，值得关注其方法论启示。
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
 
-**局限**　任务数量（26个）和领域覆盖仍有限，且洞见推导的评判标准可能受专家主观性影响；未涉及真实实验闭环，对神经科学复杂多变量场景的迁移性有待验证。
+**亮点**: 用生成式视觉代理图像弥补EEG文本对齐的监督不足，提升多模态大模型对通用EEG的理解能力。
 
-### 差分VLA：通过差分编码实现高效视觉-语言-动作模型推理
+**核心优势**: 提出生成式视觉 grounding 框架，利用 EEG-to-Image 生成模型为 EEG 生成实例特定代理图像，为 MLLM 提供结构化视觉上下文，并在多任务 EEG 理解上超越现有基线。
 
-[Spot the Difference: Efficient VLA Inference via Differential Coding](https://openreview.net/forum?id=7NfBEUyPMS) · 周报 8.15 分 · [决定](https://openreview.net/forum?id=7NfBEUyPMS&noteId=9edlimYIjR)
+**研究局限**: 依赖 EEG-to-Image 生成模型的质量，且代理图像可能引入生成伪影；仅在有限数据集上验证，跨数据集和临床场景的泛化性有待检验。
 
-该工作将通信中的差分编码与认知科学的预测编码原则相结合，提出Differential VLA框架，通过仅对参考帧运行大规模视觉-语言模型、后续帧仅编码差异，显著降低推理计算成本。其核心思想——"编码参考一次，后续只关注变化"——与大脑高效处理连续感觉输入的方式高度契合，为理解预测编码的计算优势提供了可操作的工程实现。对神经科学读者而言，这项工作不仅展示了类脑计算在机器人操控中的潜力，也为研究感觉冗余消除和注意机制提供了新的计算视角。
+**目标读者**: 脑机接口、神经工程、多模态大模型和计算神经科学研究者
 
-**局限**　方法本质是工程加速而非科学发现；在高度非平稳或快速变化场景下的鲁棒性未充分探讨，且长期依赖缓存可能引入误差累积。
+**推荐理由**: 该研究提出生成式视觉对齐（GVG）框架，利用多模态大模型的生成能力，将EEG信号与视觉内容对齐，克服了视觉诱发EEG数据稀缺的瓶颈。通过生成式视觉监督，GVG为EEG理解提供了细粒度、类别内变化的显式指导，显著提升了跨任务、跨数据集的泛化性能。这项工作为脑信号解码与脑机接口提供了新的方法论，并展示了生成模型在神经科学中的潜力。
 
-### 从要旨到逐字：通过扩散先验可控地重历单张图像
+**综合评审与复现建议**: 最有证据支持的发现是：在六个主任务上，单一联合训练的GVG-Janus（全量适配）平均平衡准确率达60.05%，高于NeuroLM-XL的51.13%；且类内打乱代理图像（40.46%）、全局打乱（39.67%）及逐级高斯破坏均使性能明显下降，说明EEG到代理图像的特定配对内容确有贡献，而非仅类别标签。审稿人主要分歧在于：图像-1.3B全量配置仍低于其冻结LaBraM编码器的62.18%（仅SEED-VII占优）；去除视觉token后连续EEG-only为55.45%，视觉通路净增益约4.6点；文本-only配置缺少Stage-2 token预测与输入通路，与image-only/Full存在架构混杂；表15中类原型图像在HMC、TUAB略优于实例代理，且生理探针未对比原始LaBraM特征；部分外部基线未经统一复现，情绪数据为被试依赖划分。编辑建议优先复现一项匹配对照：在同一Stage-3协议下训练LaBraM连续特征+简单共享多任务头，并补做对称的文本token预测通路，以区分视觉监督、token流水线与EEG表征本身的贡献。
 
-[From Gist to Verbatim: the Controllable Path of One Image Through a Diffusion Prior](https://openreview.net/forum?id=geHi53AphJ) · 周报 8.15 分 · [决定](https://openreview.net/forum?id=geHi53AphJ&noteId=cbG4oJawZE)
+[论文与公开讨论](https://openreview.net/forum?id=7Hlf4ThBes) · [PDF](https://openreview.net/pdf?id=7Hlf4ThBes) · [返回索引](#contents)
 
-本文从控制论视角重新审视扩散模型的记忆形成过程，揭示了从语义抽象（gist）到逐字复现（verbatim）的连续轨迹。这一框架为理解神经系统中记忆的编码、提取与抽象化提供了可计算的理论模型，尤其与海马-皮层记忆巩固和表征转换的动力学高度相关。研究不仅挑战了生成模型中“记忆即失败”的偏见，也为计算神经科学中记忆表征的层级性提供了可检验的预测。
+### [One-Step Latent-free EEG Generation with Mean-Field Flow](<https://openreview.net/forum?id=vGevyOeTXG>) {#paper-vGevyOeTXG}
 
-**局限**　研究局限于图像扩散模型，未涉及更广泛的生成架构（如自回归模型）或生物记忆系统；记忆形成的训练动态分析可能受超参数和数据集偏差影响，且缺乏与神经科学记忆理论的直接实证连接。
+**中文标题**: 基于平均场流的一步式无潜空间脑电生成
 
-### 防御蒸馏的黑魔法：无监督发现潜意识学习
+**期刊**: ICLR 2027 · 主会录用
 
-[Defence against the dark arts of distillation: Unsupervised discovery of subliminal learning](https://openreview.net/forum?id=ONzfXsihD3) · 周报 8.15 分 · [决定](https://openreview.net/forum?id=ONzfXsihD3&noteId=lncDv2Okac)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-本文虽然聚焦于语言模型中的知识蒸馏，但其核心思想——从参数更新中无监督地恢复隐藏特质——对神经科学具有直接的方法学启示。正如神经科学试图从神经活动或连接组变化中解码认知状态，该研究提供了一种从模型参数变化中检测“隐性学习”的通用框架。其利用数据间一致性假设进行无监督发现的策略，可迁移至神经表征分析、疾病模型中的表型筛查等场景，为理解复杂系统中的隐藏状态提供了新的计算视角。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　方法依赖于教师模型生成多样化数据这一前提，且在真实大规模模型和更复杂特质（如多步推理偏差）上的泛化性尚未充分验证；实验主要基于云等人2026年的合成基准，生态效度有限。
+**相关性**: B · 原始EEG一步生成模型，14个公开EEG数据集验证并提升BCI分类
 
-### 不同的语义编辑在视觉语言模型中汇聚于基于图像的真实性判断
+**推荐等级**: 深度解读
 
-[Different Semantic Edits Converge to Grounded Truth in Vision-Language Models](https://openreview.net/forum?id=QtbtZqJ1IF) · 周报 8.15 分 · [决定](https://openreview.net/forum?id=QtbtZqJ1IF&noteId=jaFyODO66F)
+**关键词**: EEG生成、流匹配、无潜变量、单步采样、数据增强、计算建模
 
-该研究揭示了视觉语言模型在语义编辑下如何收敛到“基于证据的真值”计算，而非依赖表面线索。通过精心设计的答案平衡四元组，作者发现早期层保留编辑特异性表征，而后期层收敛到共享真值编码。这一发现为理解人工系统中的语义组合与推理提供了新视角，并启发了对生物视觉推理中类似收敛机制的计算神经科学研究。
+**评分**: 7.68/10
 
-**局限**　主要基于自然图像基准，未涉及复杂推理或开放域场景；机制解释仍局限于相关性，缺乏对底层神经回路的深入剖析。
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.00
 
-### 以代理式证据管理利用医学视觉-语言模型
+**亮点**: 一种无需潜变量压缩、单步前向即可生成原始EEG的流匹配框架，在14个公开数据集上将TS-FID平均降低27.8%。
 
-[Harnessing Medical Visual-Language Models with Agentic Evidence Management](https://openreview.net/forum?id=rlibEtEb5W) · 周报 8.15 分 · [决定](https://openreview.net/forum?id=rlibEtEb5W&noteId=UARiJDxlux)
+**核心优势**: 方法设计直击EEG生成的核心痛点：避免潜变量压缩丢失幅值与相位结构、以mean-field token coupling显式建模跨电极共享皮层源，并用平均速度回归把采样压缩到单步，同时在14个基准上给出TS-FID、Hjorth参数、偏度和头皮地形等多维保真度验证。
 
-该研究构建了Mask-Evidence Med基准，首次系统评估医学视觉-语言智能体在获得分割掩码后是否真正有效利用证据，而非仅关注掩码质量。它分离了证据使用与分割质量，并支持同一掩码的多模态呈现，为评估多模态智能体的推理能力提供了新范式。对神经科学而言，类似方法可迁移至脑影像分析中工具使用与证据整合的评估，推动更可靠的神经影像智能体发展。
+**研究局限**: 主要依赖现有EEG基准的定量指标，缺少对真实神经生理机制（如振荡相位耦合、癫痫样瞬变）的机制性验证；下游BCI增益2.80个百分点来自合成数据增强，其跨中心、跨范式泛化及与先进EEG生成模型的严格消融对比仍不充分。
 
-**局限**　基准规模相对较小（2.5K），且仅覆盖四种医学图像类型；TUNE 框架的通用性尚未在更广泛的神经科学或非医学视觉-语言任务中得到验证。
+**目标读者**: EEG/BCI生成建模、生理信号深度学习、计算神经科学与神经工程研究者
 
-### TEMPUS：统一空间组学的时间建模平台
+**推荐理由**: 该研究提出Mean-Field Flow，一种无潜变量、单步采样的EEG生成模型，直接生成波形以避免潜变量压缩导致的信息丢失，并利用均值场先验显式建模跨电极相关性。这为缓解EEG数据稀缺、增强跨被试与跨条件泛化提供了高效生成方案，对脑机接口、临床EEG分析等数据受限场景具有重要应用价值。
 
-[TEMPUS: TEmporal Modeling Platform for Unified Spatial Omics](https://openreview.net/forum?id=0Fota6C73F) · 周报 8.14 分 · [决定](https://openreview.net/forum?id=0Fota6C73F&noteId=sDkFDzgJhV)
+**综合评审与复现建议**: 最有证据支持的发现是：在14个公开EEG数据集上，MFF单步生成在作者报告的TS-FID上平均优于最强基线27.8%，并在下游BCI分类中平均提升2.80个百分点；信号统计显示生成样本在Hjorth参数、偏度和头皮拓扑上更接近真实EEG，且重复数据与标签置换对照支持增益并非简单复制或标签泄漏。评审分歧集中在两方面：一位认为实验广泛、结论可信；另两位质疑其是否真正学习平均速度场——网络未接收终点时间、引导尺度和区间，L1目标也缺输运项，可能只是一步回归器。此外，TS-FID缺真实对真实参照、重复训练置信区间和记忆化分析，跨被试泛化与严重数据稀缺下的收益仍不充分。建议复现检查：固定若干数据集，用条件于两个时间点的规范MeanFlow目标重训，并报告真实对真实TS-FID与多次训练置信区间。
 
-TEMPUS提出统一的空间组学时序建模平台，利用常规且低成本的组织学图像预测高成本时空转录组，实现跨时间点的基因表达空间分布推断。对神经科学而言，该框架为研究脑发育、退行性病变和损伤修复中的时空动态提供了经济高效的计算工具，并有望加速脑图谱构建和疾病机制解析。
+[论文与公开讨论](https://openreview.net/forum?id=vGevyOeTXG) · [PDF](https://openreview.net/pdf?id=vGevyOeTXG) · [返回索引](#contents)
 
-**局限**　依赖大量H&E图像和少量空间转录组，在真实临床场景中的泛化性未充分验证；合成基准可能高估性能；模型计算复杂度随观测数量增长。
+### [From Static Descriptions to State Dynamics: Multi-Scale Pretraining for EEG Transfer](<https://openreview.net/forum?id=GHdqwWT2Rp>) {#paper-GHdqwWT2Rp}
 
-### 提升应下降：可解释性指标的训练分布控制
+**中文标题**: 从静态描述到状态动力学：面向脑电迁移的多尺度预训练
 
-[What Goes Up Should Come Down: A Training-Distribution Control for Interpretability Metrics](https://openreview.net/forum?id=WlMyCip81U) · 周报 8.11 分 · [决定](https://openreview.net/forum?id=WlMyCip81U&noteId=x1N9uv4QrE)
+**期刊**: ICLR 2027 · 主会录用
 
-本文虽以蛋白质语言模型为例，但揭示了可解释性研究中的一个普遍陷阱：指标的可复现性不等于其解释有效性。作者提出训练分布控制方法，证明稀疏自编码器特征的结构性度量可能被模型训练分布混淆。这对神经科学中日益增多的可解释性分析（如神经元特征归因、表征相似性）具有重要警示意义，提醒研究者在解释复杂模型时需严格区分统计稳健性与解释效度。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　核心案例局限于蛋白质语言模型的稀疏自编码器特征，向神经科学其他表征（如神经发放、fMRI模式）的迁移仍需直接验证；部分对照（如半胱氨酸指示器）可能引发该领域内关于基线合理性的争议。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### TRACE：基于稀疏证据的轨迹重建与聚类用于疾病亚型分型与分期
+**相关性**: B · 多尺度预训练EEG迁移，20任务验证，睡眠分期迁移
 
-[TRACE: Trajectory Reconstruction and Clustering from Sparse Evidence for Disease Subtyping and Staging](https://openreview.net/forum?id=NH8Eqmd9je) · 周报 8.10 分 · [决定](https://openreview.net/forum?id=NH8Eqmd9je&noteId=2nRvUdmJia)
+**推荐等级**: 深度解读
 
-该研究提出TRACE框架，从稀疏、横断面为主的观测数据中重建慢性进展性疾病的异质性轨迹，同时推断个体亚型与疾病阶段。方法创新在于解耦疾病阶段与亚型异质性，并具备良好的可扩展性。对神经科学而言，这为阿尔茨海默病、帕金森病等神经退行性疾病的亚型分型和分期提供了强有力的计算工具，有助于早期诊断和个性化治疗策略的制定。
+**关键词**: EEG、基础模型、预训练、迁移学习、时间序列、多尺度建模
 
-**局限**　属于方法学论文，实证主要依赖半模拟MRI数据和标准神经退行性疾病数据集，缺乏前瞻性多队列验证，且与经典混合效应/轨迹模型的系统对比和理论可识别性分析有限。
+**评分**: 7.62/10
 
-### Partita：基于层次化监督的多粒度可提示3D分割
+**同行评审**: 4、3、2 分 · 均分 3.00/4 · 平均置信度 3.00
 
-[Partita: Multi-Granularity Promptable 3D Segmentation from Hierarchical Supervision](https://openreview.net/forum?id=tJlKjJymx9) · 周报 8.09 分 · [决定](https://openreview.net/forum?id=tJlKjJymx9&noteId=8kG59of2xg)
+**亮点**: 多尺度未来状态预测的EEG预训练框架，在20项下游任务中实现领先的迁移性能，为脑电基础模型提供新范式。
 
-Partita 提出了一种多粒度可提示3D分割模型，通过层级监督学习从单次点击中预测不同粒度的目标，并支持交互式细化。其核心创新在于利用视觉语言模型自动构建嵌套的部件层级标注，解决了单粒度标注限制候选覆盖和目标多样性的问题。对神经科学而言，该技术可应用于脑区、神经元和突触等跨尺度结构的分割，提升神经影像分析的灵活性和精度，为连接组学和脑图谱构建提供新工具。
+**核心优势**: 提出联合预测微观与宏观时间尺度的未来教师状态，通过共享的时间条件转移算子显式耦合不同时间尺度的动态，并在大规模多任务基准上验证了其优越的迁移能力与可解释性。
 
-**局限**　自动标注管线依赖VLM递归分组与纠错，层级标签的噪声与错误传播未充分量化；实验集中于部件级基准，向神经科学真实成像（如连接组、脑区亚结构）的泛化与生物合理性验证不足。
+**研究局限**: 模型参数量较小（5M编码器），预训练数据量相对有限（2115小时），且主要依赖OmniEEG-Bench基准，跨数据集泛化仅展示了睡眠分期任务，在更广泛的临床或认知任务上的有效性仍需验证。
 
-### 用于单细胞时空动态的水平流匹配
+**目标读者**: 脑电信号处理、神经工程、脑机接口以及计算神经科学领域的研究者，特别是关注自监督预训练与迁移学习的研究人员。
 
-[Horizontal Flow Matching for Single-Cell Spatiotemporal Dynamics](https://openreview.net/forum?id=qeTdV8fQ4T) · 周报 8.08 分 · [决定](https://openreview.net/forum?id=qeTdV8fQ4T&noteId=oq1V9XVsW4)
+**推荐理由**: 该研究提出了一种多尺度预训练框架，用于EEG信号的迁移学习。传统方法依赖任务特定监督或简单的掩码重建，而该框架通过显式耦合亚秒级事件与持续节律，实现了对EEG状态动态的更全面建模。这不仅提升了跨任务、跨数据集的泛化能力，也为EEG基础模型的设计提供了新思路，对临床和认知神经科学中EEG数据的有效利用具有重要方法学意义。
 
-该工作提出横向流匹配框架，从空间转录组快照中学习细胞时空动态，通过连续性-反应方程将共享刚体运动从推断中解耦，避免切片旋转或平移被误读为细胞迁移。方法具有严格的数学基础，能同时估计组织构架、分子状态和细胞丰度的变化，为神经科学中脑发育、损伤修复等时空过程的研究提供了新的计算工具。
+**综合评审与复现建议**: 最有证据支持的发现是：在同一5.0M编码器、10%语料、相同训练计划和种子的匹配对照中，作者报告MSDE联合预测微尺度（0.5–1 s）与宏尺度（1、2、4 s）未来教师状态，比无预测、潜变量填充及micro/macro单尺度对照在微调上高约3.0–5.5分，且在20项任务中18项优于两种单尺度；但每预训练配置仅一个种子，跨数据集增益依赖单一被试的ISRUC-S3（移除该方向后对REVE-L平均优势约4分），且FACED可能存在刺激锁时低频频段捷径。建议复现时增加预训练种子、对ISRUC-S3做留一被试，并按视频片段划分FACED，同时去除0.25 s刺激对齐信息后重测。
 
-**局限**　方法依赖理想种群假设下的解析目标，在真实生物数据中噪声、缺失和细胞异质性可能影响性能；仅在四个生物时间课程上验证，泛化性待进一步检验。
+[论文与公开讨论](https://openreview.net/forum?id=GHdqwWT2Rp) · [PDF](https://openreview.net/pdf?id=GHdqwWT2Rp) · [返回索引](#contents)
 
-### YoCausal：视频生成距离世界模型还有多远？因果性视角
+### [Organize Once, Adapt Efficiently: Target-Conditioned Hypergraph Retrieval for Few-Shot Motor Imagery EEG Adaptation](<https://openreview.net/forum?id=f1oZ3j4ojP>) {#paper-f1oZ3j4ojP}
 
-[YoCausal: How Far is Video Generation from World Model? A Causality Perspective](https://openreview.net/forum?id=zYaFU7hzKq) · 周报 8.05 分 · [决定](https://openreview.net/forum?id=zYaFU7hzKq&noteId=YRxj4si1Z1)
+**中文标题**: 一次组织，高效适配：面向小样本运动想象脑电适配的目标条件超图检索
 
-YoCausal 将认知科学中的违反预期范式引入视频扩散模型的因果理解评估，通过时间反转真实视频构建自然反事实样本，提出可扩展的基准。其逆向惊讶指数等指标量化了模型对时间箭头的感知，为检验 AI 是否真正理解因果提供了新视角。对神经科学读者而言，该研究不仅揭示了当前生成模型在物理因果推理上的局限，也为理解生物认知中的因果推断机制提供了可计算的理论框架和评估工具。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　基准仍局限于视频生成模型，未涉及具身交互；VLM分层可能引入额外偏差；因果认知的评估维度较单一，且未与神经科学实验直接对照。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### 当树结构不够时：用自适应图稀疏自编码器学习混合拓扑特征图
+**专题方向**: 脑电、脑磁与脑机接口
 
-[When Trees Are Not Enough: Learning Mixed-Topology Feature Graphs with Adaptive Graph Sparse Autoencoders](https://openreview.net/forum?id=CDnkuVs7ki) · 周报 8.04 分 · [决定](https://openreview.net/forum?id=CDnkuVs7ki&noteId=tRVTBqchO7)
+**相关性**: B · 运动想象EEG少样本跨被试适配，四个BCI数据集验证
 
-该研究提出自适应图稀疏自编码器（AG-SAE），突破现有结构化SAE仅能学习树状或森林结构的限制，允许每个特征拥有零个、一个或多个父节点，并通过竞争完整父集假设从数据中自动选择最优结构。这一方法不仅提升了特征间关系恢复的可靠性，还为神经科学中高维数据的可解释性分析提供了新工具——例如用于解析神经群体编码中的多父级层级或混合拓扑关系。其结构引导的训练范式有望推动神经科学领域对复杂表征结构的发现与验证。
+**推荐等级**: 深度解读
 
-**局限**　目前主要在玩具模型和LLM激活上验证，尚未在真实神经科学数据（如电生理、钙成像）中检验其迁移性；计算复杂度可能随特征数量增长，且拓扑恢复的可靠性依赖超参数设置。
+**关键词**: 脑机接口、运动想象、EEG、迁移学习、超图、少样本学习
 
-### SIGCell：用于可迁移细胞术集合编码器的细胞令牌草图各向同性高斯化
+**评分**: 7.62/10
 
-[SIGCell: Sketched Isotropic Gaussianization of Cell Tokens for Transferable Cytometry Set Encoder](https://openreview.net/forum?id=NWJi0waxCm) · 周报 8.04 分 · [决定](https://openreview.net/forum?id=NWJi0waxCm&noteId=y2r9zjG6j2)
+**同行评审**: 1、3、3 分 · 均分 2.33/4 · 平均置信度 3.00
 
-该研究针对流式细胞术数据跨机构异质性导致的模型迁移难题，提出SIGCell框架，通过各向同性高斯化与草图化细胞token表示，实现无需微调的冻结编码器跨机构迁移。对神经科学读者而言，其核心价值在于为高维单细胞数据提供了一种可迁移的表征学习方法，有望启发神经免疫学、脑脊液免疫 profiling 等领域的跨中心数据分析与模型复用。
+**亮点**: 以目标条件化超图检索替代源被试筛选，证明极少量源试次即可匹配全源迁移的脑电解码性能。
 
-**局限**　方法主要针对流式细胞术数据，其核心思想在其他模态（如单细胞RNA-seq、空间转录组）上的普适性尚未验证；且跨机构评估仍限于有限的数据集和标记面板，对更异质的临床场景泛化能力有待进一步检验。
+**核心优势**: 提出可复用的双关系源超图与组织一次、逐目标检索范式，将迁移效用建模为目标依赖的高阶结构量，并在四个脑电数据集上以低至2.35%源试次达到或超越全源训练参照。
 
-### Hi-Cell：面向单细胞Hi-C数据的细胞级基础模型
+**研究局限**: 评测限于运动想象脑电及少量公开数据集，未系统评估跨范式、跨模态泛化、源池扩展时的可扩展性，以及与深度端到端微调方法的公平比较。
 
-[Hi-Cell: A Cell-Level Foundation Model for Single-Cell Hi-C Data](https://openreview.net/forum?id=NzGStHovb6) · 周报 8.02 分 · [决定](https://openreview.net/forum?id=NzGStHovb6&noteId=asQwFnP6gv)
+**目标读者**: 脑机接口、迁移学习、超图表示学习与脑电信号处理研究者
 
-Hi-Cell是首个针对单细胞Hi-C数据的大规模预训练基础模型，基于32万单细胞和357个bulk Hi-C数据集构建。该模型将每个细胞表示为分层的“细胞句子”，有效处理了scHi-C的高维、稀疏和多尺度接触模式。对于神经科学，该框架为研究脑发育、神经疾病中三维基因组组织提供了强大工具，有望推动从基因组结构到神经功能连接的跨尺度理解。
+**推荐理由**: 该研究针对运动想象脑机接口在新用户少样本校准下的解码难题，提出目标条件超图检索方法，将源试次迁移效用建模为目标依赖的结构量而非逐点属性。方法创新性地利用试次间高阶关系，在预算约束下实现源试次检索，为跨被试EEG迁移提供了新思路，有望提升BCI实际部署的鲁棒性与效率。
 
-**局限**　模型依赖大规模预训练数据，对非人类物种或罕见细胞类型的泛化性未充分验证；计算资源需求高，且接触补全的生物学解释仍待深入。
+**综合评审与复现建议**: 最有证据支持的具体发现是：在固定源样本预算下，完整TETHER在四分类跨被试和三种二分类跨数据集设置中均报告最高平均Macro BA；如BNCI2014-001四分类B=500、每类20样本时为0.5781，而MTS-Top-B为0.3938；二分类BNCI-LR从21,320个候选中取500个源试次达到0.7483。评审分歧集中在增益来源：两位评审认为相对现有选择器仅属温和提升，且局部/共识双关系差异仅0.14–0.33个百分点，互补性未被充分隔离；另一位指出主比较同时改变特征、分类器、目标加权与选择，All-source协议及计时边界、预处理配置也有出入。编辑建议补做同一最终解码器、同一目标权重和开发预算下随机、相似度、成对与TETHER选择的配对比较。
 
-### 共享以推断：学习可复用的响应组件用于单细胞扰动预测
+[论文与公开讨论](https://openreview.net/forum?id=f1oZ3j4ojP) · [PDF](https://openreview.net/pdf?id=f1oZ3j4ojP) · [返回索引](#contents)
 
-[Share to Extrapolate: Learning Reusable Response Components for Single-Cell Perturbation Prediction](https://openreview.net/forum?id=aKhOOCL7ZQ) · 周报 8.00 分 · [决定](https://openreview.net/forum?id=aKhOOCL7ZQ&noteId=pCqd9YSUPP)
+### [Beyond Accuracy: Robustness, Interpretability and Expressiveness of EEG Foundation Models](<https://openreview.net/forum?id=HGxmIPIXBk>) {#paper-HGxmIPIXBk}
 
-该研究针对单细胞扰动预测中未见扰动泛化的核心难题，提出“共享以推断”框架，通过学习可复用的响应组件来约束未观测条件下的预测。这不仅提升了模型在分布外扰动上的泛化能力，也为神经科学中解析基因扰动如何影响细胞类型特异性转录组提供了新思路，尤其适用于研究神经发育与疾病相关基因的功能。
+**中文标题**: 超越准确率：EEG基础模型的鲁棒性、可解释性与表达力
 
-**局限**　仅在三个公开数据集上验证，对更复杂扰动类型（如组合扰动、时间序列）和跨细胞类型泛化能力仍需更多实证；图路由依赖先验基因图质量，可能引入偏差。
+**期刊**: ICLR 2027 · 主会录用
 
-### 基于视觉示范的上下文分割一切模型
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[Segment Anything In-Context via Visual Demonstrations](https://openreview.net/forum?id=AzPpBFMquF) · 周报 8.00 分 · [决定](https://openreview.net/forum?id=AzPpBFMquF&noteId=MabfOP28aZ)
+**专题方向**: 脑电、脑磁与脑机接口
 
-SAYD提出了一种基于视觉演示的上下文分割基础模型，无需语言指令即可泛化到新分割任务。其核心在于建立提示图像与查询图像间的视觉对应关系，这为神经科学中复杂的图像分割问题（如电镜连接组、钙成像ROI提取、组织学切片分析）提供了强大的少样本解决方案，有望显著减少标注负担并提升分析可重复性。
+**相关性**: B · 系统评估EEG基础模型鲁棒性、可解释性与表征，含十个数据集实验
 
-**局限**　依赖提示图像及其掩码的质量，对提示的敏感性和在极端域偏移下的鲁棒性未充分讨论；与语言引导方法的互补性有待探索。
+**推荐等级**: 深度解读
 
-### DART：基于文本的解剖结构修复扩散模型
+**关键词**: EEG、基础模型、鲁棒性、可解释性、表征学习、计算建模
 
-[DART: Diffusion for Anatomical Repair with Text](https://openreview.net/forum?id=kfVEuGOc3U) · 周报 8.00 分 · [决定](https://openreview.net/forum?id=kfVEuGOc3U&noteId=2iGiSDZ54t)
+**评分**: 7.55/10
 
-DART利用扩散模型和文本提示学习共享的解剖形状表示，能够纠正分割中不合理的形状错误（如断裂血管、碎片化腺体），且无需额外体素级标注即可泛化到新类别和成像模态。对神经科学而言，该技术可提升脑区、血管和神经纤维分割的解剖合理性，为脑图谱构建和病变分析提供更可靠的工具。
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 3.33
 
-**局限**　方法依赖初始分割概率的质量，且文本描述的覆盖度和准确性可能限制其在复杂或罕见解剖变异上的表现；尚未在神经科学等跨领域数据上验证。
+**亮点**: 超越准确率：系统揭示EEG基础模型在鲁棒性、可解释性与表征能力上的多维评估与关键发现。
 
-### 在空间与时间中视觉化思考：面向视频分割的接地推理
+**核心优势**: 首次对多个EEG基础模型进行多维度（鲁棒性、可解释性、表达性）系统评估，揭示了评估选择对结论的重大影响，并提出了具体的评估改进建议。
 
-[Think Visually Across Space and Time: Grounded Reasoning for Video Segmentation](https://openreview.net/forum?id=ARjCWHgWyr) · 周报 7.99 分 · [决定](https://openreview.net/forum?id=ARjCWHgWyr&noteId=MpHbgStCTW)
+**研究局限**: 研究以评估和基准测试为主，未提出新的模型架构或训练方法；鲁棒性扰动类型有限，且未涵盖所有可能的现实噪声场景。
 
-该研究提出TCoVP框架，将链式推理从纯文本扩展到时空视觉基元，解决了视频推理分割中的“视频参考鸿沟”，实现了对空间关系和时间事件的显式建模。这一进展对神经科学具有双重意义：一方面为理解大脑如何组织跨时空的视觉推理提供了可计算的理论类比，另一方面其视频基元化方法可直接迁移至行为分析和神经影像时序数据的分割与事件检测，助力从复杂动态场景中提取可解释的神经计算特征。
+**目标读者**: EEG/脑机接口机器学习研究者、神经工程学家、计算神经科学家及关注模型可解释性的临床研究人员
 
-**局限**　属于视频理解与分割的算法改进，虽具方法迁移潜力，但尚未直接触及神经科学核心问题；评测局限于VRS基准，跨领域泛化与理论深度有待检验。
+**推荐理由**: 该研究系统评估了六种EEG基础模型在噪声、通道缺失等扰动下的鲁棒性、可解释性与表达力，揭示了现有模型在非理想条件下的性能边界。其多维度分析框架为EEG基础模型的开发与选型提供了关键基准，对推动稳健、可信的脑电解码方法具有重要方法学意义。
 
-### 连续记忆机器
+**综合评审与复现建议**: 最有证据支持的发现是读出策略影响冻结表征评估：保留token级嵌入（展平）相较均值池化明显提升线性探测，且所有测试模型中成立，但仅覆盖10个任务中的4个。审稿人主要分歧在于解释范围：一评认为该结果只证明读出敏感，不能确立池化是弱冻结表征的主因；有评审还指出BrainOmni噪声频带不同、丢弃掩码跨折复用，以及CAR预处理可能造成分布偏移。复现检查建议：在相同物理噪声谱与幅度下、用独立采样的通道丢弃掩码，并加入参数量与特征维度匹配的读出及验证集调参，检验“去通道优于补零”和展平增益是否稳健。
 
-[Continuous Memory Machines](https://openreview.net/forum?id=cKscm6ONRj) · 周报 7.97 分 · [决定](https://openreview.net/forum?id=cKscm6ONRj&noteId=gjXRED3cQC)
+[论文与公开讨论](https://openreview.net/forum?id=HGxmIPIXBk) · [PDF](https://openreview.net/pdf?id=HGxmIPIXBk) · [返回索引](#contents)
 
-该研究提出连续记忆机（CMM），通过矩阵值短时与长时记忆状态分离加工与存储，解决了传统RNN中单向量状态的信息瓶颈。其设计模拟了生物神经系统在快速神经元处理与长期保持之间的平衡，为理解大脑多时间尺度记忆机制提供了可计算的理论框架，并可能启发新型神经形态计算架构。
+### [NeuroAccord: Time–Space–Frequency Guided Continual Learning for Large EEG Models](<https://openreview.net/forum?id=6UekdpgCft>) {#paper-6UekdpgCft}
 
-**局限**　作为会议论文缺乏与生物神经环路尺度的直接对应验证，且与现有记忆增强架构（如记忆Transformer、状态空间模型）的对比深度和跨任务稳健性仍待检验。
+**中文标题**: NeuroAccord：时空频引导的脑电大模型持续学习
 
-### 大语言模型中的奖励估值：快感缺失的因果诱导
+**期刊**: ICLR 2027 · 主会录用
 
-[Reward Valuation in Large Language Models: Causal Induction of Anhedonia](https://openreview.net/forum?id=MvcB9Q9RUr) · 周报 7.96 分 · [决定](https://openreview.net/forum?id=MvcB9Q9RUr&noteId=S7pMDoqprV)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究利用临床快感缺失评估工具，在大型语言模型中因果诱导出类似抑郁的快感缺失行为，并机制性地关联到伏隔核与多巴胺奖励系统。它首次将计算模型与临床神经科学测试结合，为奖励评估的机制研究提供了可干预的模拟框架，对理解情感障碍的因果环路具有启发意义。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　核心主张依赖模型单元与NAc脑记录的预测性对应，但缺乏直接的神经生物学验证；扰动效应的特异性（是否仅影响奖赏动机而非其他认知功能）需更多对照实验支持；临床量表在AI上的适用性尚存争议。
+**相关性**: B · EEG持续学习框架，九数据集六范式四模型，减少遗忘
 
-### 基于开放式对话目标推断的灵活智能体对齐
+**推荐等级**: 深度解读
 
-[Flexible Agent Alignment with Goal Inference from Open-Ended Dialog](https://openreview.net/forum?id=Kz2rjtnKgO) · 周报 7.95 分 · [决定](https://openreview.net/forum?id=Kz2rjtnKgO&noteId=8YIwrXKXb4)
+**关键词**: EEG、持续学习、基础模型、时频分析、表征漂移、计算建模
 
-本文提出开放宇宙辅助游戏框架，将人类偏好建模为随对话动态更新的自然语言分布，突破了传统辅助游戏预设固定偏好的局限。其核心在于目标推断与偏好构建的在线计算，与认知科学中偏好构建理论深度契合。对神经科学读者而言，该工作为研究真实社交互动中的目标推断与决策提供了可计算的形式化工具，并为构建更自然的人机协作范式奠定了理论基础。
+**评分**: 7.54/10
 
-**局限**　在传统多轮偏好基准上增益有限，表明其价值依赖于智能体行为能影响对话进程；且实验主要基于模拟用户，真实场景泛化性有待验证。
+**同行评审**: 2、4、3 分 · 均分 3.00/4 · 平均置信度 2.33
 
-### WorldRoPE：面向多视角注意力的概率世界中心旋转嵌入
+**亮点**: 用时间–空间–频率（TSF）生理描述子作为“持续有效参照”，约束大型EEG基础模型在持续学习中的特征漂移，实现无回放的遗忘抑制与可塑性–稳定性平衡。
 
-[WorldRoPE: Probabilistic World-Centric Rotary Embedding for Multi-View Attention](https://openreview.net/forum?id=lDfs80UfAL) · 周报 7.95 分 · [决定](https://openreview.net/forum?id=lDfs80UfAL&noteId=kLJwTCHmBn)
+**核心优势**: 提出将EEG信号的时间–空间–频率结构与基础模型特征对齐作为持续学习锚点的框架，在九个数据集、六种范式、四种EEG基础模型上对18个基线取得最高平均 anytime accuracy 与后向迁移、最低遗忘，并辅以消融、鲁棒性与继续学习分析，实证覆盖面广。
 
-WorldRoPE 针对多视角 Transformer 中因各视图独立坐标导致的跨视图对应难题，提出了一种概率化的世界中心旋转位置编码。该方法将每个图像块反投影为共享世界坐标系中的体积高斯基元，从而在注意力计算中融入几何一致性。对神经科学而言，这为多视角神经影像（如多平面钙成像、多电极阵列记录）的跨视图对齐与融合提供了新的计算思路，有望提升大规模多模态数据的表征学习能力。
+**研究局限**: 关键在于“无回放”是否在所有协议下严格成立——摘要仍提到使用冻结的先前模型特征与当前任务描述符，跨阶段计算成本与可扩展到更多任务的长期行为未充分展示；此外TSF描述子由人工设计且对具体范式/电极布局的依赖可能限制跨被试、跨设备的泛化，消融尚不足以厘清TSF约束与知识蒸馏各自的贡献。
 
-**局限**　实验仅限于合成或标准多视角基准（如新视角合成、深度估计），缺乏真实复杂场景（如遮挡、动态、噪声）的验证；计算开销（每层高斯原语投影与协方差衰减）未充分量化；与神经科学的相关性较弱。
+**目标读者**: EEG基础模型与脑机接口研究者、持续学习/机器学习方法学研究者、临床神经工程与可穿戴脑电应用团队
 
-### 非凸PnP逆问题中基于MAP收敛性的去噪方法
+**推荐理由**: 该文针对大型EEG基础模型在持续学习中面临的灾难性遗忘问题，提出NeuroAccord框架。其核心创新在于从时间、空间、频率三个维度引导知识保留：动态评估参数重要性以应对表征漂移，并基于时频特征选择代表性样本回放，从而更高效地覆盖历史知识。这项工作为EEG解码模型的跨数据集、跨范式持续适应提供了新思路，对推动脑电基础模型的实用化具有重要方法学意义，尤其适合关注神经工程与机器学习交叉的研究者。
 
-[MAP-convergent Denoising in Nonconvex PnP for Inverse Problems](https://openreview.net/forum?id=oCU9ruJAG4) · 周报 7.95 分 · [决定](https://openreview.net/forum?id=oCU9ruJAG4&noteId=xNuukBRSxn)
+**综合评审与复现建议**: 最有证据支持的发现是：在九数据集、六范式、四个EEG基础模型的任务增量实验中，NeuroAccord报告了最高的anytime accuracy与backward transfer及最低遗忘，消融显示移除HKA后CBraMod遗忘由4.39%升至8.65%、AAA由61.95降至59.61，说明HKA承担主要保留作用。评审分歧在于：一方认为TSF描述子与历史判别信息的关联及跨阶段稳定性论证不足，且累积子空间可能压缩可塑性；另一方质疑基线调参、样本级划分（是否subject-disjoint）、重放缓冲与冻结教师存储未匹配、方差缺失，以及Fig.4(b)与Table 2数值不一致。编辑建议复现时在固定subject-disjoint划分与匹配存储预算下，报告r与子空间维度随阶段增长及逐阶段AAA/FOR曲线。
 
-本文针对Plug-and-Play框架中score-based生成模型作为先验时，其退火特性与MAP估计理论联系困难的问题，提出了一种新的非凸PnP去噪方法。该方法有望提升逆问题求解的效率和稳定性，对神经科学中基于扩散先验的脑图像重建（如fMRI、PET、电镜连接组）具有直接的方法学价值。
+[论文与公开讨论](https://openreview.net/forum?id=6UekdpgCft) · [PDF](https://openreview.net/pdf?id=6UekdpgCft) · [返回索引](#contents)
 
-**局限**　理论保证依赖若干正则性和步长条件，对实际高维成像中最优退火调度与失配权衡的实证指导仍有限；实验主要在标准逆问题基准上，缺少与神经科学数据分布相关的验证。
+### [GLAFE: Whole-Brain EEG-to-FMRI Prediction via Global–Local Modeling](<https://openreview.net/forum?id=HcMQvlIC8F>) {#paper-HcMQvlIC8F}
 
-### 无需模拟的群体动力学学习：Wasserstein拉格朗日残差法
+**中文标题**: GLAFE：基于全局–局部建模的全脑EEG到fMRI预测
 
-[Simulation-Free Learning of Population Dynamics with Wasserstein Lagrangian Residuals](https://openreview.net/forum?id=Z7CFYLw8Xa) · 周报 7.95 分 · [决定](https://openreview.net/forum?id=Z7CFYLw8Xa&noteId=GXa8LIMkAC)
+**期刊**: ICLR 2027 · 主会录用
 
-该研究提出了一种无需数值模拟的Wasserstein拉格朗日残差学习方法（Double-Stitch），用于从非配对快照中学习概率分布的演化动力学。传统Wasserstein梯度流无法描述保守或周期性动力学，而拉格朗日力学虽能涵盖但需昂贵的模拟训练。Double-Stitch通过数学重构实现了高效学习，为神经科学中群体活动（如神经元集群放电解码）的动力学建模提供了新工具，尤其适用于分析具有周期性或保守特性的神经过程（如振荡、工作记忆维持）。其计算效率的提升有望推动大规模神经数据（如钙成像、电生理）的动力学反演与预测。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　方法依赖于特定变分原理的假设，对更复杂的非保守或随机动力学系统的适用性未充分探讨；实验数据规模有限，尚未在大规模真实神经科学数据（如神经群体记录）上展示。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### SplitJEPA：无需重建的不变与变异潜在世界学习
+**相关性**: B · 全脑EEG到fMRI预测，多数据集及零样本泛化，明确神经影像任务
 
-[SplitJEPA: Learning Invariant and Variant Latent Worlds without Reconstruction](https://openreview.net/forum?id=iyVXG91BzC) · 周报 7.91 分 · [决定](https://openreview.net/forum?id=iyVXG91BzC&noteId=OLw2nRxB8X)
+**推荐等级**: 深度解读
 
-SplitJEPA提出了一种无需重建的联合嵌入预测架构，将潜在状态分解为跨观测共享的不变因子和随观测变化的变异因子。该工作为理解大脑如何在不依赖感觉重建的情况下形成解耦表征提供了可计算的理论框架，并暗示了类似机制可能支撑认知地图的灵活构建与迁移。
+**关键词**: EEG-fMRI转换、全脑建模、全局-局部模型、多模态融合、深度学习、ROI时序重建
 
-**局限**　理论依赖线性高斯假设和满秩条件，实际非线性、非平稳场景下的保证有限；实验限于合成系统和简单机器人操作，尚未在真实高维神经科学数据（如多脑区电生理）中验证。
+**评分**: 7.54/10
 
-### 贝尔曼共形推断：校准时间序列的预测区间
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-[Bellman conformal inference: Calibrating prediction intervals for time series](https://openreview.net/forum?id=7WibQaet8v) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=7WibQaet8v&noteId=JVIM0voH0x)
+**亮点**: 全球-局部自回归框架实现全脑EEG到fMRI的预测，在保持功能连接结构的同时重建时间动态。
 
-该研究提出Bellman共形推断（BCI），一种适用于任意时间序列预测模型的校准预测区间框架。BCI通过动态规划求解一维随机控制问题，显式优化区间长度，并在分布偏移和时间依赖下保证长期覆盖。对于神经科学中广泛存在的时序数据（如电生理记录、行为轨迹、fMRI时间序列），BCI提供了一种模型无关的不确定性量化工具，有望提升神经解码和脑机接口的可靠性。
+**核心优势**: 创新性地将fMRI信号分解为全局共享成分和区域特异性波动，并通过区域嵌入与交叉注意力机制分别建模，结合自回归细化，在多个数据集和零样本设置下优于基线。
 
-**局限**　主要针对时间序列预测校准，对神经科学中常见的观测噪声大、非平稳且样本有限的数据集，实际覆盖性能与区间紧缩程度仍需验证；与神经科学核心问题（如神经编码、环路机制）的直接关联较弱。
+**研究局限**: 依赖EEG-fMRI配对数据训练，跨数据集泛化虽经零样本测试但绝对性能仍需提升；计算复杂度较高，且未在临床或认知任务中验证其神经科学解释力。
 
-### 面向开放式视觉科学发现的稀疏自编码器方法
+**目标读者**: 神经影像方法学、计算神经科学、脑机接口及多模态融合研究者
 
-[Towards Open-Ended Visual Scientific Discovery with Sparse Autoencoders](https://openreview.net/forum?id=PoyvfwetNP) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=PoyvfwetNP&noteId=SBJvO8SYkv)
+**推荐理由**: 该研究提出GLAFE框架，通过全局-局部建模实现从EEG到fMRI的全脑活动预测。其核心创新在于同时保证时间动态的精确重建与空间结构的保持，为低成本、便携的EEG提供了接近fMRI的空间细节映射能力。这项工作不仅为多模态神经影像融合提供了新思路，也为大规模脑活动监测和临床转化应用开辟了可行路径。
 
-该研究提出利用稀疏自编码器（SAE）从视觉基础模型中无监督地提取可解释的视觉特征，为开放式的科学发现提供了新工具。神经科学中，高维神经活动数据的表征解析常受限于预设概念，SAE方法可启发无偏的特征发现，助力探索未知的神经编码模式。其方法学价值在于将可解释AI技术迁移至神经数据分析，推动假设生成而非仅验证。
+**综合评审与复现建议**: 最有证据支持的发现是全局—局部分解确实改善了全脑预测：在三个数据集、64至256个ROI及多折被试划分上，GLAFE的时序R与功能连接R在几乎所有配置中优于REVE、UnEBOLT等基线。审稿人主要分歧在于增益的性质：REVE已接近（256 ROI时FC R 0.554对0.562），表2标准差很大（约±0.13–0.14），且自回归与注意力成分的消融收益小、部分不显著；作者未报告剥离全局信号后的局部R，也未与全局广播或训练集平均FC基线对比，故“ROI特异性恢复”证据尚弱。编辑建议复现时在预测与真实信号中同步回归全局成分，并加全局广播和平均FC基线，报告配对逐扫描显著性及更长时间窗的FC估计。
 
-**局限**　所有实验均为概念再发现（rediscovery），尚未实现真正未知科学现象的前瞻性发现；启发式排序依赖人工设计的统计量（如Mann-Whitney U），可能引入归纳偏置；规模与领域覆盖仍有限。
+[论文与公开讨论](https://openreview.net/forum?id=HcMQvlIC8F) · [PDF](https://openreview.net/pdf?id=HcMQvlIC8F) · [返回索引](#contents)
 
-### ShapeMind：原生3D语义结构化资产的理解与生成
+### [Rethinking Self-Supervised Learning for Intracranial EEG: Electrode-Origin Prediction](<https://openreview.net/forum?id=JRCs5DMSdV>) {#paper-JRCs5DMSdV}
 
-[ShapeMind: Native 3D Understanding and Generation of Semantically Structured 3D Assets](https://openreview.net/forum?id=tg3RLps4il) · 周报 7.90 分 · [决定](https://openreview.net/forum?id=tg3RLps4il&noteId=uJiK9Fn9kU)
+**中文标题**: 重新思考颅内脑电的自监督学习：电极起源预测
 
-ShapeMind 提出了一种结合视觉语言模型与语义部件生成的 3D 资产创建框架，能够生成具有明确语义部件和运动学结构的低多边形网格。尽管并非神经科学实验研究，但其“先思考后生成”的范式与大脑从视觉感知到结构化动作规划的层级处理高度呼应，为具身模拟、虚拟行为实验和神经科学研究中的刺激生成提供了可扩展的工具。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　主要面向低模和部件级结构，对高保真、复杂拓扑或动态场景的泛化能力未充分验证；且作为会议论文，实验与消融的全面性可能受篇幅限制，对神经科学等领域的直接迁移尚需实证。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### 超越图注：面向生物医学多模态持续预训练的上下文锚定重建
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Beyond Captions: Context-Grounded Reconstruction for Biomedical Multimodal Continued Pretraining](https://openreview.net/forum?id=LRxVjdFXTa) · 周报 7.89 分 · [决定](https://openreview.net/forum?id=LRxVjdFXTa&noteId=Pj7n4qzoYR)
+**相关性**: B · iEEG基础模型电极来源预测预训练，多数据集迁移验证
 
-本文提出“上下文接地重建”框架，将生物医学文献中的图表与正文论述重新关联，构建指代连贯的交错图文语料，克服了传统图-文对丢失语境的问题。对于依赖大规模文献挖掘的神经科学研究者，该方法能提升多模态模型对复杂科学图表的理解能力，为自动化知识发现提供更可靠的语料基础。
+**推荐等级**: 深度解读
 
-**局限**　性能提升幅度相对温和（医疗平均+1.46分），且评估主要依赖下游基准，对神经科学等跨领域迁移的实证仍有限；方法对PubMed Central的依赖可能限制泛化。
+**关键词**: iEEG、自监督学习、基础模型、表征学习、电极溯源、Transformer
 
-### M-WAM：以运动为中心的世界-动作模型
+**评分**: 7.54/10
 
-[M-WAM: Motion-Centric World Action Model](https://openreview.net/forum?id=trkUmQKK4W) · 周报 7.89 分 · [决定](https://openreview.net/forum?id=trkUmQKK4W&noteId=gt7ZfRzaqy)
+**同行评审**: 2、4、3 分 · 均分 3.00/4 · 平均置信度 2.67
 
-M-WAM提出以密集3D场景运动作为动作学习的监督目标，替代传统以视觉外观为主的预测目标，并在机器人控制任务中验证了其有效性。该方法将像素对齐的3D点轨迹组织为运动图，利用预训练图像生成骨干进行建模，并通过运动与动作目标的联合优化提升策略学习。对神经科学读者而言，这项工作为理解大脑如何通过预测自身运动后果来指导行为提供了计算框架，并强调了运动信息在感觉-运动整合中的核心地位，为研究预测编码和动作感知耦合提供了可借鉴的模型。
+**亮点**: 重新思考iEEG自监督学习：电极起源预测以轻量架构实现跨数据集领先的迁移性能，挑战'规模至上'的范式。
 
-**局限**　仅在有限基准（RoboTwin、LIBERO-Plus及三个真实任务）上验证，缺乏跨embodiment和复杂动态环境的泛化证据；与神经科学等领域的直接关联尚未展示。
+**核心优势**: 提出电极起源预测作为iEEG预训练目标，在多个公开数据集上以冻结特征和线性读出达到SOTA，且仅需极少量训练数据或参数即可匹配先前 leaders，并通过严格消融揭示其机制（保持持久目标、依赖原始波形而非频谱特征）。
 
-### 超越基因计数：从单个分子中自监督学习细胞表征
+**研究局限**: 性能提升幅度相对有限（AUROC 0.661 vs 0.645），且依赖电极身份这一iEEG特有属性，向其他模态或更广泛神经科学问题的泛化性尚未验证；四个外部数据集中仅三个显著最优。
 
-[Beyond Gene Counts: Self-Supervised Cell Representations from Individual Molecules](https://openreview.net/forum?id=8NNPhweH0D) · 周报 7.88 分 · [决定](https://openreview.net/forum?id=8NNPhweH0D&noteId=CUmYkZ4IuM)
+**目标读者**: 神经工程、计算神经科学、脑机接口和自监督学习研究者
 
-该研究提出了一种自监督学习框架，直接从单分子空间转录组数据中学习细胞表征，突破了传统基因计数向量的局限，保留了转录本的亚细胞空间组织信息。对于神经科学而言，神经元和胶质细胞的转录本亚细胞定位（如树突、轴突、突触附近）与功能高度相关，该方法为研究神经细胞类型多样性、极性及局部翻译提供了新的计算工具。
+**推荐理由**: 本文重新思考了颅内EEG（iEEG）自监督预训练的目标，提出电极溯源预测（Electrode-Origin Prediction）任务，利用iEEG中持续植入电极的稳定身份作为监督信号。PUPPET模型采用浅层编码器（一个主Transformer块加轻量局部上下文模块），在多项下游任务上达到最先进性能。该方法摆脱了对其他模态预训练目标的简单移植，为iEEG基础模型提供了更贴合数据特性的自监督范式，对跨被试、跨任务、跨机构的神经表征学习具有重要方法学意义。
 
-**局限**　验证主要依赖重采样自已知定位程序的合成基准，真实数据上的真实亚细胞ground truth仍然缺失，模型在噪声、不完全检测和跨平台泛化上的鲁棒性尚待更充分的实证；作为会议论文，与Nature/Science级实验验证尚有距离。
+**综合评审与复现建议**: 最有证据支持的发现是作者在匹配编码器、语料与预算的对照中，电极来源预测优于测试的重构与判别身份目标，冻结编码器在iMindBench总体AUROC为0.661（此前最好公开值0.645），并在四个额外公开iEEG数据集中的三个居首。审稿人分歧集中在：机制是否只是利用了患者、阻抗、幅值或频谱等稳定捷径；与未引用的PPi等通道判别工作及EEG Conformer等监督基线的比较缺失；主提升是否集中于Main子集与少数任务/患者。效率主张被质疑，10分钟变体较PopT-v2均值的0.2点小于种子标准差±0.25，且匹配联合重构对照同样越过该均值。建议复现时做未掩码重构或掩码电极来源对照，并报告跨新会话/新患者的电极分类准确率与不加筛选单元的显著性检验。
 
-### 图谱已在其中：从预训练扩散模型中恢复群体模板
+[论文与公开讨论](https://openreview.net/forum?id=JRCs5DMSdV) · [PDF](https://openreview.net/pdf?id=JRCs5DMSdV) · [返回索引](#contents)
 
-[Atlases Are Already Inside: Recovering Population Templates from Pretrained Diffusion Models](https://openreview.net/forum?id=tj74nTn0z5) · 周报 7.86 分 · [决定](https://openreview.net/forum?id=tj74nTn0z5&noteId=ZT0c2rEEoD)
+### [Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining](<https://openreview.net/forum?id=vXtOh1O1xt>) {#paper-vXtOh1O1xt}
 
-本文提出一种无需重新训练的推理采样器，能从预训练扩散模型中直接提取群体中心解剖结构（内在图谱）。该方法避免了形变配准，单次推理即可获得群体模板，在脑影像等多领域适用。对神经科学而言，这为快速构建脑图谱提供了全新途径，尤其适合数据稀缺或新模态场景，有望推动群体水平脑模板的自动化生成。
+**中文标题**: 在原生坐标中学习EEG结构：算子预处理的多视图预训练
 
-**局限**　目前仅在相对受限的模态上验证，缺乏对复杂病理亚群或高维异质群体的鲁棒性评估；内在图谱的生物学可解释性及与临床标准的对齐仍需深入。
+**期刊**: ICLR 2027 · 主会录用
 
-### 心电图基础模型的预训练策略与缩放：一项系统性研究
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[Pretraining Strategies and Scaling for ECG Foundation Models: A Systematic Study](https://openreview.net/forum?id=sijfRmQcmw) · 周报 7.85 分 · [决定](https://openreview.net/forum?id=sijfRmQcmw&noteId=xq87icRfc3)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究系统比较了五种对比与非对比自监督目标在ECG基础模型预训练中的表现，并刻画了预训练数据规模与模型性能的缩放规律。对神经科学读者而言，它提供了生理时序基础模型预训练的“同条件对照”范式，可直接迁移到EEG、LFP、钙成像等神经时间序列的表征学习与规模决策，是评估表征质量与数据扩展收益的实用方法参考。
+**相关性**: B · EEG多视图算子预训练，多范式强结果，特征空间先验设计
 
-**局限**　仅限ECG单一生理信号且依赖公开数据；全微调下大尺度下游增益衰减的机制未深入解析，S4优越性结论对更广生理信号与临床任务的泛化仍需外部验证。
+**推荐等级**: 深度解读
 
-### 逐素数启动：涌现模块性的参照框架
+**关键词**: EEG、预训练模型、表征学习、特征空间、算子预处理、多视图学习、计算建模
 
-[Prime by Prime: A Reference for Emergent Modularity](https://openreview.net/forum?id=ho6cqpAPCt) · 周报 7.84 分 · [决定](https://openreview.net/forum?id=ho6cqpAPCt&noteId=z5ZtILpUai)
+**评分**: 7.52/10
 
-该研究以Transformer在数论任务（模加与模乘）上的学习为模型，揭示了模块化组织涌现的关键因素：子任务的可分解性与表征的独立性。通过素数分解提供天然的子任务结构，作者证明网络能自发学习到模块化表征，为理解大脑功能模块化的发展与学习机制提供了可计算的理论框架。对神经科学读者而言，这项工作将认知模块性的抽象概念转化为可检验的计算原则，并提示了任务结构如何塑造表征几何。
+**同行评审**: 3、4、2 分 · 均分 3.00/4 · 平均置信度 3.00
 
-**局限**　研究局限于合成算术任务，模块化组织向自然语言、视觉等真实复杂任务的推广性未知；任务设计高度依赖数论预先分解，与现实世界中子任务边界模糊的情况存在差距。
+**亮点**: 提出“算子预条件”原则：先用固定先验算子把EEG映射到更易学习的特征空间，再做自监督预训练，无参数算子即可多数超越已发布预训练模型。
 
-### 圆形拓扑变换：具有完备性的几何手性
+**核心优势**: 把“特征空间选择”明确为独立于架构和学习的设计维度，并通过波形、频谱、交叉谱、空间拓扑和动态多视图模块化实现，消融清晰分离算子、架构与学习的各自贡献。
 
-[Circular Topological Transforms: Geometric Chirality with Completeness](https://openreview.net/forum?id=Wmk4ndQCrN) · 周报 7.84 分 · [决定](https://openreview.net/forum?id=Wmk4ndQCrN&noteId=QvScxx95Mp)
+**研究局限**: 核心洞见具有一般性（确定性变换不增加信息），且当前实例主要基于EEG，跨模态、跨任务族的泛化与算子设计可扩展性仍需系统验证。
 
-该研究提出了圆形拓扑变换（CTT），首次在几何图表示中同时实现SE(n)完备性与手性感知，解决了现有方法无法兼顾全局不变性与镜像区分的难题。对于神经科学，这一框架为分析具有手性特征的神经结构（如分子构象、连接组几何）提供了严谨的数学工具，有望提升脑网络表征的判别力与可解释性。
+**目标读者**: EEG基础模型、计算神经科学、脑信号解码与自监督表征学习研究者
 
-**局限**　方法依赖于形状类存在等变框架（equivariant frame）的假设，对无框架或框架不唯一的几何对象适用性受限；此外，评估主要集中于分子构象的手性检索，在更广泛的神经科学数据（如脑网络、神经元形态）上的泛化能力尚未验证。
+**推荐理由**: 该研究针对EEG基础模型中的特征空间失配问题，提出算子预处理的多视图预训练框架，通过确定性坐标变换使任务相关结构更易被有限学习者捕获。尽管变换不增加信息，但能显著提升预训练效率与表征质量，为EEG解码、脑机接口和临床神经生理学提供了一种可推广的通用表征学习方法。
 
-### FoMo：用于运动追踪的生成式4D变形模型
+**综合评审与复现建议**: 最有证据支持的具体发现是特征空间本身影响可及性：在固定读出预算下，功率算子的决定系数约为0.99，明显高于patch嵌入的约0.63/0.61和预训练编码器的约0.93/0.90；审稿人指出，部分任务中随机编码器加算子已接近完整模型。主要分歧在于预训练增量有限且任务依赖，后验选视图、五个编码器成本、语料描述不一致及部分基准缺折/单种子等问题尚未完全消除；领域主席认为修订后比较已公平，但预训练增益有限的保留意见仍在。编辑建议复现时固定验证集选视图规则，在全部131名受试者上以三个种子开展计算量匹配的五视图与最佳单视图对比，并核对预训练语料、检查点与结果映射、CHB-MIT窗口计数及统一读出协议。
 
-[FoMo: Generative 4D Morphing for Motion Tracking](https://openreview.net/forum?id=YK8lGF8TfQ) · 周报 7.80 分 · [决定](https://openreview.net/forum?id=YK8lGF8TfQ&noteId=39o0abmIor)
+[论文与公开讨论](https://openreview.net/forum?id=vXtOh1O1xt) · [PDF](https://openreview.net/pdf?id=vXtOh1O1xt) · [返回索引](#contents)
 
-FoMo 提出了一种基于流匹配的生成式4D网格变形模型，能够从单目视频中精确追踪已知网格的顶点轨迹。其双几何架构有效解决了噪声到顶点传输的歧义问题，在网格追踪和骨骼追踪任务上均优于专用方法。对于神经科学中的动物行为分析，该技术有望实现低成本、高精度的无标记3D运动捕捉，推动行为学研究的自动化与精细化。
+### [SCoRE: Learnable Reflection Equivariance for Cross-Subject EEG Decoding](<https://openreview.net/forum?id=XwbL97Ct2Z>) {#paper-XwbL97Ct2Z}
 
-**局限**　当前摘要未报告在噪声、遮挡严重或快速非刚性形变场景下的定量鲁棒性，且对计算资源的需求与实时性未说明；跨领域迁移至神经科学行为分析仍需验证。
+**中文标题**: SCoRE：面向跨被试EEG解码的可学习反射等变性
 
-### SpikeHENA：用于免训练大语言模型到脉冲神经网络转换的脉冲混合编码与非线性近似
+**期刊**: ICLR 2027 · 主会录用
 
-[SpikeHENA: Spiking Hybrid Encoding and Nonlinear Approximation for Training-Free LLM-to-SNN Conversion](https://openreview.net/forum?id=3useo7znsf) · 周报 7.78 分 · [决定](https://openreview.net/forum?id=3useo7znsf&noteId=mHgxQ2tETW)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究提出SpikeHENA框架，实现了预训练大语言模型到脉冲神经网络的无训练转换，通过混合编码与非线性逼近解决了Softmax、RMSNorm等关键操作在脉冲域难以高保真实现的瓶颈。对神经科学读者而言，这不仅展示了脉冲计算在复杂认知任务上的可行性，也为理解大脑稀疏编码与能量高效计算提供了可借鉴的工程模型。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　实验仅涵盖零样本准确率和困惑度，缺乏对推理速度、硬件部署可行性和更广泛任务（如生成、推理）的评估；与前沿SNN转换方法（如基于校准或微调的方法）的全面比较不足。
+**相关性**: B · 跨被试EEG解码，反射等变归纳偏置，与对侧运动生理一致
 
-### 摊销搜索空间上的贝叶斯优化
+**推荐等级**: 深度解读
 
-[Bayesian optimization on amortized search space](https://openreview.net/forum?id=7CJ9zfBspD) · 周报 7.75 分 · [决定](https://openreview.net/forum?id=7CJ9zfBspD&noteId=SuIwoQxJlD)
+**关键词**: EEG、跨被试解码、脑机接口、等变学习、表征学习、小样本
 
-该研究提出了一种利用可微机制模拟器的摊销逆映射来约束贝叶斯优化搜索空间的新框架，并给出了近似偏差与信息增益的理论刻画。对于神经科学中常见的系统辨识、实验参数优化和计算模型拟合等问题，该方法能有效利用问题的低内在维度，提升高维黑箱优化的效率，具有广泛的方法学迁移价值。
+**评分**: 7.47/10
 
-**局限**　模拟器误设下的性能保证主要基于数值模拟，缺乏实际临床试验验证；理论假设（如几何和GP假设）较强，在复杂神经科学优化问题中的适用边界尚需探索。
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.67
 
-### 从全局到密集表征收敛：共享语义几何简化视觉-语言连接
+**亮点**: 利用反射等变性这一神经科学先验，让紧凑模型在跨被试EEG解码中超越大型预训练模型，并揭示可解释的脑活动对称结构。
 
-[From Global to Dense Representational Convergence: Shared Semantic Geometry Simplifies Vision-Language Connection](https://openreview.net/forum?id=3NfPliAAFN) · 周报 7.73 分 · [决定](https://openreview.net/forum?id=3NfPliAAFN&noteId=xkOKVDzeY4)
+**核心优势**: 将生理学直观（对侧运动控制中的镜像活动）转化为显式的等变归纳偏置，在保持模型紧凑的同时实现跨被试解码的显著提升（10.37个百分点），并赋予学习到的结构可解释性，与已知生理学一致。
 
-该研究揭示视觉与语言模型在稠密视觉表征层面也自发涌现相似的语义几何结构，超越了传统的全局嵌入分析。这一发现不仅为理解跨模态表征收敛提供了新证据，更对神经科学中关于语义表征如何在不同系统间对齐的探讨具有启发意义。其方法学框架（基于像素级标注的稠密表征分析）可迁移至神经科学群体编码研究，帮助解析大脑如何组织复杂概念空间。
+**研究局限**: 反射等变性假设主要基于运动控制生理学，其在非运动任务、非对称脑活动或不同脑状态下的普适性仍需广泛验证；实验证据局限于EEG数据集，缺乏多模态（如fMRI）或更精细的神经生理学验证。
 
-**局限**　分析主要基于相关性而非因果干预，未揭示对齐产生的机制；评测限于特定模型家族和数据集，结论的普适性需进一步验证。
+**目标读者**: 脑机接口、计算神经科学、机器学习（尤其是几何深度学习与等变网络）以及神经工程领域的研究者。
 
-### 将多模态患者证据与生物医学知识图谱对齐以用于临床大语言模型
+**推荐理由**: SCoRE针对跨被试EEG解码中的个体差异难题，提出可学习的反射等变模块，使模型在保持紧凑的同时显式编码被试不变结构。相比依赖大规模预训练的高容量模型，该方法降低了计算与推理成本，并提升了跨被试泛化性能与可解释性。其核心思想有望推广至其他生物信号解码任务，为脑机接口的实用化提供新思路。
 
-[Aligning Multimodal Patient Evidence with Biomedical Knowledge Graphs for Clinical LLMs](https://openreview.net/forum?id=0PMR7eHERh) · 周报 7.70 分 · [决定](https://openreview.net/forum?id=0PMR7eHERh&noteId=lFvEfbvbWU)
+**综合评审与复现建议**: 最有证据支持的发现是：在共享浅层卷积分类器中联合训练原信号与左右镜像信号，并约束输入反射与输出类别反射相对应，可在多个跨被试EEG数据集上稳定优于紧凑基线；作者报告平均高出10.37个精度点，并称可与大型预训练模型竞争，但并非处处超过REVE。评审的分歧主要在泛化证据的强度：随机初始化反射也接近双侧配对，提示可能只是通用结构先验而非生理性镜像对称；目标会话协方差若含被测试次，零样本结果不成立；部分任务缺生理依据，且未报告REVE的3个数据集。编辑建议复现时用严格被试不重叠、仅由校准段或因果在线估计欧氏对齐，并加入随机反射对照；另以EEGNet骨干检查是否依赖原架构。
 
-MM-KG通过将患者多模态证据（EHR文本、影像、基因组等）与生物医学知识图谱显式对齐，构建统一类型图，使临床LLM的预测可追溯、可消融。该方法为神经精神疾病的精准诊断提供了可解释的知识增强框架，有望推动计算神经科学中多模态数据与机制知识的融合，并促进临床决策支持系统的透明化。
+[论文与公开讨论](https://openreview.net/forum?id=XwbL97Ct2Z) · [PDF](https://openreview.net/pdf?id=XwbL97Ct2Z) · [返回索引](#contents)
 
-**局限**　评估主要基于MIMIC-IV和ADNI两个数据集，且聚焦于药物选择等特定任务，在其他临床场景和更广泛神经精神疾病中的泛化性仍需验证；图谱对齐的自动化程度和人工干预成本未充分讨论。
+### [Empowering Brain-Computer Interface Decoding with Large Language Models](<https://openreview.net/forum?id=i8mS0RauMb>) {#paper-i8mS0RauMb}
 
-### CAD-WAM：基于接触感知世界动作模型的灵巧操作生成
+**中文标题**: 利用大语言模型增强脑机接口解码
 
-[CAD-WAM: Dexterous Manipulation Generation via Contact-aware World Action Model](https://openreview.net/forum?id=Ro9lmzufLc) · 周报 7.70 分 · [决定](https://openreview.net/forum?id=Ro9lmzufLc&noteId=DbAbBj1rC8)
+**期刊**: ICLR 2027 · 主会录用
 
-CAD-WAM提出了一种接触感知的世界动作模型，能够从单张第一人称图像和语言指令生成4D手-物交互轨迹。其核心创新在于显式建模手部不同区域的接触演化，并联合预测未来视频与动作，克服了传统方法中接触仅作为全局运动副产品的局限。对于神经科学读者，该工作为理解目标导向手部操作中的感觉-运动预测与接触表征提供了可计算框架，并可能启发具身认知与运动控制的神经机制研究。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　仅在两个基准数据集上验证，对更复杂、非结构化场景的泛化能力未知；依赖从视频中提取顶点级接触的解剖图谱引擎，可能受遮挡和视角变化影响；未与神经科学中的人手运动控制模型直接对比。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 从配对到网络：用于归纳式蛋白质-蛋白质相互作用预测的模体图提示微调
+**相关性**: B · LLM驱动多任务BCI解码，10个EEG数据集及灵长类脉冲解码
 
-[From Pairs to Networks: Motif Graph Prompt Tuning for Inductive Protein–Protein Interaction Prediction](https://openreview.net/forum?id=xwouX5l8pI) · 周报 7.70 分 · [决定](https://openreview.net/forum?id=xwouX5l8pI&noteId=9PkbuIh260)
+**推荐等级**: 深度解读
 
-该研究提出GraSPPI框架，利用训练阶段完全观测的网络拓扑作为监督信号，通过模体图提示调优解决归纳式蛋白质相互作用预测中查询蛋白无已知互作时网络拓扑失真的难题。其核心创新在于将拓扑从输入转为监督，为生物网络重建提供了新范式，对神经科学中连接组学、脑网络建模及环路拓扑推断具有直接的方法学借鉴意义。
+**关键词**: 脑机接口、大语言模型、多任务解码、统一框架、跨任务泛化、神经信号解码
 
-**局限**　仅在PPI基准上验证且为会议论文，缺少跨物种/湿实验与真实复杂网络数据的泛化证据；“以拓扑为监督”可迁移性虽好但尚未在神经科学等域外任务上得到实证，motif选择对结果敏感性也缺乏充分消融。
+**评分**: 7.44/10
 
-### GeoMVT：通过几何推理重新思考多视图点跟踪
+**同行评审**: 3、3、1 分 · 均分 2.33/4 · 平均置信度 3.00
 
-[GeoMVT: Rethinking Multi-View Point Tracking through Geometric Reasoning](https://openreview.net/forum?id=Duy76BICen) · 周报 7.64 分 · [决定](https://openreview.net/forum?id=Duy76BICen&noteId=mr3DaRuImT)
+**亮点**: 用大语言模型统一解码跨任务、跨模态的神经信号，实现一个模型应对多种BCI场景。
 
-GeoMVT提出了一种无需深度估计的多视角点跟踪框架，通过几何引导的跨视角推理，同时实现准确的2D跟踪和可靠的3D运动恢复。该方法利用相机几何约束增强跨视角交互，有望为神经科学中的动物三维行为分析、运动捕捉和姿态估计提供更鲁棒、更高效的工具，尤其适用于多相机系统下的无标记追踪场景。
+**核心优势**: 将异构神经解码任务统一为问答范式，并通过任务感知查询选择器和神经语言连接器实现端到端多任务解码，在10个EEG数据集和灵长类脉冲数据上验证了跨任务、跨被试和跨模态的泛化能力。
 
-**局限**　训练依赖合成数据（Kubric）可能限制真实场景泛化；与神经科学等领域的直接关联性较弱，需进一步验证在生物运动分析中的适用性。
+**研究局限**: 缺乏与最新脑基础模型的系统性对比，且未深入分析模型的可解释性及在临床或实时BCI场景中的适用性；跨模态验证仅限于非人灵长类脉冲数据，尚未扩展到人类颅内记录。
 
-### Map2Motion：从结构认知地图到可执行运动的类脑前瞻性规划
+**目标读者**: 脑机接口、神经解码、脑基础模型以及大语言模型交叉领域的研究者
 
-[Map2Motion: Brain-Inspired Prospective Planning from Structural Cognitive Maps to Executable Motion](https://openreview.net/forum?id=nAgVXhx03o) · 周报 7.62 分 · [决定](https://openreview.net/forum?id=nAgVXhx03o&noteId=1f2Q0OdUAQ)
+**推荐理由**: 该研究提出UniMind，利用大语言模型构建统一的多任务脑解码框架，克服了传统脑机接口中任务特定预测头与适配流程的割裂问题。其核心创新在于将不同脑状态、神经模式与输出空间的任务整合到共享知识表示中，显著提升了跨任务泛化能力。对神经科学读者而言，这项工作展示了LLM作为通用解码引擎的潜力，为认知、运动与临床BCI应用提供了可扩展的方法学基础，并推动了脑信号解码从任务专用向统一框架的范式转变。
 
-该研究将哺乳动物导航中的结构认知地图与前瞻性神经序列计算相结合，提出Map2Motion框架，实现从结构知识到可执行运动的规划。它挑战了传统机器人导航对稠密度量地图和精确定位的依赖，展示了紧凑结构表征与前瞻模拟在长时程行为中的优势。对神经科学读者而言，这项工作为认知地图理论提供了可计算实现，并为理解海马-前额叶前瞻序列如何支持灵活导航提供了新视角，同时为类脑智能与机器人学交叉提供了范式。
+**综合评审与复现建议**: 最具证据支持的发现是：UniMind在十个头皮EEG数据集、五个任务域上以单一共享模型进行多任务解码，较NeuroLM平均平衡准确率提升8.94个百分点，作者报告跨被试表现和未见数据集（SHHS）泛化结果；消融显示NLC将平均平衡准确率从64.36%提至66.14%，再加TQS至67.06%。审稿人主要分歧在于：部分数据集增益很小甚至下降（SEEDV略降，TUEV加TQS由64.98%降至62.44%），缺乏重复运行不确定性；任务特异性基线逐数据集调参而UniMind统一训练，公平性存疑；皮层内尖峰实验仅两只猴、两任务，RT任务R²由0.4759升至0.6607但CO任务由0.7505降至0.7029，且辅助语言建模即预测CO/RT任务标签，难以区分神经-语言空间与额外任务监督的贡献；另有审稿人建议补充VLM波形输入基线。编辑建议做一项针对性复现检查：在相同LaBraM初始化、数据和优化设置下，增加重复种子、非LLM多任务头及常规CO/RT辅助分类头对照，并报告SHHS零样本评估是否使用目标域数据调参。
 
-**局限**　实验主要基于模拟环境与有限真实场景，未在高度动态或复杂社会性环境中验证；与神经科学实证数据的直接对标尚不充分，理论神经机制的解释仍较初步。
+[论文与公开讨论](https://openreview.net/forum?id=i8mS0RauMb) · [PDF](https://openreview.net/pdf?id=i8mS0RauMb) · [返回索引](#contents)
 
-### 不变原子：语言模型表征中局部语义几何的稀疏坐标
+### [Latent Brain State-Guided Mixture-of-Experts for EEG-to-fMRI Reconstruction](<https://openreview.net/forum?id=i6WMPcoUB4>) {#paper-i6WMPcoUB4}
 
-[Invariant Atoms: Sparse Coordinates of Local Semantic Geometry in Language Model Representations](https://openreview.net/forum?id=dOgxNVt2JF) · 周报 7.60 分 · [决定](https://openreview.net/forum?id=dOgxNVt2JF&noteId=OqljohUIcI)
+**中文标题**: 潜在脑状态引导的专家混合模型用于EEG到fMRI重建
 
-该研究提出“不变原子假说”，揭示语言模型表征中语义变化沿稀疏、稳定的局部方向组织，并学习共享语义框架以分离语义位移与干扰变化。这一发现不仅为理解人工神经网络中的语义几何提供了新视角，也为神经科学中群体编码的稀疏坐标与不变表征研究提供了可借鉴的计算框架，有望激发对大脑语义表征几何的跨学科探索。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　实验主要基于语言模型表征，向神经科学等生物系统的直接迁移尚需验证；语义原子的定义与评估受限于当前基准，缺乏与神经活动数据的对照。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-### Mem4Act：学习用于长时程机器人操作的有效潜在记忆
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Mem4Act: Learning Effective Latent Memory for Long-Horizon Robotic Manipulation](https://openreview.net/forum?id=0pOYfKBTmN) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=0pOYfKBTmN&noteId=48GKNnkZv4)
+**相关性**: B · EEG到fMRI重建，四个同步EEG-fMRI数据集验证，属BCI/脑成像交叉
 
-Mem4Act提出了一种为长时程机器人操作设计固定大小潜在记忆的框架，通过显式优化记忆表征来平衡历史信息保留与策略输入长度。其核心思想与神经科学中工作记忆的压缩表征、前额叶-海马交互等议题高度呼应，为理解生物记忆系统如何支持长时程行为提供了可计算的计算模型，并为脑机接口和神经假肢的长期控制提供了方法学借鉴。
+**推荐等级**: 深度解读
 
-**局限**　仅在特定机器人操控任务上验证，记忆表示的可解释性及其向其他序列决策领域（如神经科学行为建模）的迁移尚未探索；固定大小记忆可能限制超长时程任务的扩展性。
+**关键词**: EEG、fMRI、神经血管耦合、混合专家模型、潜状态、脑网络、深度学习、多模态融合
 
-### ObjectStream：以潜在对象作为流式视频理解记忆锚点
+**评分**: 7.40/10
 
-[ObjectStream: Latent Objects as Memory Anchors for Streaming Video Understanding](https://openreview.net/forum?id=I1XtWQTTck) · 周报 7.55 分 · [决定](https://openreview.net/forum?id=I1XtWQTTck&noteId=6KxjQH3EdW)
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.33
 
-ObjectStream 提出了一种无需训练的流式视频理解框架，将潜在对象作为记忆锚点来组织随时间演化的视觉证据。该方法从冻结的视频大语言模型表征中直接诱导出空间连贯的潜在对象，突破了传统基于 token 重要性或时间冗余的管理范式。对神经科学读者而言，这种对象中心记忆机制与海马体位置细胞、物体识别通路中的持续表征有概念上的呼应，为理解动态场景中的记忆巩固与检索提供了可计算的理论模型。
+**亮点**: 受神经血管耦合启发的潜在脑状态引导混合专家模型，实现从EEG到fMRI的高精度重构
 
-**局限**　本质上是Video-LLM推理阶段的记忆管理/上下文压缩方法，属增量式贡献而非新理论；评测集中于少数基准与单一模型族，缺乏跨模型、跨领域的系统泛化验证；潜在物体的稳定性和“物体”语义边界依赖冻结表征质量，对剧烈遮挡、快速形变或高度抽象场景的鲁棒性未充分检验。
+**核心优势**: 创新性地将神经血管耦合的延迟和区域特异性先验融入混合专家架构，通过状态空间混合器与ROI查询实现共享状态推断与区域解码的分离，在四个同步EEG-fMRI数据集上验证了时间重构和功能连接保持的优越性。
 
-### ZoomST：通过可学习的跨粒度变换预训练空间转录组表征
+**研究局限**: 方法依赖于同步EEG-fMRI训练数据，且模型的可解释性及跨数据集泛化能力仍需进一步验证；计算复杂度较高，可能限制实时应用。
 
-[ZoomST: Pretraining Spatial Transcriptomic Representations with Learnable Cross-Granularity Transformations](https://openreview.net/forum?id=fefUm44ACa) · 周报 7.53 分 · [决定](https://openreview.net/forum?id=fefUm44ACa&noteId=o1eK9MfWCY)
+**目标读者**: 神经影像方法学研究者、计算神经科学家、脑机接口与多模态融合领域工程师
 
-ZoomST提出了一种自监督预训练框架，通过可学习的跨粒度变换显式建模空间转录组中随空间上下文扩展而变化的表征。该方法不仅能学习粒度特异的组织表征，还实现了跨尺度兼容，为解析从细胞邻域到解剖区域的多尺度组织架构提供了新工具。对神经科学而言，该框架有望应用于脑图谱构建、脑区边界识别及疾病微环境分析，推动空间转录组数据在神经科学中的深度利用。
+**推荐理由**: 该研究提出E2fMoE框架，利用潜脑状态引导的混合专家模型，从EEG重建fMRI信号。针对神经血管耦合的时空异质性，模型分离共享血流动力学与区域特异性解码，在推理时仅需EEG即可估计BOLD动力学和功能连接，有望降低fMRI采集成本，为脑功能成像提供可扩展的替代方案。方法创新性强，对计算神经科学和多模态融合有重要参考价值。
 
-**局限**　仅在小鼠与人类发育图谱上验证，缺乏神经科学功能实验或跨模态（如电生理、影像）证据；作为会议论文其基线覆盖和方法消融的严谨性仍需同行检验。
+**综合评审与复现建议**: 最有证据支持的发现是架构分解有效：去除MoE后时间相关从0.575降至0.392，BOLD状态对齐使相关由0.548升至0.575；但跨被试相对NeuroBOLT的增益未获统计支持，且FC提升高度依赖训练集模板（去除后FC由0.772降至0.612）。审稿人主要分歧在于发布代码与3.2节递推状态机制不符（实际为尺度汇总上的门控卷积）、FC评估无法复现个别ROI数值及配对不确定性。建议复现时用参与者级bootstrap，并加入仅模板与打乱EEG对照。
 
-### 脉冲驱动的视觉-语言-动作模型
+[论文与公开讨论](https://openreview.net/forum?id=i6WMPcoUB4) · [PDF](https://openreview.net/pdf?id=i6WMPcoUB4) · [返回索引](#contents)
 
-[Spike-driven Vision–Language–Action Model](https://openreview.net/forum?id=y3MPRjDgDg) · 周报 7.53 分 · [决定](https://openreview.net/forum?id=y3MPRjDgDg&noteId=XihYdaNQGV)
+### [Useful or Merely Different? Paired-Control Evaluation for Neural Conditioning of Language Models](<https://openreview.net/forum?id=qskQEF5nGW>) {#paper-qskQEF5nGW}
 
-该研究提出首个脉冲驱动的视觉-语言-动作（VLA）框架，通过稀疏事件驱动计算实现机器人操控的端到端直接训练。相比传统Transformer模型，该方法在保持性能的同时显著降低延迟与能耗，为资源受限平台上的具身智能部署提供了新范式。对神经科学读者而言，这项工作展示了脉冲神经网络在复杂多模态任务中的可行性，为理解大脑高效计算原理及开发类脑智能系统提供了重要参考。
+**中文标题**: 有用还是仅仅不同？语言模型神经条件化的配对对照评估
 
-**局限**　仅在仿真基准上验证，缺乏真实机器人部署和硬件能效实测；与Transformer基线相比的性能差距未充分量化，且脉冲训练的稳定性和可扩展性存疑。
+**期刊**: ICLR 2027 · 主会录用
 
-### 面向任务保持的医学图像重建的反事实支持场
+**研究领域**: 计算与理论神经科学
 
-[Counterfactual Support Fields for Task-Preserving Medical Image Reconstruction](https://openreview.net/forum?id=VKevrwBnq4) · 周报 7.50 分 · [决定](https://openreview.net/forum?id=VKevrwBnq4&noteId=FaotheysSX)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出CSF-Recon框架，利用反事实支持场（CSF）协调空间靶向重建与诊断证据聚合，以解决医学图像重建中全局保真度与诊断质量不匹配的问题。在径向欠采样MRI和稀疏视角CT下，该方法通过诊断边际加权重建误差，显著提升病灶区域的重建质量。对神经科学读者而言，这项工作为脑成像中的病灶检测与定量分析提供了新思路，尤其适用于低信噪比或快速成像场景下的精准诊断。
+**相关性**: B · MEG条件化语言模型，配对对照评估真实MEG对齐效应，属BCI/神经解码
 
-**局限**　仅在两个公开数据集上验证，且依赖训练时的病灶标注；对更复杂病变类型、跨模态泛化和临床部署的鲁棒性未充分证明
+**推荐等级**: 简要提及
 
-### 面向脉冲神经网络在线训练的动力学投影资格迹
+**关键词**: 脑状态解码、语言模型、配对对照评估、JSD、神经条件化、AI4Science
 
-[Dynamics-Projected Eligibility Traces for Online Training of Spiking Neural Networks](https://openreview.net/forum?id=TyAXKrky6y) · 周报 7.45 分 · [决定](https://openreview.net/forum?id=TyAXKrky6y&noteId=DuKCZ5A6Ai)
+**评分**: 7.40/10
 
-该研究针对脉冲神经网络训练中BPTT内存随仿真时长线性增长的核心瓶颈，提出一种动力学投影资格迹在线学习规则，使权重敏感度直接遵循突触后膜电位动力学而非依赖固定衰减。对计算神经科学家而言，它连接了突触可塑性的生物学时间尺度与脉冲神经网络的工程可训练性，提供了一条无需完整时间展开的低内存在线学习路径，对类脑计算和神经形态硬件训练具有直接参考价值。
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.33
 
-**局限**　仅在ICLR会议上发表，尚未在神经科学期刊经过同行评议；实验主要基于分类任务，对更复杂的时序决策和生物合理性验证不足；与BPTT的精度差距仍需进一步缩小。
+**亮点**: 提出配对控制评估原则，区分神经状态条件化中的“有用变形”与“单纯扰动”，为跨模态语言模型提供可迁移的严谨验证框架。
 
-### 神经调制连续耦合动力学用于语言理解
+**核心优势**: 方法学严谨：通过零化与打乱对照、合成与真实MEG双 regime 验证，清晰界定效应量级与边界，避免过度解读。
 
-[Neuromodulated Continuous-Coupled Dynamics for Language Understanding](https://openreview.net/forum?id=uhInIGR5x7) · 周报 7.44 分 · [决定](https://openreview.net/forum?id=uhInIGR5x7&noteId=gVAjHLNP66)
+**研究局限**: 真实MEG效应微弱（ΔNLL约0.1，仅改变10% top-1预测），且依赖特定目标词任务，对标准自回归语言模型的直接增益未证实。
 
-本文提出神经调制的连续耦合神经网络（Ne-CCNN），将原本用于感知数据的连续耦合架构拓展至语言理解任务。其核心创新在于引入输入依赖的神经调制机制，动态调整单元间的耦合强度与邻域范围，从而满足语言处理中内容依赖的整合需求。该工作不仅为语言计算提供了一种可解释的动力学框架，更将神经调制的生物学概念转化为可计算原理，为理解大脑如何通过调质系统灵活配置环路动力学以支持认知功能提供了新的理论视角。
+**目标读者**: 计算神经科学、脑机接口、语言模型条件化及多模态AI研究者，特别是关注神经信号解码与评估方法学的读者。
 
-**局限**　仅在英文和中文基准上与非预训练基线对比，未与同等规模预训练模型系统比较；语言任务上的绝对性能提升幅度有限（最高6.8分），且神经调控通路在第七个基准上无贡献，泛化能力仍需验证。
+**推荐理由**: 该研究将脑状态条件化语言模型作为一个控制问题，提出配对对照评估原则，区分“有用形变”与“一般扰动”。通过JSD和负对数似然量化，为评估脑信号对语言模型的真实增益提供了严谨框架。对神经科学读者而言，这不仅关乎脑机接口与语言解码的可靠性，更提示在利用神经数据增强AI时需警惕虚假相关。
 
-### 脉冲DGCNN：面向高效点云学习的最大优先图脉冲网络
+**综合评审与复现建议**: 最有证据支持的发现来自受控合成TVB实验：随着脑状态维度增加，匹配脑输入在样本配对条件下才改善下一词元NLL，而打乱与高斯匹配信号均损害预测，冻结脑通路则效应消失；真实MEG-MASC中匹配MEG在随机、故事分块和受试者分块划分上较置零及打乱对照降低目标词NLL约0.08–0.11，但效应小、仅约10%样本改变top-1，且留一受试者评估下多名受试者的ΔR-Z与ΔR-S仍低于零，作者定位为受控似然调制而非神经解码。审稿人肯定配对对照与负结果透明，主要分歧在ZERO是否为分布外弱基线、缺乏原版T5与同等容量纯文本基线的直接比较，以及协议新颖性有限。编辑建议复现时在同一划分与词元化下补做训练期神经输入dropout后的ZERO及等容量纯文本模型对照，并报告绝对NLL与均值ΔNLL。
 
-[Spiking DGCNN: Max-First Graph Spiking Networks for Efficient Point Cloud Learning](https://openreview.net/forum?id=UAUwDIekdq) · 周报 7.42 分 · [决定](https://openreview.net/forum?id=UAUwDIekdq&noteId=lzt9awQfbP)
+[论文与公开讨论](https://openreview.net/forum?id=qskQEF5nGW) · [PDF](https://openreview.net/pdf?id=qskQEF5nGW) · [返回索引](#contents)
 
-该研究针对脉冲神经网络与图点云网络结合时的性能退化问题，提出Max-First脉冲规则，在邻域聚合前保留连续特征以完成选择，再经脉冲神经元量化。这一设计显著提升了脉冲DGCNN的准确率与能效，为事件驱动视觉和类脑计算提供了新思路。对神经科学读者而言，它揭示了脉冲时序编码与图结构信息处理的兼容机制，有望启发更生物合理的视觉皮层模型与高效神经形态硬件。
+### [NeuroEvolve: Learning What EEG to Generate for Foundation Model Adaptation](<https://openreview.net/forum?id=30iIfyLndS>) {#paper-30iIfyLndS}
 
-**局限**　仅在点云分类基准上验证，缺乏在更复杂图任务（如分子图、社交网络）上的泛化证据；APTEC模块的伪时间机制与生物合理性关联较弱，且与最新非脉冲图网络（如Graphormer）的对比缺失。
+**中文标题**: NeuroEvolve：学习生成何种脑电数据以适配基础模型
 
-### 一次性条件流匹配用于条件多变量表格数据生成
+**期刊**: ICLR 2027 · 主会录用
 
-[Condition-Once Flow Matching for Conditional Multivariate Tabular Generation](https://openreview.net/forum?id=b5fyX04C1O) · 周报 7.41 分 · [决定](https://openreview.net/forum?id=b5fyX04C1O&noteId=zYofT4Gf8H)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究针对条件多变量表格生成问题，提出条件一次流匹配方法，通过可学习条件源编码上下文信息，减少重复上下文供给，在保持条件位置、不确定性和跨响应依赖的同时提升生成效率。对神经科学中多变量行为、生理或组学数据的联合建模与仿真具有方法学借鉴意义。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　本质是表格生成/流匹配方法论文，领域内影响偏增量；仅在表格任务上验证，标题与摘要均未涉及神经科学或生物机制，跨领域迁移潜力需读者自行推断，且缺少与直接条件速度预测失败的同等量化对比。
+**相关性**: B · EEG基础模型适配的合成数据生成，多任务验证
 
-### 有用还是仅仅不同？语言模型神经条件化的配对对照评估
+**推荐等级**: 深度解读
 
-[Useful or Merely Different? Paired-Control Evaluation for Neural Conditioning of Language Models](https://openreview.net/forum?id=qskQEF5nGW) · 周报 7.40 分 · [决定](https://openreview.net/forum?id=qskQEF5nGW&noteId=Vz2LgUoU65)
+**关键词**: EEG、基础模型、合成数据、反馈驱动、模型适应、神经解码
 
-该研究将脑状态条件化语言模型作为一个控制问题，提出配对对照评估原则，区分“有用形变”与“一般扰动”。通过JSD和负对数似然量化，为评估脑信号对语言模型的真实增益提供了严谨框架。对神经科学读者而言，这不仅关乎脑机接口与语言解码的可靠性，更提示在利用神经数据增强AI时需警惕虚假相关。
+**评分**: 7.39/10
 
-**局限**　真实MEG效应微弱（ΔNLL约0.1，仅改变10% top-1预测），且依赖特定目标词任务，对标准自回归语言模型的直接增益未证实。
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 2.33
 
-### 单细胞JEPA中不变性与信息保留的平衡
+**亮点**: 提出'为模型而生成'的EEG合成新范式，通过闭环反馈学习下游基础模型真正需要的合成数据。
 
-[Balancing Invariance and Information Preservation in Single-Cell JEPA](https://openreview.net/forum?id=iDT8UhdSkV) · 周报 7.39 分 · [决定](https://openreview.net/forum?id=iDT8UhdSkV&noteId=zTsZMXhvo9)
+**核心优势**: 颠覆了传统以高保真度为目标的EEG生成思路，将生成过程与下游模型适配直接耦合，概念新颖且具有跨任务可迁移的潜力。
 
-该研究针对单细胞基因组学中自监督学习的核心矛盾——对噪声不变性与生物信息保留的平衡，通过严格控制变量，系统解析了抗塌缩正则化与观测空间保留目标各自对迁移性能的贡献。虽然领域为单细胞基因组学，但其方法学框架对神经科学中高维神经数据（如电生理、钙成像）的表征学习具有直接借鉴意义，有助于设计更稳健的神经解码模型。
+**研究局限**: 缺乏与真实EEG生成保真度指标的对照分析，闭环策略发现依赖多智能体交互，计算成本与可复现性存疑；实验主要在特定EEG任务上验证，跨模态（如fMRI、 spike）泛化性未探讨。
 
-**局限**　绝对性能增益有限，且仅聚焦单细胞基因组学场景，跨模态（如神经电生理）的普适性尚未验证。
+**目标读者**: 脑机接口、EEG基础模型、生成式AI与神经解码领域的研究者
 
-### 互补检索几何增强多变量时间序列预测
+**推荐理由**: 该研究挑战了合成EEG生成中以高保真度为目标的传统范式，提出应生成对下游模型适应“有益”的EEG数据。NeuroEvolve通过反馈驱动机制学习生成符合模型需求的数据，为EEG基础模型的少样本适应提供了新思路。这项工作不仅对脑电解码方法学有直接推动，也为其他神经模态的合成数据生成与模型适配提供了可借鉴的框架。
 
-[Complementary Retrieval Geometries for Enhancing Multivariate Time Series Forecasting](https://openreview.net/forum?id=uIyemdaCxv) · 周报 7.26 分 · [决定](https://openreview.net/forum?id=uIyemdaCxv&noteId=TedWWrECHO)
+**综合评审与复现建议**: 最有证据支持的发现来自修改阶段的控制实验：在固定参考记录、类别计数与训练协议后，流生成在三个任务上平均平衡准确率均高于重采样或轻度扰动；在预算相同时，基于成功策略更新的规划器优于随机更新或直接采用最佳观测策略。审稿人主要分歧在于增益能否归因于所提机制：有评审指出流生成本身的独立贡献未被隔离，成功筛选的必要性未验证，Table 2/3 提升偏小且缺标准差与显著性检验，也未对比新增真实数据及 REVE、CSBrain 等新模型；另有评审质疑 TS-FID 仅衡量与训练集分布相似，无法证明样本新颖，效用定义限于循环内部。建议复现时固定 CBraMod 三任务设置，补齐同量级额外真实数据对照，并报告多随机种子均值、标准差与显著性检验。
 
-该研究提出CoReG框架，通过构建两种互补的检索几何来增强多变量时间序列预测，解决了传统方法中目标变量时序形状与动态角色共享相似性定义的局限。对神经科学而言，多变量时间序列分析（如多脑区电生理、fMRI）常面临相似性度量单一的问题，CoReG的互补检索思路为神经动力学建模和跨试次预测提供了新工具，尤其适用于脑状态解码和神经环路动态预测。
+[论文与公开讨论](https://openreview.net/forum?id=30iIfyLndS) · [PDF](https://openreview.net/pdf?id=30iIfyLndS) · [返回索引](#contents)
 
-**局限**　方法主要针对多变量时间序列预测，其检索几何设计是否适用于神经科学中常见的非平稳、高噪声或因果结构复杂的时序数据仍有待验证；且缺乏对检索机制可解释性的深入分析。
+### [NeuroAct: Advancing EEG Analysis and Decoding via Dual-Loop Autonomous Research](<https://openreview.net/forum?id=JvtsUUXYk2>) {#paper-JvtsUUXYk2}
 
-### BEATFORMER：面向逐搏分辨心电-光电容积脉搏波表征学习的延迟感知心血管基础模型
+**中文标题**: NeuroAct：通过双环自主研究推进脑电分析与解码
 
-[BEATFORMER: A Delay-Aware Cardiovascular Foundation Model for Beat-Resolved ECG–PPG Representation Learning](https://openreview.net/forum?id=fI7KCDBNtX) · 周报 7.25 分 · [决定](https://openreview.net/forum?id=fI7KCDBNtX&noteId=Hp2asDR6iN)
+**期刊**: ICLR 2027 · 主会录用
 
-BEATFORMER 提出了一种延迟感知的心血管基础模型，通过将同步 ECG 和 PPG 组织为以 R 峰锚定的成对心跳序列，显式建模心跳间延迟，从而分离心内形态与跨拍节律。其延迟感知融合模块和心跳级表征学习为多模态生理信号分析提供了新范式，对神经科学中依赖自主神经监测的研究（如心率变异性与脑状态关联）具有方法学借鉴意义。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　研究局限于心血管双模态生理信号，尚未在神经电生理或跨物种/跨人群外部验证中证明泛化；与通用时序基础模型的公平对比及消融细节仍显不足。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### SWE-bench Science：编程智能体能解决科学工程任务吗？
+**相关性**: B · 自主研究框架优化EEG解码，多任务实验验证提升
 
-[SWE-bench Science: Can Coding Agents Resolve Engineering Tasks in Science?](https://openreview.net/forum?id=HHAQG0hjNv) · 周报 7.25 分 · [决定](https://openreview.net/forum?id=HHAQG0hjNv&noteId=yeUMP6aDlR)
+**推荐等级**: 深度解读
 
-该论文推出SWE-bench Science，首个面向科学软件工程的代码修复基准，涵盖20个科学领域的119个真实任务。它超越简单的任务成功率，深入分析编码智能体在修复科学代码时的失败模式。对神经科学而言，科学软件（如分析工具、仿真平台）的可靠性直接关乎证据链的稳健性；该基准为评估和提升神经科学计算工具的开发与维护自动化提供了关键基础设施。
+**关键词**: EEG、脑机接口、基础模型、自主研究智能体、表征学习、计算建模
 
-**局限**　基准任务规模仍偏小（119个），且主要聚焦软件修复而非科学发现本身；此外，GPT-6 Astra等模型配置依赖闭源API，可复现性与领域外推广性受限。
+**评分**: 7.38/10
 
-### FocusMe：困难声学场景下骨传导引导的语音增强
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.00
 
-[FocusMe: Bone-Conduction-Guided Speech Enhancement in Challenging Acoustic Scenarios](https://openreview.net/forum?id=KriixIUoHK) · 周报 7.25 分 · [决定](https://openreview.net/forum?id=KriixIUoHK&noteId=tiX9vCAOH9)
+**亮点**: 双环自主研究框架让LLM智能体根据脑电信号结构与训练动态自主设计干预，显著提升跨任务解码性能并减少对大量标注的依赖。
 
-FocusMe系统利用骨传导语音同步辅助气传导语音增强，在强干扰下实现因果、免注册的目标说话人提取。其跨模态注意力融合与帧级骨传导说话人表征，为听觉场景分析中的“鸡尾酒会问题”提供了新思路，并展示了可穿戴听觉设备在复杂声学环境中的临床应用潜力。
+**核心优势**: 提出内环假设检验-干预选择与外环经验蒸馏的双环自主研究范式，在四个EEG基准上实现大幅性能提升（如BCIC-IV-2a平衡准确率从34.66%升至50.81%），同时降低LLM token消耗64%。
 
-**局限**　仅在ABCS和ESMB数据集上评估，缺乏与更多最新基线（如基于自监督学习的系统）的比较；骨传导设备的实际佩戴变异性和跨说话人泛化能力未充分验证；消融实验不够全面，难以量化各模块的独立贡献。
+**研究局限**: 主要与基于LLM的基线BrainAgent对比，缺乏与经典EEG解码方法（如EEGNet、DeepConvNet）及更广泛自主研究框架的系统比较；证据局限于EEG解码任务，未涉及神经科学机制验证或跨模态泛化。
 
-### CAST：用于加速MRI的条件采集结构化传输
+**目标读者**: 脑机接口、EEG解码、自主智能体与神经工程领域的研究者，以及对LLM驱动科学发现感兴趣的计算神经科学家。
 
-[CAST: Conditional Acquisition-Structured Transport for Accelerated MRI](https://openreview.net/forum?id=RJK3xPQTFj) · 周报 7.24 分 · [决定](https://openreview.net/forum?id=RJK3xPQTFj&noteId=QDpbqoHf5C)
+**推荐理由**: NeuroAct将自主研究智能体引入EEG分析与解码，通过双环搜索联合优化EEG基础模型、任务特异预测器及其组合，并显式区分信号结构、表征、预测器行为与训练动态对性能和泛化差距的贡献。这为脑机接口、认知评估和睡眠监测中常见的固定流水线与奖励驱动搜索提供了可解释、可复用的自动化替代方案。其价值在于把方法学选择从经验试错推进到系统化机制归因，对关心EEG建模稳健性与跨数据集泛化的研究者具有直接参考意义。
 
-CAST提出了一种用于加速MRI重建的条件流匹配方法，其核心创新在于训练阶段即引入采集算子来结构化源分布和速度场，使采样过程直接对应k空间缺失数据补全。该方法在2D、3D、心脏电影和低场MRI上均优于现有生成模型，为神经影像中高分辨率、快速扫描提供了新的技术路径，尤其对功能MRI和扩散MRI等对时间分辨率敏感的应用具有潜在价值。
+**综合评审与复现建议**: 最有证据支持的发现是：在受控配置下，跨任务经验复用可提升EEG解码表现并降低计算开销——作者报告BCIC-IV-2a平衡准确率由34.66%升至50.81%，LLM token减少64.02%，且设置B中EEGPT平均BA提升7.34点。审稿人主要分歧在于增益归因：多数采纳干预属通用ML修正（类别加权、阈值调整、噪声增强等），部分指标仅BA变化而AUROC不变；经验循环仅四组单次运行且均在运动想象任务上，消融只用CBraMod三个数据集，部分提升可能源于修复弱基线或单次幸运运行，训练/测试标签隔离也未被说明。建议复现：在相同工具、模型池与预算下，对无经验、随机检索经验和经验复用法做多随机种子重复，并报告受试者级指标与置信区间。
 
-**局限**　方法仍属MRI重建领域的增量创新，理论深度有限；跨模态（如fMRI、EEG）迁移需重新设计采集算子，且临床前瞻性验证规模较小。
+[论文与公开讨论](https://openreview.net/forum?id=JvtsUUXYk2) · [PDF](https://openreview.net/pdf?id=JvtsUUXYk2) · [返回索引](#contents)
 
-### TTFS Transformer转换的电位-时间对偶表示
+### [Brain-Conditioned Action Policies for Neural Motor Decoding](<https://openreview.net/forum?id=2rS4h4KlVA>) {#paper-2rS4h4KlVA}
 
-[Potential–Time Dual Representations for TTFS Transformer Conversion](https://openreview.net/forum?id=QfqzKCr5nD) · 周报 7.23 分 · [决定](https://openreview.net/forum?id=QfqzKCr5nD&noteId=1FzDrUCe0h)
+**中文标题**: 基于脑条件的动作策略用于神经运动解码
 
-本文提出了一种将预训练Transformer转换为基于TTFS编码的连续时间脉冲神经网络（SNN）的Φ/Ψ转换框架，利用膜电位空间与脉冲时间空间的对偶关系，构建了一组固定原语算子，并系统评估了转换模型在时间噪声下的鲁棒性。该工作为SNN的构建与部署提供了新的理论工具和实用方法，对理解神经编码的时间维度以及开发低功耗神经形态计算具有重要参考价值，尤其适合关注计算神经科学和类脑智能的研究者阅读。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　主要局限于TTFS编码的转换框架，对更广泛的神经科学理论（如脉冲时序依赖可塑性、多突触集成）的启发性有限；实验评估以标准NLP/视觉任务为主，缺乏对生物合理性或能效优势的深入分析；且未与现有SNN转换方法进行充分对比。
+**研究领域**: 临床与转化神经科学 / 方法学
 
-### 零池主动学习：仅通过元数据选择实验
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Zero-pool Active Learning: Choosing Experiments Through Metadata Alone](https://openreview.net/forum?id=Lxp5qq1wpG) · 周报 7.22 分 · [决定](https://openreview.net/forum?id=Lxp5qq1wpG&noteId=tmo1OaOna1)
+**相关性**: B · 脑信号条件化VLA运动解码，两个神经运动数据集验证
 
-该论文针对数据生成成本高昂的场景（如神经科学中的电生理记录、功能成像或行为学实验），提出了零池主动学习框架ZALMBIES。它摒弃了传统主动学习对初始标注集和未标注池的依赖，仅通过元数据指定实验条件来高效获取数据。对于需要前瞻性生成数据的神经科学实验，该方法有望显著降低样本成本，优化实验设计，并推动数据驱动的神经科学研究范式。
+**推荐等级**: 深度解读
 
-**局限**　理论保证局限于线性模型和固定权重探索设定，实际中模型失配或非平稳环境下的鲁棒性未充分讨论；与神经科学实验的对接仍显初步，且ICLR 2027尚属预印/会议阶段，缺乏独立复现。
+**关键词**: 脑机接口、运动解码、视觉-语言-动作模型、语言对齐、跨模态迁移、人类
 
-### 利用格式塔简洁性原则于扩散模型以防止未授权3D结构重建
+**评分**: 7.30/10
 
-[Exploiting the Law of Prägnanz in Diffusion Models to Prevent Unauthorized 3D Structure Reconstruction](https://openreview.net/forum?id=MC0c6Vsq91) · 周报 7.21 分 · [决定](https://openreview.net/forum?id=MC0c6Vsq91&noteId=UwJ0pyjpr4)
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 2.33
 
-该研究将格式塔心理学的简洁律（Law of Prägnanz）引入扩散模型防御，提出Flatland框架，通过操纵2D视觉信号中的结构信息，阻止未经授权的3D扩散模型重建敏感3D结构。这项工作不仅为AI安全提供了新思路，也揭示了知觉组织原则在生成模型中的计算价值，对神经科学中研究视觉表征与3D感知的学者具有启发意义。
+**亮点**: 利用预训练视觉-语言-动作模型作为先验，通过语言介导对齐实现少数据条件下的神经运动解码
 
-**局限**　简洁律与扩散先验的对应仍停留在行为层面，缺乏机理解释；防御效果依赖低幅注入，在强净化或自适应攻击下的鲁棒性验证有限，且应用价值偏向AI安全而非神经科学本身。
+**核心优势**: 将大规模机器人学习中的VLA模型迁移至神经解码，显著提升跨session解码性能和训练数据效率，为脑机接口提供新范式。
 
-### 用于协方差先验与后验学习的自洽随机插值方法
+**研究局限**: 依赖语言作为中间表征可能丢失细粒度运动信息；仅在两个数据集上验证，跨被试和跨任务泛化性需进一步检验；与端到端神经解码基线的全面对比不足。
 
-[Self-Consistent Stochastic Interpolants for Covariance Prior and Posterior Learning](https://openreview.net/forum?id=mq6KFxmjdK) · 周报 7.21 分 · [决定](https://openreview.net/forum?id=mq6KFxmjdK&noteId=IJ6QHJuS92)
+**目标读者**: 脑机接口、神经工程、计算神经科学及机器人学习领域的研究者
 
-本文提出一种自洽的随机插值框架，用于从带噪协方差估计中学习先验并采样后验，解决了逆问题中无干净数据时的分布去模糊难题。其核心创新在于用条件随机插值模拟EM算法中的后验采样步骤，为神经科学中常见的噪声协方差估计（如功能连接、群体编码协方差）提供了新的概率建模工具。
+**推荐理由**: BrainVLA提出了一种基于预训练视觉-语言-动作（VLA）模型的神经运动解码框架，通过语言介导的对齐，将稀缺的神经-动作配对数据与大规模VLA策略知识相结合，显著缓解了脑机接口中数据不足的瓶颈。该方法在运动解码任务上展示了跨模态迁移的潜力，为临床BCI的实用化提供了可扩展的新范式，值得神经工程与转化神经科学读者关注。
 
-**局限**　计算复杂度随矩阵维度增长较高，实验仅限合成数据、EEG和金融记录，尚未在大型神经影像或高维脑网络数据上验证；对非旋转不变先验的扩展性有限。
+**综合评审与复现建议**: 最有力的证据来自两项数据集上的留出会话因果滚动解码：BrainVLA 报告 D1/D2 的 $R^2$ 分别为 0.65/0.46；在相同划分与滚动协议下重训的消融显示，去除神经—语言对齐降至 0.56/0.41，跳过任务特定 VLA 适配降至 0.39/0.34，支持这两个组件在框架内有贡献。审稿人主要分歧在于增益是否来自神经条件化而非视觉与本体感觉输入，且原始 NoMAD/NDT2 基线为改写的、从头训练至多 30 个 epoch 的版本，原实现与预训练解码器的比较仍缺。编辑建议复现时补做仅用视觉与本体感觉、经同等训练预算重训的 VLA 策略对照，并核查数据效率实验是否对 VLA 适配与神经编码器训练施加同一子集限制及采样单位。
 
-### 模型自身的分类学：多模态大语言模型如何组织人类认知任务
+[论文与公开讨论](https://openreview.net/forum?id=2rS4h4KlVA) · [PDF](https://openreview.net/pdf?id=2rS4h4KlVA) · [返回索引](#contents)
 
-[The Model's Own Taxonomy: How MLLMs Organize Human Cognition Tasks](https://openreview.net/forum?id=uBHXpJZ3Uw) · 周报 7.21 分 · [决定](https://openreview.net/forum?id=uBHXpJZ3Uw&noteId=iNEf3ZdkhY)
+### [Learning Brain-Aligned Visual Representation with Adaptive Temporal Recalibration for EEG-Based Visual Decoding](<https://openreview.net/forum?id=IpaGueuAft>) {#paper-IpaGueuAft}
 
-该研究通过聚类多模态大语言模型的隐藏状态表征，揭示其组织人类认知任务的方式与人类认知分类学之间的三种关系：紧密对应、类别内细分和跨类别重组。这不仅为评估模型与人类认知的相似性提供了新视角，也为理解认知分类的神经计算基础提供了可检验的框架。对认知神经科学家而言，它架起了人工智能与认知理论之间的桥梁，启发如何利用模型表征来反思人类认知结构的本质。
+**中文标题**: 基于自适应时间重校准的脑对齐视觉表征学习用于EEG视觉解码
 
-**局限**　仅基于五个MLLM和特定注意力干预，模型分类与人类认知的对应关系缺乏机制性解释；干预提升幅度有限（3.75-7.98%），且未在神经科学实证数据上验证迁移性。
+**期刊**: ICLR 2027 · 主会录用
 
-### 为什么采样可枚举之物？基因组工具选择的精确策略优化
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[Why Sample What You Can Enumerate? Exact Policy Optimization for Genomic Tool Selection](https://openreview.net/forum?id=9cqxQw3DMn) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=9cqxQw3DMn&noteId=7C0JoVI58z)
+**专题方向**: 脑电、脑磁与脑机接口
 
-本文指出，在工具子集可枚举的专业科学场景中，常用的基于采样的强化学习策略优化（如GRPO）存在结构性失配，并提出了精确策略优化方法。尽管应用背景为基因组学工具选择，但其核心洞见对神经科学中日益增多的AI智能体工具调用、实验设计优化等场景具有直接借鉴意义。该工作为构建可靠、高效的神经科学AI辅助系统提供了严谨的方法学基础。
+**相关性**: B · EEG视觉解码，脑对齐视觉表征与自适应时间重校准，零样本脑到图像检索
 
-**局限**　方法依赖于工具子集空间可枚举这一前提，在工具数量大或连续动作空间中适用性受限；实验主要集中于基因组推理和少数科学领域，跨领域泛化仍需更多验证。
+**推荐等级**: 深度解读
 
-### GED：用于无掩模损伤切片配准的高斯期望形变
+**关键词**: EEG、视觉解码、表征对齐、零样本泛化、时间重校准、计算建模、人类
 
-[GED: Gaussian Expected Deformation for Mask-Free Damaged-Section Registration](https://openreview.net/forum?id=Z8PGaZfqXS) · 周报 7.20 分 · [决定](https://openreview.net/forum?id=Z8PGaZfqXS&noteId=PPhaHgLLQ0)
+**评分**: 7.24/10
 
-该研究针对序列切片电镜连接组学中褶皱和撕裂导致的非刚性形变问题，提出无掩膜的GED配准方法。利用各向异性高斯基元建模局部运动，结合序列RANSAC提取多运动组，在损伤边界处自适应调整支撑域，减少不兼容运动的混合。方法无需手动标注损伤掩膜，为大规模连接组重建提供了更稳健的配准工具，有望提升神经环路图谱的自动化重建精度与效率。
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
 
-**局限**　仅在合成基准上验证，缺乏真实连续切片电镜数据与神经科学下游任务（如突触连接组重建）的实证；与GPO的对比单一，未与更多最新配准方法比较；方法依赖顺序RANSAC初始化和每对优化，计算开销与参数敏感性未充分讨论。
+**亮点**: 双对齐蒸馏与自适应时间重校准，让EEG视觉解码更贴近人脑表征并提升零样本泛化。
 
-### 从何时到何时：用于时间序列时间定位的多实例学习
+**核心优势**: 针对EEG视觉解码中机器视觉与人类感知的表征失配和时间稀疏性两大痛点，提出双对齐策略（多教师蒸馏+跨模态对比学习）与轻量自适应时间重校准模块，方法设计系统且即插即用。
 
-[From Which to When: Multiple Instance Learning for Temporal Localization in Time Series](https://openreview.net/forum?id=PgihJ5B0yl) · 周报 7.19 分 · [决定](https://openreview.net/forum?id=PgihJ5B0yl&noteId=47luG88CTA)
+**研究局限**: 实验主要基于特定EEG数据集和视觉刺激范式，跨被试、跨任务及跨模态的泛化性尚未充分验证；且与神经科学理论的直接关联较弱，更多是工程性改进。
 
-该研究将多实例学习从时间序列分类扩展到时间定位，解决了仅凭序列级标签推断事件发生时刻的难题。提出的稀疏、类别分离的证据选择原则和未选实例监督策略，为神经科学中常见的弱标注时间序列数据（如行为视频、电生理记录）提供了精确时间定位的新思路。方法具有普适性，有望推动行为分析、脑机接口等领域的自动化解析。
+**目标读者**: 脑机接口、计算神经科学、视觉解码与多模态表征学习研究者
 
-**局限**　局限于现有基准数据集，缺乏神经科学真实场景（如钙成像、电生理）的验证，且与最新时序定位方法的对比不足。
+**推荐理由**: 该研究提出BEAT框架，通过脑对齐视觉表征与自适应时间重校准，解决了EEG视觉解码中机器视觉与人类感知的表征失配和时间稀疏性两大瓶颈。方法在零样本泛化上表现突出，为理解视觉感知的神经表征提供了可解释的计算工具，并推动了基于EEG的脑机接口实用化。其创新在于将预训练视觉模型与EEG动态特性深度结合，对计算神经科学和神经工程读者均有重要参考价值。
 
-### CASIN：未知黎曼流形上时间依赖偏微分方程的曲率感知单纯形网络
+**综合评审与复现建议**: 最有证据支持的发现是：在THINGS-EEG的200类零样本检索中，BEAT以三个随机种子、十名被试的均值将个体内Top-1/Top-5从最强基线HVF的75.7%/94.6%提升至81.1%/96.3%，且BAE与ATR在五种EEG骨干上均显示增益，ATR还能保持输入形状即插即用，说明方法具有一定的跨架构可复用性。审稿人的主要分歧在于：更强证据来自消融中两模块的“超加性”交互，即EEGProjector上ATR单独+9.1、BAE单独+13.8，但合并后增益远超二者之和，且BAE单独结果在被试间波动很大；此外HVF未进入跨被试THINGS-EEG和THINGS-MEG比较，重建结果在高层次语义指标占优但在PixCorr、SSIM等低层次指标落后，基线是否同设置重跑亦未完全澄清。编辑建议优先做一项针对性复现：在相同训练日程与收敛检查下，将ATR替换为参数量匹配但非自适应的固定分块线性预处理，分离“时间信息选择”与“优化稳定化”的贡献，并补跑HVF进入跨被试与重建对照。
 
-[CASIN: Curvature-Aware SImplicial Networks for Time-Dependent PDEs on Unknown Riemannian Manifolds](https://openreview.net/forum?id=E5fLHcNXwA) · 周报 7.17 分 · [决定](https://openreview.net/forum?id=E5fLHcNXwA&noteId=DCB0rEZCF7)
+[论文与公开讨论](https://openreview.net/forum?id=IpaGueuAft) · [PDF](https://openreview.net/pdf?id=IpaGueuAft) · [返回索引](#contents)
 
-该研究提出CASIN，一种在未知黎曼流形上求解时间依赖偏微分方程的曲率感知单纯形网络。它仅依赖有限、不规则采样的系统状态估计，即可同时推断潜藏流形几何并求解演化方程。对神经科学而言，这为处理EEG/MEG电极不规则布局、皮层表面几何未知以及fMRI时空插值等场景提供了新的计算工具，有望提升神经场建模与脑状态估计的几何保真度。
+### [CaMBRAIN: Real-time, Continuous EEG Inference with Causal State Space Models](<https://openreview.net/forum?id=vOYhrGXdrQ>) {#paper-vOYhrGXdrQ}
 
-**局限**　验证集中在反应-扩散型PDE和牙面/合成流形，尚未展示对更一般非线性PDE、高维流形或噪声/稀疏观测的鲁棒性；与经典数值方法及图神经PDE求解器的理论保证和计算复杂度对比不足；会议论文的篇幅限制可能使曲率估计细节和消融不够充分。
+**中文标题**: CaMBRAIN：基于因果状态空间模型的实时连续脑电推断
 
-### GPS：几何感知与周边背景协同的跨域小样本医学图像分割
+**期刊**: ICLR 2027 · 主会录用
 
-[GPS: Geometry-aware and Peripheral-background Synergy for Cross-Domain Few-Shot Medical Image Segmentation](https://openreview.net/forum?id=1oxXmuogPk) · 周报 7.16 分 · [决定](https://openreview.net/forum?id=1oxXmuogPk&noteId=2sNCi6Irj6)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究针对跨域小样本医学图像分割中的域偏移问题，提出几何感知与周边背景协同的GPS框架，通过捕获稳定的解剖几何结构而非易变的纹理特征，显著提升了模型在未见模态（如MRI到CT）上的泛化能力。其核心思想——利用解剖结构的几何不变性来抵抗域偏移——对神经影像分析具有重要启示，尤其适用于多中心、多模态脑影像的跨域分割与病灶检测任务，为开发鲁棒的神经影像分析工具提供了新思路。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　核心论点基于器官几何拓扑跨域一致的强假设，在病理形变、术后重建或软组织形变显著的场景下可能失效；仅在三个基准上验证，缺乏大规模多中心临床数据与参数敏感性分析。
+**相关性**: B · 因果状态空间模型实时EEG推理，多基准SOTA
 
-### 知道在哪里却读不懂内容：MLLMs中显著性诱导的访问失败
+**推荐等级**: 深度解读
 
-[Knowing Where Without Reading What: Saliency-Induced Access Failure in MLLMs](https://openreview.net/forum?id=Fwc9p8VlfU) · 周报 7.15 分 · [决定](https://openreview.net/forum?id=Fwc9p8VlfU&noteId=8BNlwM7fKh)
+**关键词**: EEG、状态空间模型、实时推理、持续监测、长序列建模、机器学习、癫痫监测、睡眠
 
-DECOY基准利用眼动数据集构建视觉显著性与任务相关性冲突的场景，系统评估多模态大模型在定位证据后能否克服显著干扰。该研究揭示了模型在注意选择上的失败模式，与人类注意捕获和认知控制研究形成直接对话，为理解人工与生物视觉注意的异同提供了新视角。
+**评分**: 7.23/10
 
-**局限**　仍属VQA基准与行为/表征诊断研究，缺乏因果干预与训练改进验证；摘要未展示跨数据集泛化、显著性度量效度与模型规模/提示敏感性控制，结论向通用多模态推理外推有限。
+**同行评审**: 3、4、2 分 · 均分 3.00/4 · 平均置信度 2.67
 
-### 轻装前行：为长程智能体构建面向对象的上下文
+**亮点**: 首个因果状态空间模型实现实时连续EEG推理，以线性复杂度突破长程EEG建模瓶颈
 
-[Pack Light, CarryOn: Building Object-Oriented Context for Long-Horizon Agents](https://openreview.net/forum?id=ld4BYzroVP) · 周报 7.15 分 · [决定](https://openreview.net/forum?id=ld4BYzroVP&noteId=lK6u6bJJcg)
+**核心优势**: 针对EEG因果特性设计单向SSM架构，并配套多阶段自监督训练策略，在多个基准上实现SOTA且计算效率提升高达158倍
 
-CarryOn提出了一种对象导向的上下文运行时，将长时程智能体的继续执行建立在可复用任务对象而非交互历史上。该方法通过构建延续载体（continuation carriers）来组织上下文，有效压缩了累积的交互历史，为解决长时程任务中的记忆与状态管理提供了新思路。对神经科学而言，该框架与大脑如何压缩经验、提取可复用结构以支持长时程行为有概念上的呼应，也为构建更高效的类脑智能体提供了工程参考。
+**研究局限**: 实验主要基于公开EEG基准，缺乏与临床金标准或大规模前瞻性队列的验证；因果性假设虽合理但未充分讨论罕见双向神经事件的影响
 
-**局限**　本文属于AI智能体系统工程范畴，与神经科学及计算/系统生物学的直接关联较弱；实验仅在两个基准上验证，泛化性和在真实复杂任务中的鲁棒性有待进一步检验。
+**目标读者**: 计算神经科学、脑机接口、临床神经生理学及边缘AI部署研究者
 
-### OmniMM：基于生物力学骨架运动的统一语言-动作模型
+**推荐理由**: 该研究提出CaMBRAIN框架，利用因果状态空间模型实现EEG信号的实时连续推理，解决了传统Transformer因二次复杂度无法处理数小时长程EEG的瓶颈。其核心创新在于将因果性与状态空间建模结合，支持无限长度序列的在线推断，为睡眠分期、癫痫监测等临床场景提供了可部署的实时解决方案。方法学上，它规避了注意力机制的 quadratic 缩放，显著降低计算开销，同时保持时序依赖性。对神经科学读者而言，这项工作展示了如何将前沿序列建模技术适配于非平稳、高噪声的脑电信号，推动了可穿戴与床旁监测的实用化，并为闭环神经调控提供了低延迟推断基础。
 
-[OmniMM: A Unified Language-Motion Model with Biomechanical Skeleton Motion](https://openreview.net/forum?id=no9B6rTq9l) · 周报 7.15 分 · [决定](https://openreview.net/forum?id=no9B6rTq9l&noteId=UOLhK6xqnT)
+**综合评审与复现建议**: 最有证据支持的发现是：CaMBRAIN能保留跨窗口隐藏状态并连续更新，在伪迹、癫痫、异常与压力检测等任务上取得有竞争力结果，且持续计算量比EEG基础模型基线低6–158倍；作者报告流式与并行数值一致。审稿人分歧在于，这未必证明模型有效利用了数分钟至数小时的长程记忆：预训练仅用5秒窗口、4个62.5毫秒patch的未来预测且位置嵌入每80 patch重复；主实验还存在零相位滤波与窗口级归一化使用未来样本的问题。编辑建议将“长程连续”限定为保留状态的连续推断。针对性复现应在TUAB或TUAR上采用端到端因果滤波和归一化，并在CHB-MIT测试10秒、30秒和数分钟重置间隔下的准确性，同时记录长达数小时流式运行的延迟与显存。
 
-OmniMM 将生物力学骨骼运动作为一等多模态，与参数化运动和语言统一建模，实现了运动生成、理解与跨表征双向拟合。其核心创新在于用解剖驱动的骨骼约束替代纯表面参数化，使生成的运动更符合人体骨骼力学。对神经科学而言，这为研究运动控制、运动障碍及脑机接口提供了更生物可信的计算框架，并可能推动行为学分析与神经假肢的跨学科融合。
+[论文与公开讨论](https://openreview.net/forum?id=vOYhrGXdrQ) · [PDF](https://openreview.net/pdf?id=vOYhrGXdrQ) · [返回索引](#contents)
 
-**局限**　生物力学骨架运动仅从SMPL序列恢复，可能引入系统偏差；缺乏真实生物力学数据验证；实验主要在计算指标上，尚未展示在神经科学或临床中的直接应用。
+### [PACE: PROGRESSIVE AFFECTIVE ALIGNMENT FOR EEG FOUNDATION MODELS](<https://openreview.net/forum?id=9QdMLgXMOk>) {#paper-9QdMLgXMOk}
 
-### LocalProp：神经局部化的内存高效反向传播
+**中文标题**: PACE：面向脑电基础模型的渐进式情感对齐
 
-[LocalProp: Neuro-Localized Memory-Efficient Backpropagation](https://openreview.net/forum?id=X5gp1Cy51A) · 周报 7.15 分 · [决定](https://openreview.net/forum?id=X5gp1Cy51A&noteId=wsIyuzhBBg)
+**期刊**: ICLR 2027 · 主会录用
 
-LocalProp提出了一种局部化、记忆高效的反向传播训练方法，其核心思想源于大脑学习的局部性原理。该方法在预训练（基于I-JEPA）后通过局部权重更新和剪枝，显著降低了训练内存需求，同时保持了模型性能。对于神经科学读者，这项工作不仅为理解生物学习规则提供了计算模型，也为资源受限的神经数据分析（如大规模电生理或影像数据）提供了高效训练工具。其生物合理性启发了对突触局部可塑性机制的再思考，值得计算神经科学家关注。
+**研究领域**: 方法学 / 计算与理论神经科学
 
-**局限**　方法本质上是局部反向传播的变体，创新性有限；与现有局部学习方法的比较不够全面，且摘要中未提供具体性能增益和内存节省的量化数据。
+**专题方向**: 脑电、脑磁与脑机接口
 
-### 脑数据作为块重要性度量用于深度剪枝
+**相关性**: B · EEG基础模型情感迁移后训练，12数据集4骨干，明确EEG情感任务
 
-[Brain Data as a Block-Importance Metric for Depth Pruning](https://openreview.net/forum?id=LX5bsMJNui) · 周报 7.14 分 · [决定](https://openreview.net/forum?id=LX5bsMJNui&noteId=GIYOrZN73s)
+**推荐等级**: 深度解读
 
-本文创新性地利用脑-模型对齐分数作为深度神经网络块重要性的度量，提出两种模型无关的剪枝指标。研究基于自然场景数据集，验证了对齐变化能否反映网络组件功能重要性，为理解生物与人工神经网络表征关联提供了新视角。对神经科学读者而言，这不仅深化了对脑-模型对齐功能意义的认识，也为神经网络压缩和可解释性研究提供了新工具，有望促进计算神经科学与深度学习的交叉融合。
+**关键词**: EEG、情感计算、基础模型、对比学习、迁移学习、表征对齐、跨被试泛化
 
-**局限**　依赖Natural Scenes Dataset的fMRI数据，泛化到其他模态或任务需进一步验证；理论机制（为何导数能反映重要性）仍较初步，且仅评估了视觉模型。
+**评分**: 7.20/10
 
-### 发现特征流形需要什么？
+**同行评审**: 1、3、3 分 · 均分 2.33/4 · 平均置信度 3.33
 
-[What does it take to find a feature manifold?](https://openreview.net/forum?id=XEG92F8KVG) · 周报 7.13 分 · [决定](https://openreview.net/forum?id=XEG92F8KVG&noteId=XeXppoj2zF)
+**亮点**: 渐进式情感对齐后训练：在异质EEG数据集间架起可迁移情感表征的桥梁。
 
-该研究深入探讨了神经网络中“特征流形”的发现与表征方法，以语言模型中的字符计数为例，系统评估了多种降维和特征识别技术。尽管研究对象是人工神经网络，但其方法论（如流形发现、特征解耦）与神经科学中群体编码、表征几何的研究高度同构。对于面临高维神经数据（如钙成像、电生理）的计算神经科学家，本文提供了可迁移的分析框架和严谨的基准测试，有助于推动从神经活动中提取低维计算变量的标准化流程。
+**核心优势**: 在12个完全留出的目标数据集和4种基础模型上系统验证，性能提升显著且一致，阶段消融支持渐进策略。
 
-**局限**　本质上是单一案例的深度剖析，结论的普适性受限于特定任务与模型，且将聚类latent可视化回原始激活未能呈现清晰结构，削弱了所提流程的直接实用价值。
+**研究局限**: 方法本质是对比学习的扩展应用，创新性有限；未涉及神经科学机制解释，且依赖大量标注数据。
 
-### ACT-SNN：活动约束的两阶段转换实现高效脉冲大语言模型
+**目标读者**: 脑机接口、情感计算、EEG基础模型及迁移学习研究者
 
-[ACT-SNN: Activity-Constrained Two-Stage Conversion for Efficient Spiking Large Language Models](https://openreview.net/forum?id=TlO7NHkqAg) · 周报 7.12 分 · [决定](https://openreview.net/forum?id=TlO7NHkqAg&noteId=TpSX5tQD4U)
+**推荐理由**: 该论文针对EEG情感基础模型跨被试、跨数据集迁移困难的问题，提出渐进式情感对比增强（PACE）后训练框架。通过诊断四个EEG基础模型的冻结表征，作者发现情感关系在个体内远比跨数据集稳定，揭示了可恢复情感信息与可迁移情感组织之间的鸿沟。PACE通过渐进式对比学习对齐情感表征，有效提升了跨域泛化性能。这项工作为EEG基础模型的情感解码提供了可迁移的表征学习方案，对脑机接口和情感神经科学具有重要方法学价值。
 
-该研究提出ACT-SNN框架，通过活动约束的两阶段转换，将大语言模型高效转化为脉冲神经网络，在保持高转换精度的同时显著降低脉冲活动与能耗，并缓解层间时序累积导致的串行延迟。其核心创新在于基增强多阈值神经元（BA-MTN）联合学习基变换与活动约束，为脉冲神经网络在真实大规模任务中的能效优化提供了新思路。对神经科学读者而言，这项工作不仅展示了脉冲计算范式在复杂认知任务中的可行性，也为理解生物神经网络的高效能信息处理机制提供了计算模型参考。
+**综合评审与复现建议**: 最有证据支持的发现是：在12个完全留出的目标数据集、四种EEG基础模型骨干上，从数据集内跨被试情感对齐开始的Stage 1即可稳定提升下游表现，而单独直接进行跨数据集对齐反而低于未改造骨干；这一负结果支持渐进式策略的必要性。审稿人主要分歧在于创新性与收益归属：一方认为跨被试退化属已知现象且方法增量有限，另一方肯定分层诊断和广泛留出评估，但指出多数增益来自Stage 1，Stage 2平均仅约增1.93个全微调百分点、0.87个线性探测百分点，想象范式接近随机水平，且跨范式关系AUC提升幅度较小；跨“诱发情境”的证据也主要集中于视频数据。编辑建议补做一项复现检查：在相同样本暴露与训练预算下比较仅Stage 1、Stage 1加Stage 2及CE/SupCon/VREx，报告逐数据集平衡准确率、宏F1、关系AUC和计算成本，并核查源-目标数据集的被试与刺激重叠。
 
-**局限**　方法依赖特定的神经元和阈值设计，在更广泛的模型架构（如MoE）和硬件平台上的通用性尚未验证；能耗评估基于估计而非实际芯片测量，且缺乏与神经科学中脉冲活动约束的生理合理性对照。
+[论文与公开讨论](https://openreview.net/forum?id=9QdMLgXMOk) · [PDF](https://openreview.net/pdf?id=9QdMLgXMOk) · [返回索引](#contents)
 
-### 基于赢者通吃注意力的无Softmax脉冲Transformer用于语言建模
+### [OmniBrain: An Experience-Driven Agent for Evidence-Grounded Clinical EEG Diagnosis](<https://openreview.net/forum?id=NFMLqAiQOE>) {#paper-NFMLqAiQOE}
 
-[Softmax-Free Spiking Transformers for Language Modeling via Winner-Take-All Attention](https://openreview.net/forum?id=dkrS44C3mg) · 周报 7.10 分 · [决定](https://openreview.net/forum?id=dkrS44C3mg&noteId=aRbffdr8yB)
+**中文标题**: OmniBrain：一种经验驱动的智能体用于基于证据的临床脑电图诊断
 
-该研究针对脉冲Transformer在语言建模中的计算瓶颈，提出无softmax的赢者通吃（WTA）注意力机制，实现了脉冲驱动的自注意力。这不仅显著降低能耗与计算复杂度，更契合神经形态硬件部署，为构建高效、生物启发的语言模型提供了新路径。对神经科学读者而言，WTA机制与皮层竞争性交互高度相似，为理解注意力与稀疏编码的神经实现提供了计算模型参考。
+**期刊**: ICLR 2027 · 主会录用
 
-**局限**　仅为会议论文预印本，实验基线可能不包含最新非脉冲Transformer；WTA机制的生物合理性论证不足，且未报告与标准softmax注意力在能耗-精度权衡上的严格定量对比。
+**研究领域**: 临床与转化神经科学 / 方法学
 
-### 双曲逆向强化学习
+**专题方向**: 脑电、脑磁与脑机接口
 
-[Hyperbolic Inverse Reinforcement Learning](https://openreview.net/forum?id=V7TOJEo6ZT) · 周报 7.06 分 · [决定](https://openreview.net/forum?id=V7TOJEo6ZT&noteId=BAvpU9nmXi)
+**相关性**: B · 临床EEG诊断智能体，证据验证循环与跨数据集迁移
 
-该研究提出双曲逆强化学习（Hyperbolic IRL），首次将双曲几何引入奖励函数建模，以捕捉特征空间中的层次结构。受神经环路几何组织启发，该方法在预测准确性和可解释性上优于传统线性或神经网络IRL。对神经科学而言，它不仅为理解基于层次表征的决策提供了新工具，也为从行为数据中推断内在价值提供了几何先验，有望推动计算神经科学与强化学习理论的交叉。
+**推荐等级**: 深度解读
 
-**局限**　方法在标准基准上仅与 SOTA 持平而非超越，双曲几何的计算开销与稳定性未充分讨论，且神经科学应用仅限单一场景，跨物种/任务泛化性有待验证。
+**关键词**: EEG、临床诊断、智能体、基础模型、可解释性、验证策略、人类、机器学习
 
-### 将ViT注意力权重构建为层次树结构
+**评分**: 7.20/10
 
-[ViT Attention Weight as a Hierarchical Tree](https://openreview.net/forum?id=z9uTxlflad) · 周报 7.06 分 · [决定](https://openreview.net/forum?id=z9uTxlflad&noteId=V5xKYuDfdB)
+**同行评审**: 3、1、2 分 · 均分 2.00/4 · 平均置信度 2.67
 
-该研究针对Vision Transformer中注意力权重噪声大、难以解释的问题，提出从单个query-key对层面分析注意力，定义QK特征并构建层次树结构，揭示了注意力权重的结构化模式。虽然属于计算机视觉领域，但其对注意力机制的深入解析为神经科学中注意力、表征层次等研究提供了新的计算视角和方法借鉴，尤其对理解生物注意力机制和构建可解释神经模型具有启发意义。
+**亮点**: 不更新模型权重，仅通过诊断反馈学习可复用的EEG解读与验证指南，实现证据锚定的临床诊断。
 
-**局限**　方法依赖于递归聚类的超参数选择，且仅在ViT上验证，在更复杂架构（如多模态Transformer）和神经科学数据上的泛化性尚未证明。
+**核心优势**: 提出诊断推理图（DIG）与临床证据验证循环（CEVL），将成功与失败案例的对比转化为可复用指导，且经验可跨数据集迁移。
 
-### SpikeMoE：受脑启发的竞争性路由实现灵活的脉冲专家混合模型
+**研究局限**: 证据完全基于冻结基础模型，缺乏与临床医生前瞻性对照；跨疾病泛化仅验证帕金森病，且DIG提取依赖LLM可能引入偏差。
 
-[SpikeMoE: Brain-Inspired Competitive Routing for Flexible Spiking Mixture-of-Experts](https://openreview.net/forum?id=HM2yW3MmCx) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=HM2yW3MmCx&noteId=7faIWtXzxu)
+**目标读者**: 临床神经电生理学家、医学AI研究者、计算神经科学及系统生物学交叉领域学者
 
-该工作将海马CA1区的竞争-抑制机制抽象为脉冲k-WTA路由器，用于脉冲混合专家模型，实现了受生物启发的灵活条件计算。对神经科学读者而言，它展示了如何从环路竞争原理中提取可计算规则，并为研究脉冲活动驱动的专家选择提供了新视角。
+**推荐理由**: OmniBrain针对临床EEG诊断中“预测结果缺乏可核查依据”的关键痛点，提出一个无需更新模型权重、可从诊断反馈中学习解释与验证策略的智能体框架。它把模糊的EEG判读转化为可追溯的证据核查流程，在临床语境中提示哪些发现需要进一步检查以及如何评估。该工作将基础模型的预测能力与临床可解释性、质量控制需求结合，对癫痫等EEG相关疾病的辅助诊断落地具有直接转化价值，也为医学AI的可信部署提供了可借鉴的方法学范式。
 
-**局限**　核心路由仅映射CA1竞争抑制的单一机制，缺乏对生物竞争动力学的定量拟合或实证；能量效率评估依赖仿真/理论估算而非真实神经形态硬件，对比基准以SNN基线为主，对ANN优势的边际贡献有限。
+**综合评审与复现建议**: 最有证据支持的发现是同一记录内成功与失败诊断推理的配对对比可提炼可复用指导：在匹配记录、尝试对与库预算条件下，基于诊断推理图的提取优于直接文本提取；冻结经验库在帕金森病五个留出数据集上平均提升约12.11%平衡准确率，且在无法读取基础模型预测、四种库构建下增益仍存（作者报告，领域主席认可）。主要分歧在于测试集过小（8例OCD、12例AD/FTD、13例精神分裂）且缺受试者层区间；推理时读取四个基础模型预测，缺少无模型与纯模型聚合对照；合并源训练下BIOT（82.7%）、BENDR（80.8%）高于OmniBrain（78.85%，审稿观点）。编辑建议补做仅用信号工具、不读取基础模型预测的消融，并报告受试者层配对自助法区间。
 
-### 渐进式任务条件校正用于语义分割
+[论文与公开讨论](https://openreview.net/forum?id=NFMLqAiQOE) · [PDF](https://openreview.net/pdf?id=NFMLqAiQOE) · [返回索引](#contents)
 
-[Progressive Task-Conditioned Correction for Semantic Segmentation](https://openreview.net/forum?id=iMcxrF1iEf) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=iMcxrF1iEf&noteId=X2n2Gx9L6K)
+### [NeuroWeave: Frequency-Factorized Multi-Slot Discrete Targets for Masked EEG Pre-Training](<https://openreview.net/forum?id=BMFkVzbSsO>) {#paper-BMFkVzbSsO}
 
-该研究提出DiCoSeg框架，将层级分割解码重构为渐进式任务条件校正问题，通过一致性引导的方向聚合和校正融合块，动态调整编码器与解码器特征间的差异。其核心思想——将多尺度表征间的“不一致”视为可定向修正的任务信号，而非简单融合——对神经科学中多尺度、多模态数据整合（如跨脑区、跨层次神经活动建模）具有直接借鉴意义。方法学上，其任务条件校正机制为处理神经影像分割、神经元追踪等任务中的层级特征融合提供了新思路。
+**中文标题**: NeuroWeave：面向掩码脑电预训练的频率因子化多槽离散目标
 
-**局限**　仍属架构改进型工作，理论深度与跨领域普适性有限；实验主要覆盖分割任务，对神经科学等领域的直接迁移证据不足；与现有分层解码方法的本质差异需更严格消融与理论分析。
+**期刊**: ICLR 2027 · 主会录用
 
-### 通过原则性后验匹配实现无偏扩散变分反演
+**研究领域**: 方法学 / 计算与理论神经科学
 
-[Towards Unbiased Diffusion Variational Inversion via Principled Posterior Matching](https://openreview.net/forum?id=k4hW7kO4qJ) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=k4hW7kO4qJ&noteId=RwPHPFaytt)
+**专题方向**: 脑电、脑磁与脑机接口
 
-该研究提出Principled Posterior Matching (PPM)，一种基于分数的变分框架，用于扩散模型中的无偏后验推断，支持粒子优化和摊销推理。对于神经科学中常见的逆问题（如fMRI解码、钙成像去噪、EEG源定位），PPM提供了 scalable 且非退化的后验估计新途径，有望提升脑信号反演与模型可解释性。
+**相关性**: B · EEG掩码预训练频带分解目标，六数据集下游迁移验证
 
-**局限**　实际性能依赖于预训练分数模型的估计精度，且实验主要局限于计算成像任务，在神经科学逆问题（如神经解码、脑源成像）中的有效性和可扩展性尚未验证。
+**推荐等级**: 深度解读
 
-### 定义在对称正定流形上的函数数据的几何特征学习
+**关键词**: EEG、自监督预训练、频带分解、Transformer、表征学习、计算建模
 
-[Geometric Feature Learning for Functional Data Valued on the Symmetric Positive Definite Manifold](https://openreview.net/forum?id=lRQA08VHtX) · 周报 7.05 分 · [决定](https://openreview.net/forum?id=lRQA08VHtX&noteId=JEwgYmsAMk)
+**评分**: 7.13/10
 
-本文提出MatFAE，一种在对称正定（SPD）矩阵流形上学习连续轨迹的函数型神经网络。与常规离散序列模型不同，它将轨迹视为连续函数，可编码一阶导数等动态特征，并保持流形的内在几何结构。该方法对神经科学中脑功能连接矩阵、EEG/EMG协方差序列、运动轨迹等SPD值数据的建模具有直接价值，为分析动态脑网络提供了新的几何深度学习工具。
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.67
 
-**局限**　实验仍局限于若干fMRI数据集，缺乏大规模多中心泛化与下游临床任务的严密验证；矩阵分解层的高计算成本和数值稳定性、以及“可解释性”承诺的定量评估尚不充分。
+**亮点**: 频段因子化多槽离散目标为掩码EEG预训练提供了一种容量可控且可解释的表征设计。
 
-### 阈值而非归一化：以同等性能、无额外开销的稳态脉冲层
+**核心优势**: 通过分阶段评估（分词器容量、掩码重建、频段选择、下游迁移）系统性地解耦了目标结构的影响，证明了频率因子化目标在低频频段重建上的优势，并在六个数据集上一致超越多个强基线。
 
-[Thresholds, Not Normalization: A Homeostatic Spiking Layer at Parity Without the Overhead](https://openreview.net/forum?id=DJi2Bvtotc) · 周报 7.03 分 · [决定](https://openreview.net/forum?id=DJi2Bvtotc&noteId=AZxDfwIBP1)
+**研究局限**: 下游频段选择实验主要基于TUAB和TUEV验证集，且beta/gamma频段无一致收益的结论可能受限于数据集和任务范式；频段划分（delta/theta/alpha）采用固定先验，未探索自适应频段分解。
 
-该研究提出HomeoLayer，用阈值适应替代传统归一化，在脉冲神经网络中实现无额外开销的稳态调节。其核心创新在于将归一化负担从电流转移到阈值，利用ℓ2权重归一化和逐特征仿射变换，在训练中避免批归约与开方运算，推理时无需存储缩放参数。这一设计不仅提升了计算效率，更在机制上模拟了神经元的稳态可塑性，为理解生物神经系统的阈值调节提供了计算模型。对神经科学读者而言，它展示了如何从生物原理中提炼出高效算法，并启发了对神经元适应机制的深入思考。
+**目标读者**: 脑电信号处理、自监督学习、计算神经科学和脑机接口领域的研究者与工程师
 
-**局限**　实验仅限四个事件流分类基准与两种架构，缺少与更先进归一化方法或大规模Transformer类SNN的对比；阈值控制器的稳定性条件与训练收敛性缺少理论保证，且摘要未给出推理延迟/能耗的实测数据，'无开销'主要停留在算法账面而非硬件实测。
+**推荐理由**: NeuroWeave针对EEG自监督预训练中离散目标设计的关键瓶颈，提出按delta、theta、alpha频带分解并采用多槽离散表示，避免了单一宽带码对异质节律的压缩。其分阶段评估揭示了目标结构与容量对表征质量的影响，为EEG基础模型提供了更可解释的预训练范式，对脑电信号解码与临床转化具有方法学推动价值。
 
-### KFC-SNN：用于鲁棒时间学习的卡尔曼滤波复值脉冲神经网络
+**综合评审与复现建议**: 最有证据支持的发现来自匹配对照：与等规模的宽带VQ目标相比，按δ/θ/α分频并单频多槽表示的目标，在低频、尤其θ与α掩码重建上更优（审稿人核对表1全部十行NMAE成立），六数据集精细调优也优于内部S1、RawVQ与回归对照，但多数优势幅度有限。评审主要分歧在于频带选择可能使用了TUAB、TUEV测试结果、槽数增益未做等比特预算和均衡码本利用率的检验、预训练收益缺少同骨干随机初始化对照，外部SOTA比较被作者自己称为描述性。建议复现时改为验证集选带、仅对当选配置报测试，并补同骨干随机初始化及等比特（如S=2,K=32对S=1,K=1024）多槽对照。
 
-[KFC-SNN: A Kalman-Filtered Complex-Valued Spiking Neural Network for Robust Temporal Learning](https://openreview.net/forum?id=FUoYzhoj4l) · 周报 7.01 分 · [决定](https://openreview.net/forum?id=FUoYzhoj4l&noteId=SE1SAsEK59)
+[论文与公开讨论](https://openreview.net/forum?id=BMFkVzbSsO) · [PDF](https://openreview.net/pdf?id=BMFkVzbSsO) · [返回索引](#contents)
 
-该研究提出KFC-SNN，将卡尔曼滤波的预测-校正原理与复数脉冲神经网络结合，以增强时序学习的鲁棒性。其核心创新在于用估计理论框架重新诠释生物启发的门控机制，为理解神经元如何整合历史信息与当前输入提供了新视角。对神经科学读者而言，这项工作不仅展示了脉冲网络在噪声环境下的可靠性提升，更提示了预测编码与神经动力学之间的潜在联系，值得计算神经科学家关注。
+### [DANCE: Domain-Aware Network-Coupling Encoder for Coordinate-Free Intracranial EEG Representation Learning](<https://openreview.net/forum?id=LaGB9LEo2J>) {#paper-LaGB9LEo2J}
 
-**局限**　实验验证局限于音频和长文本分类，缺乏与主流SNN基线在更广泛时序任务（如神经形态数据集、强化学习）上的全面比较；复数脉冲的生物学合理性及硬件实现成本未充分讨论。
+**中文标题**: DANCE：用于无坐标颅内脑电表征学习的域感知网络耦合编码器
 
-### 马尔可夫过程间传输的条件流匹配方法
+**期刊**: ICLR 2027 · 主会录用
 
-[Conditional Flow Matching for Transport Between Markov Processes](https://openreview.net/forum?id=wZj8oLznJK) · 周报 7.01 分 · [决定](https://openreview.net/forum?id=wZj8oLznJK&noteId=v6aiwK74UL)
+**研究领域**: 方法学 / 计算与理论神经科学
 
-该研究提出条件流匹配算法，用于在两个马尔可夫过程轨迹之间进行转换，保持目标马尔可夫结构。虽然源于机器学习，但对神经科学中多种序列转换任务（如神经轨迹对齐、行为序列生成、脑状态转换建模）具有直接方法学价值。其递归生成框架可应用于神经动力学建模和跨条件数据转换，为计算神经科学提供了新的工具。
+**专题方向**: 脑电、脑磁与脑机接口
 
-**局限**　实证仅限EEG图像检索单一任务，且依赖预训练编码器冻结，对更广泛神经科学场景（如钙成像、多通道电生理）的泛化性尚未验证。
+**相关性**: B · iEEG自监督表征学习，以功能连接为预训练目标，跨三数据集含语言解码
+
+**推荐等级**: 深度解读
+
+**关键词**: iEEG、自监督学习、功能连接、表征学习、网络耦合、计算建模
+
+**评分**: 7.13/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 将功能连接直接嵌入自监督预训练目标，实现跨电极配置的颅内脑电通用表征学习。
+
+**核心优势**: 提出域感知的网络耦合编码器，在预训练中显式建模电极间功能连接，并在三个异质数据集上验证了跨场景迁移能力。
+
+**研究局限**: 在最强基线BaRISTA表现最弱的场景下仅提升16% ROC-AUC，且未在更多任务和更大规模多中心数据上验证泛化性；与现有方法相比，创新性属于改进型而非范式颠覆。
+
+**目标读者**: 计算神经科学、脑机接口、神经工程及自监督学习研究者
+
+**推荐理由**: DANCE 将功能连接直接嵌入自监督预训练目标，通过通道无关编码器学习电极间耦合关系，克服了传统 iEEG 模型依赖电极静态位置或隐式学习交互的局限。该方法在多种行为状态下的 iEEG 数据中展现出对脑网络动态的表征能力，为颅内电生理信号的表征学习提供了新范式，并有望推广至其他模态的神经信号分析。
+
+**综合评审与复现建议**: 最有材料支持的发现是：在冻结编码器条件下，DANCE对74名留出的Omni-iEEG被试仍有表现，且仅在Brain Treebank上预训练的编码器可迁移到四通道植入设备队列——在该队列睡眠分期上匹配本队列预训练编码器并超过线性带功率基线，在多中心数据解剖定位上较现有预训练iEEG模型提高5%–35%平衡准确率。审稿人分歧主要在于Brain Treebank上DANCE与BaRISTA、掩码重建及静态AEC的差异多不显著，增益受读出方式影响；辅助头实验支持连接性监督但未证明特定相似度约束不可替代，临床队列仅4人、癫痫检测仅2人。建议复现时固定相同预训练与冻结评测协议，直接比较相似度约束与辅助预测头，并逐患者报告配对差值。
+
+[论文与公开讨论](https://openreview.net/forum?id=LaGB9LEo2J) · [PDF](https://openreview.net/pdf?id=LaGB9LEo2J) · [返回索引](#contents)
+
+### [Hierarchical Latent Factorization for Non-invasive Sequential Motor Decoding](<https://openreview.net/forum?id=whosb2J6SI>) {#paper-whosb2J6SI}
+
+**中文标题**: 面向非侵入式序列运动解码的层次潜变量分解
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 非侵入式序列手指/打字解码，跨被试稳定，属BCI神经解码
+
+**推荐等级**: 深度解读
+
+**关键词**: 神经解码、非侵入式、运动序列、表征漂移、层次化因子分解、脑机接口、人类、机器学习
+
+**评分**: 7.10/10
+
+**同行评审**: 2、2、3、3 分 · 均分 2.50/4 · 平均置信度 2.50
+
+**亮点**: 分层潜在因子分解让非侵入式神经解码在序列动作中更稳定。
+
+**核心优势**: 提出HiLa框架，通过分层标签监督和条件分支拆分，学习去语境化的鲁棒表征，在手指敲击和打字任务中显著提升解码准确率，且跨被试和跨语境泛化稳定。
+
+**研究局限**: 仅在非侵入式神经信号（如EEG/fNIRS）上验证，解码精度（62.02%和50.44%）仍远低于侵入式方法；缺乏与更多基线方法的全面比较及神经生理学机制的直接证据。
+
+**目标读者**: 脑机接口、神经解码、计算神经科学及机器学习交叉领域的研究者
+
+**推荐理由**: 该研究针对非侵入式神经解码中因上下文依赖导致的表征漂移问题，提出了层次化潜在因子分解框架HiLa。通过利用层次化标签作为监督，HiLa能够分离不同时间尺度的变异来源，稳定解码序列运动中的手指运动。该方法在多个参与者、序列和位置条件下均表现出优越性能，为脑机接口和运动神经假肢提供了鲁棒的解码方案，对推动非侵入式神经解码的实际应用具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：HiLa编码器在两个MEG顺序运动任务上超过所评估的窗级基线，顺序手指敲击运动身份准确率62.02%，打字击键准确率50.44%，且分层监督在跨参与者和跨语境测试中增益保持稳定。评审的主要分歧在于：作者归功于分层潜因子分解，但审稿人指出目标-only模型已达60.42%/49.60%，三支路在西班牙语打字任务上（50.44%）低于联合监督（50.60%）和目标加位置（50.59%）；此外Brain2Qwerty基线使用默认超参并移除句级解码器，消融与基线公平性存疑。局限包括事件对齐窗而非连续检测、类别不平衡评估及解缠仅为t-SNE和逐维互信息。建议复现时在参数匹配的多任务基线、同一调参预算和自然类别分布下，以参与者或试次为单位估计准确率与置信区间，并报告事件级召回与误报。
+
+[论文与公开讨论](https://openreview.net/forum?id=whosb2J6SI) · [PDF](https://openreview.net/pdf?id=whosb2J6SI) · [返回索引](#contents)
+
+### [PairCal: Training-Free Paired-Support Calibration for Cross-Subject EEG-to-Image Retrieval](<https://openreview.net/forum?id=46Fo90wuC2>) {#paper-46Fo90wuC2}
+
+**中文标题**: PairCal：用于跨被试脑电到图像检索的无训练配对支持校准
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 跨被试EEG到图像检索的免训练校准，明确EEG-图像任务
+
+**推荐等级**: 深度解读
+
+**关键词**: EEG、跨被试、图像检索、无训练校准、表征对齐、脑机接口
+
+**评分**: 7.06/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 无需训练的配对支持校准框架，仅用少量样本即可将预训练EEG-图像检索模型适配到新被试。
+
+**核心优势**: 提出了一种新颖的免训练校准方法，通过支持集残差和元干扰校准分别解决跨模态偏差和枢纽度偏差，在多个设置下均显示出一致的检索增益。
+
+**研究局限**: 实验主要基于特定数据集和编码器架构，校准效果对支持集质量和数量的依赖性未充分探讨，且缺乏与现有微调方法的计算效率对比。
+
+**目标读者**: 脑机接口、神经解码、跨模态检索和迁移学习领域的研究者
+
+**推荐理由**: 该研究针对跨被试EEG-图像检索中的个体差异难题，提出了一种无需训练的配对支持校准框架（PairCal），仅需少量配对样本即可适配预训练检索模型至新被试。其核心创新在于通过双分支校准策略同时调整EEG查询和图像候选的表征，有效缓解了跨被试分布偏移。该方法为脑机接口和神经解码提供了一种低成本的即插即用解决方案，对推动EEG-based视觉解码的实用化具有重要意义。
+
+**综合评审与复现建议**: 最受支持的具体发现是：在THINGS-EEG2留出被试、200条配对支持样本、候选库200张图像的条件下，冻结编码器、不作训练时，PairCal将Top-1从20.50%提升至37.90%，超过Orthogonal Procrustes的32.12%；SGC单独为33.44%，MDC再贡献4.46个百分点，且跨多种EEG骨干、支持集规模和检查点重复验证。审稿人分歧集中在机制增量与证据边界：SGC接近残差核回归、MDC接近候选归一化，LOO参考库虽与离线吸引统计相关性更高（0.604对0.462），但未直接比较其最终检索精度；MDC是否过度惩罚高分真候选也未查明，且主要证据限于试次平均EEG与固定画廊，MEG增益较小。编辑建议做一项配套复现：在相同SGC校准查询和相同支持数据下，以配对被试、逐被试差值区间，比较原始、全支持与LOO参考库的Top-1/Top-5，并核查MDC对正确候选的惩罚。
+
+[论文与公开讨论](https://openreview.net/forum?id=46Fo90wuC2) · [PDF](https://openreview.net/pdf?id=46Fo90wuC2) · [返回索引](#contents)
+
+### [BrainNEST: Negotiated Share with Routed Memory in Federated Continual Learning of Large EEG Models](<https://openreview.net/forum?id=X1WIOe5bEj>) {#paper-X1WIOe5bEj}
+
+**中文标题**: BrainNEST：面向大型EEG模型联邦持续学习的协商共享与路由记忆
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 联邦持续学习大EEG模型，14数据集7类BCI任务验证
+
+**推荐等级**: 深度解读
+
+**关键词**: EEG、联邦学习、持续学习、大模型、知识蒸馏、脑机接口
+
+**评分**: 7.03/10
+
+**同行评审**: 2、2、4 分 · 均分 2.67/4 · 平均置信度 2.00
+
+**亮点**: 首个面向大EEG模型的联邦持续学习框架，通过证据门控的知识巩固与路由记忆实现跨机构、跨任务的无遗忘协同适应。
+
+**核心优势**: 将联邦学习、持续学习与预训练大EEG模型三者系统结合，提出基于跨客户端结构对应的证据门控机制和可检索的路由参数记忆，在14个数据集、7类BCI任务上验证了适应、保持与迁移能力。
+
+**研究局限**: 方法组件较多且机制耦合紧密，缺乏与简单联邦持续学习基线的充分消融和统计检验细节；真实多机构非独立同分布与通信开销场景下的可扩展性仍待验证。
+
+**目标读者**: 联邦学习与持续学习研究者、脑机接口与EEG基础模型开发者、临床神经工程与分布式医疗AI系统研究者
+
+**推荐理由**: 该研究首次系统探讨了预训练大规模EEG模型在联邦持续学习场景下的适应性，提出BrainNEST框架，通过证据门控知识巩固与路由记忆机制，在保护数据隐私的同时实现跨机构、跨任务的知识积累与遗忘缓解。对于神经科学领域，尤其是脑电分析与脑机接口应用，该方法为多中心协作建模和模型持续演进提供了可扩展的解决方案，兼具方法学创新与临床转化潜力。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在14个数据集、7类BCI任务和CBraMod/CodeBrain两个骨干上，BrainNEST相对ReFed在匹配通信与训练预算下提升了随时平均准确率（CBraMod 0.5478→0.5711，CodeBrain 0.5583→0.5832）并降低遗忘；消融显示结构草图、门控与路由记忆各有贡献。审稿人主要分歧在于增益有多少来自共享—记忆机制本身而非额外容量、个性化或单次运行/单一阶段顺序；领域主席还指出匹配容量的FedAvg控制仅单次运行、固定门阈值敏感且结构相似不保证任务梯度一致。编辑建议针对容量匹配的FedAvg与BrainNEST，在固定本地步数、5个种子及替代阶段顺序下复现，并报告门开启率与遗忘。
+
+[论文与公开讨论](https://openreview.net/forum?id=X1WIOe5bEj) · [PDF](https://openreview.net/pdf?id=X1WIOe5bEj) · [返回索引](#contents)
+
+### [RPT: Resultant-Power Transport for Data-Free Continual EEG Model Merging](<https://openreview.net/forum?id=CYaKCtbwGB>) {#paper-CYaKCtbwGB}
+
+**中文标题**: RPT：用于无数据持续脑电模型合并的结果功率传输
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 无数据持续EEG模型合并，面向BCI跨被试适应，有EEG任务实验
+
+**推荐等级**: 深度解读
+
+**关键词**: EEG、持续学习、模型合并、无数据、隐私保护、脑机接口
+
+**评分**: 7.02/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 无数据持续EEG模型合并：通过结果功率传输实现隐私保护的跨被试适应
+
+**核心优势**: 提出RPT和AM-BN，无需历史EEG数据即可递归合并被试特定模型，在三个EEG任务上优于现有CMM方法。
+
+**研究局限**: 仅在三个EEG任务上验证，缺乏与更大规模基线或跨模态数据的比较；理论分析较浅，且未开源代码或详细消融。
+
+**目标读者**: 脑机接口、持续学习、模型合并及隐私保护机器学习研究者
+
+**推荐理由**: 该研究提出了一种无数据持续EEG模型合并方法（RPT），通过结果功率传输解决跨被试模型合并中的参数冲突问题，无需存储历史EEG数据即可实现知识保留。方法在隐私保护和存储效率上具有显著优势，为脑机接口和神经监测中的跨被试自适应提供了可扩展的解决方案，对临床和日常EEG应用具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在作者报告的三个EEG任务（运动想象、情绪识别、睡眠分期）中，按受试者顺序递归合并各自微调的模型时，结合任务向量一致性的分层目标与历史加权闭式投影的RPT，配合合并BN统计量与仿射参数的AM-BN，在匹配归一化设置和因子消融下优于既有持续模型合并与常规持续学习基线；合并阶段不访问历史EEG或校准样本，且作者报告每名新受试者需约90%标注数据完成微调。评审分歧在于应用动机与泛化性：有评审指出有标签时直接使用本人微调模型在Physionet-MI和ISRUC上明显更好，且基线均为同一CNN-Transformer骨干；另有评审关注去除AM-BN后FACED降至约8%这一异常。尚存局限是主体级遗忘分布、结构化到达顺序敏感性及任务向量一致性与保留率关系未被充分刻画。编辑建议复现时增做受试者级逐次保留轨迹与最差遗忘检查，并比较结构化顺序（相似受试者连续、分布漂移受试者前置或后置）下最终性能，以检验作者“平均保留改善”是否对应稳定知识保持。
+
+[论文与公开讨论](https://openreview.net/forum?id=CYaKCtbwGB) · [PDF](https://openreview.net/pdf?id=CYaKCtbwGB) · [返回索引](#contents)
+
+### [PASF: Persistence-Aware Spectral Filtering for Test-Time Adaptation in Sleep Staging](<https://openreview.net/forum?id=8j6mtcH7np>) {#paper-8j6mtcH7np}
+
+**中文标题**: PASF：用于睡眠分期测试时适应的持续性感知谱滤波
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 睡眠分期EEG跨设备测试时适应，四数据集740记录，明确EEG任务
+
+**推荐等级**: 简要提及
+
+**评分**: 6.98/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 提出跨状态持续性频谱偏移的保守校正原则，实现无源测试时自适应睡眠分期，显著提升跨设备泛化。
+
+**核心优势**: 方法设计精巧：通过状态条件化残差估计和两遍扫描实现无梯度、无源数据的测试时自适应，有效缓解标签偏移下的过度校正，并在多数据集上验证了有效性。
+
+**研究局限**: 应用范围主要局限于睡眠分期，跨任务泛化有限；理论分析以经验观察为主，缺乏严格的泛化保证；与更复杂的测试时自适应方法相比，性能提升幅度中等。
+
+**目标读者**: 从事生理信号处理、睡眠医学、域适应和测试时自适应的机器学习与神经工程研究者
+
+**推荐理由**: 该文提出面向生理信号（睡眠分期）的测试时谱域自适应方法，直接服务于睡眠脑电等神经信号的跨设备泛化，属于神经科学方法学。
+
+**综合评审与复现建议**: 最有证据支持的是：在4个睡眠分期数据集、740条整段记录上，PASF以冻结模型、无目标标签、无梯度更新的方式，将四域平均平衡准确率较仅源模型推断提高3.79（U-Sleep，75.56%）和5.78（CNN–Transformer，74.30%）个百分点，5种子及被试级bootstrap、Holm校正下仍成立，并优于逐记录z-score和白化（+2.84/+2.44）。评审分歧在于机制：Uniform（不利用目标分期信息）保留大部分增益且U-Sleep上超过PASF，反转分期概率影响甚微，故“跨状态持续性”的直接证据主要来自合成N3富集实验，与摘要“真实记录支持”的表述不尽一致；约35–40%记录负迁移，γ门控可降至13%，尚未纳入正文；共享频谱差也可能是生理变异，睡眠基础模型下ISRUC退化，超出睡眠分期任务时收益不稳。建议复现检查：在真实记录上对齐Uniform与概率反转对照，并核验分区段共享频谱差在保留/去除后对临床相关生理结构的保真度及γ门控在源验证下的标定流程。
+
+[论文与公开讨论](https://openreview.net/forum?id=8j6mtcH7np) · [PDF](https://openreview.net/pdf?id=8j6mtcH7np) · [返回索引](#contents)
+
+### [Beyond Patch-Level EEG Reconstruction: Contrastive Pretraining and Multiscale Convolutional Transformer for EEG Decoding](<https://openreview.net/forum?id=S1JZfLsLID>) {#paper-S1JZfLsLID}
+
+**中文标题**: 超越片段级EEG重建：对比预训练与多尺度卷积Transformer用于EEG解码
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG解码对比预训练与多尺度卷积Transformer，基准任务SOTA
+
+**推荐等级**: 简要提及
+
+**评分**: 6.98/10
+
+**同行评审**: 2、3、1 分 · 均分 2.00/4 · 平均置信度 3.33
+
+**亮点**: 挑战主流的掩码重建范式，提出对比预训练与多尺度卷积Transformer，为低信噪比EEG解码提供更优的预训练策略。
+
+**核心优势**: 系统性地通过消融实验和机制分析，证明对比预训练和跨patch边界的样本级特征提取对EEG建模的有效性，为社区提供了关键的设计考量。
+
+**研究局限**: 作为会议论文，缺乏与最新EEG基础模型的全面对比；机制分析仍以相关性为主，缺乏因果性证据；跨数据集泛化性有待进一步验证。
+
+**目标读者**: 脑机接口、计算神经科学、自监督学习及EEG信号处理领域的研究者与工程师
+
+**推荐理由**: 该研究开发了新的EEG自监督预训练与解码方法，直接提升非侵入式脑信号解码性能，属于神经科学方法学核心。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在统一架构下，卷积先于分块的多尺度采样级标记化配合MoCo对比预训练，在11个异构EEG任务中的多数上取得竞争性或领先结果，且机制探针显示跨块伪影解码误差更低、MoCo嵌入对5个频段谱峰高度的线性可分性优于MAE。评审主要分歧在于：一审认为技术增量有限，且MoCo与MAE同时改变了数据增强、EMA检查点和标记化支持，基线数值与下游头容量也未充分对齐；作者称回补了匹配掩码、匹配增强、EMA和头容量匹配实验，但材料未给出作者回应原文。编辑建议复现时固定数据划分与预处理，仅交换损失函数，并报告在线与动量编码器的n=1匹配结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=S1JZfLsLID) · [PDF](https://openreview.net/pdf?id=S1JZfLsLID) · [返回索引](#contents)
+
+### [AdaRelate: Learning to Acquire Multiscale Evidence for EEG Emotion Recognition](<https://openreview.net/forum?id=WR7MuVZTH0>) {#paper-WR7MuVZTH0}
+
+**中文标题**: AdaRelate：学习获取多尺度证据用于脑电情绪识别
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG情绪识别多尺度证据获取，四数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.94/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 将EEG情绪识别重构为可靠性锚定的序贯分层证据采集，用图约束actor–critic动态选择区域、通道与关系级证据。
+
+**核心优势**: 问题建模有潜在启发性：用训练拟合的低阶锚提供稳定先验，再由图约束的actor–critic在REGION/CHANNEL/RELATION/STOP间做序贯选择，并通过严格前向累加器利用试次内历史窗口；消融显示锚点与历史分别贡献7.42和6.06个准确率点，证据置零诊断也支持动作与停时选择受真实证据驱动。
+
+**研究局限**: 当前提升幅度仍属中等（66.81%对65.87%），且核心比较多为单数据集匹配三seed的one-shot/no-RL routing，四数据集完整系统结果与统计检验、跨被试泛化细节披露不足；本质上更接近样本自适应路由/证据选择与分层表征结合的增量式方法，尚不足以构成范式颠覆。
+
+**目标读者**: EEG/Brain-Computer Interface、情绪计算、图神经网络与强化学习混合建模研究者
+
+**推荐理由**: 该研究提出面向脑电情绪识别的多尺度关系证据获取方法，直接处理神经电生理信号与情感计算，属于神经科学方法学核心问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在主体内划分下，跨四个数据集，加入训练拟合的线性锚点与试次内前向历史累积带来主要增益（锚点贡献7.42个百分点，前向历史6.06个百分点）；而图约束actor–critic顺序获取证据的增量较小，MPED三随机种子匹配评估中完整系统66.81%准确率，仅高于one-shot top-k的65.87%和非强化学习路由的65.64%约1个百分点。评审分歧集中在：多位审稿人指出，零证据动作下准确率已接近完整系统，随机替换同类型目标仅损失0.03点，RELATION动作几乎无用，且基线复现、协议与历史平滑不对称，难以把增益归因于顺序策略；部分评审认为消融与统计严谨、贡献应表述为增量。编辑建议优先复现：在四个数据集上，固定主体内划分，对完整策略、随机同类型动作策略与无历史累积的锚点模型进行同平均计算量、多随机种子的配对比较，并补充完全留出会话或LOSO评估，以区分时序策略收益与试次情境平滑。
+
+[论文与公开讨论](https://openreview.net/forum?id=WR7MuVZTH0) · [PDF](https://openreview.net/pdf?id=WR7MuVZTH0) · [返回索引](#contents)
+
+### [Ewen: A Covariate-Aware EEG Foundation Model for Physiological Interpretation](<https://openreview.net/forum?id=KvMIeBWgq8>) {#paper-KvMIeBWgq8}
+
+**中文标题**: Ewen：一种用于生理学解释的协变量感知脑电基础模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG基础模型融合生理协变量，六个EEG基准验证解码与描述
+
+**推荐等级**: 简要提及
+
+**评分**: 6.92/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 将生理协变量以描述符形式融入EEG基础模型，实现可控语言漂移的神经信号解码与自然语言解释。
+
+**核心优势**: 提出协变量感知的token几何与语言参考引导的梯度投影，有效结合生理上下文并缓解语言模型在任务微调中的漂移问题。
+
+**研究局限**: 仅在六个EEG基准上验证，缺乏与更强基线（如纯EEG或EEG-LLM）的全面消融；生成评估偏定性，且未在跨被试、跨任务场景下充分测试泛化性。
+
+**目标读者**: 脑机接口、计算神经科学、EEG基础模型及多模态生理信号建模研究者
+
+**推荐理由**: 该研究构建协变量感知的脑电基础模型，直接服务于神经信号解码与生理学解释，属于神经科学方法学核心方向。
+
+**综合评审与复现建议**: 最有证据支持的发现是：Ewen在六个闭词汇EEG基准上取得较竞争性分类结果，消融支持协变量感知令牌几何的作用；生成评估通过固定测试窗、两名EEG专家独立标注与受试者聚类不确定性报告，显示其能描述频谱、时域和跨信号关系。评审主要分歧在于：生成能力可能部分来自手工生理描述符与确定性模板，而非波形理解；梯度投影虽改善语言漂移，但未证明通用语言能力保持；部分基准中辅助EOG/ECG/EMG输入使比较不完全对等。建议复现时在与Ewen相同的适配器和训练预算下做“有/无投影”对照，并加入波形-only、打乱协变量和JSON结构化描述符基线，同时报告全部含辅助通道数据集的输入匹配结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=KvMIeBWgq8) · [PDF](https://openreview.net/pdf?id=KvMIeBWgq8) · [返回索引](#contents)
+
+### [STRUM: A Dyadic Multimodal Benchmark for Comparison of Physiological Modalities](<https://openreview.net/forum?id=0eLmEWkKWY>) {#paper-0eLmEWkKWY}
+
+**中文标题**: STRUM：用于生理模态比较的二元组多模态基准
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 同步多模态生理与205通道EEG基准，预测自主神经状态，属EEG/BCI数据资源
+
+**推荐等级**: 简要提及
+
+**评分**: 6.85/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 首个在同一时钟下同步采集66人、11类生理模态的成对基准，量化了模态选择比模型选择更决定解码性能。
+
+**核心优势**: 以成对同步记录消除跨研究混杂，提供205通道EEG与身体信号的高精度对齐及泄漏控制，并显示时间对齐融合优于单模态。
+
+**研究局限**: 任务仅为两项连续回归且未见外部验证，基准广度与理论深度有限；EEG相对身体信号表现较弱可能受范式与目标选择影响。
+
+**目标读者**: 生理信号表征学习、多模态EEG/自主神经解码、可穿戴计算与系统神经科学研究者
+
+**推荐理由**: 该基准同步采集66人33对的多模态生理信号（含EEG），为跨模态神经生理表征比较提供方法学基础设施，直接服务神经科学与计算建模研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在33对66人同钟同步采集的STRUM语料（约87小时、11类信号、205通道EEG，配对EEG中位对齐0.208 ms）上，留出整对交叉验证时，心率任务全模态r=0.507（颈部EMG单模态0.445，去EMG下降0.0973，95% CI &#91;0.0299,0.1569&#93;），皮肤电任务运动捕捉单模态r=0.376；对齐融合在两项任务上均优于任一单模态。审稿人主要分歧在于“模态比模型更重要”是否成立：不同模态的编码器、窗口与通道配置不一致，神经模型仅用少量EEG/EOG通道，且颈部EMG可能混入心电、皮肤电最佳预测来自零滞后运动信号。编辑建议复现时在剔除心电伪迹后的EMG与筛查运动污染后的皮肤电窗口上，用完全相同的窗口、通道和训练设置重做模态×模型比较。
+
+[论文与公开讨论](https://openreview.net/forum?id=0eLmEWkKWY) · [PDF](https://openreview.net/pdf?id=0eLmEWkKWY) · [返回索引](#contents)
+
+### [BraVista: A Visual Language Framework for Multi-Task EEG Decoding](<https://openreview.net/forum?id=ALuByLcgi0>) {#paper-ALuByLcgi0}
+
+**中文标题**: BraVista：用于多任务EEG解码的视觉语言框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 视觉语言框架多任务EEG解码，四数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.85/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 将多通道EEG编码为结构化图像，并利用指令微调的视觉-语言模型实现跨任务解码，无需大规模EEG自监督预训练。
+
+**核心优势**: 提出了一种新颖的EEG-图像接口，利用通用领域VLM的视觉和语言先验进行持续后训练，在低数据量场景下通过多任务学习提升解码性能，并通过控制实验验证了语言模型的贡献及模型对EEG相关特征的依赖。
+
+**研究局限**: 仅在四个EEG数据集上评估，跨数据集、跨任务和跨被试的泛化能力仍需更广泛验证；与端到端EEG专用模型相比的性能优势未充分展示；EEG-to-image表示的选择缺乏理论指导。
+
+**目标读者**: 脑机接口、EEG解码、多模态学习及基础模型应用的研究者
+
+**推荐理由**: 该研究开发了EEG多任务解码的视觉语言框架，直接服务于脑电信号解析与脑机接口，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：将多通道EEG转为网格化频谱图、经通用视觉语言模型（Qwen3-VL-2B，视觉编码器与LoRA联合微调）指令微调后，单一模型可跨HMC、SEED、EEGMAT、TUAB四数据集解码，无需额外EEG自监督预训练；小数据regime受益最明显，EEGMAT平衡准确率由单任务调优的61.28%升至多任务71.26%，且噪声递增与频带掩蔽下性能逐级下降。评审分歧集中在语言条件与实际迁移：同视觉编码器加分类头的对照改变容量与任务选择，移除候选标签的性能崩塌不足以证明指令理解；各任务绑定不同通道布局与标签集，泛化范围有限；另有通道网格丢失头皮几何、缺效率比较与精确数值表等局限。编辑建议的复现检查是：按数据集规模匹配训练曝光与验证流程，并在同一视觉编码器上比较强非线性头与简单任务标识符提示，以分离语言知识、模型容量与任务选择的贡献。
+
+[论文与公开讨论](https://openreview.net/forum?id=ALuByLcgi0) · [PDF](https://openreview.net/pdf?id=ALuByLcgi0) · [返回索引](#contents)
+
+### [IESSEEG: An Open EEG Dataset Towards Better Understanding of Infantile Epileptic Spasms Syndrome](<https://openreview.net/forum?id=hphaxV0AGr>) {#paper-hphaxV0AGr}
+
+**中文标题**: IESSEEG：用于更好理解婴儿癫痫性痉挛综合征的开放脑电图数据集
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 首个IESS开放EEG数据集，100名患儿诊断与治疗反应预测基准
+
+**推荐等级**: 简要提及
+
+**评分**: 6.84/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 首个婴儿癫痫性痉挛综合征开放EEG数据集，含3,172小时记录与治疗反应标签，为罕见儿科癫痫的AI研究提供基准。
+
+**核心优势**: 规模空前的儿科EEG数据集（100名患儿，3,172小时），附带诊断、治疗反应标签及临床元数据，并建立了诊断与治疗反应预测的共享基准，对比了传统qEEG与八种EEG基础模型。
+
+**研究局限**: 数据集仅含100名参与者，样本量有限；治疗反应预测性能仍具挑战性，且未提供外部验证；作为会议论文，方法学创新偏弱，主要贡献在于数据资源。
+
+**目标读者**: 儿科神经病学、癫痫研究、临床神经生理学、医学AI与EEG基础模型开发者
+
+**推荐理由**: 该数据集与EEG基准直接面向婴儿癫痫性痉挛综合征的诊断与治疗反应预测，属于临床神经科学的核心转化研究。
+
+**综合评审与复现建议**: 最强证据支持的具体发现是：IESSEEG 公开了100名儿科受试者约3172小时EEG，其中150段原始长程EEG，并附诊断与治疗反应标签、临床医生标注、BASED评分和临床元数据；在固定按患者划分的基准上，传统qEEG与8种EEG基础模型在诊断任务上表现较强，而治疗反应预测更难且微调收益不稳定。评审一致肯定配对治疗前后记录、患者级划分和可复现代码的临床与复用价值；主要局限是病例与对照年龄不匹配、BASED仅覆盖20段记录、样本量小且统计稳健性不足。编辑建议优先复现年龄匹配或年龄分层诊断实验，报告年龄单变量基线及多层次bootstrap置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=hphaxV0AGr) · [PDF](https://openreview.net/pdf?id=hphaxV0AGr) · [返回索引](#contents)
+
+### [GLANCE: Global–Local Alignment of Neural and Contextual Embeddings for Brain–Language Sentence Retrieval](<https://openreview.net/forum?id=bVzQ1Z3T1p>) {#paper-bVzQ1Z3T1p}
+
+**中文标题**: GLANCE：神经与上下文嵌入的全局-局部对齐用于脑-语言句子检索
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · sEEG自然观影句子检索，13段记录Recall@10超随机，属EEG解码
+
+**推荐等级**: 简要提及
+
+**评分**: 6.81/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 用全局-局部嵌入对齐实现无需词级监督的自然视听sEEG句子检索
+
+**核心优势**: 提出全局句子表征与局部词级上下文嵌入的双路径对比对齐框架，在不依赖词起点监督或固定词-时间对齐的条件下联合整句与词级证据，对自然颅内活动解码具有方法学价值。
+
+**研究局限**: 被试和记录规模很小（4名参与者、13段记录，且每段独立建模），完全匹配条件下100-way检索的subject-averaged Recall@10仅26.2%，距实用化仍有明显差距，跨被试泛化和基线比较的充分性有限。
+
+**目标读者**: 计算神经科学、颅内脑电/语言解码、语音与语言处理交叉领域的研究者
+
+**推荐理由**: 该研究提出从sEEG神经活动解码自然语言句子的计算框架，直接面向脑-语言对齐的神经解码问题，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在13段四名参与者的sEEG记录中，按参与者—电影分别训练的GLANCE在100选1检索中平均R@10为26.2%（机遇10%），且每段均超机遇；全局与局部联合评分在多数记录中略优于仅全局评分。审稿人主要分歧和局限是：随机时间划分可能泄漏场景、时长或相邻窗口重叠信息，基线及消融仅在一段最优记录上完成，局部路径未用词起始标注验证，联合增益约1个百分点且可能落在种子噪声内。编辑建议复现时采用按时间分块并留间隔的划分，加入时长/词数匹配对照，并在全部记录上核对联合评分是否稳定优于全局。
+
+[论文与公开讨论](https://openreview.net/forum?id=bVzQ1Z3T1p) · [PDF](https://openreview.net/pdf?id=bVzQ1Z3T1p) · [返回索引](#contents)
+
+### [SpikeEEG-3D: Spiking Neural Networks for 3D Visual Decoding from EEG](<https://openreview.net/forum?id=aiLfCzBoHV>) {#paper-aiLfCzBoHV}
+
+**中文标题**: SpikeEEG-3D：基于脉冲神经网络的EEG三维视觉解码
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · SNN用于EEG到3D视觉解码，含EEG分类与点云重建实验
+
+**推荐等级**: 简要提及
+
+**评分**: 6.78/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 首个将脉冲神经网络完整用于EEG到三维彩色点云重建的框架，并以超低能耗展示SNN在脑信号到3D视觉解码中的可行性。
+
+**核心优势**: 提出LD-LIF神经元、事件增强交叉注意力与SpikeBit三项一致针对SNN-EEG-3D pipeline的设计，并报告相对Neuro-3D显著更低的能耗，展示了脉冲计算在3D视觉解码中的系统可行性。
+
+**研究局限**: 证据高度依赖单一EEG-3D数据集和重建式指标，缺乏跨被试、跨数据集及多模态神经验证；与Neuro-3D的能耗比较和3D重建质量的可重复性、统计严谨性仍不足。
+
+**目标读者**: 计算神经科学、脑机接口、脉冲神经网络与神经工程方向的研究者
+
+**推荐理由**: 该研究开发了脉冲神经网络框架从EEG信号解码三维视觉内容，属于计算神经科学中脑机接口与神经解码的核心方法研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在EEG-3D上，SpikeEEG-3D的连续EEG特征确有贡献——类别固定时打乱或移除EEG特征会使全部五项重建指标下降；同架构量化解码器对照中SpikeBit亦优于常规LIF（同突触操作数）。但分类增益很小（对象Top-1为6.42%对5.91%），重建分数接近随机（(2,1) 58.58%对50%），Chamfer距离(6.028对5.954)与F1(70.916对72.725)反差于Neuro-3D，能量为模型估算。审稿人分歧在于这些收益是否足以支撑“有效3D重建”。建议复现时固定类别，做EEG打乱/仅类别条件及三随机种子标准差，并与INT8 ANN解码器在同操作数下对比。
+
+[论文与公开讨论](https://openreview.net/forum?id=aiLfCzBoHV) · [PDF](https://openreview.net/pdf?id=aiLfCzBoHV) · [返回索引](#contents)
+
+### [Counteracting Detrimental Propagation across Space and Time in EEG](<https://openreview.net/forum?id=wsfJ3c1ZGt>) {#paper-wsfJ3c1ZGt}
+
+**中文标题**: 对抗脑电中时空维度的有害传播
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG时空传播干扰抑制，图SPDE视角多任务验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.77/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 从图随机偏微分方程视角重新定义EEG去噪：在传播层面主动对抗任务无关信号的时空扩散，而非事后补救。
+
+**核心优势**: 首次将EEG伪迹的时空传播建模为图SPDE并设计谱响应进行前瞻性对抗，方法学框架新颖且具理论优雅性。
+
+**研究局限**: 摘要未提供具体定量结果或与强基线（如EEGNet、deep learning去噪）的对比细节，且SPDE建模的生物学可解释性及跨数据集泛化性仍需验证。
+
+**目标读者**: EEG信号处理、计算神经科学、图神经网络与偏微分方程交叉领域研究者
+
+**推荐理由**: 该研究提出EEG信号中任务无关噪声时空传播的抑制方法，直接服务于神经电生理信号分析，属于神经科学方法学核心问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是：CounterField作为插件在四类EEG任务（TUSZ癫痫、FACED情绪、ISRUC睡眠、BCIC2020-3想象语音）上均报告了较基线一致的性能提升，其中表4在同一骨干（EvoBrain/Mamba与CBraMod/Transformer）下与GIB、图凝聚及其动态变体的对比最直接支持其主张。审稿人主要分歧在于：实现中无随机项、可学习谱调制可取负值，使SPDE/高斯随机场框架与"传播级干预"的表述受到质疑，Eq.(19)显示其代数上等价于对当前状态的残差修正；且缺乏参数匹配的普通Chebyshev图滤波对照，Mamba与Transformer未在同一任务上交叉验证，Table 2与4数值不一致来源未说明。建议定向复现检查：在同一数据集与同一骨干上，以相同参数量、训练预算和划分方式，比较CounterField、去掉Matérn项仅留可学习Chebyshev系数、将滤波作用于H_t而非ΔH_t、以及静态Laplacian版本，并加入EOG/EMG污染注入以直接检验对任务无关信号的抑制。
+
+[论文与公开讨论](https://openreview.net/forum?id=wsfJ3c1ZGt) · [PDF](https://openreview.net/pdf?id=wsfJ3c1ZGt) · [返回索引](#contents)
+
+### [NeuroDETR: Multiscale Discrete Spatiotemporal Tokenization for Asynchronous EEG Event Detection](<https://openreview.net/forum?id=JNAe5EpbjI>) {#paper-JNAe5EpbjI}
+
+**中文标题**: NeuroDETR：用于异步脑电事件检测的多尺度离散时空标记化
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 异步EEG事件检测框架，在八个EEG数据集上验证，面向BCI
+
+**推荐等级**: 简要提及
+
+**评分**: 6.76/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 多尺度离散时空标记化与事件感知注意力，实现异步EEG事件检测的端到端联合分类与边界估计。
+
+**核心优势**: 将DETR式集合预测与多尺度VQ标记化结合，在八个EEG数据集上取得SOTA，并开源可复现代码（假设），方法设计系统且工程性强。
+
+**研究局限**: 核心组件（VQ、DETR、稀疏注意力）均为已有技术的组合创新，缺乏神经科学机制层面的新发现；跨数据集泛化及临床实用性仍需独立验证。
+
+**目标读者**: 脑机接口、计算神经科学、医学信号处理及深度学习应用研究者
+
+**推荐理由**: 该研究提出面向连续EEG异步事件检测的时空标记化框架，直接服务于脑机接口与EEG解码，属于神经科学方法学核心。
+
+**综合评审与复现建议**: 最有证据支持的发现是NeuroDETR在八个涵盖P300、运动想象、运动执行、语音与癫痫数据集的EEG任务上取得最高事件F1，作者报告均值46.70、较DANCE提高4.29个百分点，其中七个数据集采用按受试者分组的五折交叉验证；时空VQ、FOCAL引导和DETR解码的组合经过消融与析因分析支持，但增益来源尚未被拆分。审稿人分歧主要在证据是否足以支撑整体优势：领域主席认为结果充分并建议接收，部分评审则指出总损失及系数未报告、稠密检测基线统一阈值0.05/NMS 0.5可能不公平、VQ硬离散与重建/承诺损失的作用未隔离，且缺少窗间步长、跨窗事件恢复与合并规则，实时性未验证。编辑建议复现时固定各基线按折验证集调参，报告完整损失权重，并明确跨窗事件的重建与去重流程后比较记录级F1，同时检验FOCAL在低事件发生率下对弱事件的召回。
+
+[论文与公开讨论](https://openreview.net/forum?id=JNAe5EpbjI) · [PDF](https://openreview.net/pdf?id=JNAe5EpbjI) · [返回索引](#contents)
+
+### [DualBrain: Modeling Bidirectional Spatiotemporal Dependencies in EEG Foundation Models](<https://openreview.net/forum?id=1nCeO53bQq>) {#paper-1nCeO53bQq}
+
+**中文标题**: DualBrain：在脑电基础模型中建模双向时空依赖关系
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG基础模型双向时空建模，在TUH-EEG预训练并跨11数据集验证，含癫痫检测等任务
+
+**推荐等级**: 简要提及
+
+**评分**: 6.75/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 显式建模EEG时空双向依赖，结合球谐位置编码，提升跨数据集泛化能力。
+
+**核心优势**: 提出多视图联合动力学编码器（MJDE）和球谐位置编码（SHPE），在11个数据集、7项任务上取得优于现有EEG基础模型的平均性能，尤其在癫痫检测和精神状态识别上提升显著。
+
+**研究局限**: 仅在TUH-EEG上预训练，未探索多数据集联合预训练；缺乏消融实验验证各组件贡献；与最新EEG基础模型的比较可能不全面；理论神经科学意义有限。
+
+**目标读者**: 脑电信号处理、神经工程、计算神经科学及机器学习在医疗健康应用领域的研究者
+
+**推荐理由**: 该研究提出面向EEG的基础模型架构，直接服务于神经电生理信号建模与跨任务解码，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在统一预训练与微调流程下，双分支并采用门控融合的MJDE平均平衡准确率为0.7368，高于固定融合的0.7221及两种单路径对照的0.7201和0.7236，显示完整门控架构在该配方下有效。但评审分歧集中于“反向处理顺序”是否被独立隔离，SHPE增益依赖个别数据集且未直接验证跨导联泛化，TUEG预训练与TUAB/TUEV/TUSZ下游是否存在患者或记录重叠亦未审计，部分均值比较混合了复现与已发表结果。建议复现时加入同顺序双分支门控对照，在参数、深度和预训练预算匹配下比较，并同步完成TUEG与下游患者/记录级去重及多随机种子统计。
+
+[论文与公开讨论](https://openreview.net/forum?id=1nCeO53bQq) · [PDF](https://openreview.net/pdf?id=1nCeO53bQq) · [返回索引](#contents)
+
+### [RAGMO-NET: REGIME-AWARE GRAPH MEMORY OPTIMIZATION NETWORK FOR EEG](<https://openreview.net/forum?id=lcoqj6d9OS>) {#paper-lcoqj6d9OS}
+
+**中文标题**: RAGMO-Net：面向EEG的状态感知图记忆优化网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG动态图记忆建模，非平稳连接状态适应
+
+**推荐等级**: 简要提及
+
+**评分**: 6.71/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 3.00
+
+**亮点**: 将动态图记忆更新与优化理论结合，为EEG非平稳动态图学习提供高效且可解释的框架。
+
+**核心优势**: 提出状态转移为标量倍单位矩阵的机制，实现常数级图快照更新，显著降低矩阵门控与非线性状态转移的计算开销，并在EEG与非EEG数据集上验证了相对于强动态图基线的持续改进。
+
+**研究局限**: 实验证据主要基于基线对比，缺乏多模态神经科学验证（如同步fMRI或行为数据），对EEG生理意义的解释有限，且“区域感知”在真实神经数据中的有效性尚未充分证明。
+
+**目标读者**: 计算神经科学、脑电信号处理、动态图学习与机器学习领域的研究者
+
+**推荐理由**: 该研究提出用于EEG动态功能连接建模的图记忆优化网络，直接服务于脑电信号分析与脑网络表征，属于神经科学方法学范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：标量门控仿射记忆的更新可作为近端子问题的闭式解（前状态与当前表示的凸组合），在固定网络参数、有界表示与利普希奇等假设下给出状态有界及条件收缩性质，并在多个EEG与五个非EEG基准上报告优于强动态图基线，辅以消融和运行时间比较。审稿人分歧集中在记忆更新机制的相对优势是否被隔离验证，以及辅助损失与特征尺度、训练稳定性之间的关系；另有评审指出部分数据划分、超参数选择、指标聚合及DS6–DS10预测设定描述不足。建议优先复现：在受试者不重叠的EEG划分下，将相同记忆更新替换为TGN式GRU与近期记忆基线，统一早停与聚合口径，并报告DS1–DS5及DS6–DS10在各自标准划分下的结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=lcoqj6d9OS) · [PDF](https://openreview.net/pdf?id=lcoqj6d9OS) · [返回索引](#contents)
+
+### [EXIST: Explicit-Guided Spatiotemporal Supervision for EEG Emotion Recognition](<https://openreview.net/forum?id=iHej9De1qL>) {#paper-iHej9De1qL}
+
+**中文标题**: EXIST：面向EEG情感识别的显式引导时空监督
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG情绪识别，视听监督蒸馏，EAV/PME4数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.70/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 用视听信号作为结构先验指导EEG空间-时间推理，实现隐私保护下的高性能情绪识别。
+
+**核心优势**: 提出显式到隐式的蒸馏范式，通过皮层依赖蒸馏和情绪动态蒸馏避免模态冲突，在EEG-only设定下取得SOTA。
+
+**研究局限**: 仅在两个数据集上验证，缺乏跨数据集泛化测试和神经生理学机制的直接证据，且与顶刊神经科学研究的深度仍有差距。
+
+**目标读者**: 脑机接口、情感计算、EEG信号处理和跨模态蒸馏研究者
+
+**推荐理由**: 该研究提出EEG跨模态蒸馏与时空监督方法用于情感识别，直接面向脑电信号解码与情感神经科学，属于方法学核心域。
+
+**综合评审与复现建议**: 最有证据支持的发现是：EXIST在推理仅用EEG时，于EAV和PME4（受试者独立划分）上稳定优于EEG单模态及既有跨模态蒸馏基线，且同情绪类别内打乱视听配对使EAV准确率由41.49%降至39.43%，支持样本特异性引导；作者按22名独立测试受试者聚合重复观测后，相对DGCNN的准确率和加权F1仍显著。主要分歧在于增益幅度：审稿人指出+1.66%落在±2.33%标准差内，EDD单独贡献仅+0.46%（误差约2.5%）；并有样本量小、图1左指标来源不清、PCC先验“皮层依赖”过度解读及“模态差距已解决”措辞过强等局限。编辑建议复现时固定3种子×3受试者划分，在EAV与PME4同时报告受试者级配对检验，并加入时间窗对齐视听引导对照，以区分真实跨模态监督与额外正则化。
+
+[论文与公开讨论](https://openreview.net/forum?id=iHej9De1qL) · [PDF](https://openreview.net/pdf?id=iHej9De1qL) · [返回索引](#contents)
+
+### [BrainMamba: A Scalable EEG Foundation Model for Coupled Multi-Channel Spatiotemporal Evolution](<https://openreview.net/forum?id=QChRzNBzza>) {#paper-QChRzNBzza}
+
+**中文标题**: BrainMamba：用于耦合多通道时空演化的可扩展脑电基础模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG基础模型，建模多通道时空动态，跨数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.65/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 将多通道EEG建模为耦合动态系统，并利用状态空间模型与专家路由实现可扩展的预训练基础模型。
+
+**核心优势**: 提出了一种统一的、状态演化的视角来建模EEG的时空耦合动态，并通过专家路由适应数据异质性，在多个下游任务上展示了优越的跨场景泛化能力。
+
+**研究局限**: 方法学上主要是在Mamba架构上的改进与应用，缺乏根本性理论突破；证据主要基于基准测试性能，对神经科学机制的直接解释有限；与现有EEG基础模型的比较可能受预训练数据规模和多样性影响。
+
+**目标读者**: 脑机接口、计算神经科学、EEG信号处理以及致力于开发神经基础模型的研究人员
+
+**推荐理由**: 该研究构建大规模脑电基础模型，直接服务于脑活动表征学习与跨任务解码，属于神经科学方法学核心。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在10余个情绪、认知与障碍基准上，BrainMamba的掩码重建预训练与跨数据集迁移总体优于LaBraM、CBraMod等基线，且补充的留一数据集（LODO）预训练与独立睡眠EEG验证为该跨任务迁移提供了一定实证支持。但多位审稿人指出核心泛化主张受“预训练使用目标数据集无标签数据”混淆，跨通道耦合被化为共享状态聚合、难以证明电极对特异性，低秩瓶颈与可扩展性论证及基线引用、划分和损失细节亦不清；领域主席倾向接受但主要基于审稿补充的LODO与消融经验证据。建议复现时严格排除目标数据集做LODO预训练，并固定随机种子重复微调，报告均值与方差及跨通道耦合消融。
+
+[论文与公开讨论](https://openreview.net/forum?id=QChRzNBzza) · [PDF](https://openreview.net/pdf?id=QChRzNBzza) · [返回索引](#contents)
+
+### [BrainBench: Benchmarking Large Language Models for Comprehensive EEG Understanding](<https://openreview.net/forum?id=xuuGeDYUIb>) {#paper-xuuGeDYUIb}
+
+**中文标题**: BrainBench：面向全面EEG理解的大语言模型基准测试
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 构建EEG理解基准，含17数据集172任务，评估LLM分析EEG能力
+
+**推荐等级**: 简要提及
+
+**评分**: 6.65/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.00
+
+**亮点**: 首个全面评估大语言模型理解EEG能力的统一基准，涵盖17个数据集、172项任务和超过4000个真实数据实例。
+
+**核心优势**: 构建了大规模、多任务、指令条件化的EEG理解基准，并系统评估了13个代表性LLM在两种执行范式下的表现，揭示了模型能力与执行方式对EEG分析效果的双重影响。
+
+**研究局限**: 作为基准类工作，方法学原创性有限；任务设计和评估标准可能受限于当前LLM能力，且未提供神经科学新发现或机制性见解。
+
+**目标读者**: 计算神经科学、脑机接口、人工智能与神经科学交叉领域的研究者，以及关注LLM在科学发现中应用潜力的系统生物学家。
+
+**推荐理由**: 该工作构建了评估大语言模型全面理解EEG信号的基准，涉及睡眠评估与神经认知等脑科学任务，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是BrainBench（17个数据集、172项任务、4105个实例）显示LLM的EEG分析能力随模型、子集、难度和执行范式显著变化，而非单一范式占优；Sleep Assessment解析审计覆盖10250次抽取、一致率99.10%，提供了较可靠的提取可靠性证据。主要局限是：Qwen3.7-Max同时担任评判与被评估模型；CodeAct与BrainAgent在工具、内存（8GB对32GB）和时限上未受控；FA-30等实例存在指令要求与评分项不匹配；每数据集仅5名被试。建议复现时在匹配资源与工具访问条件下重算两种范式的差值，并独立仲裁FA-30中theta与alpha近并列的语义判定。
+
+[论文与公开讨论](https://openreview.net/forum?id=xuuGeDYUIb) · [PDF](https://openreview.net/pdf?id=xuuGeDYUIb) · [返回索引](#contents)
+
+### [MontageFlow: Montage-Consistent High Fidelity Bipolar EEG Generation](<https://openreview.net/forum?id=F3joF1TsqO>) {#paper-F3joF1TsqO}
+
+**中文标题**: MontageFlow：蒙太奇一致的高保真双极脑电生成
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 双极EEG生成模型，强制蒙太奇线性约束，三个基准验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.64/10
+
+**同行评审**: 4、3、4、2 分 · 均分 3.25/4 · 平均置信度 2.75
+
+**亮点**: 用流匹配模型显式约束双极EEG通道间的线性恒等式，在保证蒙太奇一致性的同时提升生成保真度。
+
+**核心优势**: 将双极蒙太奇的精确线性恒等式作为硬约束嵌入流匹配生成，指出既有生成模型保真度提升掩盖了蒙太奇违例这一被忽视的系统性问题，并以生理状态向量条件化缓解过平滑。
+
+**研究局限**: 声称的1.6–3.0× TS-FID提升仅以单一指标为主，缺乏临床下游效用与多模态验证；精确线性恒等式约束也可通过简单后投影实现，核心方法的不可替代性未被充分证明，且生理状态向量的可解释性与跨数据集泛化性存疑。
+
+**目标读者**: EEG生成建模、脑机接口与临床神经电生理数据合成研究者，以及对结构化信号生成感兴趣的机器学习方法学者。
+
+**推荐理由**: 该研究提出一种满足双极蒙太奇线性约束的脑电生成模型，直接服务于脑电数据稀缺问题，属于神经科学方法学核心。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在双极导联下，通道是共享电极端点的电压差，因此存在精确线性恒等关系，现有生成器会违反这些关系而常用指标未能检出；作者用零空间投影在训练与采样中强制约束，并在TUSZ、TUEV、TUAB三个基准上将TS-FID提高1.6–3.0倍、蒙太奇指标为零。审稿人的主要分歧在于该约束是否为“物理规律”或只是离线重参考的算术性质，以及增益中有多少实际来自潜变量条件化而非投影；此外，消融显示潜变量贡献较大，且缺少下游分类增益、未见被试划分、跨医院与替代导联验证及与EEG tokenizer的重建比较。领域主席综合意见认为反驳阶段已补足多数基线、跨医院数据与下游实验，最终建议接收，一位审稿人仍保留关切。编辑建议做一项有针对性的复现检查：在同一划分下，以“先由公共参考生成、再固定做双极差分”的约束基线对照原投影模型，分别报告仅潜变量条件化、仅投影及二者联合的TS-FID、逐类覆盖率与下游分类增益，并核实训练与测试被试是否互不重叠。
+
+[论文与公开讨论](https://openreview.net/forum?id=F3joF1TsqO) · [PDF](https://openreview.net/pdf?id=F3joF1TsqO) · [返回索引](#contents)
+
+### [ShortEEG-Bench: A Comprehensive Benchmark for EEG Foundation Models under Short-Window Protocols](<https://openreview.net/forum?id=qd6JcY55hS>) {#paper-qd6JcY55hS}
+
+**中文标题**: ShortEEG-Bench：短时间窗协议下脑电基础模型的综合基准测试
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 短窗口EEG基础模型基准，10模型11数据集系统评估
+
+**推荐等级**: 简要提及
+
+**评分**: 6.57/10
+
+**同行评审**: 2、2、2 分 · 均分 2.00/4 · 平均置信度 2.67
+
+**亮点**: 首个系统揭示短时间窗协议下EEG基础模型真实解码能力与时序动态的基准研究，挑战长窗评估的默认假设。
+
+**核心优势**: 覆盖10个模型与11个数据集的统一短窗评估协议，并揭示长窗聚合掩盖的早期线索后精度波动及域内/域外迁移差异。
+
+**研究局限**: 基准研究本身缺乏新方法或机制性解释，短窗设定与具体数据/任务强相关，且会议论文的同行评审严谨性尚待确认。
+
+**目标读者**: EEG基础模型、脑机接口与神经解码方法学研究者，以及关注模型评估协议的计算神经科学读者
+
+**推荐理由**: 该研究系统构建了脑电基础模型短期时间窗下的统一基准，直接服务于脑电解码与低延迟脑机接口，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是，缩短输入窗口后，多个EEG基础模型仍保持竞争性解码表现，且多数投票在单窗预测超过随机水平后能恢复信息；逐时间位置分析还揭示长窗聚合掩盖的早期线索后峰值及随后下降。三位审稿人均肯定其覆盖广度与聚合分析价值，但指出短窗沿用父段标签，混淆信号可解码性与标签有效性；长窗对照引用已发表基线，训练预算和划分未必匹配，且子窗数量、F1口径存在报告冲突。多数还质疑36%、57%缺少置信区间、种子方差与显著性和小样本受试者可靠性。建议复现检查：固定同一划分与训练预算，仅改变窗口长度，并以事件对齐或标签稳定片段作对照，报告种子间区间及投票规则敏感性。
+
+[论文与公开讨论](https://openreview.net/forum?id=qd6JcY55hS) · [PDF](https://openreview.net/pdf?id=qd6JcY55hS) · [返回索引](#contents)
+
+### [RIGS-EEG: Graph-Spectral Reconstruction with Additive Common-Reference Equivariance for Missing EEG Channel Recovery](<https://openreview.net/forum?id=4KoN3KmndE>) {#paper-4KoN3KmndE}
+
+**中文标题**: RIGS-EEG：基于图-谱重构与加性共参考等变性的脑电缺失通道恢复
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG缺失通道重建，PhysioNet/SEED-IV/MCD，提升分类准确率
+
+**推荐等级**: 简要提及
+
+**评分**: 6.30/10
+
+**同行评审**: 3、1、2 分 · 均分 2.00/4 · 平均置信度 3.33
+
+**亮点**: 以仅970个可训练参数和加性共参考等变性，将参考电位、空间几何与频谱结构解耦，实现全通道缺失EEG的轻量重建。
+
+**核心优势**: 方法设计具有清晰的结构归纳偏置：显式分离共参考与相对电位，并构造满足加性共参考等变性的图-时-频展开网络，参数量极小且硬投影严格保留观测样本，工程上优雅且可解释。
+
+**研究局限**: 证据主要集中于三个公开数据集、固定掩膜与单一随机种子下的重建指标和固定分类器评测，缺少跨被试、跨设备、真实缺失模式及更多随机种子的统计检验；与14个基线的比较未充分说明是否公平调参，且对下游神经科学发现或临床应用的直接验证有限。
+
+**目标读者**: 脑电信号处理、计算神经科学、脑机接口与可穿戴神经技术研究者，以及关注结构化归纳偏置与等变性设计的机器学习研究者
+
+**推荐理由**: 该研究提出脑电缺失通道重构的图-谱方法，直接服务于神经电生理信号处理与分析，属于神经科学方法学核心工具。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在固定掩码、可靠性权重对共同偏移不变的条件下，RIGS-EEG仅用970个可训练参数，在PhysioNet、SEED-IV和MCD的25%、50%、75%整通道缺失下均报告最低平均NRMSE；种子42、75%缺失时分别为0.0723、0.1274、0.0922，优于14个基线。审稿人主要分歧在于：跨数据集训练配方不一致（PhysioNet关闭可靠性加权并用MSE加未给全的谱/空间辅助损失，另两数据集启用可靠性加权并用通道归一化RMSE），消融同时移除结构与损失项；参考处理只证明共同参考偏移等变而非一般重参考，且去参考模块差异很小；单种子、无显著性检验，MCD非公开，下游分类仅测PhysioNet、25%缺失。编辑建议优先复现：在统一训练配方下，保留完整模型仅去掉PhysioNet辅助损失做消融，并补充50%、75%缺失时的冻结分类器结果及成对显著性检验。
+
+[论文与公开讨论](https://openreview.net/forum?id=4KoN3KmndE) · [PDF](https://openreview.net/pdf?id=4KoN3KmndE) · [返回索引](#contents)
+
+### [SemLoop: Closing the Loop Between Semantic Relevance and EEG Foundation Model Utility](<https://openreview.net/forum?id=BAK1Eap6u2>) {#paper-BAK1Eap6u2}
+
+**中文标题**: SemLoop：闭合语义相关性与EEG基础模型效用之间的循环
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · EEG基础模型语义适配，九个EEG基准验证任务效用
+
+**推荐等级**: 简要提及
+
+**评分**: 6.06/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 用模型反馈闭环迭代语义，让语言先验真正服务于EEG基础模型的任务适配。
+
+**核心优势**: 将LLM评估/规划代理与目标模型反馈耦合，形成可迭代的闭环语义精炼，并在九个EEG基准和多个基础模型上做一致性验证。
+
+**研究局限**: 本质是语义提示/适配层面的工程化改进，缺少神经机制层面的新发现；依赖LLM代理与匿名代码，跨数据集复现性和语义反馈的因果归因仍不充分。
+
+**目标读者**: EEG基础模型、脑机接口与神经工程研究者，以及关注LLM辅助科学发现的方法学读者
+
+**推荐理由**: 该研究提出面向EEG基础模型的语义适配框架，直接提升神经数据建模与迁移学习能力，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：SemLoop在9个EEG基准、3个主干模型上相对全量微调获得一致但幅度温和的增益（如对CBraMod平均+1.88平衡准确率），且作者以训练集标准化的73个无标签EEG特征构建样本级描述、测试时仅用单一任务级描述库，缓解了标签泄漏质疑，并改用了逐数据集统计检验。评审分歧集中在增益来源：是否只是更多验证集搜索预算，而非EEG特异的语义推理；审稿人也指出SEED-V与BCIC2020-3采用被试内划分，描述符效用不等于神经生理效度，EISP的增量贡献证据偏弱。建议复现时在不改动训练/验证划分的前提下，做预算匹配的非LLM搜索与等规模随机/语义无关描述库对照，并报告逐数据集配对差异。
+
+[论文与公开讨论](https://openreview.net/forum?id=BAK1Eap6u2) · [PDF](https://openreview.net/pdf?id=BAK1Eap6u2) · [返回索引](#contents)
+
+### [HB-IGCL: Heart-Brain Instance-Global Contrastive Learning for Emotion Recognition using Long-duration ECG and EEG](<https://openreview.net/forum?id=czygDRL3wv>) {#paper-czygDRL3wv}
+
+**中文标题**: HB-IGCL：基于长时程心电与脑电的心脑实例-全局对比学习情绪识别
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 长时程ECG-EEG情绪识别对比学习，AMIGOS等数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 5.99/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 用局部生理片段与配对整体上下文之间的双向对比学习，替代长期ECG-EEG记录中不存在的片段级情绪标签。
+
+**核心优势**: 提出ECG-to-EEG与EEG-to-ECG的双向局部-全局上下文对齐，并以空间引导对齐模块显式联系导联级空间结构与全局时间上下文，较独立处理或晚期融合更充分利用心脑同步对应关系。
+
+**研究局限**: 本质上是面向情绪识别的对比学习框架改进，未提供新的神经科学机制或生理学解释；仅在AMIGOS、DREAMER、MPED三个已有数据集上做被试独立验证，缺乏跨数据集、跨任务泛化与消融细节，且片段级情绪监督缺失这一概念问题是否被真正解决仍待更严格检验。
+
+**目标读者**: affective computing、多模态生理信号处理与心脑耦合建模研究者，以及关注ECG-EEG表征学习的计算神经科学读者
+
+**推荐理由**: 该研究直接使用脑电与心电信号进行情绪识别，并提出心脑多模态对比学习方法，属于神经科学中方法学与情感神经科学的交叉核心问题。
+
+**综合评审与复现建议**: 最有支持力的发现是：在不标注片段情绪、仅用录制级标签的条件下，HB-IGCL的跨模态实例—全局对比预训练在多个编码器上整体改善F1（作者报告五个编码器最优；冻结特征下AMIGOS升约9.9、DREAMER升约3.8，MPED为84.66对85.86、未优于随机初始化）。评审主要分歧在于：增益是否源自预训练本身而非AMIE编码器、跨注意力融合头及GR模块贡献不清，α、β等超参与基线调参是否用测试集，表4与表1的GR结果不一致，且仅用单一固定被试划分、每数据集3–5名测试者。编辑建议：补充跨被试多折与逐编码器有监督从头对照，确认调参仅用验证集，并核对GR消融差异。
+
+[论文与公开讨论](https://openreview.net/forum?id=czygDRL3wv) · [PDF](https://openreview.net/pdf?id=czygDRL3wv) · [返回索引](#contents)
+
+### [NeurDuo-EEG: A Long-Sequence EEG Foundation Model with Persistent State and Explicit Memory](<https://openreview.net/forum?id=d3k0gdclVC>) {#paper-d3k0gdclVC}
+
+**中文标题**: NeurDuo-EEG：具有持久状态和显式记忆的长序列脑电基础模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑电、脑磁与脑机接口
+
+**相关性**: B · 长序列EEG基础模型，癫痫检测与睡眠分期，持久状态建模
+
+**推荐等级**: 简要提及
+
+**评分**: 5.86/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 面向小时级连续EEG的持久状态与显式记忆基础模型，在发作检测上大幅提升并实现恒定延迟流式推理。
+
+**核心优势**: 结合多时间尺度记忆管理与离散频谱码自回归预训练，在长序列癫痫检测上AUC-PR相对提升65%，且小模型仅4.7M参数即可实现近恒定延迟的一小时流式推理。
+
+**研究局限**: 仅在5个下游任务上评估，且除癫痫检测外其他任务优势不明显；预训练数据全部来自公开数据集，缺乏对新采集数据的泛化验证；与更简单的线性状态空间基线（如S4）缺少直接消融对比。
+
+**目标读者**: 计算神经科学、脑机接口、临床EEG分析以及序列建模（状态空间模型）研究者
+
+**推荐理由**: 该研究提出面向长时程连续EEG的基础模型架构，直接服务于脑电信号建模与分析，属于神经科学方法学核心进展。
+
+**综合评审与复现建议**: 现有证据最支持的具体发现是：在同一评估协议下，携带而非重置循环状态可改善长序列任务，CHB-MIT 15通道AUC-PR由0.307升至0.413，Sleep-EDF宏F1由0.745升至0.755；Large模型在该癫痫任务上达到0.471，而最强非NeurDuo基线为0.285。评审分歧在于：显式记忆库仅覆盖约16秒、预训练序列为32秒，尚缺信息保持超过数分钟的直接检验；检索消融在CHB-MIT仅由0.413降至0.389，且各折标准差较大，因此“多时间尺度记忆”贡献弱于“持久循环状态”的证据。此外，延迟比较未覆盖缓存30秒基线的实际流程，假警报统计存在跨记录合并和测试折选阈值问题。建议复现时以严格记录边界、验证集固定阈值重算FP/h，并做跨数分钟延迟的扰动保持检验。
+
+[论文与公开讨论](https://openreview.net/forum?id=d3k0gdclVC) · [PDF](https://openreview.net/pdf?id=d3k0gdclVC) · [返回索引](#contents)
+
+### 脑影像、连接组与神经病学（42 篇） {#topic-4}
+
+### [BrainExplore: Large-Scale Discovery of Interpretable Visual Representations in the Human Brain](<https://openreview.net/forum?id=sQHRHjOQ7m>) {#paper-sQHRHjOQ7m}
+
+**中文标题**: BrainExplore：大规模发现人脑可解释视觉表征
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 大规模fMRI发现可解释视觉表征，直接贡献脑成像与视觉神经科学
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、人类、视觉皮层、表征相似性分析、大规模数据、计算建模、机器学习、自然图像
+
+**评分**: 7.96/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 自动化大规模发现并解释人脑视觉表征，揭示数千个可解释的体素模式。
+
+**核心优势**: 提出端到端无监督发现与自动解释框架，将可解释性扩展到全皮层尺度，超越了传统小规模手动研究。
+
+**研究局限**: 依赖fMRI信号和自然图像数据集，解释的可靠性评分缺乏独立神经生理验证，且因果性证据不足。
+
+**目标读者**: 认知神经科学、计算神经科学、神经影像和可解释AI研究者
+
+**推荐理由**: 该研究提出了一个大规模自动化框架，用于发现和解释人类大脑中的视觉表征。通过结合fMRI与计算方法，它克服了传统研究小规模、手动检查的局限，能够系统地在全脑范围内探索可解释的视觉概念。这项工作为认知神经科学提供了可扩展的表征发现工具，并有望推动视觉表征研究从假设驱动转向数据驱动，对理解概念在脑中的组织方式具有重要方法学意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是：框架能在多种分解方法（PCA、NMF、ICA、SAE）下自动生成并评分自然语言解释，经留出实测fMRI、语义选择性AUC、跨被试一致性等验证，报告约1300个概念、（SAE下上千个）可解释模式。评审分歧主要在于预测fMRI增强数据的贡献：有审稿人认为收益可能来自编码器去噪或骨干特征几何，而非真实脑活动，且最终评分混合预测与实测池，阈值0.5可由预测池支撑；另有审稿人质疑仅用16张复杂自然图像概括语义、缺少空间相关对照及与传统方法差异说明。编辑建议复现时，对SAE训练数据做非重叠两半切分重复全流程，并仅用实测留出评估池、以匹配正负图像对比打分，检验头部概念能否独立及格。
+
+[论文与公开讨论](https://openreview.net/forum?id=sQHRHjOQ7m) · [PDF](https://openreview.net/pdf?id=sQHRHjOQ7m) · [返回索引](#contents)
+
+### [Multi-perspective videos and 3D poses capturing multi-task Parkinson’s disease assessments and deep brain stimulation treatment effects](<https://openreview.net/forum?id=qVSLfPnTVM>) {#paper-qVSLfPnTVM}
+
+**中文标题**: 多视角视频与3D姿态捕捉多任务帕金森病评估及脑深部电刺激治疗效果
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 帕金森病多视角视频与3D姿态数据集，含DBS治疗响应
+
+**推荐等级**: 深度解读
+
+**关键词**: 帕金森病、无标记3D姿态估计、多视角视频、脑深部电刺激、运动评估、人类
+
+**评分**: 7.95/10
+
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: 首个融合多视角视频、无标记3D姿态与DBS治疗反应帕金森病运动评估基准，揭示单视角偏差与临床评分局限。
+
+**核心优势**: 构建了包含精细/粗大运动任务、临床评分及DBS反应的多模态数据集，并开发了跨队列自监督DBS反应评分模型，强调临床可部署性。
+
+**研究局限**: 作为会议论文，数据集规模与多样性未明确，且缺乏与其它PD数据集的系统性泛化验证；DBS反应评分模型依赖非DBS患者表征学习，其临床效用需前瞻性验证。
+
+**目标读者**: 神经科学、运动障碍临床研究、计算机视觉与医学影像分析、数字生物标志物开发研究者
+
+**推荐理由**: 该研究推出TULIP-Bench，首个整合多视角视频、无标记三角化3D姿态真值、精细与粗大运动任务及临床评分的帕金森病运动数据集与基准。它突破了传统手动标注严重程度量表的瓶颈，为自动化运动特征提取和DBS疗效预测提供了高质量数据基础，有望推动PD临床评估的客观化与精准化。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在帕金森病运动评估中，标准几何误差（毫米级MPJPE）与临床运动学特征误差关联较弱，因此单纯追求姿态估计精度未必改善临床测量；连续运动学特征还能检出UPDRS评分难以分辨的DBS相关步态变化，但该结论主要基于10例DBS患者、OFF先于ON的顺序记录及18项步态特征的比较。评审分歧集中在三角化3D真值本身存在较大误差（步态约55毫米、提升任务约36毫米）却用于毫米级模型排序，以及未校正多重比较、单评分者、60%应答预测样本过小（6对4例）等问题。编辑建议补做小规模动作捕捉子集的真值验证，并检验顺序效应与多重比较校正后结论是否稳健。
+
+[论文与公开讨论](https://openreview.net/forum?id=qVSLfPnTVM) · [PDF](https://openreview.net/pdf?id=qVSLfPnTVM) · [返回索引](#contents)
+
+### [Which Stimuli to Scan? Small Image-Set Selection for Image-to-fmri Encoder Training](<https://openreview.net/forum?id=57B7QuQIk6>) {#paper-57B7QuQIk6}
+
+**中文标题**: 为图像到fMRI编码器训练选择哪些刺激？小图像集选择方法
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 感觉与运动神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 图像到fMRI编码器的小样本刺激选择，跨数据集迁移验证
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、视觉编码模型、图像选择、训练集优化、人类、视觉皮层
+
+**评分**: 7.90/10
+
+**同行评审**: 4、1、3 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 通过优化刺激选择，大幅减少fMRI训练数据需求，推动数据高效的视觉编码模型发展。
+
+**核心优势**: 系统比较了基于脑响应空间和图像表征空间的图像集选择策略，并证明基于脑响应空间的选择能显著提升低数据量下的编码性能，且跨数据集泛化良好。
+
+**研究局限**: 依赖已有大规模fMRI数据集（如NSD）进行刺激选择，对于全新参与者或新实验范式的适用性仍需前瞻性验证；计算成本较高。
+
+**目标读者**: 计算神经科学、fMRI方法学、视觉编码模型以及脑机接口研究者
+
+**推荐理由**: 该研究针对图像到fMRI编码器训练数据昂贵的问题，提出小图像集选择方法，以显著减少所需训练图像数量同时保持预测精度。方法结合图像特征选择与编码模型训练，为视觉神经科学研究中高效的数据采集提供了实用方案，尤其适用于参与者有限或扫描成本高的场景，有望推动大规模个体差异研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：以一名参考被试的脑响应空间覆盖度（贪心设施选址）选图，在仅扫描数十张图像的低数据条件下，可迁移到新被试并显著提升图像到fMRI编码，优于图像表征空间选图和随机抽样；跨NSD、LAION-fMRI与3T GOD数据集的迁移亦获支持。审稿人主要分歧在于方法论证不足：覆盖度启发式缺乏第一性原理动机，未与主动学习或不同目标正规化充分比较；另有意见指出缺少全量数据基线以量化性能代价，稳定性和解码效果未检验；一位评审认为写作与新颖性偏弱。建议复现时固定所选冗余控制与归一化设置，在不同参考被试和候选池规模下比较覆盖度选图与随机选图在最小预算时的绝对编码精度，并报告全量NSD的对照结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=57B7QuQIk6) · [PDF](https://openreview.net/pdf?id=57B7QuQIk6) · [返回索引](#contents)
+
+### [Topographic Soft Matching Distance (TSMD): A Framework for Comparing the Spatial Organization of Neural Tuning](<https://openreview.net/forum?id=CqEHkct4Dm>) {#paper-CqEHkct4Dm}
+
+**中文标题**: 拓扑软匹配距离（TSMD）：比较神经调谐空间组织的框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 系统与环路神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 提出TSMD量化神经调谐空间组织，应用于猕猴V1/V4、小鼠及人fMRI数据
+
+**推荐等级**: 深度解读
+
+**关键词**: 计算建模、群体编码、视觉皮层、功能拓扑、跨个体比较、高维调谐
+
+**评分**: 7.72/10
+
+**同行评审**: 4、4、4 分 · 均分 4.00/4 · 平均置信度 2.67
+
+**亮点**: 无需预设调谐特征，用最优传输量化高维神经调谐的空间组织保守性。
+
+**核心优势**: 提出TSMD框架，利用融合Gromov-Wasserstein最优传输解决高维调谐空间对齐问题，并在多物种、多脑区及计算模型中验证其通用性。
+
+**研究局限**: 方法依赖神经元匹配的准确性，对噪声和记录稀疏性敏感；生物学结论多为相关性，缺乏因果机制解析。
+
+**目标读者**: 系统神经科学、计算神经科学、神经影像和机器学习研究者
+
+**推荐理由**: 该文提出拓扑软匹配距离（TSMD），一种比较神经调谐空间组织跨个体一致性的无监督框架。它绕过了预设调谐变量的限制，可直接处理复杂自然刺激下的高维响应，通过软匹配与最优传输思想量化皮层功能拓扑的相似性。TSMD为系统神经科学提供了可扩展的跨个体比较工具，有望推动对皮层功能组织保守性与变异性的定量理解。
+
+**综合评审与复现建议**: 最有证据支持的发现是：TSMD在合成朝向图验证后，对猕猴V1、V4及人类自然观看fMRI显示跨个体共享的拓扑/大尺度语义组织，而对小鼠V1、猕猴IT及不同发育规则模型证据较弱；作者用调谐置换零模型、局部平滑性对照和留一/子采样分析支撑结论，但多位评审指出匹配目标源于已有融合Gromov–Wasserstein方法，且与FUGW等未直接比较。主要局限在于空间零模型可能破坏跨尺度空间统计，人类语义编码系数也可能混入视听及低层语言特征，置换显著性对重复子样本的校准亦受质疑。建议复现时比较独立生成但具相近多尺度空间统计的合成图，检查TSMD相对零模型的假阳性率，并报告不同α下调谐与几何项归一化后的结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=CqEHkct4Dm) · [PDF](https://openreview.net/pdf?id=CqEHkct4Dm) · [返回索引](#contents)
+
+### [Decoding Naturalistic Speech from fMRI with Temporal Modeling and Multimodal Alignment](<https://openreview.net/forum?id=CJ5flUjgS0>) {#paper-CJ5flUjgS0}
+
+**中文标题**: 利用时间建模与多模态对齐从fMRI中解码自然言语
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 认知神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · fMRI自然语音解码，两个数据集检索实验，明确神经影像任务
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、语言、解码、时序建模、多模态对齐、人类
+
+**评分**: 7.54/10
+
+**同行评审**: 3、3、4、2 分 · 均分 3.00/4 · 平均置信度 3.25
+
+**亮点**: NOEMA通过时序卷积与多模态对齐，显著提升了从fMRI中解码自然语音的检索精度，为脑机接口和语言神经科学提供了新工具。
+
+**核心优势**: 提出了一种结合时序卷积与多模态（文本、音频、语音）嵌入对齐的解码框架，在自然语音fMRI解码任务上实现了显著优于基线的检索性能，且通过消融实验验证了各模块的贡献。
+
+**研究局限**: 仅在两个数据集上验证，且检索准确率（Top-10检索率42%）仍有较大提升空间；未与更先进的生成式解码方法进行充分比较；fMRI的时间分辨率限制可能制约时序建模的收益。
+
+**目标读者**: 计算神经科学家、脑机接口研究者、语言神经科学和神经影像方法学研究者
+
+**推荐理由**: 该研究提出NOEMA，一种结合时间卷积与多模态刺激嵌入的fMRI解码器，用于从自然语音刺激下的大脑活动中重建语音内容。其创新在于有效处理fMRI的时间模糊性，并融合文本、音频和语音特征，显著提升了自然语音解码的准确性。这项工作为语言理解的神经表征研究提供了强大的计算工具，并推动了脑机接口与认知神经科学的交叉。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在Cephalonauts One和LeBel两个数据集的六名被试中，NOEMA以7帧连续fMRI窗口对冻结的文本、音频和语音嵌入做检索，在约2000个候选里留出查询平均top-10约42.7%和43.6%，且相对Ridge、单帧MLP和同输入7帧Context MLP的优势在会话不重叠评估及加入数千未见干扰项后仍保持；共享帧置换对照基本不影响Context MLP却降低NOEMA，支持时序卷积的作用。审稿人主要分歧在于仅组合既有技术、缺少Transformer和共享权重无卷积基线，以及未拆解语义、声学与时序贡献；作者报告已补充多项对照。编辑建议做一次针对性复现：固定文本空间读出并在相同训练/目标/划分下比较T、T+S、T+A及T+A+S，同时报告top-1是否为邻近时间窗。
+
+[论文与公开讨论](https://openreview.net/forum?id=CJ5flUjgS0) · [PDF](https://openreview.net/pdf?id=CJ5flUjgS0) · [返回索引](#contents)
+
+### [SABER: Subject-Adaptive and Boundary-Aware Deep Multi-modal Clustering Network for Infant Group-Level Cortical Parcellation](<https://openreview.net/forum?id=nH30NJqLzs>) {#paper-nH30NJqLzs}
+
+**中文标题**: SABER：用于婴儿群体水平皮层分区的主体自适应与边界感知深度多模态聚类网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 发育神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 婴儿皮层多模态分区，BCP数据验证生物组织，直接脑成像贡献
+
+**推荐等级**: 深度解读
+
+**关键词**: 婴儿脑发育、皮层分区、多模态融合、深度学习、聚类分析、磁共振成像
+
+**评分**: 7.47/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: 首个针对婴儿群体皮层分区的主体自适应与边界感知深度多模态聚类网络，显著提升分区稳定性和生物合理性。
+
+**核心优势**: 提出两阶段多模态融合策略和两个定制损失函数（动态空间加权广义同质性损失和局部梯度加权主动边界损失），有效解决了婴儿数据噪声大、跨主体可变性高的难题，并在BCP数据集上超越现有SOTA方法。
+
+**研究局限**: 仅在单一数据集（BCP）上验证，缺乏多中心泛化性测试；计算复杂度较高，可解释性有待加强；与ICLR会议主题的契合度可能影响其传播。
+
+**目标读者**: 婴儿神经影像分析、计算神经科学、医学图像分割和深度学习研究者
+
+**推荐理由**: 该研究针对婴儿脑发育早期多模态MRI数据噪声大、维度高的特点，提出了SABER深度聚类网络，通过主体自适应和边界感知机制，实现了稳定且精细的群体水平皮层分区。方法学上，它创新性地联合建模结构-功能关联与互补信息，解决了传统无监督学习易产生碎片化分区的难题，为婴儿脑图谱构建提供了可靠工具，对理解早期脑发育及疾病风险识别具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在BCP数据148名训练、33名测试婴儿的主体不重叠划分下，SABER的多层图互学习加顶点模态加权融合，配合动态空间加权同质性损失与局部梯度加权主动边界损失，在分区指标、空间零模型对照和下游任务上优于现有方法与已发表分区，且两项损失可迁移至其他网络（消融见表3–5）。审稿人主要分歧在于跨队列泛化：纵向识别使用同队列100名婴儿、含图谱训练主体，独立证据有限；且ProbB边界图所用受试是否限于训练集原稿不明。另有一致性局限：年龄跨度0–800天可能只得到折中分区，“Hausdorff距离”实为单侧平均最近边界距离。领域主席称作者已用95名dHCP新生儿验证、在留出婴儿上重复识别并确认边界图仅来自训练主体。编辑建议做一项检查：仅用完全未参与图谱及ProbB构建的婴儿重跑识别与边界评估，并报告按年龄段分层的结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=nH30NJqLzs) · [PDF](https://openreview.net/pdf?id=nH30NJqLzs) · [返回索引](#contents)
+
+### [Modality-agnostic brain-tuning of text and speech representations](<https://openreview.net/forum?id=0WCcHHgrvl>) {#paper-0WCcHHgrvl}
+
+**中文标题**: 文本与语音表征的模态无关大脑微调
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 用fMRI脑调优多模态文本语音模型，跨模态预测提升，直接脑成像证据
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、语言模型、多模态、脑调优、阅读、听觉、跨模态、自然语言
+
+**评分**: 7.30/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 多模态脑调优强化跨模态共享语言表征，为多模态语言模型提供人脑对齐新途径。
+
+**核心优势**: 首次将脑调优从单模态扩展到多模态文本-语音模型，并证明联合调优优于单一模态，同时提升编码预测和语义/音频探针性能。
+
+**研究局限**: 仅基于fMRI自然阅读/聆听数据，样本量和被试间变异性未充分说明，且未与大规模预训练基线或其它对齐方法进行广泛对比。
+
+**目标读者**: 计算神经科学、认知神经科学、多模态机器学习及语言表征研究者
+
+**推荐理由**: 该研究首次将脑调优（brain-tuning）扩展到多模态文本-语音模型，利用自然阅读和聆听时的fMRI数据微调模型，探索跨模态共享的语言表征。它证明了脑调优能使多模态模型学习到与大脑更一致的跨模态表征，为理解语言处理的模态通用性提供了计算证据，并展示了如何利用神经数据改进人工智能模型，为认知神经科学与人工智能的交叉研究提供了新范式。
+
+**综合评审与复现建议**: 最有证据支持的发现是：以阅读和听故事fMRI联合微调文本–语音双编码器，在留出参与者和故事上提高了语言选择区的跨模态编码预测，增益主要出现在中后层，并伴随文本与语音表征相似度上升。评审对证据的主要分歧在于：部分人认为联合微调优于单模态及新增对齐基线是有效贡献；另一些评审指出下游探针增益很小且缺少方差、仅留出2名参与者和1个测试故事、缺少对齐单独及对齐加单模态对照，所谓“模态无关”也未由表征几何直接验证。可复现检查：固定随机种子与训练预算，在留出参与者和故事上重复“仅对齐、对齐+阅读、对齐+聆听、联合”四条件，报告绝对编码相关及置信区间，并量化微调前后文本–语音嵌入相似度。
+
+[论文与公开讨论](https://openreview.net/forum?id=0WCcHHgrvl) · [PDF](https://openreview.net/pdf?id=0WCcHHgrvl) · [返回索引](#contents)
+
+### [FoGConcept: Identifying Interpretable Movement Concepts for Freezing-of-Gait Detection from Multi-Scale IMU Signals](<https://openreview.net/forum?id=zIwd356WGa>) {#paper-zIwd356WGa}
+
+**中文标题**: FoGConcept：从多尺度IMU信号中识别可解释的运动概念用于冻结步态检测
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: A · 基于多尺度IMU识别帕金森冻结步态可解释运动概念，专家认可88.9%，F1 94.2%
+
+**推荐等级**: 深度解读
+
+**关键词**: 帕金森病、步态冻结、可解释AI、IMU、多尺度建模、运动障碍
+
+**评分**: 7.05/10
+
+**同行评审**: 3、1、3 分 · 均分 2.33/4 · 平均置信度 3.00
+
+**亮点**: 从多尺度IMU信号中识别出可解释的步态冻结运动概念，架起可解释AI与临床神经科学的桥梁。
+
+**核心优势**: 首次系统性地从多尺度IMU模型中提取并验证了九个人类可理解的FoG运动概念，且专家识别率达88.9%，同时保持了94.2%的检测F1分数，实现了可解释性与准确性的平衡。
+
+**研究局限**: 概念识别依赖于事后解释方法，其因果性尚未通过干预实验验证；且研究基于特定数据集，跨中心、跨设备泛化能力未知；临床转化价值（如对治疗决策的影响）未充分探讨。
+
+**目标读者**: 计算神经科学、可解释AI、帕金森病运动障碍研究以及可穿戴医疗设备开发者
+
+**推荐理由**: 该研究针对帕金森病步态冻结（FoG）的IMU检测模型缺乏可解释性的问题，首次从多尺度信号中识别出九种人类可理解的运动概念（如步态启动、节律性双侧步态、原地颤抖等），使模型预测能够映射到直观的运动学特征。这不仅提升了FoG检测的透明度和临床可信度，也为可穿戴设备在运动障碍评估中的可解释AI设计提供了可迁移的范式，对临床转化和数字生物标志物开发具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在所报告条件下，多尺度IMU模型在VCU数据集的吻合步态冻结（FoG）检测中F1为94.2%，且无需概念监督即可学到跨受试者重复出现的运动概念；领域专家独立识别了88.9%的概念，模型决策与这些概念存在功能关联。审稿人主要分歧在于：概念多为临床已知模式、临床增量有限，且概念发现受分析选择与人工命名影响；原始证据主要来自单一数据集。作者回应称另在FoG-STAR队列22名帕金森病患者上补充分析，使总计达45名患者、两个独立队列，部分审稿人因此上调评分。建议复现时固定两个队列、IMU硬件与采样率、窗口长度及概念命名流程，检查相同概念是否稳定重现，并报告其余模型相关SAE特征的功能关联。
+
+[论文与公开讨论](https://openreview.net/forum?id=zIwd356WGa) · [PDF](https://openreview.net/pdf?id=zIwd356WGa) · [返回索引](#contents)
+
+### [BiSURE: Toward a Unified Neural Representation for Visual Encoding and Decoding](<https://openreview.net/forum?id=UFhrCgyAS1>) {#paper-UFhrCgyAS1}
+
+**中文标题**: BiSURE：迈向视觉编码与解码的统一神经表征
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · EEG/MEG/fMRI统一表征，跨被试响应预测与图像重建
+
+**推荐等级**: 深度解读
+
+**关键词**: 脑电解码、脑磁图、功能磁共振、表征学习、跨被试泛化、视觉编码
+
+**评分**: 8.64/10
+
+**同行评审**: 2、3、4、2 分 · 均分 2.75/4 · 平均置信度 3.50
+
+**亮点**: 学习跨模态、跨被试的通用神经潜空间，实现无需配对数据的脑信号互译与统一编解码。
+
+**核心优势**: 提出一致性约束的潜在表征，在无配对EEG-MEG数据下实现84%的跨模态翻译，且单一模型在多种仪器上达到或超越专家模型。
+
+**研究局限**: 依赖预训练CLIP特征和特定模型架构，在更复杂自然任务、更多被试及临床群体上的泛化性有待验证；翻译精度虽高但仍低于直接图像编码。
+
+**目标读者**: 计算神经科学、脑机接口、神经影像方法学及多模态表征学习研究者
+
+**推荐理由**: 该研究提出BiSURE框架，将图像与EEG、MEG、fMRI响应映射到统一潜在空间，实现双向编码与解码，并保留各模态与被试的私有接口。其核心创新在于通过一致性约束连接图像与脑衍生表征，使一个被试的神经响应可经潜在空间预测另一被试的响应。这为视觉表征的跨模态、跨被试可交换性提供了可检验的计算范式，对脑机接口与群体神经编码建模具有方法学意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是潜在一致性项对表征可互换性的因果作用：去除该约束后检索基本不变，但由脑信号经共同潜空间跨被试预测他人反应降至至多6%，而保留时无需配对数据、无需配对拟合即可达图像驱动编码的87–96%；EEG→MEG达84%，但反向仅43%，且16,520张训练图像为EEG与MEG共享。评审分歧在于：部分评审认可消融与路线互换设计，另一些指出三模态联合编码增益有限（0.005–0.042）、fMRI无从跨模态验证、全部被试均参与训练，且缺少容量与监督匹配的CLIP瓶颈基线，超参数选择与温度校准疑受测试集影响。编辑建议复现时固定已发布超参数，在独立测试集上报告图像驱动与脑驱动预测的相关比值，并补做不共享训练图像条件下的EEG–MEG双向翻译。
+
+[论文与公开讨论](https://openreview.net/forum?id=UFhrCgyAS1) · [PDF](https://openreview.net/pdf?id=UFhrCgyAS1) · [返回索引](#contents)
+
+### [Fisher information mispredicts prior sensitivity: curvature-correlated residuals, not noise](<https://openreview.net/forum?id=BYfFscESp0>) {#paper-BYfFscESp0}
+
+**中文标题**: 费舍尔信息量错误预测先验敏感性：曲率相关残差而非噪声所致
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 临床MRI先验敏感性分析，含4608例MRI与扩散MRI验证
+
+**推荐等级**: 简要提及
+
+**关键词**: 计算建模、贝叶斯推断、Fisher信息、先验敏感性、逆问题、神经影像
+
+**评分**: 8.61/10
+
+**同行评审**: 2、3、3、3 分 · 均分 2.75/4 · 平均置信度 2.00
+
+**亮点**: 揭示Fisher信息在预测先验敏感性时的系统性失效，并给出基于曲率-残差相关性的可修复机制。
+
+**核心优势**: 理论严谨且实证扎实：从数学推导到多领域验证（临床MRI、扩散MRI、光伏、交通测光），并给出低成本修复方案（仅需两个梯度评估），同时揭示了该问题对Laplace近似、影响函数和持续学习等方法的广泛影响。
+
+**研究局限**: 主要针对逆问题中的最大后验估计，对更广泛的贝叶斯推断场景（如MCMC、变分推断）的适用性未充分探讨；且修复方案依赖于近零特征方向的存在，在非病态问题中可能不适用。
+
+**目标读者**: 计算神经科学、系统生物学、医学影像重建、贝叶斯逆问题及机器学习理论研究者
+
+**推荐理由**: 该研究揭示了Fisher信息在预测先验敏感性时的系统性失败，并给出了基于曲率相关残差的机制解释。对于广泛使用贝叶斯逆模型（如MEG/EEG源定位、fMRI解码、计算神经科学中的参数估计）的神经科学研究者，这一发现具有直接的方法学警示意义：忽视曲率项可能导致对先验贡献的低估。论文提出的修正框架为更可靠的不确定性量化提供了理论基础。
+
+**综合评审与复现建议**: 最有证据支持的发现来自4608例临床MRI：把先验中心平移后重拟合，实际位移仅及Fisher预测的约29–38%，T1跨病例排序相关由0.419升至全Hessian下的0.915；沿单个弱方向做秩一修正可用两次梯度评估恢复92–99%的修正。评审认为临床队列、患者重采样区间与跨设备稳健性较扎实，但主要分歧在于：一阶近似式需小曲率假设，而实测vᵀCv/λ达0.66以上，应主用有理式；零假设未排除拟合后残差与正则化影响，网络准入按H而非H+λI筛选且可能选用有利个案，ReLU“曲率处处为零”亦被指出有误。编辑建议补一项复现检查：在匹配合成MRI中固定噪声与先验、仅改变前向模型失配，并用逐级缩小的中心平移检验残差–曲率对齐是否因此产生、有限位移是否收敛到精确导数。
+
+[论文与公开讨论](https://openreview.net/forum?id=BYfFscESp0) · [PDF](https://openreview.net/pdf?id=BYfFscESp0) · [返回索引](#contents)
+
+### [Learning Brain Hypergraphs from Pairwise-Irreducible Interactions](<https://openreview.net/forum?id=43WxhCxz0w>) {#paper-43WxhCxz0w}
+
+**中文标题**: 从成对不可约交互中学习脑超图
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 从fMRI功能连接学习高阶超图，ABIDE等队列验证，属脑连接组方法
+
+**推荐等级**: 深度解读
+
+**关键词**: 更高阶交互、功能连接、fMRI、人类、全脑、计算建模、网络神经科学、统计推断
+
+**评分**: 8.50/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 用统计不可约性证据严格定义高阶脑交互，将超图学习从结构假设推进到可认证的实证框架。
+
+**核心优势**: 严格区分高阶信息与成对统计的不可约性，并设计替代控制与重匹配检验以认证高阶使用，方法学严谨且原创性突出。
+
+**研究局限**: 计算复杂度随组规模增长可能限制全脑应用，且当前最高仅验证到四阶交互；主要基于静息态功能连接，未涉及任务态或跨模态验证。
+
+**目标读者**: 计算神经科学、网络神经科学、脑影像方法学及系统生物学研究者
+
+**推荐理由**: 该研究提出HyPI框架，从数据中实证定义而非预先构造脑区间的更高阶交互，解决了当前脑超图模型无法证明其捕捉了超越 pairwise 统计的信息这一根本问题。方法对三/四脑区组合量化其偏离 pairwise 可解释性的程度，为功能连接分析提供了更严格的高阶交互检测工具，有望提升对多脑区协同编码的理解，并推动脑网络建模从结构定义转向证据驱动。
+
+**综合评审与复现建议**: 最有证据支持的发现是：HyPI在合成数据中能回收植入的高阶交互，并在固定模型的多数真实队列设置中通过认证（ABIDE与REST-meta-MDD证据较强）；其关键前提是联合活动偏离匹配全部单变量和成对统计的成对最大熵参考。审稿人主要质疑：时间替代检验只涉及共享相位旋转，不能直接证明成对不可约，且非高斯、非平稳与运动伪迹可能导致误判；对最强竞争方法的准确率优势约0.77–2.02个百分点，未显示统计显著性；完整联合认证多集中在ABIDE-AAL116，采用被试内交叉验证而非留站点验证。编辑建议针对性复现：在已知成对过程的合成数据中加入真实运动、非平稳与二值化阈值扰动，并采用留站点与重训练/重匹配，检验认证假阳性率、候选组FDR及准确率配对置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=43WxhCxz0w) · [PDF](https://openreview.net/pdf?id=43WxhCxz0w) · [返回索引](#contents)
+
+### [CAMOS: Coupled Oscillatory State-Space Model for Multimodal Clinical Time-Series](<https://openreview.net/forum?id=7LOmFpuhE9>) {#paper-7LOmFpuhE9}
+
+**中文标题**: CAMOS：用于多模态临床时间序列的耦合振荡状态空间模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · ADNI多模态临床时序建模，PET/CSF缺失，神经退行性疾病分期预测
+
+**推荐等级**: 简要提及
+
+**关键词**: 状态空间模型、多模态、不规则采样、缺失模态、纵向队列、阿尔茨海默病、计算建模、机器学习、ADNI
+
+**评分**: 8.46/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 通过将模态可用性模式嵌入状态转移算子，CAMOS 从理论上突破线性状态空间模型在缺失模态下的表征局限，为多模态临床时序建模提供可证明的耦合振荡框架。
+
+**核心优势**: 给出严格的理论证明（可用性模式依赖的转移算子才能表征模态交互）并构造可验证的耦合振荡器状态空间模型，兼具理论深度与计算可行性（保持并行扫描），在ADNI多任务和OASIS-3零样本迁移上均取得优势。
+
+**研究局限**: 评估仍局限于特定临床队列（ADNI/OASIS-3）的预测任务，缺乏对潜在生物机制的可解释性分析；模型在多模态更复杂、缺失机制非随机（MNAR）场景下的鲁棒性有待验证。
+
+**目标读者**: 面向计算神经科学、临床信息学、系统生物学以及从事多模态时序建模与状态空间模型研究的机器学习学者。
+
+**推荐理由**: CAMOS针对纵向临床队列中多模态、不规则采样和广泛缺失的难题，提出耦合振荡状态空间模型。该工作从理论上证明，传统线性状态空间层若转移算子不依赖模态可用性模式，则潜在状态是可用性指示符的加性函数，从而存在表征局限；CAMOS通过使转移算子随模态可用性动态耦合，突破了这一限制。在ADNI等队列上的实验表明，该方法能有效利用不完整多模态数据，提升疾病进展预测。对神经科学而言，这为分析真实世界临床纵向数据提供了更鲁棒的计算框架，尤其适用于阿尔茨海默病等神经退行性疾病的早期识别与监测。
+
+**综合评审与复现建议**: 最有证据支持的是理论层面的一项具体结论：对转移算子不随模态可用性变化的线性状态空间层，作者证明其隐状态是可用性指示变量的加性函数（定理5），故单层无法表示两种模态“同时出现或同时缺失”的交互；作者进而提出带Gershgorin预算的振荡器耦合、对全部2^M种缺失模式保持正定并允许并行扫描的设计。评审认为这一动机和稳定性证明扎实，但指出实证尚不能证明耦合驱动了增益：审稿人发现原代码与论文不符、存在未来访视泄漏（如转换头读取末次有效访视，且未限制在MCI访视之前输入），C≡0消融的AUPRC 0.8193已超过最佳基线0.7689，主场增益主要来自本应为静态的遗传特征；另有7,432访视/2,749人的均值2.7与“至少三次诊断访视”纳入标准矛盾，OASIS-3标准化统计量在目标队列重拟合，以及门控在测试时无实际作用的自身对照。作者回应称已上传与论文一致的新代码并补充受试者层面置信区间与去模态实验，但领域主席仍建议弱化门控主张。建议做一项针对性复现检查：在截断至MCI访视的输入下重跑三年前转换任务，核对AUROC/AUPRC，并以一个目标依赖“模态是否联合观测”的合成实验检验耦合机制。
+
+[论文与公开讨论](https://openreview.net/forum?id=7LOmFpuhE9) · [PDF](https://openreview.net/pdf?id=7LOmFpuhE9) · [返回索引](#contents)
+
+### [TRACE: Trajectory Reconstruction and Clustering from Sparse Evidence for Disease Subtyping and Staging](<https://openreview.net/forum?id=NH8Eqmd9je>) {#paper-NH8Eqmd9je}
+
+**中文标题**: TRACE：基于稀疏证据的轨迹重建与聚类用于疾病亚型分型与分期
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 从稀疏MRI生物标志物重建疾病轨迹并分型分期，神经退行性疾病数据
+
+**推荐等级**: 简要提及
+
+**关键词**: 轨迹重建、疾病亚型、稀疏数据、聚类、计算建模、机器学习、神经退行性疾病
+
+**评分**: 8.10/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 用概率框架从稀疏横断面数据中联合重建疾病轨迹、亚型和阶段，解决神经退行性疾病异质性建模的长期难题。
+
+**核心优势**: 将单调神经网络、亚型聚类与纵向时间正则化端到端联合优化，在稀疏且以横断面为主的真实临床数据场景下具有方法学新意与可扩展性。
+
+**研究局限**: 属于方法学论文，实证主要依赖半模拟MRI数据和标准神经退行性疾病数据集，缺乏前瞻性多队列验证，且与经典混合效应/轨迹模型的系统对比和理论可识别性分析有限。
+
+**目标读者**: 计算神经科学、神经影像、疾病进展建模、系统生物学与机器学习方法研究者
+
+**推荐理由**: 该研究提出TRACE框架，从稀疏、横断面为主的观测数据中重建慢性进展性疾病的异质性轨迹，同时推断个体亚型与疾病阶段。方法创新在于解耦疾病阶段与亚型异质性，并具备良好的可扩展性。对神经科学而言，这为阿尔茨海默病、帕金森病等神经退行性疾病的亚型分型和分期提供了强有力的计算工具，有助于早期诊断和个性化治疗策略的制定。
+
+**综合评审与复现建议**: 最有证据支持的发现是TRACE在半仿真MRI数据（含已知亚型与连续阶段结构）上能联合恢复亚型与阶段，且加入纵向变化约束后亚型/阶段恢复明显优于消融，并在ADNI/OASIS-3中做受试者级五折验证及基线拟合后的随访推断，报称在三个pySuStaIn数据上取得与SuStaIn相当的表现且CPU时间更短。审稿人分歧主要在于：基线比较是否完备公平（缺BEBMS、TEBM、SubLign/DPMoSt，K=1与亚型数估计未对标，合成阶段用均匀分布而模型亦假设均匀，SuStaIn为离散阶段及同ROI假设），以及真实数据仅靠作者自定亚型与临床表关联属自证、K=4缺独立医学依据；另有亚型后验置信度与随访切换是否集中于边界、变化损失未显式建模时间间隔、单一仿真数据集被用于选参与评估等问题。编辑建议优先做一项复现检查：在独立生成、非均匀阶段先验（如Beta/高斯）且含患者与对照的多个种子上，固定λ_chg，报告亚型数与阶段MSE/ISE、后验置信度及随访切换率，并与BEBMS和SuStaIn在同一指标下比较。
+
+[论文与公开讨论](https://openreview.net/forum?id=NH8Eqmd9je) · [PDF](https://openreview.net/pdf?id=NH8Eqmd9je) · [返回索引](#contents)
+
+### [BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks](<https://openreview.net/forum?id=NXCIy3ulhn>) {#paper-NXCIy3ulhn}
+
+**中文标题**: BrainPFN：基于先验数据拟合网络的摊销脑-行为预测
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI功能连接预测行为表型，四队列小样本优于KRR
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、功能连接、行为预测、迁移学习、小样本、基础模型
+
+**评分**: 8.05/10
+
+**同行评审**: 2、4、3 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 用元学习单次前向推理替代逐队列KRR，小样本脑行为预测精度大幅提升且无需重训练。
+
+**核心优势**: BrainPFN在四个独立队列上一致超越KRR和更大规模预训练的基础模型，且仅用约7千个公开FC矩阵达到甚至超过Biobank级别模型性能，并公开数据与代码。
+
+**研究局限**: 仍需依赖标注上下文进行推理，且主要针对连续行为分数；对更高维或跨模态行为表型的泛化能力及可解释性尚未充分验证。
+
+**目标读者**: 神经影像方法学研究者、计算精神病学与认知神经科学研究者、脑连接组学与机器学习交叉领域学者
+
+**推荐理由**: 该研究提出BrainPFN，利用先验数据拟合网络实现摊销式脑-行为预测，克服了传统KRR需逐数据集调参、难以迁移且小样本性能骤降的局限。其核心创新在于将大量模拟或已有队列的先验知识编码进Transformer，从而对新队列仅需少量受试者即可快速适配，为临床与认知神经科学中常见的小样本研究提供了高效、可迁移的预测框架，有望推动脑基础模型在行为表型预测中的实际落地。
+
+**综合评审与复现建议**: 最有力的证据来自小样本条件：在四个独立队列的稀疏标注情境下，BrainPFN经单次前向即可跨任务、跨队列预测连续行为分数，且无需逐分数重调。评审普遍认可的局限包括：当样本量超过约150–200时，Ridge回归可追平甚至反超，提示其容量或上下文学习存在瓶颈；所有主要评估仅用Schaefer-400图谱，任务态与静息态先验迁移也缺乏机制解释；此外，部分低样本增益落在离散范围内、缺乏统一统计检验，Ridge基线固定α=1亦被指可能偏弱，区域主席建议改用逐N调参Ridge或GP-BMA作主参照。编辑建议做一项复现检查：固定四个队列，在N=5、20、50、100、200下用逐N交叉验证调参的Ridge和GP-BMA对照，用同一真实信号目标集与统一显著性检验重跑主表与附录，并核对其数值是否一致。
+
+[论文与公开讨论](https://openreview.net/forum?id=NXCIy3ulhn) · [PDF](https://openreview.net/pdf?id=NXCIy3ulhn) · [返回索引](#contents)
+
+### [Do fMRI Encoding Models Preserve Cross-Subject Transfer? Diagnosing and Reducing the Brain--Model Transfer Gap](<https://openreview.net/forum?id=RX2UGTRAKz>) {#paper-RX2UGTRAKz}
+
+**中文标题**: fMRI编码模型是否保持跨被试迁移？诊断并弥合脑-模型迁移差距
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI编码模型跨被试迁移评估与改进，NSD/BOLD5000数据
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、编码模型、跨被试迁移、自然场景数据集、表征相似性、计算建模
+
+**评分**: 8.00/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 揭示fMRI编码模型在跨被试迁移中的系统性缺陷，并提出群体子空间监督（PSS）训练策略有效缩小脑-模型迁移差距。
+
+**核心优势**: 提出脑参照迁移评估框架，系统诊断模型预测与实测响应在跨被试迁移上的差异，并设计PSS方法在多个数据集和配置上稳定提升迁移性能。
+
+**研究局限**: 主要基于NSD和BOLD5000数据集，跨数据集和跨任务泛化性仍需验证；PSS仅关注源群体子空间，可能忽略其他重要表征维度。
+
+**目标读者**: 计算神经科学、神经影像编码模型、机器学习与脑机接口研究者
+
+**推荐理由**: 该研究首次系统评估了fMRI编码模型预测的跨被试迁移能力，揭示了模型预测与实测脑响应之间的“迁移鸿沟”：训练模型预测源被试响应并不能保证其预测能像实测响应一样迁移到新被试。作者在NSD数据集上比较了4种骨干网络与3种预测器，并进一步诊断了该鸿沟的来源，提出了减少鸿沟的策略。这项工作对基于编码模型的脑机接口、跨被试解码以及认知神经科学中的模型泛化性评估具有重要方法学意义，提醒研究者不能简单将模型预测等同于脑响应。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在NSD上，4种骨干×3种预测器的模型预测在匹配目标适应条件下跨被试迁移弱于实测源被试响应，主配置DINOv2–TBEn中模型预测方差集中在更少主成分，且实测响应前导PC迁移更强；用实测源响应学习映射校正可缩小差距，PSS在NSD闭合39.5%迁移差距、全部12种配置平均迁移改善，BOLD5000 12种中11种平均相关改善。审稿人主要分歧在于差距是否主要源于源预测误差与有限训练数据（Shared1000约800张独立图像、仅4名被试），以及PSS增益是否只是普通正则化或调参选择；也有报告部分配置增益很小甚至下降。编辑建议复现时在源被试全图像集重训主配置，同时报告源留出NC-r，并设同规模随机PC子空间及非前导PC监督对照，以检验差距与PSS效应的特异性。
+
+[论文与公开讨论](https://openreview.net/forum?id=RX2UGTRAKz) · [PDF](https://openreview.net/pdf?id=RX2UGTRAKz) · [返回索引](#contents)
+
+### [MindLoop: Closed-Loop Brain Supervision for fMRI-to-Image Reconstruction](<https://openreview.net/forum?id=cokrboeKon>) {#paper-cokrboeKon}
+
+**中文标题**: MindLoop：面向fMRI到图像重建的闭环大脑监督
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI到图像重建，NSD数据集，脑响应监督与视网膜拓扑分析
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、图像重建、视觉解码、深度学习、闭环监督、人类
+
+**评分**: 7.98/10
+
+**同行评审**: 1、3、2 分 · 均分 2.00/4 · 平均置信度 3.00
+
+**亮点**: 通过将实测皮层响应作为显式监督信号，MindLoop 实现了更忠实于脑活动的 fMRI 到图像重建，并揭示了监督不对称性是当前解码器的关键瓶颈。
+
+**核心优势**: 提出监督不对称性概念并设计三层次闭环约束（潜在反投影、双锚定关系对齐、层级皮层场），在 NSD 上超越八种基线，且通过脑响应替换实验直接证明重建内容追踪实测脑活动而非仅刺激身份。
+
+**研究局限**: 仅在 Natural Scenes Dataset 上验证，跨数据集、跨物种及跨脑区泛化性未知；计算开销与实时闭环可行性未充分讨论；缺乏与侵入式电生理数据的直接对照。
+
+**目标读者**: 计算神经科学、神经影像解码、脑机接口及生成模型研究者
+
+**推荐理由**: 该研究针对fMRI-to-image重建中的监督不对称问题，提出MindLoop闭环脑监督框架，将试次特异的脑响应直接作为监督信号，而不仅作为输入。这种方法学创新使解码表征更受脑活动约束，有望提升重建的神经保真度，并为理解视觉表征提供更可靠的脑-机接口工具。对计算神经科学家和神经影像研究者具有重要参考价值。
+
+**综合评审与复现建议**: 最具证据支持的发现是：在NSD四名被试上，MindLoop在八项标准重建指标中的六项优于八种基线，且脑响应替换实验显示，将脑响应替换为另一图像的响应后，识别准确率降至随机水平，重建内容随替代响应偏移；重复呈现分析也显示前向解码条件保留超出刺激身份的单试次信息。但审稿人指出基线数值与已发表结果不一致、消融中脑来源成分的增量贡献有限，且LBP对前向路径的约束间接、难以携带试次级线索。建议复现时核查表1基线评测协议，并在同一被试集上加入直接脑一致性约束与脑来源组件逐项消融，比较各条件下的替换与重复呈现效应。
+
+[论文与公开讨论](https://openreview.net/forum?id=cokrboeKon) · [PDF](https://openreview.net/pdf?id=cokrboeKon) · [返回索引](#contents)
+
+### [Beyond Site Agreement: Re-estimation for Brain Network Generalization](<https://openreview.net/forum?id=zV3mnmHXGQ>) {#paper-zV3mnmHXGQ}
+
+**中文标题**: 超越站点一致性：面向脑网络泛化的重估计
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · rs-fMRI跨站点泛化，ABIDE等四个真实数据集，脑网络重估计方法
+
+**推荐等级**: 深度解读
+
+**关键词**: rs-fMRI、功能连接、跨站点泛化、重估计、OOD泛化、可复现性
+
+**评分**: 7.97/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 利用扫描内FC重估计校准跨站点对齐，提升脑网络OOD泛化。
+
+**核心优势**: 提出BRIO框架，通过扫描内功能连接重估计引导跨站点对齐，在四个真实数据集上一致优于基线，最高提升3.8%准确率。
+
+**研究局限**: 依赖rs-fMRI FC重估计的可靠性，且提升幅度有限（最高3.8%），跨站点泛化问题仍未根本解决。
+
+**目标读者**: 神经影像分析、机器学习鲁棒性、脑连接组学研究者。
+
+**推荐理由**: 该论文针对静息态fMRI功能连接（FC）估计中因有限且时间相关的BOLD序列导致的跨站点泛化问题，提出了一种考虑FC重估计的OOD泛化方法。它挑战了传统上仅追求跨站点不变性的做法，强调预测证据应在同一扫描内的FC重估计下保持稳定。这项工作为脑网络分析的可复现性和泛化性提供了新的方法学视角，对多中心神经影像研究具有重要参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在ABIDE、REST-metaMDD、SRPBS和ABCD的留一站交叉验证中，BRIO相对竞争基线最高提升约3.8%准确率，且在ABIDE更换脑区划分后增益仍存在；缩短扫描长度实验显示其对扫描长度下降较不敏感。评审主要分歧在于，组内重估稳定性为何能指示跨站迁移仍缺机制证据，且未与计算预算匹配的块重采样增强或预测一致性正则比较；因子联合学习、可能相互补偿，配对站点差异及多种子不确定性也未充分报告。编辑建议复现时固定TR处理与块长定义，报告相对CORE的逐站点配对增益及置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=zV3mnmHXGQ) · [PDF](https://openreview.net/pdf?id=zV3mnmHXGQ) · [返回索引](#contents)
+
+### [Flattening the Connectome Spectrum: A Spectral Filter for FC Induces a Pretraining Target for fMRI Encoders](<https://openreview.net/forum?id=AzKzbKycKI>) {#paper-AzKzbKycKI}
+
+**中文标题**: 展平连接组频谱：一种针对功能连接的光谱滤波器为fMRI编码器诱导预训练目标
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI功能连接谱滤波与编码器预训练，多数据集表型预测与指纹识别
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、功能连接、谱滤波、自监督预训练、脑基础模型、表型预测、KRR、人类
+
+**评分**: 7.89/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 通过谱滤波重校准功能连接矩阵，为fMRI编码器提供自监督预训练目标，实现小样本高性能表型预测。
+
+**核心优势**: 提出了一种简单而有效的谱滤波方法校准FC矩阵特征值，并基于此构建自监督预训练目标，在多个数据集上匹配或超越KRR基线，且模型参数少一个数量级。
+
+**研究局限**: 方法主要针对功能连接矩阵的谱特性进行改进，未深入探索其他模态（如结构连接）或更复杂的脑网络动态；预训练数据虽多但编码器规模较小，泛化到临床样本仍需验证。
+
+**目标读者**: 计算神经科学、脑影像分析、自监督学习与脑连接组学研究者
+
+**推荐理由**: 该研究揭示了功能连接（FC）矩阵的谱特性在表型预测中的关键作用：传统核岭回归（KRR）因FC特征值校准偏差而性能受限，而通过谱滤波可有效校正这一偏差，并为fMRI编码器的自监督预训练提供更优目标。这不仅解释了KRR为何在个体表型预测中优于脑基础模型，还提出了一种简单高效的谱滤波方法，有望提升脑基础模型的预训练效果与跨队列泛化能力。对计算神经科学和神经影像方法学读者具有重要参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：对单被试功能连接矩阵的特征值做单一幂次再校准（指数约0.35）后，同一折上的KRR表型预测系统性优于原始FC，并覆盖作者报告的5个数据集、11种脑区划分和6个目标；短扫描与小队列及指纹识别上的编码器优势也被报告。审稿人分歧主要集中在机制归因：未设原始FC教师对照组，故难以区分再校准与“全记录教师—窗口学生”的设计；短扫描中奇异矩阵的零/负特征值处理未说明；指数在HCP外层折选择存在双 dipping，且上20个模态已贡献主要增益。编辑建议优先复现一项控制实验：以原始FC为教师、相同数据与流程预训练编码器，并在2.4分钟短扫描上比较KRR、再校准FC与编码器。
+
+[论文与公开讨论](https://openreview.net/forum?id=AzKzbKycKI) · [PDF](https://openreview.net/pdf?id=AzKzbKycKI) · [返回索引](#contents)
+
+### [Brain alignment of reasoning and action representations from vision–language and action models during naturalistic gameplay](<https://openreview.net/forum?id=Kh9cce1kjv>) {#paper-Kh9cce1kjv}
+
+**中文标题**: 自然游戏过程中视觉-语言模型与动作模型推理和动作表征的脑对齐
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI自然游戏任务中VLM/LAM表征与脑活动对齐分析
+
+**推荐等级**: 深度解读
+
+**关键词**: 脑对齐、视觉语言模型、动作模型、fMRI、自然游戏、预测编码、人类、表征相似性
+
+**评分**: 7.88/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 1.33
+
+**亮点**: 将视觉语言模型与动作大模型对齐到自然人机交互游戏中的fMRI活动，揭示动作微调如何重构模型表征及其与运动计划皮层的对应关系。
+
+**核心优势**: 首次在自然交互任务中系统比较VLM与LAM的脑对齐，并通过提示操控、方差分解和目标/动作控制分析，证明动作专门化微调会形成原始预测精度无法看到的表征组织差异。
+
+**研究局限**: 仅基于单一Atari类游戏范式和有限被试的fMRI数据，脑区ROI划分与因果解释仍较粗粒度，且LAM与VLM的架构和训练数据不完全匹配，结果向真实复杂动作序列及其他物种、任务推广仍需验证。
+
+**目标读者**: 计算神经科学、神经影像、认知神经科学以及具身AI与脑机接口研究者
+
+**推荐理由**: 该研究将视觉-语言模型与动作基础模型对齐到自然游戏过程中的人脑活动，突破了以往仅用强化学习智能体或理论模型进行交互式脑对齐的局限。它揭示了不同AI基础模型在预测推理与动作规划时与大脑表征的对应关系，为理解人脑如何基于多模态信息进行交互决策提供了计算框架，并展示了基础模型作为认知计算模型的新潜力。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在32名参与者玩六款Atari风格游戏的fMRI编码中，按扫点run留出的评估下，VLM与LAM在逐体素编码上显著优于RL基线，且特征维度匹配后优势仍在；提示驱动的增益在高阶额顶与运动规划区约为早期视觉皮层的2–2.5倍，但各脑区异质。方差分解显示VLM提示对称（12.4%动作独有对9.5%推理独有），LAM动作主导（25.6%对−8.2%），其未调优VLM主干亦对称（7.6%对9.9%）。审稿人质疑该分离是否归因于动作微调，因模型与主VLM预训练来源不同，且RL仅用汇总回归量而非隐藏状态；两提示均含场景分析与动作建议，独特方差未必对应动作/推理过程。另需澄清均值池化下推理对齐数值反转（0.036对0.031）的表述。建议复现检查：固定同一预训练主干，用维度匹配且同编码流程的RL隐藏状态，在独立动作/推理操纵下重做方差划分。
+
+[论文与公开讨论](https://openreview.net/forum?id=Kh9cce1kjv) · [PDF](https://openreview.net/pdf?id=Kh9cce1kjv) · [返回索引](#contents)
+
+### [A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity](<https://openreview.net/forum?id=wcPaLT8GKW>) {#paper-wcPaLT8GKW}
+
+**中文标题**: 脑基础模型的连接组解释器：从直接到有向连接
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 用fMRI脑基础模型注意力恢复直接/有向连接，并在小鼠猕猴示踪连接组验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 脑基础模型、可解释性、自注意力、连接组、fMRI、人类、全脑、机器学习
+
+**评分**: 7.86/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 通过可解释性框架揭示脑基础模型内部自注意力机制编码了大脑有向连接组，并提升下游预测性能。
+
+**核心优势**: 提出AXON框架，将自注意力权重与有效连接方法结合，在多种数据上验证了方向性解析能力，并证明其预测性能超越现有BFM和线性模型。
+
+**研究局限**: 依赖大规模fMRI数据集和计算资源，可解释性仍基于相关性而非因果机制，且跨物种泛化性需进一步验证。
+
+**目标读者**: 计算神经科学、脑成像、机器学习可解释性及脑连接组学研究者
+
+**推荐理由**: 该研究针对脑基础模型（BFM）的“黑箱”问题，提出了一个数据驱动的连接组解释器。通过在大规模人类 lifespan fMRI 数据上训练带有无偏可学习嵌入 token 的典型 BFM，作者揭示了全脑时空自注意力机制与生物连接组之间的对应关系，并发现自注意力能自然涌现出从直接到有向连接的表征。这项工作不仅为理解 BFM 的内部表示提供了可解释性工具，也为连接组学与深度学习理论的融合开辟了新途径，对计算神经科学家和脑成像研究者具有重要参考价值。
+
+**综合评审与复现建议**: 证据最强的是注意力权重可部分恢复结构性“直接连接”：在跨寿命fMRI上预训练的规范BFM中，汇总注意力在消融BOLD输入后仍与原始值相关r=0.71–0.96，且在人和鼠、猕猴追踪连接组中优于FC与偏相关。但评审主要分歧在于这些成果能否归因于注意力结构本身：池化注意力跨被试近不变，Step-1对比的FC与偏相关疑似逐被试估计；AXON与VAR的惩罚尺度未匹配，γ调参而VAR的λ₀未独立调参；脑状态评估使用条件特异编码器，标签可能进入特征；动物方向性结果亦未按摘要所称充分报告。建议做针对性复现检查：在相同预训练划分、独立调参的VAR与均匀/打乱注意力先验下，用消融输入测试集重算直接连接与方向精度，并保留逐被试FC估计作对照。
+
+[论文与公开讨论](https://openreview.net/forum?id=wcPaLT8GKW) · [PDF](https://openreview.net/pdf?id=wcPaLT8GKW) · [返回索引](#contents)
+
+### [Cognitive Expert Language Models Better Align with the Corresponding Brain Systems](<https://openreview.net/forum?id=MpWfEs4E4v>) {#paper-MpWfEs4E4v}
+
+**中文标题**: 认知专家语言模型与相应脑系统更对齐
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 认知专家LLM与fMRI脑区对齐，三个fMRI数据集验证
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、人类、语言、专家模型、模型对齐、表征相似性
+
+**评分**: 7.79/10
+
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 2.67
+
+**亮点**: 按认知域构建专家LLM，证明模型-大脑对齐具有功能特异性而非笼统的总体预测精度
+
+**核心优势**: 跨三种基础模型、三个fMRI数据集及提示与微调两种干预方式复现同一对齐模式，并设置非认知与表层干预对照，证据链严格且稳健。
+
+**研究局限**: 本质为预测性关联研究，fMRI区域定义与认知域映射较粗糙，未提供因果机制；专家模型均为同一LLM的变体，领域特异性可能部分来自训练数据的表层差异。
+
+**目标读者**: 计算神经科学、语言神经生物学、神经影像方法学及LLM认知对齐研究者
+
+**推荐理由**: 该研究挑战了“一个模型通吃所有脑区”的惯例，通过提示和微调构建面向特定认知域的专家语言模型，并检验其与对应脑系统的对齐程度。结果揭示功能特化的脑区需要功能特化的模型才能更好预测，为理解脑区功能分工和构建更生物合理的语言模型提供了新视角，对认知神经科学和计算建模均有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在三个基础模型、三种fMRI数据集上，无论用六类认知域提示还是LoRA微调，匹配域专家在对应脑区的对齐排名均高于其他专家，且随机提示、随机LoRA、仅种子或表层文本等控制干预未产生同等效应，提示该效应具有认知域特异性；但领域主席指出效应量小、平均原始编码准确率差异有限，汇总全脑会掩盖区域差异。审稿人主要分歧在于：相对位移指标可能仅反映竞争专家变差、Pereira数据集的域—网络映射较宽松、微调语料在规模与文体上未完全匹配，且模型内部表征的因果证据不足。复现检查建议：在匹配样本量、输入长度与格式的六域语料上，报告各匹配脑区相对基础模型的绝对编码准确率变化及置换检验。
+
+[论文与公开讨论](https://openreview.net/forum?id=MpWfEs4E4v) · [PDF](https://openreview.net/pdf?id=MpWfEs4E4v) · [返回索引](#contents)
+
+### [Alzheimer's Disease Classification via Score-Derived Spectral Coupling from Longitudinal Cortical Data](<https://openreview.net/forum?id=ia58NSYkwT>) {#paper-ia58NSYkwT}
+
+**中文标题**: 基于纵向皮层数据的分数衍生谱耦合用于阿尔茨海默病分类
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 临床与转化神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 基于ADNI纵向皮层厚度与PET数据做阿尔茨海默病分类，属脑影像与神经疾病
+
+**推荐等级**: 深度解读
+
+**关键词**: 阿尔茨海默病、纵向神经影像、球面谐波、扩散模型、皮层厚度、分类
+
+**评分**: 7.75/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 利用球面分数模型从纵向皮层数据中提取疾病特异性的谱耦合表示，实现阿尔茨海默病的多模态分类。
+
+**核心优势**: 创新性地将分数模型（score-based model）的负雅可比矩阵解释为状态依赖的局部依赖算子，并转化为指导算子来调制球面皮层网络的特征，方法新颖且在多模态数据上验证了有效性。
+
+**研究局限**: 方法依赖于配对纵向数据，对稀疏且不规则采样的数据可能敏感；可解释性仍有限，且未与金标准生物标志物进行充分关联分析。
+
+**目标读者**: 神经影像分析、计算神经科学、机器学习在医学影像中的应用研究者
+
+**推荐理由**: 本文提出一种基于球面得分扩散模型的纵向皮层数据分类框架，通过球面谐波表示区间归一化的皮层变化，并学习类条件耦合表示，有效处理了纵向神经影像稀疏、不规则采样的难题。该方法在阿尔茨海默病分类中展现出潜力，为疾病进展的个体化监测提供了新的计算工具，对神经影像方法学和临床转化研究具有参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在ADNI纵向皮质厚度数据上，基于类别条件score负Jacobian构造的谱耦合引导相对无引导骨干将AUC从87.13%提升至91.54%，且随机引导、对角/非对角消融及间隔匹配分析显示增益不等于单纯使用随访信息。审稿人主要分歧在于该提升是否源于score导数本身的耦合结构；非对角单独引导（85.86%）低于无引导，PET与OASIS组间扫描间隔不匹配、AV45仅30例AD，PET增益缺显著性检验。建议开展针对性复现：固定同一骨干与划分，在间隔匹配数据上比较该引导与正则化类别条件协方差/精度引导，并报告多种子与噪声抽样下的AUC及配对显著性。
+
+[论文与公开讨论](https://openreview.net/forum?id=ia58NSYkwT) · [PDF](https://openreview.net/pdf?id=ia58NSYkwT) · [返回索引](#contents)
+
+### [FMD-IMHF: Foundation Model Distillation and Hypergraph Fusion for Neurodegenerative Disease Diagnosis with Incomplete Multimodal Data](<https://openreview.net/forum?id=xluHvDanmo>) {#paper-xluHvDanmo}
+
+**中文标题**: FMD-IMHF：面向不完整多模态数据的神经退行性疾病诊断的基础模型蒸馏与超图融合
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 多模态神经退行性疾病诊断，ADNI等数据集验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 多模态融合、基础模型蒸馏、超图神经网络、缺失模态、阿尔茨海默病、帕金森病、神经影像、临床转化
+
+**评分**: 7.75/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 4.00
+
+**亮点**: 利用基础模型蒸馏与超图融合，在不完整多模态临床数据下实现神经退行性疾病诊断，并显著降低计算开销。
+
+**核心优势**: 方法设计系统且实用：将独立预训练的基础模型蒸馏到轻量编码器并实现语义对齐，结合患者-模态超图建模跨模态互补性，无需重建缺失模态；在多中心数据集上验证了AD诊断和MCI进展预测的鲁棒性与泛化性，同时大幅减少参数量、推理时间和GPU内存。
+
+**研究局限**: 创新主要是在现有技术（知识蒸馏、超图学习、不完整多模态学习）上的集成与改进，尚未提出颠覆性范式；机制解释性较弱，且对临床工作流的前瞻性验证不足。
+
+**目标读者**: 医学影像分析、多模态机器学习、计算神经科学以及神经退行性疾病生物标志物研究的学者和临床研究人员
+
+**推荐理由**: 该研究针对神经退行性疾病诊断中多模态数据不完整和标注样本少的临床痛点，提出FMD-IMHF框架，通过基础模型蒸馏与超图融合，在缺失模态下实现sMRI、PET和临床数据的有效整合。其创新在于利用预训练医学基础模型的知识蒸馏降低计算成本，并借助超图建模高阶模态交互，为AD/PD的早期精准诊断提供了可扩展的转化工具，对临床神经科学和多模态机器学习具有重要参考价值。
+
+**综合评审与复现建议**: 在统一蒸馏编码器与样本设置后，作者报告AD vs NC仍显著优于各基线，消融支持语义对齐和患者相似超边有用；但MCI进展（sMCI vs pMCI）在完整模态下bACC 0.750低于PET-only的0.761，且与强基线的差距较小、无显著性检验，AIBL 23例、SCAN 90例外部队列偏小，多模态基线此前未用同预训练特征的分歧经作者重训后缓解。建议复现时在相同参考库规模下对比邻域特征与预测概率的贡献，并报告端到端运行时间、显存及配对置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=xluHvDanmo) · [PDF](https://openreview.net/pdf?id=xluHvDanmo) · [返回索引](#contents)
+
+### [Aligning Multimodal Patient Evidence with Biomedical Knowledge Graphs for Clinical LLMs](<https://openreview.net/forum?id=0PMR7eHERh>) {#paper-0PMR7eHERh}
+
+**中文标题**: 将多模态患者证据与生物医学知识图谱对齐以用于临床大语言模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · ADNI多模态知识图谱辅助临床LLM，涉及神经影像与生物标志物
+
+**推荐等级**: 简要提及
+
+**关键词**: 临床LLM、知识图谱、多模态对齐、可解释性、电子健康记录、精准医学
+
+**评分**: 7.70/10
+
+**同行评审**: 3、4、2 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 通过显式对齐患者多模态证据与生物医学知识图谱，使临床LLM的推理可追溯、可干预、可验证。
+
+**核心优势**: 提出MM-KG框架，将多模态患者数据与知识图谱分层表示并用对齐边连接，通过2x2设计分离证据与知识贡献，量化交互效应，并证明检索特定关系而非静态背景知识的关键作用，增强了临床决策的可解释性与可控性。
+
+**研究局限**: 评估主要基于MIMIC-IV和ADNI两个数据集，且聚焦于药物选择等特定任务，在其他临床场景和更广泛神经精神疾病中的泛化性仍需验证；图谱对齐的自动化程度和人工干预成本未充分讨论。
+
+**目标读者**: 临床AI研究者、生物医学信息学家、知识图谱与LLM集成开发者、计算神经科学家
+
+**推荐理由**: MM-KG通过将患者多模态证据（EHR文本、影像、基因组等）与生物医学知识图谱显式对齐，构建统一类型图，使临床LLM的预测可追溯、可消融。该方法为神经精神疾病的精准诊断提供了可解释的知识增强框架，有望推动计算神经科学中多模态数据与机制知识的融合，并促进临床决策支持系统的透明化。
+
+**综合评审与复现建议**: 最有证据支持的发现是患者证据与生物医学知识存在交互：在需两者共同支撑的问题上，MIMIC-IV与ADNI的2×2设计中药物控制AUROC交互分别为+0.194和+0.299，删除检索包中的答案承载关系后Hits@1回到无知识基线，且检索以更少上下文达到0.731 AUROC。审稿人分歧集中在方法新颖性及收益是否依赖特定基准：有审稿人指出完整五候选排序中MM-KG的Hits@1为0.575，低于适配GraphCare的0.609，仅在身份困难子集更高；另有意见认为缺少严格匹配的常规KG-RAG基线。建议复现时在同一序列化方式、同一证据包和同一token预算下，仅切换是否含显式对齐边与来源记录，并同时报告完整集与身份困难子集指标。
+
+[论文与公开讨论](https://openreview.net/forum?id=0PMR7eHERh) · [PDF](https://openreview.net/pdf?id=0PMR7eHERh) · [返回索引](#contents)
+
+### [SAIL: Sparse Autoencoders for Interpretable Alignment of Human Vision and Multimodal Large Language Models](<https://openreview.net/forum?id=QrdC1Pq5Q1>) {#paper-QrdC1Pq5Q1}
+
+**中文标题**: SAIL：用于人类视觉与多模态大语言模型可解释对齐的稀疏自编码器
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · MLLM与人类视觉皮层体素语义对齐，NSD/fLoc验证，属脑成像
+
+**推荐等级**: 深度解读
+
+**关键词**: 稀疏自编码器、多模态大模型、人类视觉、fMRI、可解释性、表征对齐
+
+**评分**: 7.61/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 利用跨层稀疏自编码器将MLLM表征解耦为可解释语义单元，首次系统绘制了人脑腹侧视觉通路与多模态大模型之间的语义对齐图谱。
+
+**核心优势**: 方法学上创新性地将稀疏自编码器跨层统一训练，解决了MLLM表征纠缠导致的语义不可解释问题，并通过独立fLoc实验验证了预测的类别选择性反应模式。
+
+**研究局限**: 对齐分析本质上是相关性而非因果性，且依赖NSD数据集和特定MLLM架构，跨模型和跨数据集的泛化性以及语义单元与神经机制的直接对应关系仍需进一步验证。
+
+**目标读者**: 计算神经科学、视觉神经科学、可解释人工智能和脑机接口领域的研究者。
+
+**推荐理由**: 该研究提出SAIL框架，利用稀疏自编码器（SAE）解析多模态大语言模型（MLLM）的内部表征，并将其与人类fMRI视觉表征进行稀疏语义对应，从而克服了传统表征相似性分析（RSA）难以揭示对应内容语义的局限。这不仅为理解人脑高级视觉皮层与AI模型之间的信息处理共性提供了可解释的工具，也为计算神经科学中模型-脑对齐研究开辟了新的方法学路径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在四个多模态大模型和八名受试者上，跨层稀疏自编码器（SAE）与体素的语义对应沿腹侧视觉通路组织；fLoc独立实验显示预测类别反应模式与实测模式吻合，且EBA/FFA、RSC/PPA/OPA等区域出现与既有功能一致的语义偏好。评审分歧主要在语义解释效度：有评审指出体素取多个单元由各自相似度选出，未验证其信息互补性；标签仅在一张最大激活图像上验证；多模态收益与COCO字幕混杂，且缺少对VL-SAE、SAEs-BrainMap等的直接比较。作者未作回应。建议复现时对所有图像改用固定通用提示，保留同一多层输入与读出，并量化所选单元标签跨图像的预测力。
+
+[论文与公开讨论](https://openreview.net/forum?id=QrdC1Pq5Q1) · [PDF](https://openreview.net/pdf?id=QrdC1Pq5Q1) · [返回索引](#contents)
+
+### [Align, Then Adapt: Few-Shot fMRI Visual Reconstruction for New Subjects](<https://openreview.net/forum?id=VsfKX3cZm9>) {#paper-VsfKX3cZm9}
+
+**中文标题**: 先对齐，再适应：面向新被试的少样本fMRI视觉重建
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI视觉重建跨被试适配，含3T/7T数据与检索证据，属脑成像方法
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、视觉重建、少样本学习、迁移学习、人类、视觉皮层、计算建模
+
+**评分**: 7.55/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.67
+
+**亮点**: 两阶段适配策略让fMRI视觉重建模型在极少量新被试数据下达到甚至超越传统微调效果。
+
+**核心优势**: 提出显式对齐 Subject-specific adapters 的通用训练流程，并结合覆盖度校准图像选择，在低数据量下显著提升重建性能，且跨架构、跨数据集验证有效。
+
+**研究局限**: 方法本质上是适配策略的改进而非全新范式，且主要基于特定重建架构和数据集，泛化到更多任务和临床场景仍需验证。
+
+**目标读者**: 计算神经科学、神经影像分析、脑机接口和机器学习研究者
+
+**推荐理由**: 该研究针对fMRI视觉图像重建中数据与算力有限的现实瓶颈，提出“先对齐，后适应”的分阶段训练策略。通过轻量级被试特异性适配器在少量数据上显式对齐预训练参考被试的表征空间，实现了跨被试的高效迁移。该方法架构无关，为临床和认知神经科学中个体化脑解码提供了实用工具，尤其适用于罕见病患者或任务配合困难人群的少样本场景。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在低数据条件下，先在小规模共享校准图像上将被试专属适配器显式对齐到参考被试，再在保留对齐损失的情况下端到端微调，可稳定提升语义层面的重建指标，且预扩散检索改善表明收益来自 fMRI 嵌入中图像特异信息，而非生成先验；结合覆盖度选图后，仅用24分钟被试数据即可超过基线的1小时微调结果。审稿人主要分歧在于：该优势是否在高数据量下消失、共享表征是否只是对齐目标的产物，以及分阶段训练和保留下对齐损失的独立贡献未被消融；同时缺少与当代适应方法的可比比较，架构泛化也主要限于MindEye家族。编辑建议做一项针对性复现：在同一参考检查点下，对比立即联合适配与“仅任务微调”两个对照，并核查100/150/250张图像实验的原始呈现次数、重复平均和会话来源。
+
+[论文与公开讨论](https://openreview.net/forum?id=VsfKX3cZm9) · [PDF](https://openreview.net/pdf?id=VsfKX3cZm9) · [返回索引](#contents)
+
+### [Beyond Hierarchical Alignment: Distilling Teacher Diversity for Brain Visual Decoding](<https://openreview.net/forum?id=YXMCrebFiU>) {#paper-YXMCrebFiU}
+
+**中文标题**: 超越层级对齐：为大脑视觉解码提炼教师多样性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · EEG/MEG脑视觉解码，多教师蒸馏提升检索与重建
+
+**推荐等级**: 深度解读
+
+**关键词**: 脑解码、视觉解码、多教师蒸馏、特征融合、表征对齐、fMRI、计算建模
+
+**评分**: 7.55/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.00
+
+**亮点**: 通过蒸馏教师多样性而非层次对齐，学习可组合的共享脑-视觉嵌入，提升脑解码检索与重建性能。
+
+**核心优势**: 提出BHA框架，联合学习脑编码器和融合的视觉目标，保留各教师特有结构，并在EEG/MEG上验证检索增益，且分析了不同视觉空间的互补匹配行为。
+
+**研究局限**: 主要基于EEG/MEG的视觉解码，缺乏侵入性神经记录验证；教师模型的选择与融合策略可能影响泛化性，跨数据集和跨任务评估有限。
+
+**目标读者**: 脑机接口、视觉解码、多模态表征学习及计算神经科学研究者
+
+**推荐理由**: 该研究提出BHA框架，突破传统脑解码中单一目标空间的限制，通过联合学习脑编码器与多视觉空间融合，保留教师模型的互补结构。其核心创新在于超越层级对齐，利用教师多样性蒸馏，显著提升脑视觉解码性能。对计算神经科学而言，BHA为理解大脑视觉表征的多重几何提供了新视角，并为脑机接口与神经假体中的解码算法设计提供了可迁移的方法学思路。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在THINGS-EEG与THINGS-MEG被试内独立查询检索中，BHA的Raw Top-1达87.00%和55.63%，高于作者报告的DMSA 82.6%和48.0%，且EEG训练数据减少时增益仍存；但跨被试LOSO下门控读出Raw Top-1从22.50%降至20.20%，重建也未一致改善。评审的核心分歧在于，线性头已达85.00% Raw、93.45% CSLS-2，缺少容量匹配非MoE及静态权重对照，故教师多样性与查询特化的贡献未被隔离；CSLS的k=2系查看基准后选定。编辑建议补做保留检索适配器的容量匹配静态组合对照，并以独立验证选择邻域、对强基线统一施加CSLS复现。
+
+[论文与公开讨论](https://openreview.net/forum?id=YXMCrebFiU) · [PDF](https://openreview.net/pdf?id=YXMCrebFiU) · [返回索引](#contents)
+
+### [Latent Prediction Yields Cross-Subject Alignable Representations in Sensory-Evoked fMRI](<https://openreview.net/forum?id=iohlEQGDm5>) {#paper-iohlEQGDm5}
+
+**中文标题**: 潜在预测在感觉诱发fMRI中产生跨被试可对齐的表征
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI自监督表征与跨被试对齐，NSD图像重建与脑描述任务
+
+**推荐等级**: 深度解读
+
+**关键词**: 自监督学习、fMRI、表征学习、跨被试对齐、视觉皮层、自然场景数据集
+
+**评分**: 7.55/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.67
+
+**亮点**: 仅用脑数据自监督学习即可获得跨被试可对齐的fMRI表征，摆脱对刺激图像的依赖
+
+**核心优势**: 将JEPA架构创新性地应用于fMRI数据，实现无需图像和共享刺激的跨被试对齐，为大规模多被试fMRI数据池化铺平道路。
+
+**研究局限**: 仅在NSD单一数据集上验证，且对齐后性能仍有下降；缺乏与其他自监督方法的系统比较和神经科学理论层面的深入阐释。
+
+**目标读者**: 计算神经科学、神经影像分析、自监督学习及脑机接口研究者
+
+**推荐理由**: 该研究首次将联合嵌入预测架构（JEPA）应用于fMRI数据，通过自监督学习在无刺激图像条件下训练被试特异性编码器，成功获得可跨被试对齐的脑表征。这不仅为解码感觉诱发fMRI提供了新范式，也展示了自监督学习在神经影像分析中的潜力，对理解脑表征的个体差异与共性具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在NSD四名全数据被试（每人40个session、9,000个刺激）上，仅用脑数据训练的分被试JEPA编码器取得冻结表征下的竞争性解码表现（captioning CIDEr 0.673–0.674 vs CorText 0.679；重建接近MindEye2），且独立训练的编码器经无监督对齐后，一个被试训练的解码头可直接迁移到另一被试而无需微调；跨被试Recall@1达0.59（未配对对齐），消融显示跨试次配对和context loss贡献关键。审稿人主要分歧在于：该结果仅涉及解码头复用而非新被试泛化，未检验少数据或数据池化，也未与匹配的对比/去噪编码器比较；另有vertex归一化使用全session统计、检查点与对齐种子选择协议不清、五种子无变异报告，以及方向性Recall@1从约0.97到0.39的异质性。编辑建议做一项有针对性的复现检查：仅用训练刺激估计vertex可靠性与归一化，固定不接触1,000个共享测试刺激的选择规则，并报告多个独立训练种子与对齐重启的下游CIDEr/重建及跨被试Recall@1变异。
+
+[论文与公开讨论](https://openreview.net/forum?id=iohlEQGDm5) · [PDF](https://openreview.net/pdf?id=iohlEQGDm5) · [返回索引](#contents)
+
+### [CortexLink: Reconstructing Long Videos from fMRI with Event-Level Semantic Consensus and Continuous Geometry](<https://openreview.net/forum?id=8XSTiawhII>) {#paper-8XSTiawhII}
+
+**中文标题**: CortexLink：通过事件级语义一致性与连续几何从fMRI重建长视频
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI到长视频重建，事件级语义与几何一致性改进
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、视频重建、事件分割、语义共识、几何连续性、脑机接口、人类、视觉皮层
+
+**评分**: 7.52/10
+
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 事件级语义共识与连续几何分解，将fMRI视频重建从碎片化短片推进到连贯长视频。
+
+**核心优势**: 首次系统性地将事件结构作为组织原则引入fMRI长视频重建，语义共识与几何分解双分支设计巧妙，在长时程片段上取得了显著的连续性提升。
+
+**研究局限**: 依赖预定义的刺激镜头边界，缺乏对自然连续事件的自适应分割；实验仅在有限数据集上验证，跨被试和跨场景泛化性未知。
+
+**目标读者**: 计算神经科学、脑机接口、神经影像重建及视频生成研究者
+
+**推荐理由**: CortexLink针对fMRI到视频重建中忽略事件结构的问题，提出事件对齐框架，通过语义共识锚定和连续几何约束，显著提升了长视频重建的语义一致性与视觉连贯性。该方法将神经信号解码从片段级推向事件级，为理解自然视觉体验的神经表征提供了新视角，同时也为脑机接口中的视觉解码应用提供了更鲁棒的技术路径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在同一生成器下，按刺激镜头组织片段预测可改善10秒以上镜头的50路识别（0.322升至0.372，+15.5%），并使Dynamic Degree误差降51.8%、Boundary Seam降67.3%。但审稿人指出，推断时使用了由原始刺激视频导出的镜头边界，而主要基线未获得该先验；且运动指标只反映运动量与边界不连续，未检验轨迹方向是否正确。掩码IoU仅由0.2369升至0.2419，分支贡献也缺少端到端消融。建议复现时在相同镜头边界下加入均匀字幕共识、简单掩码平滑及仅给定边界但不做事件建模的对照，并补充目标相对位移误差和镜头数量与时长分布，以区分稳定化与真实运动恢复。
+
+[论文与公开讨论](https://openreview.net/forum?id=8XSTiawhII) · [PDF](https://openreview.net/pdf?id=8XSTiawhII) · [返回索引](#contents)
+
+### [CoFlu-Brain: An fMRI Connectivity Foundation Model with Cofluctuation-Based Pretraining](<https://openreview.net/forum?id=EyfLgNSMJk>) {#paper-EyfLgNSMJk}
+
+**中文标题**: CoFlu-Brain：基于共波动预训练的fMRI连接性基础模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI功能连接基础模型，多数据集迁移预测
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、功能连接、共波动、基础模型、自监督预训练、人类
+
+**评分**: 7.41/10
+
+**同行评审**: 2、3、3、2 分 · 均分 2.50/4 · 平均置信度 3.50
+
+**亮点**: 利用fMRI帧间共波动动态构建基础模型，突破静态功能连接估计的局限，实现跨数据集跨任务强迁移。
+
+**核心优势**: 首次将共波动（cofluctuation）动态与基础模型预训练结合，在13,444名被试、8个数据集上预训练，并在7个分类和2个年龄预测任务上展示出优越的跨数据集泛化能力。
+
+**研究局限**: 预训练目标依赖于对BOLD帧的随机划分，这种划分方式虽能产生多视图，但可能引入人工噪声；且模型可解释性不足，未能直接揭示共波动动态与神经生理机制的联系。
+
+**目标读者**: 计算神经科学、神经影像分析、脑连接组学以及机器学习在神经科学中应用的研究者
+
+**推荐理由**: CoFlu-Brain 针对传统功能连接（FC）仅用单次相关系数矩阵概括扫描、忽略帧间动态的局限，提出以帧级共波动为基本单元的自监督预训练基础模型。该方法将保留与丢弃的共波动观测组织为预训练任务，学习可迁移的脑功能连接表征，为静息态与任务态 fMRI 分析提供了超越单矩阵估计的新范式。其价值在于将计算神经科学的动态连接理论与深度学习基础模型结合，有望提升个体差异刻画、脑状态解码及跨数据集泛化的稳健性，对脑连接组学与临床影像分析具有方法学推动意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是：将每段BOLD按帧随机划分并分别计算FC，经13,444名被试、八组数据预训练后，冻结编码器线性探针在年龄预测及多数分类任务上优于所评估的已发布模型；随机划分在七个队列均优于有序划分。审稿人主要分歧在于增量新颖性、缺少同源原始FC与随机初始化基线、基线使用的分区和探针不一致，且保留与丢弃视图因时间自相关及插值至0.72秒可能并非互补证据；部分临床提升不足0.01权重F1且缺乏配对不确定性。建议复现时在原生时间分辨率下，以同折、同调参的原始FC线性探针和独立采样FC视图作对照，匹配帧数、编码器与训练预算，并报告集合性能及被试级置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=EyfLgNSMJk) · [PDF](https://openreview.net/pdf?id=EyfLgNSMJk) · [返回索引](#contents)
+
+### [CHIME: Multimodal Prediction of Histone Modification Profiles across Adult Mouse Brain Cell Types](<https://openreview.net/forum?id=RaooFcPDMg>) {#paper-RaooFcPDMg}
+
+**中文标题**: CHIME：成年小鼠脑细胞类型中组蛋白修饰谱的多模态预测
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 分子与细胞神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 预测小鼠脑细胞类型组蛋白修饰图谱，扩展脑表观遗传数据
+
+**推荐等级**: 深度解读
+
+**关键词**: 单细胞表观组、组蛋白修饰、多模态预测、小鼠脑、染色质可及性、DNA甲基化、机器学习
+
+**评分**: 7.34/10
+
+**同行评审**: 3、3、3、2 分 · 均分 2.75/4 · 平均置信度 2.50
+
+**亮点**: 多模态整合预测组蛋白修饰谱，将表观基因组图谱扩展至未测量脑区与细胞类型
+
+**核心优势**: 利用染色质可及性、DNA甲基化、RNA表达和序列特征，以200-bp分辨率预测四种连续组蛋白修饰信号，并在118种细胞类型中实现完全留出测试目标的五折交叉验证，平均位置相关性达0.737，显著优于CNN基线（0.178）。
+
+**研究局限**: 细胞类型间相关性较低（平均0.192），跨细胞类型泛化能力有限；且模型依赖训练细胞类型的参考谱，对完全无参考的细胞类型预测效果未充分验证。
+
+**目标读者**: 计算表观基因组学、单细胞多组学、神经科学及机器学习研究者
+
+**推荐理由**: CHIME利用染色质可及性、DNA甲基化、RNA表达和序列特征，预测成年小鼠脑多种细胞类型的组蛋白修饰图谱，弥补了现有单细胞表观组图谱在脑区覆盖上的不足。该方法为在缺乏直接测量时推断活跃与抑制性染色质状态提供了高效计算框架，对扩展脑细胞类型表观遗传注释、理解细胞类型特异性调控具有重要价值，并展示了多模态整合在神经表观基因组学中的潜力。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在对测试细胞类型完全隐藏组蛋白目标的五折交叉验证中，CHIME以染色质可及性、DNA甲基化、RNA表达和DNA序列为输入，在200-bp分辨率下预测四种组蛋白修饰，位置相关0.737、细胞类型相关0.192；与同协议训练的CNN相比，细胞类型相关的配对增益仅为0.014（约95%区间&#91;0.008, 0.019&#93;），且结果振幅被压缩。领域主席综合意见认为，这一增益在公平比较后仍属有限，细胞类型相关的绝对值偏低，并指出架构的贡献不应被夸大。尚存争议主要集中在基线设置、训练与测试细胞类型同属一个分类类群、模态与损失函数的混淆，以及缺乏对训练细胞平均参考剖面单独性能的报告。针对性的复现检查：在相同目标变换、相关性损失和检查点规则下，单独消融距离分支、全局注意力和相关性损失，并在多个折与种子下报告训练均值参考基线及振幅敏感指标。
+
+[论文与公开讨论](https://openreview.net/forum?id=RaooFcPDMg) · [PDF](https://openreview.net/pdf?id=RaooFcPDMg) · [返回索引](#contents)
+
+### [CALIPER: Multimodal Disease Staging and Velocity Estimation from Clinical Snapshots](<https://openreview.net/forum?id=dUPhKzzejI>) {#paper-dUPhKzzejI}
+
+**中文标题**: CALIPER：从临床快照进行多模态疾病分期与速度估计
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 阿尔茨海默多模态生物标志物分期与速度估计，ADNI数据，属神经疾病影像
+
+**推荐等级**: 深度解读
+
+**关键词**: 阿尔茨海默病、多模态生物标志物、疾病进展建模、生成模型、临床快照、ATN框架
+
+**评分**: 7.27/10
+
+**同行评审**: 3、3、3、3 分 · 均分 3.00/4 · 平均置信度 2.25
+
+**亮点**: 利用生成模型从稀疏临床快照中解耦疾病阶段与变化速度，实现多模态阿尔茨海默病进展的个体化比较。
+
+**核心优势**: 方法学创新突出：结合锚定观测模型、反向薛定谔桥和Fisher信息校准，从非完整、不规则的多模态数据中估计模态特异性阶段和速度，并提供了模型匹配模拟和真实数据验证。
+
+**研究局限**: 真实数据验证主要基于ADNI和NACC的回顾性队列，且仅部分模态对显示排序增益；模型假设（如共享疾病时钟）的普适性及临床实用性需前瞻性研究验证。
+
+**目标读者**: 计算神经科学、神经影像学、阿尔茨海默病研究及生物统计方法学研究者
+
+**推荐理由**: CALIPER针对阿尔茨海默病等神经退行性疾病临床数据稀疏、不规则的特点，提出了一种生成式多模态疾病分期与进展速度估计框架。它能够从零散的临床快照中推断个体在淀粉样蛋白、tau和神经退行性变等维度上的特异性阶段与变化速率，并显式建模状态依赖的响应敏感性和残差变异。该方法为利用真实世界不完整数据量化疾病异质性提供了新工具，对推动精准医学和临床试验设计具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的具体发现是：在异方差噪声的模型匹配模拟中，局部均值响应Fisher校准将相对速度相关从0.513提高到0.769，并改善了领先模态准确率；该结论有配对种子消融支持。评审的主要分歧在于，模拟中端点割线对照的领先准确率（0.825/0.815）反而高于完整方法（0.775/0.786），且真实ADNI随访中局部与固定Fisher尺度效果相近，仅两/三模态对排序优于未校准速度，支持集复用了开发期检查过的划分。编辑建议：在未参与开发的留出纵向ADNI三模态配对数据上，预注册比较局部Fisher、固定Fisher与端点割线，报告个体配对差区间和有效样本量，检验真实数据的领先模态预测是否与观测年内变化一致。
+
+[论文与公开讨论](https://openreview.net/forum?id=dUPhKzzejI) · [PDF](https://openreview.net/pdf?id=dUPhKzzejI) · [返回索引](#contents)
+
+### [Wallbreaker: Breaking the Vision-Imagery Barrier through Cortical Hierarchy-Driven Neural Decoding](<https://openreview.net/forum?id=6kMvoKMrX3>) {#paper-6kMvoKMrX3}
+
+**中文标题**: Wallbreaker：通过皮层层次驱动的神经解码打破视觉-心理表象屏障
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · fMRI视觉想象解码，皮层层级驱动表征扰动与重建
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、视觉皮层、心理意象、层级表征、神经解码、计算建模、人类
+
+**评分**: 7.08/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 用皮层层级表征偏移解释视觉与心理意象解码鸿沟，并以层级驱动扰动与条件重建提升意象重建。
+
+**核心优势**: 将视觉到意象的性能落差重新表述为皮层层级上的信息再分配问题，并通过训练期层级扰动和刺激特异性层级偏好实现统一建模，概念框架清晰且具神经生物学动机。
+
+**研究局限**: 核心证据主要来自fMRI重建基准和单一视觉皮层层级假设，缺少多模态或侵入性记录验证；意象“真值”与重建指标本身依赖主观报告和生成模型，因果性与跨数据集泛化仍不足。
+
+**目标读者**: 计算神经科学、神经影像解码、脑机接口与生成式视觉建模研究者
+
+**推荐理由**: 该研究指出视觉感知与心理意象之间的解码鸿沟并非简单的信噪比问题，而是源于视觉皮层层级表征的系统性偏移：感知由自下而上输入驱动，意象则由自上而下生成塑造。作者提出层级驱动的解码框架Wallbreaker，有效缓解了跨状态泛化时的分布偏移。这项工作为理解意象的神经机制提供了新视角，也为脑机接口和认知解码提供了可迁移的方法学思路。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在NSD与NSD-Imagery上，作者报告的层级驱动扰动与层级条件重建在部分心理意象重建指标上优于MIRAGE（如PixCorr 0.104→0.109、CLIP 0.575→0.583），但增益较小且跨指标不一致。审稿人分歧在于：部分认为这是有神经科学依据的轻量改进，另一些认为层级特异性未被证明，扰动可能只是通用正则化，偏好来自消融敏感性而非神经贡献，且18例测试集是否用于调参、旋转增强的合理性及关键实现细节不明。编辑建议做一项复现检查：固定编码器与扰动配置，在A、固定权重、跨刺激打乱三种偏好条件下比较，并报告全部18例重建与逐被试结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=6kMvoKMrX3) · [PDF](https://openreview.net/pdf?id=6kMvoKMrX3) · [返回索引](#contents)
+
+### [Reliable Neuroimaging Model Interpretation via Closed-Form ROI Influence Posteriors](<https://openreview.net/forum?id=tLa5gXpUyP>) {#paper-tLa5gXpUyP}
+
+**中文标题**: 基于闭式ROI影响后验的可靠神经影像模型解释
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 临床与转化神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 针对神经影像模型ROI归因不确定性，提供可靠解释方法
+
+**推荐等级**: 深度解读
+
+**关键词**: 神经影像、机器学习、可解释性、ROI分析、概率模型、结构MRI
+
+**评分**: 7.03/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 为神经影像模型的可解释性提供带后验不确定性的ROI影响度量，将归因不稳定性分解为模型不确定性与数据异质性。
+
+**核心优势**: 提出闭式后验框架CFIP，通过Laplace近似和线性化实现高效的不确定性量化，无需采样即可评估区域影响的可靠性。
+
+**研究局限**: 线性化假设可能低估强非线性模型的不确定性，且验证主要基于结构MRI和fMRI的ROI级特征，对全脑体素级或纵向设计的适用性未充分展示。
+
+**目标读者**: 神经影像分析、可解释机器学习及计算神经科学研究者
+
+**推荐理由**: 该论文针对神经影像机器学习模型解释中常见的确定性重要性图不可靠问题，提出了闭式影响后验（CFIP）概率框架，能够量化每个ROI效应的稳定性。在样本量有限、队列异质和训练不确定性的现实条件下，CFIP为脑区重要性提供了可信的概率评估，有助于区分稳健的生物标志物与虚假关联。这项工作对基于ROI的脑疾病和老化研究具有重要方法学价值，提升了影像模型解释的严谨性和可重复性。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在结构MRI区域特征与fMRI连接等任务上，CFIP以后验线性化给出ROI影响的高斯分布，计算高效，且其均值等于确定性ROI替换效应；评审认可其不确定性排序与重训模型间变异大体一致，并能分解模型不确定性与数据异质性。主要分歧在于方法新颖性有限、部分增益来自归因定义而非不确定性；定量置信度不稳，CN–MCI的名义90%区间对重训效应覆盖约70.8%，另处报告0.872，且Laplace区间低估HMC变异，特征提取器多被固定。建议复现时在固定相同折分、估计量与区间构造下重算CN–MCI覆盖率，并按λ选择规则校准后比较。
+
+[论文与公开讨论](https://openreview.net/forum?id=tLa5gXpUyP) · [PDF](https://openreview.net/pdf?id=tLa5gXpUyP) · [返回索引](#contents)
+
+### [Reduce, Then Encode: Multiscale Volumetric Reduction for 2D Foundation Models in Brain MRI](<https://openreview.net/forum?id=pgcODLzF8Q>) {#paper-pgcODLzF8Q}
+
+**中文标题**: 先降维后编码：面向脑部MRI中二维基础模型的多尺度体数据降维方法
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 临床与转化神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 脑MRI体积数据适配2D基础模型，ADNI等数据集验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 脑MRI、基础模型、体积降维、迁移学习、神经影像、人类
+
+**评分**: 7.01/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 以无监督、无梯度的多尺度降维把3D脑MRI压缩成少量2D组件再送入冻结的2D基础模型，为“2D模型做3D影像”提供低成本适配路径。
+
+**核心优势**: Reduce-then-encode范式清晰且免训练：无标签、无梯度优化地估计固定降维基，兼容冻结2D基础模型与线性探测，并在ADNI/OASIS/ABIDE及ADNI→AIBL跨队列泛化上给出较一致的验证。
+
+**研究局限**: 本质上是2D-to-3D适配中的特征预处理改进，未挑战3D基础模型范式；多数据集多以线性探测指标评估，缺乏与专用3D预训练/微调方法的系统对照，且跨模态与跨扫描仪细节验证有限。
+
+**目标读者**: 神经影像方法学、脑结构MRI分析、医学基础模型适配及计算神经科学研究者
+
+**推荐理由**: 该研究提出MVR框架，通过多尺度体积降维将3D脑MRI压缩为少量2D互补成分，再输入预训练的2D基础模型，有效解决了2D编码器与3D体积数据的不匹配问题。MVR在多个脑结构分割任务上超越传统切片独立编码方法，为利用大规模2D视觉基础模型进行神经影像分析提供了高效、可扩展的途径，对推动临床脑影像的自动化分析具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在冻结编码器下，MVR先以无中心PCA基成分加多尺度残差细节将每个解剖视角的D切片压缩为M≪D个二维成分，再由共享冻结二维基础模型编码并线性探测；作者报告其在ADNI、OASIS、ABIDE总体表现较强，并从ADNI外推至AIBL。审稿人肯定其简洁、多数据集与消融，但指出主要比较仅用DINOv3、ABIDE上66.02对均匀切片采样65.99等差异缺少统计检验，且冻结编码器的现实收益与效率论证不足；作者 rebuttal 补充了配对bootstrap置信区间、DINOv2及非脑数据结果，但多审稿人仍对显著性、方法新颖性和泛化边界存疑。建议复现时在固定ADNI训练集重复估计PCA与残差基，报告相同测试集上的配对bootstrap置信区间、参数量与推理时延，并核验AIBl外推是否稳定。
+
+[论文与公开讨论](https://openreview.net/forum?id=pgcODLzF8Q) · [PDF](https://openreview.net/pdf?id=pgcODLzF8Q) · [返回索引](#contents)
+
+### [DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer's Disease](<https://openreview.net/forum?id=Qad1mUrExr>) {#paper-Qad1mUrExr}
+
+**中文标题**: DeepQuest：从知识缺口到阿尔茨海默病科学发现
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 阿尔茨海默病知识缺口驱动研究框架，OASIS-3及ADNI验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.98/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.00
+
+**亮点**: 知识缺口驱动的AI科学家框架将未解问题转化为可追溯、可测试的假设，并通过两级审计区分实验可靠性与知识贡献，实现阿尔茨海默病研究的自动化证据支撑发现。
+
+**核心优势**: 将领域综述中的未解决问题系统转化为可测试假设，并用数据可行性筛选、组间Elo排序与双文献语料审计形成闭环，同时通过ADNI与AIBL独立队列支持关键关联，增强了发现的跨数据集可追溯性。
+
+**研究局限**: 论文为ICLR 2027会议投稿且仅有预印本式摘要，缺乏同行评审与完整方法细节；95.24%的“科学发现率”依赖自定义审计标准，存在循环评估风险；所报告发现多为关联性而非机制性因果证据，且基线选择、15项比较的统计显著性和可复现性仍需全文验证。
+
+**目标读者**: 计算神经科学、AI for Science、阿尔茨海默病生物标志物与神经影像研究者，以及关注自动化科学发现与证据审计的方法学读者
+
+**推荐理由**: 该研究开发AI科学家框架直接应用于阿尔茨海默病研究，提出可检验假设并实验验证，属于临床与转化神经科学核心域。
+
+**综合评审与复现建议**: 最有证据支持的发现来自跨队列外部验证：在OASIS-3上由DeepQuest提出的若干代表性关联，如神经精神症状与后续痴呆风险、纵向淀粉样蛋白空间稳定性、新皮质tau与临床损害，在独立ADNI和AIBL队列中得到支持；作者报告42个可行假设、审计评定的科学发现率95.24%。但三位审稿人均质疑其“新发现”证据：知识审计仅比对200篇2026年2月16日后发表的文献，缺少人工盲评，且LLM评估者与基线生成器重叠。建议复现时将三例代表发现置于更广历史文献与盲法专家评估下重审，并统一候选生成与筛选预算。
+
+[论文与公开讨论](https://openreview.net/forum?id=Qad1mUrExr) · [PDF](https://openreview.net/pdf?id=Qad1mUrExr) · [返回索引](#contents)
+
+### [Task-conditioned probing of instruction-tuned multimodal LLMs: Region-specific brain alignment patterns under naturalistic stimuli](<https://openreview.net/forum?id=iQ0n4eljPQ>) {#paper-iQ0n4eljPQ}
+
+**中文标题**: 任务条件下的指令微调多模态大模型探测：自然刺激下区域特异的脑对齐模式
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 用fMRI电影观看数据检验指令微调MLLM表征与脑区对齐，属脑成像与模型对齐研究
+
+**推荐等级**: 简要提及
+
+**评分**: 6.40/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 指令微调的多模态大模型能像“模型生物”一样，在固定自然刺激下通过不同指令诱发出与特定脑区对齐的任务特异性表征。
+
+**核心优势**: 首次在自然多模态刺激下系统比较预训练与指令微调MLLM的脑对齐，揭示指令条件化表征与指令文本语义的解耦，并初步定位不同任务对应的脑区预测模式。
+
+**研究局限**: 关键的区域特异性任务效应未通过多重比较校正，统计证据薄弱；仅基于一个自然电影数据集，泛化性存疑；未提供因果或机制性解释。
+
+**目标读者**: 计算神经科学、认知神经科学、脑机接口与多模态AI对齐研究者
+
+**推荐理由**: 该研究用指令微调多模态大模型表征预测自然观影时fMRI响应，直接探讨模型-脑对齐及任务条件表征，属于计算神经科学核心问题。
+
+**综合评审与复现建议**: 最有力的证据来自三对匹配的预训练与指令微调多模态大模型的对照：在自然电影（视频加音频）观看fMRI预测中，指令微调模型在各层均表现出更高的脑对齐度，且有任务条件化表征结构（FDR q≤0.004），而预训练模型在上下文学习提示下其表征更贴近指令文本语义（r=0.69–0.78），指令微调模型则相对脱耦（r=0.13–0.16）。审稿人的主要分歧在于：每个任务仅用一条指令，任务身份与提示措辞、生成回复长度和格式相互混淆，弱文本语义相关性并不等于独立性；此外，按体素选取“最优指令”的区域图谱未证明显著胜出，相关趋势也未通过多重比较校正。编辑建议：用同一任务的多个改写提示重做编码预测，并在生成回复前提取表征、匹配回复长度，独立划分数据来检验区域偏好的稳定性。
+
+[论文与公开讨论](https://openreview.net/forum?id=iQ0n4eljPQ) · [PDF](https://openreview.net/pdf?id=iQ0n4eljPQ) · [返回索引](#contents)
+
+### [Mixture of Wavelets on Simplicial Complex for Analysis of Brain Connectome with Neurodegeneration](<https://openreview.net/forum?id=WLQIFZs0pZ>) {#paper-WLQIFZs0pZ}
+
+**中文标题**: 单纯复形上的小波混合模型用于神经退行性疾病脑连接组分析
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 脑连接组谱小波分析，神经退行性疾病分类
+
+**推荐等级**: 简要提及
+
+**评分**: 5.90/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 结合单纯复形小波变换与尺度感知专家网络，同时捕获脑连接组节点与边级多尺度特征以提升神经退行性疾病分类可解释性
+
+**核心优势**: 提出谱单纯复形小波变换（SSWT）和尺度感知专家（ScaleX）框架，首次在单纯复形上实现节点和边特征的自适应多尺度滤波，方法学上具有创新性。
+
+**研究局限**: 实验仅基于基准脑网络数据集，缺乏多模态验证（如影像遗传学、纵向临床数据），且未与最新GNN基线进行充分比较；对神经科学机制的解释仍较初步。
+
+**目标读者**: 计算神经科学、脑连接组学、图神经网络方法学及神经退行性疾病生物标志物研究者
+
+**推荐理由**: 该研究提出用于脑连接组（含神经退行性疾病）的谱单纯复形小波变换与多尺度专家网络，属神经影像计算方法学核心域。
+
+**综合评审与复现建议**: 最有证据支持的是：在ADNI-CT、ADNI-FDG与PPMI五折交叉验证中，节点与边联合输入、Top-K尺度路由及带通分支的消融支持该框架的分类增益，但PPMI少数类、TaoWu和Neurocon外部队列样本小，评审认为尚不足以支持强临床泛化、疾病进展或稳定生物标志物结论。主要分歧在于：评审认可信号—尺度路由的动机与实验覆盖，但质疑Hodge拉普拉斯谱分析与专家混合的整合新颖性，并指出式(6)的完全重构表述与带通核关系不清、式(7)(8)(11)的专家计算流程不清，且未独立证明“学习尺度”相对固定尺度的贡献。建议复现时固定架构、专家数和路由，仅将可学习小波尺度替换为固定尺度，并报告不同连接阈值或图稀疏度下的分类性能与不确定性。
+
+[论文与公开讨论](https://openreview.net/forum?id=WLQIFZs0pZ) · [PDF](https://openreview.net/pdf?id=WLQIFZs0pZ) · [返回索引](#contents)
+
+### [ACUMEN: Decision-Aware Multimodal Distillation for Adaptive Cognitive Assessment](<https://openreview.net/forum?id=H1HqsImpwT>) {#paper-H1HqsImpwT}
+
+**中文标题**: ACUMEN：面向自适应认知评估的决策感知多模态蒸馏
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 临床与转化神经科学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 认知障碍诊断与测试选择，使用NACC、PET、MRI等神经临床数据
+
+**推荐等级**: 简要提及
+
+**评分**: 5.74/10
+
+**同行评审**: 1、2、3 分 · 均分 2.00/4 · 平均置信度 2.00
+
+**亮点**: 利用多模态蒸馏实现仅凭临床信息进行认知障碍诊断和自适应测试选择，但测试选择效果尚未验证。
+
+**核心优势**: 提出决策感知的多模态蒸馏框架，将PET/CSF等昂贵模态的知识迁移到临床通路，并设计了针对测试选择的学生-教师监督方案，在NACC数据上诊断准确率提升显著（90.1% vs 86.2%）。
+
+**研究局限**: 测试选择策略的实际效果尚未进行实验评估，仅停留在方案描述阶段；诊断性能提升主要基于回顾性数据集，缺乏前瞻性临床验证；模态缺失和时序建模的细节未充分展开。
+
+**目标读者**: 计算神经科学、临床神经心理学、医学人工智能和机器学习研究者
+
+**推荐理由**: 该研究直接针对认知障碍的神经心理评估与PET/CSF/MRI多模态生物标志物整合，属于临床转化神经科学。
+
+**综合评审与复现建议**: 有证据支持的发现是：在NACC六类最终诊断中，仅用临床信息时ACUMEN准确率为90.1%，临床多层感知机为86.2%，模态丢弃把全输入与仅临床输入的差距从8.6缩至3.1个百分点；但作者明确指出测试选择尚未实测。评审分歧集中于证据范围：领域主席认为经过补充实验后主张已审慎限定，但一位评审质疑仅单一数据集、基线不清、架构与训练差异可能混淆多模态监督的归因，另一位指出仅约8%访视具备三种丰富模态，且未报告各条件下样本量与重复评估加权。建议复现时在相同参与者、相同样本量和训练预算下，比较无特权监督的同架构临床模型，并明确列出逐条件样本量与重复访视权重。
+
+[论文与公开讨论](https://openreview.net/forum?id=H1HqsImpwT) · [PDF](https://openreview.net/pdf?id=H1HqsImpwT) · [返回索引](#contents)
+
+### [Energy-Driven Higher-Order Graph State Evolution for Brain Network Analysis](<https://openreview.net/forum?id=C7gKNd4S4R>) {#paper-C7gKNd4S4R}
+
+**中文标题**: 能量驱动的高阶图状态演化用于脑网络分析
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: B · 高阶图学习用于脑网络疾病预测，识别疾病相关ROI组
+
+**推荐等级**: 简要提及
+
+**评分**: 5.69/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.67
+
+**亮点**: 将高阶群体交互转化为因子能量并驱动耗散动力学，使脑网络结构与节点状态共同演化以提升疾病预测。
+
+**核心优势**: 提出可学习的实例特异性高阶因子与因子级能量，并将高阶结构推断与梯度流状态更新交替耦合，为脑网络分析提供统一能量驱动框架。
+
+**研究局限**: 属于已有高阶图学习与能量模型在脑网络上的方法学进展，并非开辟新领域；实验主要局限于疾病预测基准，缺乏多模态、外部队列与纵向验证，且因子可解释性和收敛性的消融不足，与顶刊神经科学循证标准有差距。
+
+**目标读者**: 图机器学习、脑连接组学、神经影像与计算系统生物学研究者
+
+**推荐理由**: 该研究提出面向脑网络分析的高阶图学习方法，直接服务于脑疾病相关的脑区群体交互建模，属于神经科学方法学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：HOPE将高阶交互从聚合规则改为由稀疏软隶属因子参数化的能量项，在ADNI、PPMI、ABIDE三类脑网络上较24个基线提升疾病预测，并识别出与疾病相关的ROI组。评审肯定其建模新意与跨阶段、跨队列零样本评估，但指出消融同时移除交叉交互与非零异质性偏好，难以归因；基线在PPMI、ABIDE的隐层宽度仅为8和4，HOPE为16，比较公平性存疑；ADNI的AD类仅12例，分层五折下测试折仅2至3例，宏F1易受方差影响；固定因子能量耗散也不等于交替全过程收敛。建议复现时在各数据集上以验证集为强基线独立选择宽度，报告逐折及合并折外预测的各类F1，并跟踪K=0至20的因子重推断前后总能量轨迹。
+
+[论文与公开讨论](https://openreview.net/forum?id=C7gKNd4S4R) · [PDF](https://openreview.net/pdf?id=C7gKNd4S4R) · [返回索引](#contents)
+
+### [Provable Guarantees for Learning Pure Latent High-dimensional Structural Equation Models](<https://openreview.net/forum?id=OBTQhjU5At>) {#paper-OBTQhjU5At}
+
+**中文标题**: 纯潜变量高维结构方程模型的可证明学习保证
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: C · 潜变量因果发现，含fMRI脑连接数据实验，但方法通用
+
+**推荐等级**: 简要提及
+
+**关键词**: 因果推断、结构方程模型、高维数据、潜变量、机器学习、计算建模
+
+**评分**: 8.35/10
+
+**同行评审**: 2、3、1 分 · 均分 2.00/4 · 平均置信度 2.33
+
+**亮点**: 首次为纯潜在高维结构方程模型提供可证明的精确因果图恢复，样本复杂度仅对数级
+
+**核心优势**: 在放宽忠实性假设下，理论上保证潜在DAG的拓扑排序、参数误差界和精确支撑恢复，并在fMRI数据上验证了实际可行性，为神经科学中的潜在因果发现提供了新工具。
+
+**研究局限**: 方法依赖线性SEM假设和特定的两阶段估计，在非线性、非高斯或存在测量噪声的神经科学数据中的稳健性尚待检验；实验规模相对有限。
+
+**目标读者**: 计算神经科学、系统生物学、因果推断与机器学习理论研究者
+
+**推荐理由**: 该研究提出了一种从观测数据中学习纯潜变量高维结构方程模型（SEM）的通用框架，能够在存在未观测混杂因素的情况下恢复精确的有向无环图（DAG）。传统因果发现方法通常只能恢复马尔可夫等价类或受潜变量混杂影响，而该方法通过两阶段求解器实现了对潜变量因果结构的可识别性保证。对于神经科学中常见的复杂系统（如脑网络、基因调控网络），这一方法为从高维观测数据中推断潜在因果机制提供了理论保障和实用工具，有望推动神经科学中的因果机制研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在纯潜变量线性SEM、已知测量簇且每步终止节点精度矩阵对角元严格小于非终止节点的条件下，两阶段法可恢复完全定向的潜DAG；合成实验中，该方法能定向等价类基线无法定向的边，而作者报告精确支撑恢复的样本复杂度为O(log p)。主要分歧在于该样本复杂度未计入潜协方差估计误差，Assumption 1在实际中多常成立、失败时还能识别什么仍不清楚，且与目标不同的基线比较是否公平存疑；fMRI结果仅为作者报告。建议复现时固定测量簇与潜维数，追踪潜协方差估计误差及消除步骤中最小精度对角间隔，检验总代理样本量下是否达到所报保证。
+
+[论文与公开讨论](https://openreview.net/forum?id=OBTQhjU5At) · [PDF](https://openreview.net/pdf?id=OBTQhjU5At) · [返回索引](#contents)
+
+### [Bayesian optimization on amortized search space](<https://openreview.net/forum?id=7CJ9zfBspD>) {#paper-7CJ9zfBspD}
+
+**中文标题**: 摊销搜索空间上的贝叶斯优化
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑影像、连接组与神经病学
+
+**相关性**: C · 帕金森病给药优化，用PK/PD模拟器，神经疾病相关但偏方法
+
+**推荐等级**: 简要提及
+
+**关键词**: 贝叶斯优化、高斯过程、可微模拟器、黑箱优化、机器学习、计算建模
+
+**评分**: 7.75/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 利用可微机理模拟器的摊销逆映射，将黑箱优化搜索空间压缩至低维内在流形，并在帕金森病给药个性化中验证了其高效性与鲁棒性。
+
+**核心优势**: 理论贡献扎实（给出了近似偏差、信息增益和依赖内在维度的遗憾界），方法创新性强（将摊销逆映射与几何感知GP结合），应用场景（PK/PD模型指导给药）具有现实意义，且对模拟器误设具有鲁棒性。
+
+**研究局限**: 模拟器误设下的性能保证主要基于数值模拟，缺乏实际临床试验验证；理论假设（如几何和GP假设）较强，在复杂神经科学优化问题中的适用边界尚需探索。
+
+**目标读者**: 从事贝叶斯优化、机器学习、计算神经科学和系统生物学的研究者，尤其是关注数据高效优化与机理模型结合应用的专业人士。
+
+**推荐理由**: 该研究提出了一种利用可微机制模拟器的摊销逆映射来约束贝叶斯优化搜索空间的新框架，并给出了近似偏差与信息增益的理论刻画。对于神经科学中常见的系统辨识、实验参数优化和计算模型拟合等问题，该方法能有效利用问题的低内在维度，提升高维黑箱优化的效率，具有广泛的方法学迁移价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：BOASS在合成基准与帕金森病左旋多巴/卡比多巴给药的模拟案例中，借助可微PK/PD机制模拟器训练逆映射网络，将贝叶斯优化限制在低维搜索空间，并在浓度、偏好及模拟器误设反馈下改善了样本效率；作者报告在线每人计算时间由约52秒降至不足1秒，但该值不含离线训练。审稿人主要分歧在于理论假设与实际ReLU神经网络实现不完全匹配，且缺少仅用模拟器的校准基线、维度缩放先验下的常规BO及PCA降维对照；另有审稿人指出均匀有界的摊销误差假设偏强、离线成本与收益边界未充分探索。编辑建议复现时在相同PK/PD患者与误设条件下，补做PCA子空间BO和模拟器校准基线，并比较离线训练总成本与所需在线查询数。
+
+[论文与公开讨论](https://openreview.net/forum?id=7CJ9zfBspD) · [PDF](https://openreview.net/pdf?id=7CJ9zfBspD) · [返回索引](#contents)
+
+### 神经回路与计算模型（31 篇） {#topic-5}
+
+### [Intrinsic Goals for Autonomous Agents: Hierarchical Exploration Captures Future Volitional Action in Drosophila](<https://openreview.net/forum?id=ImKOctG8Ly>) {#paper-ImKOctG8Ly}
+
+**中文标题**: 自主智能体的内在目标：分层探索捕获果蝇未来意志行动
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 系统与环路神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · 结合果蝇全脑记录与数字孪生，内在动机智能体复现未来意志动作编码
+
+**推荐等级**: 深度解读
+
+**关键词**: 果蝇、全脑成像、内在动机、分层强化学习、数字孪生、自发行为
+
+**评分**: 8.38/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 3.33
+
+**亮点**: 内发动机器人首次定量复现果蝇自发探索的神经前瞻编码与个体差异，确立分层强化学习作为自主性逆向工程框架。
+
+**核心优势**: 将全脑记录、数字孪生与20种内发动机器人算法结合，在行为统计和神经表征两个层面严格匹配果蝇，并揭示DIAYN的种群状态空间覆盖计算目标及半球间和差编码规则。
+
+**研究局限**: 依赖虚拟拴系球范式与固定运动基元库，未在自由行为或更复杂生态任务中验证；果蝇全脑记录的因果性及模型泛化到其他物种仍需检验。
+
+**目标读者**: 计算神经科学、强化学习、系统神经生物学及仿生机器人研究者
+
+**推荐理由**: 该研究将果蝇全脑记录与神经力学数字孪生相结合，首次在计算层面揭示了内在目标如何驱动无外部线索的自发探索行为。作者通过分层强化学习框架，成功预测了10秒后的自主决策，为理解生物自主性的涌现机制提供了可检验的理论模型。这项工作不仅 bridging 了强化学习与系统神经科学，也为构建具有内在动机的自主智能体提供了生物学启示，对计算神经科学和机器人学均有重要参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在NeuroMechFlyv2数字孪生与固定运动原语库条件下，20种内在动机目标中以DIAYN最能同时匹配果蝇自发探索的转向偏好分布与转向方向的前瞻解码，且同持时长CSF和随机DIAYN对照支持该行为多样性并非保持技能不变的自动结果。主要分歧在于前瞻编码是否超出技能恒定的静态转向偏置：DIAYN全程保持单一技能30分钟，而VIC/VALOR每5秒、DADS/rDADS每10秒重采样，且各目标仅训练一次；审稿人还质疑离散技能码的生物依据及神经表征相对本体感觉的增量，领域主席接受但要求弱化未来运动规划和群体优化表述。建议用时间分块交叉验证，控制技能/个体转向偏置后比较-15至-8秒与更早窗口的解码增量，并在统一技能保持时长和多种子下复现排名。
+
+[论文与公开讨论](https://openreview.net/forum?id=ImKOctG8Ly) · [PDF](https://openreview.net/pdf?id=ImKOctG8Ly) · [返回索引](#contents)
+
+### [Sensory Geometry Sets the Reference Frame of Multimodal Spatial Codes](<https://openreview.net/forum?id=JduaNIDbtl>) {#paper-JduaNIDbtl}
+
+**中文标题**: 感官几何结构决定了多模态空间编码的参考系
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 系统与环路神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · 循环网络多感官空间表征实验，揭示输入几何决定参考系
+
+**推荐等级**: 深度解读
+
+**关键词**: 多感官整合、空间导航、循环神经网络、海马体、参考系、预测编码、虚拟现实
+
+**评分**: 8.25/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 决定空间表征参考系的是感官信号对朝向的几何依赖，而非感官模态本身——预测编码网络中的异中心不变量继承自输入/目标的几何结构。
+
+**核心优势**: 通过精巧的虚拟环境操控（重排扬声器、移除双耳线索、切换预测目标朝向依赖性），将“模态”与“信号几何”解耦，并用allocentricity指标量化，证据链完整且有因果性操控。
+
+**研究局限**: 基于循环网络的虚拟仿真，与真实海马生理尚有距离；allocentricity指标仅基于朝向一致性，未覆盖完整位置野特性；且未考察多感官整合随训练时程的动态变化。
+
+**目标读者**: 计算神经科学、空间认知与海马表征、多感官整合及预测编码模型研究者
+
+**推荐理由**: 该研究通过训练循环神经网络预测多感官输入（视觉与双耳听觉），揭示了感觉信号的几何特性如何决定空间表征的参考系。模型自发形成了类似海马体的世界中心（异我中心）地图，且听觉线索的方位依赖性促进了这一过程。这项工作将多感官整合、预测学习与空间认知联系起来，为理解海马空间编码的起源提供了计算原则，并强调了感觉环境在塑造认知地图中的关键作用。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在2×2米虚拟场地中，以自运动加第一人称视觉或双耳音频为输入、预测1秒后输入的循环网络，均可学到空间调谐；听觉网络的中位空间异中心性显著高于视觉网络（0.677±0.010对0.363±0.033）。将四个扬声器重排为沿一轴随朝向变化的声音几何后，听觉异中心性下降约40%；固定输入而改变预测目标，也会上移或下移该指标。审稿人主要分歧在于：冻结编码器下“几何而非模态”近乎由构造决定、编码器表征未充分验证、测试时消融和部分统计未经重训对照，且异中心性指标对朝向门控的评分可能偏失。编辑建议在严格独立记录并对完整与消融条件使用同一合格单元集时，重做扬声器重排与目标操纵，同时报告预测误差和位置解码，检验主效应是否仍成立。
+
+[论文与公开讨论](https://openreview.net/forum?id=JduaNIDbtl) · [PDF](https://openreview.net/pdf?id=JduaNIDbtl) · [返回索引](#contents)
+
+### [Identifying Neural Dynamics Using Nonlinear Interventional State Space Models](<https://openreview.net/forum?id=tVPpEk8Sfp>) {#paper-tVPpEk8Sfp}
+
+**中文标题**: 利用非线性干预状态空间模型识别神经动力学
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · 干预状态空间模型识别神经动力学，猕猴与人微刺激记录验证，直接神经机制
+
+**推荐等级**: 深度解读
+
+**关键词**: 状态空间模型、可识别性、光遗传学、非线性动力学、计算建模、神经环路
+
+**评分**: 7.75/10
+
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 2.00
+
+**亮点**: 将可识别性理论扩展到非线性动力系统，为从神经干预数据中解析环路机制提供严格框架。
+
+**核心优势**: 理论证明覆盖一般非线性潜动态和注入式发射函数，并在真实神经记录中验证了跨刺激位点预测。
+
+**研究局限**: 实证验证仍限于少数数据集和刺激范式，且对噪声和模型误设的鲁棒性缺乏系统评估。
+
+**目标读者**: 计算神经科学、系统神经科学、机器学习及神经工程领域的研究者
+
+**推荐理由**: 该研究将干预状态空间模型（iSSM）的可识别性理论从线性推广到非线性动力学与更一般的观测模型，为从神经扰动数据中可靠恢复低维潜在动力学提供了理论保证。由于光遗传学等干预实验日益普及，这一进展使计算模型能更准确地对应真实神经回路机制，对系统神经科学的数据建模具有直接方法学价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是理论层面：在一般单射发射函数与高斯潜变量转移下可证仿射可辨识，加入干预后，一般非线性潜变量动力学仍可保持至置换、缩放和平移的可辨识性，并经FitzHugh-Nagumo仿真验证。审稿人分歧主要在实证：肯定非线性模型在仿真中的收益，但指出真实数据仅比较线性iSSM，未证明优于非线性观测模型，也未把可辨识性转化为科学洞见；硬干预是否仅理论所需、掩码如何设定、潜变量噪声独立等亦待澄清。编辑建议补做一项复现检查：在猕猴或人类数据上，将非线性iSSM与无干预掩码的同一模型及非线性贝叶斯观测模型并列，以留出微刺激位点预测和刺激后响应重建为指标，检验干预与非线性各自的贡献。
+
+[论文与公开讨论](https://openreview.net/forum?id=tVPpEk8Sfp) · [PDF](https://openreview.net/pdf?id=tVPpEk8Sfp) · [返回索引](#contents)
+
+### [A Group-Theoretic Perspective on Neural Path Integration](<https://openreview.net/forum?id=XADFmfQ4xU>) {#paper-XADFmfQ4xU}
+
+**中文标题**: 神经路径积分的群论视角
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · 群论框架解释路径积分与网格细胞、果蝇EPG编码
+
+**推荐等级**: 深度解读
+
+**关键词**: 路径整合、群体编码、计算建模、吸引子网络、对称性、空间导航、理论框架、循环神经网络
+
+**评分**: 7.70/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 用群论统一解释路径积分的神经表征：从果蝇头朝向到内嗅皮层网格细胞，再到3D导航的预测框架。
+
+**核心优势**: 将路径积分形式化为有限群上的序列群合成，利用群傅里叶分析解析构造出最优宽度的RNN电路，并统一解释了果蝇EPG-Δ7连接、网格细胞六边形调谐、模块化尺度、联合位置-朝向调谐及环面几何等多个经验发现。
+
+**研究局限**: 理论工作为主，缺乏新的生理实验验证；对3D导航的预测（不规则但局部结构化的网格调谐）尚未有直接实验证据支持；模型依赖于对空间离散化的特定群选择，其生物学合理性需进一步检验。
+
+**目标读者**: 计算神经科学、系统神经科学、神经环路建模及理论神经科学研究者，以及对网格细胞和空间导航机制感兴趣的生物学家。
+
+**推荐理由**: 本文提出了一个群论框架来解释路径整合的神经表示，将路径整合形式化为有限群上的序贯群组合，并利用群傅里叶分析解析地构建了能精确执行该计算的循环神经网络。这一工作将空间导航的神经机制与抽象代数结构联系起来，为理解网格细胞等空间表征提供了新的理论视角，并展示了如何通过群结构设计鲁棒的神经电路。对于计算神经科学家和系统神经科学家而言，该框架不仅提供了可验证的预测，还为分析神经表征的几何与代数结构开辟了新途径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：作者用群傅里叶分析对C₇²⋊C₆等有限群显式构造了平方ReLU循环网络，能在给定编码与线性读出条件下精确实现顺序群复合，隐藏宽度在特定条件下渐近最优；评审算例显示三层相位误差约6×10⁻¹⁴、两层失败，支持该条件必要且充分。主要分歧在于六角调谐由三角格点与六重旋转假设直接决定，无法解释网格细胞为何选择该对称性；多尺度模块与环面几何也部分取决于参考编码和全局平均等选择，空间转录组学分析中的irrep选择性尚未经几何一致坐标与匹配预处理验证。建议复现检查：在非周期子窗口、不同朝向分辨率下，按作者E.2排除规则，用合成理想网格、单野、带细胞及空间置换零模型比较IS与gridness，并报告分半信度及局部运动条件的人群几何。
+
+[论文与公开讨论](https://openreview.net/forum?id=XADFmfQ4xU) · [PDF](https://openreview.net/pdf?id=XADFmfQ4xU) · [返回索引](#contents)
+
+### [Oscillatory Phase Coding Emerges in Adaptive RNNs for Flexible Working Memory](<https://openreview.net/forum?id=eLLVmc3fat>) {#paper-eLLVmc3fat}
+
+**中文标题**: 自适应循环神经网络中振荡相位编码的涌现及其在灵活工作记忆中的作用
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 认知神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · 自适应RNN自发涌现振荡相位编码，提出神经回路模型解释工作记忆
+
+**推荐等级**: 深度解读
+
+**关键词**: 递归神经网络、振荡相位编码、工作记忆、序列编码、计算建模、适应性动力学
+
+**评分**: 7.70/10
+
+**同行评审**: 1、2、3 分 · 均分 2.00/4 · 平均置信度 3.33
+
+**亮点**: 通过自适应RNN揭示振荡相位编码的自发涌现机制，并提炼出三个关键计算要素。
+
+**核心优势**: 系统性地通过计算模型和消融实验识别出OPC涌现的必要条件，并提出了内容单元与自适应时间环相互作用的神经回路模型。
+
+**研究局限**: 证据完全基于计算模型和模拟，缺乏与生物神经数据的直接对比验证；任务范式较为简化，向更复杂认知功能的推广需进一步研究。
+
+**目标读者**: 计算神经科学、认知神经科学、机器学习与神经回路建模研究者
+
+**推荐理由**: 该研究通过训练适应性递归神经网络（RNN）执行可变延迟的序列工作记忆任务，发现振荡相位编码（OPC）自发涌现：振荡幅度编码项目身份，相位编码序列顺序。消融实验进一步揭示了OPC的计算必要性。这项工作为长期观察到的神经振荡相位编码现象提供了机制性解释，将计算模型与认知功能（工作记忆）紧密联系，并展示了适应性动力学在形成结构化神经表征中的关键作用，对理解大脑时序信息处理具有重要理论意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在含适应机制的循环网络中，经变延迟序列工作记忆任务训练后，记忆项以共享节律的不同相位重现，振幅编码项目身份、相位编码序列位置，并出现内容细胞与时间细胞的分工；消融显示适应、变延迟与灵活读出三要素共同贡献该现象。评审主要分歧在于：这些因素是否构成“必要性”、相位编码是否为成功回忆所依赖的因果机制，且缺乏多随机种子统计；另有观点认为该编码受任务与架构驱动、不算真正“自发”涌现，还质疑MNIST生态效度与简化的环路模型。建议复现时靶向微扰相位关系或所识别细胞群，检验回忆是否受损而项目表征保留。
+
+[论文与公开讨论](https://openreview.net/forum?id=eLLVmc3fat) · [PDF](https://openreview.net/pdf?id=eLLVmc3fat) · [返回索引](#contents)
+
+### [Learning and Dynamically Deploying Ordinal Schemas for Sequence Working Memory in RNNs](<https://openreview.net/forum?id=6v4Si7sR7o>) {#paper-6v4Si7sR7o}
+
+**中文标题**: 在循环神经网络中学习并动态部署用于序列工作记忆的序数图式
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 认知神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · RNN序数模式与猕猴前额叶工作记忆几何机制直接对应
+
+**推荐等级**: 深度解读
+
+**关键词**: 循环神经网络、序列工作记忆、前额叶皮层、低维几何、计算建模、非人灵长类
+
+**评分**: 7.58/10
+
+**同行评审**: 3、3、4 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: RNN自发形成可复用的秩-序数几何支架，揭示序列工作记忆的动力学部署机制
+
+**核心优势**: 将猕猴前额叶的因子化几何发现转化为可解释的RNN机制模型，系统刻画编码-维持-提取各阶段的秩子空间动态对齐与边际稳定性。
+
+**研究局限**: 纯计算建模与模拟扰动，缺乏与生物神经数据的直接定量拟合或电生理验证；序列长度和任务多样性有限，仅限RNN架构。
+
+**目标读者**: 计算神经科学、系统神经科学、机器学习与认知科学研究者
+
+**推荐理由**: 该研究构建循环神经网络模型，重现了猕猴前额叶皮层序列工作记忆中的因子化几何结构——不同序数秩的表征占据近似正交的低维子空间。更重要的是，它揭示了这种几何如何动态部署以支持编码、维持和提取的完整计算过程，为理解工作记忆的神经编码机制提供了可检验的计算框架，并 bridging 了实验观察与理论模型之间的鸿沟。
+
+**综合评审与复现建议**: 最有证据支持的是RNN在含随机刺激间隔和独立维持期的延迟序列回忆任务中形成近似正交的秩子空间，并在编码、维持、提取阶段按需对齐输入或输出权重空间；跨序列长度及笔画任务扰动仅限受影响秩的结果支持可复用性。主要局限是神经时间常数τ=1而单步dt=0.05、ISI至多8步且维持期至多30步，可能放大子空间不稳定性；图3A的高相似性与图3B-C/F-H的对齐变化存在解释冲突，且重复感知子空间的角色未厘清。建议用更长ISI与维持期及多网络宽度、刺激数复现，固定估计子空间的时间窗，检验秩正交性、输入/输出对齐和跨秩扰动是否保持。
+
+[论文与公开讨论](https://openreview.net/forum?id=6v4Si7sR7o) · [PDF](https://openreview.net/pdf?id=6v4Si7sR7o) · [返回索引](#contents)
+
+### [BrainDyn: A Sheaf Neural ODE for Forecasting and Generating Brain Dynamics](<https://openreview.net/forum?id=JOrZJOce7d>) {#paper-JOrZJOce7d}
+
+**中文标题**: BrainDyn：用于预测和生成大脑动态的层神经微分方程
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · sheaf神经ODE建模脑区动态，fMRI/EEG/NEST多模态验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 神经流形、图神经网络、神经常微分方程、脑网络、动力学建模、fMRI、预测与生成
+
+**评分**: 7.49/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 动态细胞层模型为异质性脑网络通信提供可解释的连续时间生成框架
+
+**核心优势**: 将细胞层与神经常微分方程结合，通过动态限制映射实现脑区间的异质性通信建模，并在多模态数据上验证了预测与生成能力，兼具方法创新与生物可解释性。
+
+**研究局限**: 缺乏与真实神经生理机制的定量对比验证，且动态限制映射的计算开销和可扩展性未充分讨论，临床转化证据不足。
+
+**目标读者**: 计算神经科学、脑网络建模、图神经网络与神经常微分方程研究者
+
+**推荐理由**: BrainDyn 将层论（sheaf）与神经常微分方程（Neural ODE）结合，为脑网络动力学建模提供了新范式。传统图消息传递将所有节点置于同一特征空间，难以刻画不同脑区间的异质通信；该模型通过层结构学习节点特异性特征空间，并以连续时间动力学捕捉脑活动的演化。在预测与生成脑动力学任务上，BrainDyn 展现出优于标准图网络的性能，为计算神经科学提供了兼具可解释性与灵活性的工具。
+
+**综合评审与复现建议**: 最有证据支持的发现是静息态fMRI短期预测：BrainDyn将最佳基线MSE从0.0966降至0.0531，并在EEG与NEST上多数指标领先；但评审指出NEST扰动实验是在已观察扰动早期响应后延续轨迹，训练仅用未扰动数据，不能充分证明因果预测。主要分歧在于增益是否源于sheaf几何机制而非参数与特征变换增加，且预测窗内限制映射固定，ODE仅随时间嵌入和预测状态演化；归一化尺度不变性表述亦受质疑，生物可解释性证据不足。建议在容量、消息规则和计算量匹配下，固定时间频率并设置矩阵消息与静态sheaf对照，复测短期与长期预测，同时报告求解器设置、NFE、运行时间及峰值内存。
+
+[论文与公开讨论](https://openreview.net/forum?id=JOrZJOce7d) · [PDF](https://openreview.net/pdf?id=JOrZJOce7d) · [返回索引](#contents)
+
+### [Efficiency and robustness partition the solution space for memory in recurrent networks](<https://openreview.net/forum?id=M9cjZO1K9C>) {#paper-M9cjZO1K9C}
+
+**中文标题**: 效率与鲁棒性对循环网络记忆解空间的划分
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 系统与环路神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · RNN记忆任务解空间分析，关联前运动皮层编码，计算神经科学
+
+**推荐等级**: 深度解读
+
+**关键词**: 循环神经网络、记忆、鲁棒性、效率、计算建模、吸引子动力学
+
+**评分**: 7.22/10
+
+**同行评审**: 3、3、4 分 · 均分 3.33/4 · 平均置信度 3.33
+
+**亮点**: 效率与鲁棒性约束如何塑造循环网络记忆解空间的理论框架，并解释前运动皮层中的错配编码现象。
+
+**核心优势**: 系统性地揭示了权重效率与活动效率对循环网络解空间的对立影响，并提出了噪声鲁棒性与活动效率通常相互拮抗的新观点。
+
+**研究局限**: 主要基于简化任务和模型网络，缺乏与生物实验数据的直接定量对比；理论预测的实验验证尚不充分。
+
+**目标读者**: 计算神经科学、系统神经科学、机器学习与神经环路建模研究者
+
+**推荐理由**: 该研究通过系统刻画循环神经网络在权重效率、活动效率与鲁棒性约束下的解空间，揭示了这些生物物理约束如何塑造网络实现记忆功能的机制。它不仅为理解生物循环回路在效率与鲁棒性权衡下的设计原则提供了理论框架，也展示了任务训练RNN作为探索神经计算解空间的强大工具，对计算与系统神经科学具有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现来自线性RNN的解析解：在固定读出时刻的记忆任务中，权重效率诱导低秩、慢持久动态，活动效率则推动高秩、瞬态放大的解，二者在λ、γ极端下可清晰区分，并与非线性RNN数值及前运动皮层数据对照。评审一致肯定分析清晰，但最大分歧是“噪声鲁棒性与活动效率对立”依赖绝对噪声尺度；若按信噪比优化，二者可能协同，作者对该选择的辩护被指循环。另有低秩/前馈解的新颖性及与既有工作联系不足的批评。建议复现时固定读出时刻与噪声定义，在相同λ、γ网格下分别以绝对噪声和SNR为优化目标，比较能否重现秩结构与因果输出敏感性分离。
+
+[论文与公开讨论](https://openreview.net/forum?id=M9cjZO1K9C) · [PDF](https://openreview.net/pdf?id=M9cjZO1K9C) · [返回索引](#contents)
+
+### [Theta sweeps accelerate cognitive map learning by broadcasting information to unvisited regions](<https://openreview.net/forum?id=AL9I4VjoM4>) {#paper-AL9I4VjoM4}
+
+**中文标题**: Theta扫描通过向未访问区域广播信息加速认知地图学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: A · theta扫掠广播信息加速认知地图学习，网格/位置细胞网络仿真与可检验预测
+
+**推荐等级**: 简要提及
+
+**评分**: 6.65/10
+
+**同行评审**: 4、4、3、3 分 · 均分 3.50/4 · 平均置信度 3.25
+
+**亮点**: Theta sweeps 通过广播感觉信息至未探索区域，加速认知地图学习，并作出三项可检验预测。
+
+**核心优势**: 将内嗅皮层网格细胞-位置细胞网络中的 theta 扫描现象与认知地图学习直接联系，提出 ventral-dorsal 梯度产生不同扫描范围并随熟悉度退火的计算模型，概念新颖且可解释多种实验现象。
+
+**研究局限**: 纯计算模拟研究，缺乏直接的实验验证；模型依赖多个自由参数和简化假设，证据强度较弱，且未与现有 theta 序列文献进行充分定量对比。
+
+**目标读者**: 计算神经科学、空间认知与记忆研究、脑启发人工智能研究者
+
+**推荐理由**: 该研究构建方向-网格-位置细胞网络模型，模拟theta扫描加速认知地图学习，属于计算神经科学核心议题。
+
+**综合评审与复现建议**: 最有证据支持的发现来自模型仿真与消融：在方向、网格与位置细胞网络中，θ调制和发放率适应产生的θ扫视可把已获得的感觉信息广播到未访问区域；加入扫视的模型比无扫视模型和Vector‑HaSH对照学习感觉地图更快、更准，且感受野空间相关性越宽，最优扫视跨度越长，降低锚定调制（退火）可在早期快速泛化与后期精度间权衡。但评审指出：部分结果仅用1–3个随机种子、未报告显著性；缺乏与扫视跨度匹配的“平滑核”对照，无法分离扫视特定结构（左右交替、扇形、尺度依赖）与一般关联核宽度的贡献；多尺度优势与网络容量混淆；退火仅用单一4000秒轨迹和预设时间表验证。建议复现时在相同读出规则下加入容量匹配、跨度匹配高斯平滑对照，并用≥10个种子报告未访问位置误差随离轨迹距离（以LVC宽度计）的衰减及p值。
+
+[论文与公开讨论](https://openreview.net/forum?id=AL9I4VjoM4) · [PDF](https://openreview.net/pdf?id=AL9I4VjoM4) · [返回索引](#contents)
+
+### [Closed-form predictive coding via hierarchical Gaussian filters](<https://openreview.net/forum?id=bI5Ipzccvt>) {#paper-bI5Ipzccvt}
+
+**中文标题**: 基于分层高斯滤波器的闭式预测编码
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 层级高斯滤波预测编码，生物合理局部学习机制
+
+**推荐等级**: 深度解读
+
+**关键词**: 预测编码、层级高斯滤波、精度加权、变分推断、深度学习、计算建模
+
+**评分**: 8.46/10
+
+**同行评审**: 3、3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 将预测编码网络重构为深层分层高斯滤波器，以闭式精度加权消息传递摆脱迭代推断与全局误差信号，逼近反向传播的深度可扩展训练。
+
+**核心优势**: 首次把分层高斯滤波与精度学习统一到预测编码框架中，在单一自由能目标下同时学习激活、权重和精度，并给出Hebbian兼容、无需自动微分的闭式推理规则，方法学上高度原创且架构无关。
+
+**研究局限**: 核心实证以FashionMNIST为主，虽扩展至卷积和注意力架构，但缺少ImageNet、大规模语言或多模态任务验证；所谓神经网络可扩展性证据仍受基准规模限制，与反向传播的最终性能差距在更深网络上的稳健性也需检验。
+
+**目标读者**: 计算神经科学、类脑学习算法、变分推断与神经动力学建模，以及关注生物合理深度学习的机器学习研究者
+
+**推荐理由**: 该研究将预测编码网络重新表述为深度层级高斯滤波器，恢复了变分推导所要求的精度加权预测误差，从而解决了预测编码在训练深度网络时速度慢、性能随深度增加而急剧下降的痛点。它不仅在理论上统一了预测编码与贝叶斯滤波框架，还提供了局部、快速且生物学合理的训练算法，为理解皮层层次推断和开发类脑计算模型提供了新路径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：把预测编码网络表述为层级高斯滤波器并在线学习精度后，可在FashionMNIST上以接近反向传播的单轮训练耗时取得更少轮次的收敛，并在在线学习、数据效率和概念漂移任务上优于反向传播。评审的主要分歧在于：单步闭式推断并非全新，需与Z-IL直接区分；精度学习在深度和卷积架构上的收益来源缺少消融；实验规模偏小、部分超参数与检查点按测试集选择，且效率证据主要置于附录。编辑建议复现时在相同样本与更新预算、验证集选参条件下，对Z-IL和标准PCN做匹配比较，并报告多种子均值与标准差及达到相同精度的时间。
+
+[论文与公开讨论](https://openreview.net/forum?id=bI5Ipzccvt) · [PDF](https://openreview.net/pdf?id=bI5Ipzccvt) · [返回索引](#contents)
+
+### [Correlations Are Ruining Your Gradient Descent](<https://openreview.net/forum?id=52RWGzTY5B>) {#paper-52RWGzTY5B}
+
+**中文标题**: 相关性正在破坏你的梯度下降
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 自然梯度分解为局部Hebbian循环动力学，关联抑制学习与稳态可塑性
+
+**推荐等级**: 简要提及
+
+**关键词**: 自然梯度下降、优化算法、曲率估计、表征学习、计算建模、机器学习
+
+**评分**: 8.35/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 将自然梯度中的数据中心化项重构为前向网络内的基变换，实现局部Hebbian更新与神经科学抑制性学习的统一
+
+**核心优势**: 理论洞察深刻且优雅：证明了右自然梯度下降的三种等价实现，特别是循环去相关动力学仅需突触局部信号，为生物合理性和神经形态硬件提供了新路径。
+
+**研究局限**: 实验验证限于卷积和残差网络，规模与任务多样性有限；与生物抑制性学习的对应尚属概念性，缺乏神经生理数据支持；对大规模训练的实际加速效果未充分展示。
+
+**目标读者**: 计算神经科学、类脑计算、深度学习优化理论及神经形态硬件研究者
+
+**推荐理由**: 本文深入剖析了自然梯度下降中预条件子的结构，揭示了其包含的两个独立因素：梯度信号相关性与数据相关性。作者证明后者可视为基变换而非曲率修正，从而可从优化器中移除。这一发现不仅简化了优化过程，还加深了对神经网络训练动力学的理解，对计算神经科学中基于梯度的学习模型（如预测编码、脉冲网络训练）具有直接启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在CIFAR-10/100、卷积与残差网络上，作者将输入侧自然梯度因子改写为前向去相关变换并作保持函数的权重修正后，结合预测编码、反馈对齐等方法取得稳定提升；作者报告去掉该修正会下降约5%，并给出了特征值谱变平的跟踪。主要分歧在于：11/16式更新依赖全层活动平方范数，局部性受质疑；实验多用批量128的前置条件实现并配动量、权重衰减，未直接验证单样本循环动力学及定理所述三种实现的逐更新等价，且缺少对角归一化基线与PRONG等方法的直接比较。建议复现时在相同CIFAR设置下数值核对三种实现的更新一致性，并单独消融保持函数修正与全矩阵去相关。
+
+[论文与公开讨论](https://openreview.net/forum?id=52RWGzTY5B) · [PDF](https://openreview.net/pdf?id=52RWGzTY5B) · [返回索引](#contents)
+
+### [Circular Predictive Coding Models Unlock Test-Time Computation](<https://openreview.net/forum?id=l8cRwOCaUt>) {#paper-l8cRwOCaUt}
+
+**中文标题**: 环形预测编码模型释放测试时计算能力
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 循环预测编码实现测试时计算，能量最小化推理
+
+**推荐等级**: 深度解读
+
+**关键词**: 预测编码、平衡传播、循环计算、能量最小化、测试时计算、计算建模
+
+**评分**: 8.28/10
+
+**同行评审**: 4、3、4 分 · 均分 3.67/4 · 平均置信度 3.00
+
+**亮点**: 通过将前馈网络闭环为环形预测编码模型，实现测试时计算深度的自适应扩展，为物理神经网络和算法推理开辟新路径。
+
+**核心优势**: 理论证明均衡传播的双层优化框架可逼近隐式层的梯度更新，从而在测试时通过延长能量松弛时间增加计算深度，且参数效率显著。
+
+**研究局限**: 实验规模限于中等复杂度任务（如图像分类和NLP），缺乏与大规模预训练模型的直接比较；环形结构的训练稳定性和收敛性未充分探讨。
+
+**目标读者**: 计算神经科学、类脑计算、物理神经网络以及能量最小化学习研究者
+
+**推荐理由**: 该研究将预测编码与平衡传播从训练工具拓展为测试时推理引擎，通过闭环前馈网络实现迭代算法推理。其核心创新在于利用能量最小化的连续松弛产生有效循环计算，使模型在测试时具备自适应计算能力。这为理解皮层循环计算的能量基础提供了新视角，也为构建高效神经形态计算模型开辟了新路径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：将预测编码网络首尾隐藏层闭合为环，在每张映射连续可微且共享统一Lipschitz常数q&lt;1时，自由相零能量驻点的主值节点是等价DEQ的唯一不动点，且两相精确求解时EP更新在β→0趋近隐式梯度；实验上环化模型在CIFAR上与标准PC模型性能相当而参数显著更少，Sudoku与prefix-sum可借更多松弛迭代提升求解率。评审主要分歧在于新颖性与过度宣称：有评审认为该方法只是PC、EP与DEQ式递推的组合，定理亦为已有结果的改写；另有评审指出A.1所需逐映射Lipshitz界未被实测证实，推理任务缺DEQ基线，TinyStories上EP训练出现坍塌而DEQ未见，且“首次正确且不再改变”的读出时刻并不等于定理刻画的不动点。复现检查建议：在固定9×9 Sudoku模型上分别报告环内每张映射及复合映射的实测Lipschitz常数，并同协议训练等参数DEQ作为基线，逐迭代核对首次稳定正确时刻与能量驻点是否一致。
+
+[论文与公开讨论](https://openreview.net/forum?id=l8cRwOCaUt) · [PDF](https://openreview.net/pdf?id=l8cRwOCaUt) · [返回索引](#contents)
+
+### [Natural Gradient Learning in Predictive Coding through Lateral Circuits](<https://openreview.net/forum?id=BEwseckHht>) {#paper-BEwseckHht}
+
+**中文标题**: 通过侧向回路在预测编码中实现自然梯度学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 侧向回路自然梯度预测编码，局部学习机制
+
+**推荐等级**: 深度解读
+
+**关键词**: 预测编码、自然梯度、侧向回路、局部学习、计算建模、神经网络
+
+**评分**: 7.86/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.67
+
+**亮点**: 通过侧向回路在时空局部精确实现自然梯度学习，使预测编码在ImageNet上以低一个量级的计算成本和少两个量级的样本量媲美AdamW和二阶优化器。
+
+**核心优势**: 方法学上巧妙利用侧向回路学习活动相关性并隐式计算Fisher信息矩阵的逆，避免了昂贵的矩阵求逆，在局部性和生物合理性上实现突破。
+
+**研究局限**: 仅在图像重建任务上验证，尚未涉及分类、强化学习等更广泛的机器学习任务；与神经科学实验数据的直接联系较弱，生物可解释性仍有待检验。
+
+**目标读者**: 计算神经科学、机器学习、类脑计算和优化理论研究者
+
+**推荐理由**: 该研究提出Natural PC，通过侧向回路在预测编码框架中实现精确且高效的自然梯度学习，显著提升了推理阶段的利用效率。它解决了预测编码长期存在的计算成本过高问题，为局部学习算法替代反向传播提供了新思路，对理解大脑高效学习机制及设计类脑算法具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在图像重建任务中，侧向回路学习活动相关性以隐式逼近Fisher信息矩阵逆，使自然梯度更新局部化，Natural PC在样本与计算效率上优于现有PC方法，且可扩展至ImageNet，作者报告其以约低一个数量级的计算成本、少两个数量级的训练样本，达到与AdamW及多种二阶优化器训练的BP相近的重建误差。审稿人的主要分歧在于比较公平性与结论外推：BP基线经1000步展开推理计算重建MSE，而PC在平衡预测误差能量上更新权重，且ImageNet中Natural PC用迭代推理、BP自编码器用前馈编码，基线收敛与调参亦交代不足；侧向权重与Gram矩阵的一致性仅在浅层网络验证，重建样例展示不足，对“PC成为BP实用替代”的概括超出证据。编辑建议做同目标、同推理活动、同预算的受控复现，并报告多深度与重建样例。
+
+[论文与公开讨论](https://openreview.net/forum?id=BEwseckHht) · [PDF](https://openreview.net/pdf?id=BEwseckHht) · [返回索引](#contents)
+
+### [Centered Kernel Distance: Dimension-Free Error Bounds for Comparing Neural Representations](<https://openreview.net/forum?id=S7QxxP5hFE>) {#paper-S7QxxP5hFE}
+
+**中文标题**: 中心化核距离：比较神经表征的无维误差界
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 神经表征相似性度量误差界，含猕猴视觉皮层数据验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 表征相似性、CKA、无偏估计、误差界、神经表征、群体编码
+
+**评分**: 7.85/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 提出中心化核距离（CKD）及其无维度误差界，为神经表征相似性比较提供严谨的统计基础与实用指南。
+
+**核心优势**: 理论创新显著：证明CKD存在无偏估计量，并推导出估计误差以1/M+1/N速率衰减且与条件空间维度无关，打破了高维统计的维数灾难限制，同时辅以多模态实证验证。
+
+**研究局限**: 理论假设（如核函数有界、样本独立性）在真实神经数据中可能不完全满足；实证验证仍限于特定网络架构和视觉皮层数据集，跨脑区与跨任务泛化性有待检验；对非计算背景读者的可读性一般。
+
+**目标读者**: 计算神经科学、系统神经科学、机器学习表征学习及神经影像方法学研究者
+
+**推荐理由**: 该论文针对神经表征比较中广泛使用的CKA和RSA，提出了其度量对应物——中心化核距离（CKD），并首次给出了同时考虑神经元数量（N）和实验条件数（M）的有限样本误差界。CKD具有无偏估计量，而CKA等常用相似性度量则不存在无偏估计。这项工作为神经科学中表征相似性分析提供了更严格的统计基础，尤其适用于小样本、高维神经群体数据的可靠比较，对计算神经科学和系统神经科学的方法学发展具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：CKD平方可由多样本U统计量无偏估计，在温和假设下估计误差随ε=1/M+1/N衰减，并在随机浅层网络、训练后网络及猕猴视觉皮层数据中得到经验支持。审稿人主要分歧在于：无维数界是否真意味着不受维数灾难影响（常数可能随维数变化，实验仅覆盖d=1,5,9等低维），以及假定神经元独立与试次独立噪声下对相关噪声的稳健性；作者承认CKD未必总优于CKA/HSIC，编辑建议补充与HSIC、CKA、Procrustes在有限数据下的对比。另需澄清PSD投影对单个成对距离的偏差-方差影响。建议复现时在保持响应尺度与矩条件相近下系统改变d并扫描神经元相关强度，记录估计偏差与方差。
+
+[论文与公开讨论](https://openreview.net/forum?id=S7QxxP5hFE) · [PDF](https://openreview.net/pdf?id=S7QxxP5hFE) · [返回索引](#contents)
+
+### [When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction–Control Dissociation](<https://openreview.net/forum?id=yYLwwxqwDv>) {#paper-yYLwwxqwDv}
+
+**中文标题**: 当好脑预测器成为差脑控制器：预测-控制分离的回归理论
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 线性师生模型解释视觉皮层编码模型预测-控制分离，含体内实验证据
+
+**推荐等级**: 深度解读
+
+**关键词**: 视觉皮层、编码模型、神经控制、线性教师-学生模型、梯度结构、计算建模
+
+**评分**: 7.75/10
+
+**同行评审**: 4、3、4 分 · 均分 3.67/4 · 平均置信度 2.33
+
+**亮点**: 预测与控制并非同质：模型即使预测精度相同，控制能力也可能天差地别，关键在于梯度几何而非预测误差。
+
+**核心优势**: 首次在线性师生模型框架下严格证明预测最优与控制最优的正则化条件存在谱分离，并给出可扩展到非线性网络的雅可比诊断指标，对神经编码模型与闭环神经调控具有直接指导意义。
+
+**研究局限**: 核心理论证明基于线性师生模型及固定线性特征映射，虽然初步在非线性网络和活体实验中得到验证，但普适性仍受限于模型假设和实验规模，对任意深度网络和复杂任务的可推广性需进一步检验。
+
+**目标读者**: 计算神经科学、系统神经科学、神经编码建模及脑机接口/神经调控研究者
+
+**推荐理由**: 该研究针对深度神经网络在视觉皮层编码与控制任务中的预测-控制分离现象，提出了一个几何与分析框架。作者在线性教师-学生模型中揭示，控制性能的差异并非源于预测精度，而是由输入梯度结构决定，且控制过程会创造自生成分布。这一理论为理解神经编码模型与神经调控之间的鸿沟提供了新视角，对设计更有效的脑机接口和神经刺激策略具有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在有限维正定协方差下，自然图像预测与自生成刺激控制评估不同输入分布；岭回归的确定性等价分析给出预测最优与控制最优的不同谱条件，且构造出保持泛化与交叉验证正则化、控制性能却显著不同的特征规范族。评审均认可这一几何解释，并在猕猴数据中报告基于雅可比的梯度几何因子与在体控制相关约−0.6、留出预测误差约0；但有评审质疑有限维下“无界增长”推论的数学依据、最小范数插值等式的无噪声前提未说明，并认为诊断相对既有梯度谱指标的增量不清、生物学证据偏描述性。编辑建议做一项针对性复现：固定含噪声、各向异性自然图像协方差及同一交叉验证正则化，系统改变高空间频率低方差方向的增益，检查控制误差是否随该前向梯度谱因子单调增大，并同时报告对既有梯度谱基线的增量。
+
+[论文与公开讨论](https://openreview.net/forum?id=yYLwwxqwDv) · [PDF](https://openreview.net/pdf?id=yYLwwxqwDv) · [返回索引](#contents)
+
+### [Learning a Synergy Basis from Reward Alone](<https://openreview.net/forum?id=AU3xgZmeHw>) {#paper-AU3xgZmeHw}
+
+**中文标题**: 仅从奖励中学习肌肉协同基
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 肌肉协同基从奖励学习，MyoSuite运动控制，关联运动神经科学
+
+**推荐等级**: 深度解读
+
+**关键词**: 强化学习、肌肉协同、运动控制、冗余性、计算建模、潜在变量
+
+**评分**: 7.72/10
+
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.33
+
+**亮点**: 首次证明肌肉协同基座可完全由任务奖励端到端学得，并用量形熵修正解决解码器非正交导致的表征坍缩问题。
+
+**核心优势**: 方法学核心创新突出：将协同基座作为actor的自由参数从奖励中联合学习，并通过Gram行列式校正的流形熵保持基座良态，理论动机与实证效果衔接紧密。
+
+**研究局限**: 证据仅限MyoSuite六项运动控制任务，缺乏神经生理数据或真实肌电验证；对神经科学机制的直接启示有限，且与已有协同RL基线的比较未充分展开。
+
+**目标读者**: 强化学习研究者、计算运动控制与肌肉骨骼建模研究者、运动神经科学中研究肌肉协同的学者
+
+**推荐理由**: 该研究提出Plexus方法，首次实现仅从奖励信号中联合学习肌肉协同基与潜在策略，解决了肌肉骨骼系统高维冗余带来的强化学习难题。其核心创新在于将动作约束为非负协同组合，并使基向量随策略优化端到端更新，无需预先发现或生理先验。这不仅为运动控制的冗余问题提供了新的计算框架，也为理解神经系统如何通过低维协同简化控制提供了可检验的假设，对计算神经科学与运动康复工程均有启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在作者报告的六个MyoSuite任务、两种肌肉骨骼模型上，Plexus从奖励端到端联合学习非负、状态无关的协同基，并在SAC中通过Gram行列式熵修正让梯度经解码器回传，从而缓解基秩塌缩；与无修正的Latent SAC相比，修正组多数任务和潜宽配置下表现更好。审稿人主要分歧在于降维优势是否成立：图2中最佳结果多出现在无降维的K=A，K&lt;A时是否改善样本效率或性能仍不清，且缺少与生物协同及PPO/模型式RL等基线的定量对照，协同的生物学可解释性也未被充分检验。编辑建议做一项受控复现：在已知有效控制维度的合成肌肉任务中固定K&lt;A，分别报告有/无Gram修正的动作空间多样性、基条件数、样本效率及带置信区间的性能差异。
+
+[论文与公开讨论](https://openreview.net/forum?id=AU3xgZmeHw) · [PDF](https://openreview.net/pdf?id=AU3xgZmeHw) · [返回索引](#contents)
+
+### [Intrinsic timescale placement shapes temporal computation and learning in recurrent networks](<https://openreview.net/forum?id=pfzlSEhvqC>) {#paper-pfzlSEhvqC}
+
+**中文标题**: 内在时间尺度放置塑造循环网络中的时间计算与学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 系统与环路神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 内在时间尺度放置影响循环网络计算，并结合人MEG与结构连接组验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 循环网络、时间尺度、计算建模、学习、网络动力学、异质性
+
+**评分**: 7.60/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 内在时间尺度在循环网络中的空间放置对齐慢速循环模式，可系统性地塑造时间计算与学习。
+
+**核心优势**: 通过固定网络拓扑和权重仅改变时间尺度分配，因果性地揭示了放置效应的组织原则；并结合MEG与结构连接组数据提供生物学关联。
+
+**研究局限**: 实证部分仅为相关性且依赖MEG源定位的准确性；计算任务较为简化，向更复杂认知功能和生物物理细节的泛化仍需验证。
+
+**目标读者**: 计算神经科学家、系统神经科学家、认知神经科学及网络神经科学研究者和计算/系统生物学家
+
+**推荐理由**: 该研究通过固定循环网络图结构、权重和内在时间尺度集合，仅改变其在节点上的分配，系统揭示了内在时间尺度的空间放置如何塑造有效时间计算库和学习能力。这一发现挑战了“异质性本身即有益”的简化观点，表明循环动力学可压缩或重塑时间异质性的计算优势，为理解皮层区域时间尺度层级如何支持时序计算提供了机制性框架，对计算神经科学和网络动力学研究具有重要理论意义。
+
+**综合评审与复现建议**: 最有证据支持的发现来自固定 recurrent 图、权重与固有时间尺度集合、仅改变节点分配的控制实验：慢固有时间尺度与慢 recurrent 模态对齐，可在三种拓扑中更一致地扩大有效时间尺度范围，并在固定连接下提升四类时序任务表现，长延迟条件下收益更大；作者报告训练连接时早期学习略快。审稿人主要分歧在于因果机制仍靠相关证据、训练后优势近乎消失，以及 MEG 有效时间尺度与模型固有时间尺度不匹配、关联边缘显著（ρ=0.565，spin p=0.048）。建议复现时按平均有效时间尺度或最慢模态衰减时间匹配放置，并选择性破坏慢模态，检验扩大的有效时间尺度范围是否真正中介性能收益。
+
+[论文与公开讨论](https://openreview.net/forum?id=pfzlSEhvqC) · [PDF](https://openreview.net/pdf?id=pfzlSEhvqC) · [返回索引](#contents)
+
+### [A Flow Matching Framework for Neural Representational Dissimilarity](<https://openreview.net/forum?id=ytGJC4pIq7>) {#paper-ytGJC4pIq7}
+
+**中文标题**: 神经表征相异性度量的流匹配框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 流匹配统一神经表征相异度度量，神经编码分析计算方法
+
+**推荐等级**: 深度解读
+
+**关键词**: 表征相异性、流匹配、Jeffreys散度、神经表征、生成模型、计算建模
+
+**评分**: 7.28/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 用流匹配框架统一神经表征相异度度量，为比较神经编码提供原则性新工具。
+
+**核心优势**: 将多种距离度量统一为流匹配下不同速度约束的Jeffreys散度，并支持按需设计新度量，理论优雅且实用。
+
+**研究局限**: 摘要未提供实验验证细节，证据强度存疑；框架在真实神经数据上的鲁棒性和计算成本有待检验。
+
+**目标读者**: 计算神经科学、系统神经科学、神经影像和机器学习研究者
+
+**推荐理由**: 该研究提出基于流匹配的统一框架来估计神经表征相异性，将多种常用距离度量纳入同一理论体系，并揭示它们在不同速度约束下对应Jeffreys散度。这为比较神经编码、脑区与模型提供了更灵活且具有理论保证的工具，有助于解决高维、复杂分布下神经表征比较的难题，对系统与计算神经科学具有广泛方法学价值。
+
+**综合评审与复现建议**: 材料中最有证据支持的发现是理论统一性：作者将多种神经表征距离表示为不同速度约束下拟合分布间的Jeffreys散度，从而说明各距离保留了哪些分布属性；该结论主要依赖数学推导，而非实证数据。 审稿人的主要分歧在于实证价值：评审普遍认为真实神经数据的验证弱于合成实验，特别是Allen与Neuropixels数据中同一试次或呈现的观测被同时划入训练和测试集，且PCA在划分前拟合，可能高估泛化性能；另有评审指出非高斯模拟缺少条件归一化流等灵活基线，难以区分收益来自流匹配还是对非高斯结构的建模能力。作者对上述质疑有回应与否，材料未明确。编辑建议：以整个试次或刺激呈现为单位划分训练/测试，并仅在训练集拟合PCA，重新报告留出似然及距离估计误差，同时加入条件归一化流基线。
+
+[论文与公开讨论](https://openreview.net/forum?id=ytGJC4pIq7) · [PDF](https://openreview.net/pdf?id=ytGJC4pIq7) · [返回索引](#contents)
+
+### [Langevin Temporal Predictive Coding: From Point Estimates to Posterior Distributions](<https://openreview.net/forum?id=qYLljrZmmE>) {#paper-qYLljrZmmE}
+
+**中文标题**: 朗之万时间预测编码：从点估计到后验分布
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 时序预测编码加Langevin噪声，具局部推理与Hebbian学习机制
+
+**推荐等级**: 深度解读
+
+**关键词**: 预测编码、时序记忆、贝叶斯推断、Langevin动力学、Hebbian学习、计算建模
+
+**评分**: 7.08/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 1.67
+
+**亮点**: 用涨落耗散定理为时间预测编码注入Langevin噪声，使局部推理从点估计升级为逐步条件后验采样。
+
+**核心优势**: 理论动机清晰：将FDT与tPC的局部推理、Hebbian学习结合，给出可诊断的逐方向步长，并在多模态后验、静态回归和时间滤波基准上系统验证后验宽度与校准性。
+
+**研究局限**: 核心贡献仍是预测编码框架内的噪声化扩展，基准主要依赖合成目标和有限时间序列任务，真实高维神经数据与跨脑区泛化证据不足。
+
+**目标读者**: 计算神经科学、预测编码理论、贝叶斯神经表征与序列记忆建模研究者
+
+**推荐理由**: 本文在时序预测编码（tPC）框架中引入Langevin噪声，将确定性点估计推广为后验分布采样，并基于涨落-耗散定理设定噪声尺度，从而赋予模型局部贝叶斯推断能力。作者比较了单位矩阵与转移协方差两种预条件子，推导了逐方向步长，为序列记忆的神经实现提供了更灵活的理论工具。该工作深化了预测编码与随机动力学的联系，对理解大脑如何表征不确定性及实现局部学习具有重要理论意义。
+
+**综合评审与复现建议**: 最有证据支持的发现来自静态高斯混合后验的十二个回归问题：加入FDT标度Langevin噪声后，链在众数权重上明显优于离散MAP集成，即使后者获得150倍算力，也只反映初始化盆地概率；在切换线性系统噪声σ_O为0.5和1时质量误差也较低，且匹配预算下27个单元均优于逐帧MCPC。主要分歧在于时间序列证据仍弱：关键静态实验设为W_H=0，部分时间基准以逐链条件混合而非真实滤波边缘为参照，Laplace证据混合约近十倍，局部步长规则计入预跑后无稳定收益；新建模对比也混淆了采样与模型效应。建议复现时在切换系统与自行车数据上，用同一生成模型分别对真实滤波边缘评估，并将局部步长预跑计入预算。
+
+[论文与公开讨论](https://openreview.net/forum?id=qYLljrZmmE) · [PDF](https://openreview.net/pdf?id=qYLljrZmmE) · [返回索引](#contents)
+
+### [RESPONSE CALIBRATION FOR NEURAL POPULATION MODELS](<https://openreview.net/forum?id=D22zAVF9SH>) {#paper-D22zAVF9SH}
+
+**中文标题**: 神经群体模型的响应校准
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 神经群体模型响应校准，含小鼠光刺激实验数据验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 计算建模、神经群体、刺激响应、机器学习、模拟回路、预测校准
+
+**评分**: 7.07/10
+
+**同行评审**: 4、3、4 分 · 均分 3.67/4 · 平均置信度 2.00
+
+**亮点**: 为神经群体预测模型增加“响应校准”损失，无需重置电路即可准确估计刺激效应，并揭示流匹配模型优于高斯预测器的非线性响应结构。
+
+**核心优势**: 提出可即插即用的响应校准损失，理论上有无偏采样估计且无需电路重置；在四类模拟电路和两个小鼠光刺激数据集上一致改善刺激效应预测，同时保持预测分数不变。
+
+**研究局限**: 实验验证限于小鼠光刺激和模拟电路，缺乏大规模活体神经记录或跨脑区/任务泛化证据；与高斯预测器的对比仍较初步，临床或神经技术应用价值尚未直接展示。
+
+**目标读者**: 计算神经科学、系统神经科学、神经群体建模及脑机接口/光遗传学刺激预测研究者
+
+**推荐理由**: 该论文针对神经群体模型在预测刺激效应时的校准问题，提出了一个通用的额外训练损失函数，无需电路重置即可无偏估计刺激-空白差异。方法在多种模型家族和模拟回路中验证有效，显著提升了模型对刺激效应的预测准确性。这项工作为计算神经科学中模型评估与训练提供了新思路，尤其适用于光遗传学等刺激实验的预测建模，具有重要的方法学价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在无重置、随机刺激的模拟环路中，响应校准使四类模型的状态依赖响应误差均降低至少40%；在受控基准中，流预测器的响应误差降低62%，而预测得分不变。审稿人承认方法动机清晰、评估较全面，但分歧集中在：主结果依赖实验中不可行的网络完全复位，间接通路结果较弱且未与主要竞争模型完整比较，主误差指标先跨历史平均可能掩盖个体误差。真实数据方面，作者报告两项小鼠光刺激数据上校准可改善流模型和高斯模型，但此前秀丽隐杆线虫数据无改善。建议复现时在无重置条件下，对各留出历史分别计算均方响应误差并评估不可观测状态的误差下界，再比较PC-Flow与校准高斯模型的分布预测收益。
+
+[论文与公开讨论](https://openreview.net/forum?id=D22zAVF9SH) · [PDF](https://openreview.net/pdf?id=D22zAVF9SH) · [返回索引](#contents)
+
+### [Geometry of Cognitive Maps in Minimal Representations](<https://openreview.net/forum?id=5zAuIXvciA>) {#paper-5zAuIXvciA}
+
+**中文标题**: 最小表征中认知地图的几何结构
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 认知地图几何理论，预测神经群体表征，关联空间与非空间任务
+
+**推荐等级**: 简要提及
+
+**评分**: 6.94/10
+
+**同行评审**: 2、3、1 分 · 均分 2.00/4 · 平均置信度 3.33
+
+**亮点**: 线性神经网络中认知地图的几何结构可由任务的操作结构解析预测，揭示了内部表征而非环境本身决定地图维度。
+
+**核心优势**: 提出了一个可解析计算认知地图维度的理论框架，将任务的关系操作结构与神经表征几何直接联系起来，并给出了可检验的预测。
+
+**研究局限**: 理论基于线性网络和特定正则化假设，与现实神经网络的非线性、噪声和复杂学习动力学存在差距；缺乏大规模神经生理数据的直接验证。
+
+**目标读者**: 计算神经科学、认知科学、机器学习理论及系统神经科学研究者
+
+**推荐理由**: 该研究通过线性神经网络建模认知地图的几何结构，属于计算神经科学中关于认知地图与表征的理论研究。
+
+**综合评审与复现建议**: 最有证据支持的是理论命题本身：在均衡转移与共享停留动作下，线性网络最小范数解的主子空间由动作一致的非常数状态坐标张成，维度为 G−1+d_inc，如家谱任务预测三维、双迷宫随动作标签共享与否为3维或5维；这些结果无需训练即可复现。审稿人分歧在于该量是精确特征值重数，需严格平衡与确定性转移，且主成分方差占比仅约24%（2D）和8%（3D），环上更会给出0维，故“低维压缩”与周期性编码支持不足；非线性证据亦偏弱。复现建议：对每个任务报告主方差占比与次特征值间隙，并扰动转移平衡、加入随机转移，检验子空间稳健性。
+
+[论文与公开讨论](https://openreview.net/forum?id=5zAuIXvciA) · [PDF](https://openreview.net/pdf?id=5zAuIXvciA) · [返回索引](#contents)
+
+### [Learning nonlinear embeddings for control of neural dynamics](<https://openreview.net/forum?id=tQl7mn9iR0>) {#paper-tQl7mn9iR0}
+
+**中文标题**: 学习用于控制神经动力学的非线性嵌入
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 学习神经群体非线性嵌入与潜动力学用于控制，仿真验证稳定与恢复，属计算神经科学方法
+
+**推荐等级**: 简要提及
+
+**评分**: 6.79/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.00
+
+**亮点**: 学习面向控制的非线性神经嵌入，使模型预测控制能够稳定和引导复杂的神经群体动力学。
+
+**核心优势**: 将非线性嵌入学习与可处理的潜在线性动力学相结合，并采用控制导向的目标函数，在多个基准系统上优于线性基线。
+
+**研究局限**: 验证完全基于模拟基准，缺乏真实神经记录或闭环实验验证；对高维真实神经数据的泛化能力及计算可扩展性未充分探讨。
+
+**目标读者**: 计算神经科学、神经工程、脑机接口以及应用控制理论的研究者
+
+**推荐理由**: 该研究直接针对神经群体动力学的建模与外部输入控制，属于计算神经科学的核心方法开发。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在仿真基准中，ConFINE以非线性编码器学习潜空间、配以线性或局部线性、输入驱动的潜动态，并结合卡尔曼滤波与模型预测控制，在稳定目标设定点和模拟损伤后恢复运动轨迹上优于线性基线；局部线性变体的描述主要限于抓取回路，论文还报告了非人灵长类在体光遗传记录上的离线预测。审稿人肯定其控制导向设计与开放环数据学习思路，但分歧在于全部闭环控制仍为仿真、真实数据仅限单次会话预测，实时性与样本效率未量化，基线较窄，且局部线性化的选择与训练、滚动时域控制如何衔接不清；作者补充了GRU基线、运行时间与消融，并将一位评审的评分由2提至3，另一位保留3分，领域主席建议接收。编辑建议做一项针对性复现：在同一开放环刺激数据上按识别数据量扫描，报告每步滤波与局部线性MPC的实际耗时及闭环MPC所选刺激序列下的多步预测误差，并比较全局与局部线性两变体。
+
+[论文与公开讨论](https://openreview.net/forum?id=tQl7mn9iR0) · [PDF](https://openreview.net/pdf?id=tQl7mn9iR0) · [返回索引](#contents)
+
+### [Partitioning Neural Co-Variability](<https://openreview.net/forum?id=yL0Llp2CSU>) {#paper-yL0Llp2CSU}
+
+**中文标题**: 神经共变性的分解
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 群体脉冲计数增益协方差模型，应用于小鼠视觉皮层Neuropixels记录
+
+**推荐等级**: 简要提及
+
+**评分**: 6.55/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 通过矩阵正态潜变量模型分离神经元群体的共享增益波动，揭示增益协方差与活动协方差在频谱上错位的新现象。
+
+**核心优势**: 提出PMNLV模型，首次将单神经元过度离散扩展到群体水平，通过Kronecker分解同时估计调谐曲线和增益协方差结构，并在低发放率下保持稳健。
+
+**研究局限**: 实验验证仅基于小鼠视觉皮层Neuropixels记录，且增益协方差与活动协方差频谱错位的生物学解释尚不充分；模型假设增益协方差可分解为神经元和时间因子的Kronecker积，可能忽略更复杂的交互结构。
+
+**目标读者**: 计算神经科学家、系统神经生理学家、统计建模研究者
+
+**推荐理由**: 该研究构建神经群体增益波动的统计分解模型，直接服务于神经群体编码与变异性机制的计算神经科学核心问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是合成数据上的方法学结果：PMNLV能同时恢复调谐曲线与神经元/时间协方差因子，且在平均放电率低至0.3 Hz时仍准确，并与相关群体及过度离散模型相比在协方差结构恢复上表现较好；但该结论主要来自作者报告的模拟实验，真实数据仅依赖三个经挑选的会话、每区至少20个单元的Neuropixels记录，跨区趋势与“增益协方差和活动协方差谱错位”的稳健性尚缺充分不确定性量化。审稿人主要分歧在于科学洞见有限、PC-VEM将曲率平均为标量γ属启发式且缺乏优化目标论证，以及PLDS比较中未同时报告基线相对oracle的比例，使公平性存疑。建议补做一项条件间神经元协方差结构不同的合成复现，检验方法能否分别恢复并正确判定协方差差异。
+
+[论文与公开讨论](https://openreview.net/forum?id=yL0Llp2CSU) · [PDF](https://openreview.net/pdf?id=yL0Llp2CSU) · [返回索引](#contents)
+
+### [Unsupervised Sparse Expansion for Continual Learning in Fly-Inspired Spiking Networks](<https://openreview.net/forum?id=Fc65UgrsSH>) {#paper-Fc65UgrsSH}
+
+**中文标题**: 基于果蝇启发的脉冲神经网络的无监督稀疏扩展持续学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: B · 果蝇蘑菇体启发的脉冲网络稀疏扩展持续学习
+
+**推荐等级**: 简要提及
+
+**评分**: 6.45/10
+
+**同行评审**: 3、1、3 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 受果蝇蘑菇体启发的无监督稀疏扩展连接，可提升脉冲网络持续学习能力，无需回放或任务标签。
+
+**核心优势**: 提出了一种生物合理的无监督学习规则来塑造Kenyon细胞连接，并在多个任务上验证了其减少灾难性遗忘的效果，同时保持了稀疏性和权重约束。
+
+**研究局限**: 需要访问未来类别的无标签输入，这在实际持续学习场景中可能不现实；与最先进的持续学习方法缺乏全面比较；在嗅觉任务上活跃集重叠增加，表明特征分离并不一致。
+
+**目标读者**: 计算神经科学、脉冲神经网络、持续学习以及生物启发机器学习的研究者
+
+**推荐理由**: 该研究基于果蝇蘑菇体环路构建脉冲神经网络计算模型，探讨持续学习的神经机制，属于计算神经科学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在果蝇蘑菇体启发的脉冲网络中，用无标签输入预训练PN–KC稀疏连接并冻结、仅训练共享读出，相比匹配输入数和权重范数的随机投影，在合成气味流、MNIST和CIFAR-100特征上提高最终类增量准确率并减轻负向后向迁移；特征分析显示图像输入的类/任务相关性降低，但气味流活动集重叠略增。审稿人分歧在于：Oja规则在默认设置下即可复现几乎全部增益，分组更新的增量有限且依赖训练区间；非局部更新削弱生物合理性，脉冲动态的独立贡献未分离；预训练需访问所有未来类的无标签输入，偏离标准持续学习设定，且缺席替代预训练基线。编辑建议做一项针对性复现：固定图像基准与匹配输入/范数，预训练仅限初始任务类，并以多随机种子比较随机、Oja与分组更新在最终准确率和后向迁移上的差异。
+
+[论文与公开讨论](https://openreview.net/forum?id=Fc65UgrsSH) · [PDF](https://openreview.net/pdf?id=Fc65UgrsSH) · [返回索引](#contents)
+
+### [Reassessing the Biological Plausiblity of Backpropagation](<https://openreview.net/forum?id=vB03LB7mFv>) {#paper-vB03LB7mFv}
+
+**中文标题**: 重新评估反向传播的生物学合理性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · 讨论BP生物可塑性及循环BP局部性，但实验为合成网络，机制关联具体
+
+**推荐等级**: 深度解读
+
+**关键词**: 反向传播、生物合理性、拉格朗日乘子、能量模型、神经形态计算、学习算法、网络拓扑
+
+**评分**: 8.35/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 通过拉格朗日乘子法重新审视反向传播的生物学合理性，揭示循环BP的局部性并挑战传统生物不可行观点。
+
+**核心优势**: 系统梳理了BP的生物学合理性争议，提出基于拉格朗日形式的统一框架，将标准BP和BPTT作为特例，并给出实验验证与硬件友好变体。
+
+**研究局限**: 作为会议论文，文献整合的广度和深度可能受篇幅限制，对最新替代算法（如预测编码、反馈对齐）的覆盖不够全面，实验仅限特定网络拓扑。
+
+**目标读者**: 计算神经科学家、类脑计算与神经形态硬件研究者、机器学习理论学者
+
+**推荐理由**: 本文重新审视了反向传播的生物合理性争议，指出传统批评基于对BP的狭隘定义（前馈/DAG架构）。作者引入拉格朗日乘子方法，将BP推广到更一般的循环网络和约束优化框架，表明生物合理性的评估需区分算法与网络拓扑。这一工作为理解大脑学习机制提供了更灵活的理论视角，并弥合了神经科学与机器学习在信用分配问题上的分歧，对计算神经科学和神经形态工程具有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：对LeCun式拉格朗日形式做可逆二进坐标变换后，循环反向传播的动力学可写成完全局部形式，且原坐标与变换坐标下的梯度估计在非对称拓扑网络上等价；作者报告参数匹配模型在该非对称设定下优于标准前馈反向传播，但这些结果主要验证重参数化与近似拆分，硬件优势仍属推测。评审分歧在于生物合理性证据：多位审稿人指出仍依赖转置雅可比、两阶段收敛与更新锁，且与已有二进平衡传播等工作的增量贡献不够清晰；领域主席还要求纠正验证集/末轮评估与测试集泄漏问题，并说明松弛计算的额外开销。建议复现检查：在固定非对称网络与相同参数、验证划分下，比较标准前馈BP、精确二进RBP及拆分二进RBP的最终测试精度、梯度误差、收敛迭代数和训练耗时。
+
+[论文与公开讨论](https://openreview.net/forum?id=vB03LB7mFv) · [PDF](https://openreview.net/pdf?id=vB03LB7mFv) · [返回索引](#contents)
+
+### [The Readout Decides Which Hopfield Networks Have a Constant-Metric Energy](<https://openreview.net/forum?id=7YXKKMgXl2>) {#paper-7YXKKMgXl2}
+
+**中文标题**: 读出机制决定哪些Hopfield网络具有常度量能量
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · Hopfield网络能量与读出机制分析，具神经计算相关性
+
+**推荐等级**: 深度解读
+
+**关键词**: Hopfield网络、能量函数、吸引子网络、联想记忆、数学分析、读出现
+
+**评分**: 8.18/10
+
+**同行评审**: 3、2、3、3 分 · 均分 2.75/4 · 平均置信度 2.75
+
+**亮点**: 理论证明读出机制决定Hopfield网络能否具有常度量能量，并揭示自适应Hopfield网络的周期二振荡及其修复方案。
+
+**核心优势**: 严格的理论分析（分裂分数、梯度读出）与大规模实证筛查（32个检索映射）相结合，发现8个无能量保证的映射并给出可操作的修复方法。
+
+**研究局限**: 高度数学化，对非理论背景的神经科学家可读性较低；实证部分主要基于模拟和筛查，缺乏生物实验验证。
+
+**目标读者**: 计算神经科学、机器学习理论、动力系统及优化研究者
+
+**推荐理由**: 该研究严格分析了现代Hopfield网络的能量函数性质，揭示了读出机制（即存储模式的加权平均）如何限制评分函数的选择，使得网络在常数度量下具有能量函数。这一理论工作澄清了现代Hopfield网络作为联想记忆模型的核心数学结构，为理解其动力学稳定性、收敛性以及设计新型能量基模型提供了坚实基础，对计算神经科学和机器学习领域均有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是理论刻画：在欧氏度量、分裂型打分与一般位置模式条件下，采用模式读出（存储模式的softmax加权平均）时，能保证每步为常度量能量上凹—凸步的打分基本只有点积（含负平方距离）；而梯度读出可对任何“至多差一个二次项的凸”打分给出此类能量。评审普遍认可该论证的严谨性与对32个已发表检索映射的分类价值。主要分歧在于：有评审指出“无能量”仅指不存在该类常度量能量，不应等同于动力学不稳定；实验上，门控截断为非负本身已消除二周期循环，梯度读出的增量收益与额外迭代成本未被证明。编辑建议复现检查：在平方距离的Adaptive网络上，固定相同实现并比较学习率（含10⁻⁴与0.1）、记录训练后的β分布及@1检索率，分别报告“仅非负门控+原模式读出”与“梯度读出”的循环次数和检索表现，以核实收益是否独立于门控符号。
+
+[论文与公开讨论](https://openreview.net/forum?id=7YXKKMgXl2) · [PDF](https://openreview.net/pdf?id=7YXKKMgXl2) · [返回索引](#contents)
+
+### [When Do Spikes Matter? Timing Beyond Rates](<https://openreview.net/forum?id=szwn5MfjXy>) {#paper-szwn5MfjXy}
+
+**中文标题**: 脉冲何时重要？超越发放率的时序编码
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · LIF网络脉冲时序与速率编码理论分析，具体生物机制但无实验
+
+**推荐等级**: 深度解读
+
+**关键词**: 脉冲神经网络、LIF神经元、核方法、发放率与时间编码、高斯权重、理论建模
+
+**评分**: 7.80/10
+
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 2.00
+
+**亮点**: 在宽脉冲神经网络中精确刻画脉冲时序何时影响输出，为速率编码与时间编码的边界提供理论基础。
+
+**核心优势**: 将NNGP框架推广到脉冲网络，导出脉冲列核并给出速率计算精确/近似的充分条件，同时构造反例证明时序可影响仅读出速率的输出。
+
+**研究局限**: 理论分析局限于宽LIF网络与高斯权重，未涉及训练动态或生物真实约束；反例为构造性，缺乏大规模任务验证。
+
+**目标读者**: 计算神经科学家、脉冲神经网络研究者、机器学习理论学者
+
+**推荐理由**: 该研究深入探讨了脉冲神经网络中发放率与时间编码的边界问题，通过宽LIF网络的高斯权重假设，推导出脉冲序列的核函数，为理解脉冲神经网络何时能简化为率模型、何时必须保留时间信息提供了理论框架。这项工作不仅对计算神经科学中编码理论有重要贡献，也为类脑计算和脉冲神经网络的设计提供了严谨的数学基础，有望指导未来神经形态计算和脑机接口中的信息解码策略。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在独立高斯权重、无限宽极限下的前馈硬重置LIF网络（固定时间窗与深度）中，下一层输入的分布仅通过上一层脉冲列的均值与时间二阶矩传递，无限宽核可逐层递归；构造出的两组脉冲群在每个时间步的边缘概率与总脉冲数相同、但时间依赖结构不同，下游读出的二阶矩仍可不同，说明定时效应可超出脉冲计数而存在。评审普遍认为该理论（尤其精确保留硬重置的定理）数学上可靠，但观点分歧集中在：精确速率化简条件在典型因果滤波下过强，近似界大出实测误差约397至13000倍，且假设与真实网络的距离未充分论证。编辑建议做一项针对性复现：对常用指数突触滤波，在固定时间窗与深度下比较满足精确条件时的速率投影输出误差，并记录实测误差与近似界的比值。
+
+[论文与公开讨论](https://openreview.net/forum?id=szwn5MfjXy) · [PDF](https://openreview.net/pdf?id=szwn5MfjXy) · [返回索引](#contents)
+
+### [Meta-Learned Stateful Plasticity: Local Rules for Online Learning](<https://openreview.net/forum?id=Xc6fDpUQEP>) {#paper-Xc6fDpUQEP}
+
+**中文标题**: 元学习有状态可塑性：面向在线学习的局部规则
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · 元学习局部可塑性规则，具生物可塑性机制但仅分类任务
+
+**推荐等级**: 深度解读
+
+**关键词**: 元学习、局部可塑性、在线学习、计算建模、机器学习、突触
+
+**评分**: 7.31/10
+
+**同行评审**: 4、1、3、3 分 · 均分 2.75/4 · 平均置信度 3.00
+
+**亮点**: 用元学习自动发现带可写状态的局部突触可塑性规则，在在线分类中超越经典规则并逼近反向传播，但揭示其形式超出所有手工设计规则。
+
+**核心优势**: 提出可学习的神经元局部可塑性状态并证明其能提升在线学习性能，同时通过多项式拟合揭示有效局部规则不限于经典形式，为生物可解释学习规则提供了新的搜索范式。
+
+**研究局限**: 主要在小型前馈网络和在线分类任务上验证，与反向传播仍有差距，且未在真实神经环路或更复杂任务（如强化学习、时序信用分配）中检验；多项式拟合结果的可解释性有限。
+
+**目标读者**: 计算神经科学、类脑学习规则、元学习及在线学习算法研究者
+
+**推荐理由**: 该研究提出元学习状态可塑性（MLSP）框架，用共享MLP参数化局部学习规则，仅依赖突触局部信息（前后激活、权重、广播信号）实现在线分类。它弥合了生物可解释性与任务优化之间的鸿沟，为理解神经环路如何在线学习提供了计算模型，并为设计高效、可解释的脉冲神经网络学习算法提供了新思路。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在隐藏层权重采用共享MLP参数化的局部规则、输出层用delta规则在线学习的设定下，MLSP在pMNIST与随机层级模型（RHM）上优于所测经典局部可塑性规则，并可迁移到Fashion-MNIST与Omniglot；消融显示带可写“可塑性状态”的规则平均准确率高于无状态版本。审稿人的主要分歧在于：有评审认为缺少与更简单的元学习基线（如直接元训练的带时间调制多项式规则）的比较，因而MLP的额外复杂度价值不清；另有评审质疑任务较简单、计算开销与可扩展性、高样本重复率可能抬高迁移准确率，以及多项式拟合（无状态为二次、有状态为三次）为何是事后拟合而非直接参数化。编辑建议做一项针对性复现：在相同协议下对pMNIST与RHM分别元训练“直接参数化的多项式局部规则（含/不含状态与时间调制）”，并与MLSP及经典规则比较；同时报告每回合样本重复率、测试是否见重复样本及每突触更新成本，以检验结论对基线、泛化和复杂度的稳健性。
+
+[论文与公开讨论](https://openreview.net/forum?id=Xc6fDpUQEP) · [PDF](https://openreview.net/pdf?id=Xc6fDpUQEP) · [返回索引](#contents)
+
+### [Timing of memory integration shapes representations of causal uncertainty](<https://openreview.net/forum?id=XFPQRE2EWA>) {#paper-XFPQRE2EWA}
+
+**中文标题**: 记忆整合的时机塑造因果不确定性的表征
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · 扩展海马情景空间世界模型至因果结构推断，比较记忆整合时机，属计算神经科学机制
+
+**推荐等级**: 简要提及
+
+**评分**: 6.71/10
+
+**同行评审**: 2、2、4 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 记忆整合时机在不确定性表征与表征复用之间形成权衡，连接海马计算的两个核心问题。
+
+**核心优势**: 将海马研究中的不确定性表征与记忆整合时机统一于ESWM框架，并用Symbolic Alchemy提供精确后验作为规范基准，计算论证清晰。
+
+**研究局限**: 纯计算模拟缺乏实证神经数据验证，且模型架构与任务设定可能限制结论的生物学普遍性。
+
+**目标读者**: 计算神经科学、海马研究、认知建模与机器学习交叉领域的研究者
+
+**推荐理由**: 该研究基于海马体计算模型（ESWM）探讨记忆整合时机对因果不确定性表征的影响，直接涉及海马体功能与认知计算，属于计算神经科学核心问题。
+
+**综合评审与复现建议**: 最有力的证据来自在Symbolic Alchemy中与可精确计算的贝叶斯后验预测对比：在三种架构、四种容量、三个种子下，一旦容量充足，查询盲的整合编码（IE）与查询条件化的检索式推断（RBI）行为准确率几乎相同，但RBI在模式补全查询（占测试集58%）上相对优势最大，且世界级后验的KL更低；多查询训练则使RBI向可复用的IE表示平滑移动。审稿人主要分歧在于是否构成 hippocampal 计算解释：一方认可受控比较与精确orecle，另一方指出无生物数据检验、+q/-q操作化与IE/RBI真实差异不完全对应、多查询端点部分由设计决定、下游任务对不确定性不敏感。编辑建议将模式补全效应单独呈现以区分确切答案与不确定性表示，并核对A.7无证据基线是否确实使用与其他项相同的证据条件orecle，必要时更正分析。
+
+[论文与公开讨论](https://openreview.net/forum?id=XFPQRE2EWA) · [PDF](https://openreview.net/pdf?id=XFPQRE2EWA) · [返回索引](#contents)
+
+### [ReGraph: A Computational Account of Emergent Generalization in the "What" and "Where" Dual Visual Streams](<https://openreview.net/forum?id=wYnpdJ6D4c>) {#paper-wYnpdJ6D4c}
+
+**中文标题**: ReGraph："What"与"Where"双视觉通路中涌现泛化的计算解释
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · 双视觉流计算模型复现网格样表征，属计算神经科学机制但纯仿真
+
+**推荐等级**: 简要提及
+
+**评分**: 6.60/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.67
+
+**亮点**: 双流视觉网络中的生物启发归纳偏置足以让关系泛化能力在上游视觉通路中自发涌现，而非海马专属。
+
+**核心优势**: 将计算模型与神经科学理论（结构-内容分离、网格样表征）紧密结合，并通过系统的消融实验证明特定归纳偏置（如背侧-腹侧调制）对关系表征涌现的关键作用，为“泛化并非海马 abrupt 涌现”提供了可计算的理论解释。
+
+**研究局限**: 证据完全来自计算模拟，缺乏与真实神经生理数据（如电生理记录、fMRI）的直接定量对比或预测验证；模型基于动作识别基准（Something-Something V2），其神经生物学合理性及向其他认知领域的推广性有待检验。
+
+**目标读者**: 计算神经科学、系统神经科学、认知科学以及关注生物启发AI的研究者。
+
+**推荐理由**: 该研究用计算模型解释视觉腹侧/背侧通路与内嗅皮层结构-内容分离的涌现机制，直接整合神经科学实验证据与计算建模，属于计算与理论神经科学核心问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在SSV2 33类子集训练的ReGraph中，背侧通路四层网格样基比例由0.0%升至15.3%，且在3%、5%、7%奇异方向保留下趋势稳定；前向干预显示，L3、L4高网格基消融比低网格基分别低7.0和6.0个百分点，重建也偏向高网格基。审稿人分歧集中在：未调制背侧OOD解码已达96.9%（全模型97.4%），不能支持“生物先验是必要条件”；单种子、无误差界、基选择任意性及结构与内容分解未被检验均限制结论，领域主席也认为注意力层网格不能直接对应MEC。编辑建议复现时在测试期移除背侧输入或投影其子空间后重探，并报告多初始化误差界。
+
+[论文与公开讨论](https://openreview.net/forum?id=wYnpdJ6D4c) · [PDF](https://openreview.net/pdf?id=wYnpdJ6D4c) · [返回索引](#contents)
+
+### [Rescuing Points Trapped Inside Incorrect Decision Regions: Evaluating Forward-Forward Learning Beyond Accuracy](<https://openreview.net/forum?id=mOi88wJx9h>) {#paper-mOi88wJx9h}
+
+**中文标题**: 拯救困在错误决策区域中的点：超越准确率评估前向前向学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 神经回路与计算模型
+
+**相关性**: C · 分析Forward-Forward局部学习与BP对比，属学习算法机制研究
+
+**推荐等级**: 不推送
+
+**评分**: 6.35/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 提出BPI分析框架，揭示前向-前向学习超越准确率的表征学习贡献与错误纠正模式。
+
+**核心优势**: 首次系统性地超越分类准确率评估前向-前向学习，通过边界邻近指数（BPI）量化训练对错误点的拯救与正确预测的破坏，并证明局部方法在匹配准确率下不逊于反向传播。
+
+**研究局限**: 分析局限于分类任务和特定架构（多为卷积网络），BPI指标对更复杂任务（如回归、生成）的适用性未验证；且未深入探讨生物学合理性或与神经科学实验数据的直接联系。
+
+**目标读者**: 计算神经科学、机器学习理论、表征学习及生物启发AI研究者
+
+**分类依据**: 该研究属于机器学习方法论，但前向前向学习作为生物合理学习规则，其评估改进对计算神经科学和脑启发学习模型有重要迁移价值。
+
+**综合评审与复现建议**: 最具证据支持的发现是：在使用同架构随机未训练卷积网络的线性探针基线后，CIFAR-10上两种方法总体准确率几乎相同，却在错误纠正上出现权衡——一种更多纠正远离决策边界的错误，另一种更多保留初始正确预测；且BPI越接近边界，初始错误点救援率总体越高，各方法救援率与准确率提升大致同向，匹配准确率时局部方法未见明显劣势。审稿人分歧在于BPI相对标准间隔的增量价值及归一化稳健性，并指出质心由正确分类测试样本估计、逐层concatenation可能掩盖后层退化；领域主席认为其在相同准确率下的纠错差异清楚，但未显示平均预测优势。建议复现时改用训练或独立验证集估计质心，并检查类别无正确样本、质心间隔极小时救援曲线是否稳定，同时补充单层探针多随机种子结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=mOi88wJx9h) · [PDF](https://openreview.net/pdf?id=mOi88wJx9h) · [返回索引](#contents)
+
+### 认知、感知与行为实验（15 篇） {#topic-6}
+
+### [Interpreting Brain Responses to Language with Sparse Features from Language Models](<https://openreview.net/forum?id=ocT8JYyJ19>) {#paper-ocT8JYyJ19}
+
+**中文标题**: 用语言模型中的稀疏特征解释大脑对语言的反应
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 方法学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: A · 7T fMRI语言理解数据，稀疏特征解释脑响应并验证脑-模型对应，直接认知神经证据
+
+**推荐等级**: 深度解读
+
+**关键词**: 语言模型、稀疏自编码器、fMRI、人类、语言皮层、可解释性、编码模型
+
+**评分**: 8.17/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 3.67
+
+**亮点**: 用稀疏自编码器特征解析语言模型与大脑的对应关系，揭示语言网络共享特征表征。
+
+**核心优势**: 提出Augmented Sparse Encoding Models框架，将稀疏自编码器特征与surprisal结合，在7T fMRI数据上成功解释 voxel 群体反应，并发现跨脑区共享特征集。
+
+**研究局限**: 样本量较小（8名被试），且仅使用200个句子，特征可解释性和泛化性有待更大数据集验证；稀疏自编码器的解释仍依赖人工标注。
+
+**目标读者**: 计算神经科学、语言神经科学、脑机接口和可解释AI研究者
+
+**推荐理由**: 该研究提出增强稀疏编码模型，用层次化稀疏自编码器特征替代语言模型的稠密隐藏状态，并显式纳入 surprisal 作为预测变量，从而在人类语言皮层反应与语言模型表征之间建立更可解释的映射。它回应了“黑箱对黑箱”的批评，为认知神经科学提供了一种可解释的建模框架，有望揭示语言加工中层次化特征的表征机制。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在8名被试听200句语言多样性句子的7T fMRI数据中，用少量分层SAE稀疏特征（辅以显式surprisal）预测体素反应可达稠密残差特征水平，并复现了加工难度与语义抽象性两类已知体素群体；语言网络各区域共享同一特征基但敏感度不同，额叶主要关联surprisal、颞叶关联内容特征，并在另两个3T数据集中重复。审稿人分歧在于贡献定位（SAE入脑编码非新方法）与“人相关”Ghost体素解释的主观性；主要局限是源特征及符号用全部刺激在交叉验证前选出，泛化性未被充分检验。建议复现时在每个外层训练折内重新选择源特征及符号，并报告Ghost阈值敏感性。
+
+[论文与公开讨论](https://openreview.net/forum?id=ocT8JYyJ19) · [PDF](https://openreview.net/pdf?id=ocT8JYyJ19) · [返回索引](#contents)
+
+### [Predictability Is Not Provenance: Rethinking Next-Word Prediction in LLM-Based Neural Encoding](<https://openreview.net/forum?id=8HyrzEICxi>) {#paper-8HyrzEICxi}
+
+**中文标题**: 可预测性不等于溯源：重新审视基于大语言模型的下词预测神经编码
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: A · ECoG/SEEG语言编码分析，揭示目标词预测性不等于来源
+
+**推荐等级**: 深度解读
+
+**关键词**: LLM、神经编码、预测编码、时序建模、统计推断、语言理解
+
+**评分**: 7.88/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 揭示LLM神经编码中“预测性”与“来源”的混淆：目标对齐的相关性不等于大脑预测了即将到来的词。
+
+**核心优势**: 通过CAST-FIR模型和Target Isolation方法，严格证明预刺激期相关性可由历史词汇的协方差贡献解释，并在英汉语ECoG/SEEG数据上展示大幅收缩，提出区分预测充分性与时间来源的必要性。
+
+**研究局限**: 方法主要针对词级语义编码，未直接检验更细粒度的神经预测机制；结论依赖于特定模型假设，且未提供开源工具或标准化流程，可复现性受限。
+
+**目标读者**: 计算神经科学、语言神经科学、脑机接口及LLM神经编码研究者
+
+**推荐理由**: 本文对LLM-based神经编码中的一个关键推断提出方法学质疑：目标对齐的滞后相关曲线中，预测性表现可能源于历史词贡献的统计依赖与信号重叠，而非真正的神经预测。作者揭示了传统编码模型在溯源上的模糊性，并提出了区分预测性与来源的思考框架。对使用LLM研究语言预测的神经科学家而言，这是一篇重要的方法学警示，提醒在解释预启动效应时需谨慎控制上下文依赖与响应重叠。
+
+**综合评审与复现建议**: 最有证据支持的发现来自因果仿真与被动声学基准：在无预期计算的条件下，因果源混合即可产生看似“前瞻”的预起点表现；作者报告Target Isolation将r&gt;0.075的跨起点泛化面积在英语ECoG和中文SEEG中分别压缩98.1%与100.0%，并拟合出源相对核峰值75 ms与225 ms。审稿人主要分歧在于该方法是否偏向零假设：CAST-FIR仅使用非负时滞，可能把真实预测信号吸收进历史核；且神经数据近乎完全消除与声学仅部分消除不一致，阈值面积缺显著性检验，核峰意义也被质疑（涉及文本/声学成分、实现细节及代码）。建议复现检查：在开启预测信号的仿真及真实语料中，同时报告预起点与后起点时间泛化矩阵及置换零分布、阈值的敏感性，并检验高/低惊奇度或正确/错误词在隔离前后的预起点差异是否保留。
+
+[论文与公开讨论](https://openreview.net/forum?id=8HyrzEICxi) · [PDF](https://openreview.net/pdf?id=8HyrzEICxi) · [返回索引](#contents)
+
+### [Receptive-field-constrained stimulus optimization for human early and intermediate visual cortex](<https://openreview.net/forum?id=TEk0otWLkb>) {#paper-TEk0otWLkb}
+
+**中文标题**: 基于感受野约束的人类早期与中级视觉皮层刺激优化
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 感觉与运动神经科学 / 方法学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: A · 人类V1-hV4感受野约束刺激优化，NSD数据，直接视觉皮层实验
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、人类、视觉皮层、感受野、计算建模、扩散模型
+
+**评分**: 7.55/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 利用感受野约束的刺激优化方法，首次在人类早期视觉皮层生成体素级最兴奋输入，揭示局部特征选择性。
+
+**核心优势**: 提出两种新颖的MEI生成框架（RF-DiVE和RF-GO），结合pRF约束的编码模型，成功克服早期视觉区小感受野的限制，并在多个视觉区（V1-hV4）验证MEI能诱发高于自然图像的预测响应。
+
+**研究局限**: 证据主要基于计算模型的in-silico验证，缺乏实际神经生理数据（如fMRI或电生理）的直接验证；MEI的生物学可解释性仍依赖模型假设。
+
+**目标读者**: 视觉神经科学家、计算神经科学家、神经影像方法学研究者
+
+**推荐理由**: 该研究针对人类早期和中级视觉皮层小感受野的挑战，提出了两种新的MEI生成框架（感受野约束的扩散模型等），解决了传统方法难以在视网膜拓扑区域合成有效最兴奋刺激的问题。这项工作将计算建模与fMRI结合，为探测皮层特征选择性提供了更精确的工具，对理解视觉编码机制具有重要意义，并推动了方法学在感官神经科学中的应用。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在NSD四名被试的V1–hV4单个体素上，两种流程生成的MEI在pRF内呈一致结构，且在所有方法与区域中，独立编码模型预测的响应均高于最激活自然图像，但仅为计算内验证。评审肯定跨四区、两框架、两骨干的系统比较，分歧在于算法多为既有组件组合、生物学新见解有限，且RF约束是否仅定位而未改变特征恢复缺乏消融，非V1/hV4的“三维形状”解释可能混入视野大小差异，骨干一致性仅展示少数体素。编辑建议复现时对同一批体素加入去除空间加权的消融，并按pRF大小匹配体素，定量检验同体素跨骨干相似性是否显著高于跨体素，同时比较无引导扩散样本。
+
+[论文与公开讨论](https://openreview.net/forum?id=TEk0otWLkb) · [PDF](https://openreview.net/pdf?id=TEk0otWLkb) · [返回索引](#contents)
+
+### [Process Matters more than Output for Distinguishing Humans from Machines](<https://openreview.net/forum?id=5rpUaMPD3a>) {#paper-5rpUaMPD3a}
+
+**中文标题**: 过程比输出更能区分人类与机器
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 计算方法
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 认知任务过程特征区分人机，涉及决策、工作记忆等认知实验
+
+**推荐等级**: 深度解读
+
+**关键词**: 人类鉴别、认知过程、大语言模型、行为实验、计算建模、图灵测试
+
+**评分**: 8.44/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 把图灵测试从“输出像不像人”推进到“过程像不像人”：过程特征分类器在行为表现匹配时仍能以AUC 0.88区分人类与智能体。
+
+**核心优势**: 提出并系统验证“过程图灵测试”框架，结合决策、工作记忆、规划和多类CAPTCHA任务，并通过对齐人类选择的微调与红队实验揭示过程仿真的跨任务泛化瓶颈。
+
+**研究局限**: 过程特征的定义与任务选择仍依赖特定认知范式，对神经机制的直接解释有限；P-SFT的跨任务优势消失也提示结论受任务绑定效应影响。
+
+**目标读者**: 计算认知科学、人机交互、AI安全与认知神经科学研究者，以及对图灵测试和智能体行为评估感兴趣的读者
+
+**推荐理由**: 该研究挑战了以输出论英雄的图灵测试范式，转而从认知过程视角区分人类与机器。通过设计行为实验并建模决策 dynamics，作者证明过程特征比最终输出更能稳健地鉴别人类与AI系统。这一工作为认知神经科学提供了新的理论框架和实验范式，对理解人类认知独特性及评估AI的类人程度具有重要启示，并为人机交互与神经伦理学开辟了新方向。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在决策、工作记忆和规划等30项任务中，尤其是成绩匹配的任务上，过程级行为特征比总体成绩更能区分人与机器（过程特征分类器平均AUC=0.88，绩效指标仅0.55）；作者还报告，A-SFT与P-SFT所提升的人类相似性主要局限于已监督特征，跨任务迁移时优势基本消失。评审分歧集中在：任务仅约10试次、偏窄且生态效度低；人机交互接口不同可能混入时延与操作痕迹；输出基线仅用单一总分；以及固定检测器的愚弄率是否反映真实对齐。编辑建议在统一文本/动作接口下，报告去除时间与轨迹特征后的AUC及10试次过程特征的重测信度。
+
+[论文与公开讨论](https://openreview.net/forum?id=5rpUaMPD3a) · [PDF](https://openreview.net/pdf?id=5rpUaMPD3a) · [返回索引](#contents)
+
+### [Closing the Perception-Action Loop with Human-Aligned Vision-Language Models](<https://openreview.net/forum?id=HhzviI53Cr>) {#paper-HhzviI53Cr}
+
+**中文标题**: 用与人类对齐的视觉-语言模型闭合感知-行动环路
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学 / 计算与理论神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · VLM主动视觉与人类注视行为对比，神经表征对齐，属认知实验
+
+**推荐等级**: 深度解读
+
+**关键词**: 视觉认知、眼动、主动视觉、视觉语言模型、计算建模、人类
+
+**评分**: 8.08/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.00
+
+**亮点**: 通过人类注视轨迹微调视觉语言模型，使其涌现类人主动视觉的感知-动作循环，并提升与大脑表征的对齐。
+
+**核心优势**: 将行为微调、计算建模与神经生理验证紧密结合，首次在VLMs中复现了跨注视证据积累的 parietal 样信号，为主动视觉研究提供了可解释的模型系统。
+
+**研究局限**: 微调依赖特定人类注视数据集，跨任务、跨物种的泛化性未充分验证；神经对齐分析主要基于相关性，因果机制探索有限。
+
+**目标读者**: 计算神经科学、认知科学、计算机视觉与神经AI交叉领域的研究者
+
+**推荐理由**: 该研究将视觉语言模型置于类似人类的注视约束下，迫使模型通过选择注视点来主动采样视觉信息，从而在部分观察条件下完成感知-行动闭环。这为理解人类主动视觉的算法基础提供了可计算模型，并揭示了注视策略与信息整合之间的权衡。研究不仅连接了认知神经科学与人工智能，也为探索视觉注意、眼动控制及感知决策的神经机制提供了新范式。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在部分视野（fovea式）约束下，预训练VLM表现不佳——应答过早、性能在最初几次注视后平台化，且不能有效利用连续注视信息；用人类注视轨迹微调后，模型能更好跨注视整合证据。评审的主要分歧在于：部分审稿人认为微调后神经预测相关性虽低但统计显著，另一些人质疑该结论证据不足、缺少上界分析（无约束与网格最优注视）、未排除中心起始造成的物体位置偏差，且脑数据仅来自两只猴子、未与其他微调方式比较。编辑建议做一项复现检查：在相同任务与注视预算下，加入无约束和网格最优注视的上界基线，并按物体位置分层报告准确率。
+
+[论文与公开讨论](https://openreview.net/forum?id=HhzviI53Cr) · [PDF](https://openreview.net/pdf?id=HhzviI53Cr) · [返回索引](#contents)
+
+### [Representational Similarity Analysis: Countering Incompleteness with Functional Neuronal Organization](<https://openreview.net/forum?id=B17yL0u5sl>) {#paper-B17yL0u5sl}
+
+**中文标题**: 表征相似性分析：以功能神经元组织弥补其不完整性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · RSA与编码流形比较神经表征，生物系统与深度学习实验
+
+**推荐等级**: 深度解读
+
+**关键词**: 表征相似性分析、群体编码、计算建模、机器学习、神经解码、跨物种比较
+
+**评分**: 7.90/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.67
+
+**亮点**: RSA对齐度量可能被少数神经元误导，编码流形提供互补视角。
+
+**核心优势**: 通过跨生物与深度学习系统的实验，系统揭示了经典表征对齐指标对神经元功能组织不敏感的局限，并提出了编码流形作为补充工具。
+
+**研究局限**: 未提出具体的编码流形构建与比较方法，且主要基于相关性证据，缺乏对编码流形因果作用的直接验证。
+
+**目标读者**: 计算神经科学家、系统神经科学家、机器学习表征学习研究者
+
+**推荐理由**: 本文对表征相似性分析（RSA）等基于表征几何的比较方法提出了根本性挑战：仅凭表征几何可能无法反映神经元群体的整体计算，而可能由少数神经元主导。作者通过理论建模与仿真，揭示了当神经元功能组织不均匀时，RSA等对齐指标会产生误导性结论，并提出了结合功能神经元组织进行修正的思路。这项工作为跨脑区、跨物种和跨模型比较提供了更严谨的方法学基础，对计算神经科学和机器学习领域均有重要警示意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在MNIST受控实验中改变神经元调谐的编码拓扑后，RSA、CKA、Procrustes等解码对齐指标变化很小（最多约2.5个种子间标准差），而编码流形相似度变化约19个标准差；多种生物数据集显示少数高反应神经元即可达到接近全群体的解码表现。审稿人主要分歧在于该MNIST变化部分源于共享初始化、编码指标对子群体选择存在构造性循环，且编码与解码流程预处理不同；另有对GW仅比较内部距离拓扑、可复用性和与软匹配等现有指标比较不足的质疑。建议复现时在同一预处理（含逐神经元归一化）和独立初始化条件下重算RSA/CKA与GW，并报告随机子群基线及不同子群选择策略下的效应量。
+
+[论文与公开讨论](https://openreview.net/forum?id=B17yL0u5sl) · [PDF](https://openreview.net/pdf?id=B17yL0u5sl) · [返回索引](#contents)
+
+### [Backpropagation Misaligns with the Hierarchy of Brain Responses to Images](<https://openreview.net/forum?id=zW1rC1dm94>) {#paper-zW1rC1dm94}
+
+**中文标题**: 反向传播与大脑图像响应层级的不对齐
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 认知神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · fMRI/MEG比较反向传播梯度与视觉皮层层级，认知神经科学
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、MEG、视觉皮层、反向传播、编码模型、人类、自然图像、层级加工
+
+**评分**: 7.84/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 反向传播梯度虽能预测脑活动，但其时空组织与生物脑层次结构错位，挑战了反向传播作为大脑学习机制的假说。
+
+**核心优势**: 多模态神经影像（fMRI+MEG）与多模型验证（DINOv3等8个模型）相结合，首次系统比较了反向传播梯度与大脑时空响应层次的对齐关系。
+
+**研究局限**: 研究仅基于相关性的编码分析，无法直接因果推断学习机制；且未考虑其他生物合理学习算法（如局部学习规则）的对比。
+
+**目标读者**: 计算神经科学、视觉神经科学、深度学习与脑启发计算研究者
+
+**推荐理由**: 该研究首次系统检验了反向传播梯度与人类大脑视觉响应层级之间的对应关系，利用fMRI和MEG记录自然图像诱发的大脑活动，发现前向激活与皮层层级对齐良好，而反向梯度则出现错位。这一结果对“大脑是否实现反向传播”的争论提供了关键证据，提示反向传播可能并非大脑视觉学习的主导机制，并强调了前向与反向信号在神经编码中的分离。研究为计算神经科学和类脑学习算法提供了重要的理论约束。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在DINOv3及另外8个视觉模型中，反向传播梯度经线性编码可预测fMRI和MEG信号，且集中于高级视觉皮层和较晚潜伏期；该结果跨模型可复现，并超出前向激活的线性解释。审稿人分歧主要在于这种预测是否真正反映“学习信号”，而非刺激信息的非线性重编码，以及前向与梯度高度相关、随机投影加PCA压缩和简单线性残差化能否有效分离二者；还有评审指出作者对“层级—时序”的文字描述强于图2E/F所见，峰值时间差异有限，且与生物学习模型的复杂时空动态相比结论偏简。编辑建议保留梯度特异性与学习信号解释的限定。针对性复现检查：用未训练模型、随机标签/损失生成梯度，并在相同4M维随机投影+PCA流程下，将前向激活与梯度同时放入线性编码模型，比较峰值时间与残差编码增益。
+
+[论文与公开讨论](https://openreview.net/forum?id=zW1rC1dm94) · [PDF](https://openreview.net/pdf?id=zW1rC1dm94) · [返回索引](#contents)
+
+### [Pretraining Domain Shapes Auditory Neural Predictivity Differently Across Species](<https://openreview.net/forum?id=P9qGwc6an8>) {#paper-P9qGwc6an8}
+
+**中文标题**: 预训练领域跨物种塑造听觉神经预测性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 认知神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 跨物种听觉神经预测，比较语音与动物发声模型，具神经表征科学问题
+
+**推荐等级**: 深度解读
+
+**关键词**: 计算建模、深度学习、跨物种比较、听觉皮层、人类、非人灵长类、自监督学习、神经预测
+
+**评分**: 7.83/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 1.67
+
+**亮点**: 预训练域对听觉神经预测性的影响具有物种依赖性：动物神经响应趋同，人类语音响应分化。
+
+**核心优势**: 结合无偏CKA几何分析与敏感子空间分析，揭示了预训练域效应在编码精度与表征几何间的解离，并跨物种验证。
+
+**研究局限**: 仅以语音为案例，且动物神经数据覆盖物种和任务有限，结论的普适性需更多感觉域和物种验证。
+
+**目标读者**: 计算神经科学、听觉神经科学、深度学习与神经编码研究者
+
+**推荐理由**: 该研究通过系统比较自监督与监督模型在不同训练域（人类语音 vs. 动物叫声）下对动物和人类听觉神经反应的预测能力，揭示了预训练域对神经预测性的物种特异性影响。动物任务中模型编码精度趋同，而人类条件下则出现领域分离，表明人类听觉表征可能依赖物种特异的语音统计结构。这一发现挑战了深度学习模型跨物种泛化的简单假设，为理解听觉皮层的物种差异和构建更生物合理的计算模型提供了关键约束。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在斑胸草雀、松鼠猴等动物神经预测任务上，预训练语料从人类语音到动物叫声的不同模型，最佳层编码精度几乎相同；而在人类数据上，不同领域模型明显分化。评审一致指出，物种与记录模态、刺激分布和实验条件混杂，且动物数据可能仅剩声学信息可预测，故“物种特异性”结论证据不足；作者已补充噪声上限、残差分析、生物声学模型与控制分析，但监督模型未纳入uCKA和子空间分析仍受质疑。编辑建议做一项复现检查：在匹配刺激与噪声上限下，先回归掉低层频谱预测，再按被试/刺激重采样检验人类与动物残差上的领域效应及语音模型聚类稳健性。
+
+[论文与公开讨论](https://openreview.net/forum?id=P9qGwc6an8) · [PDF](https://openreview.net/pdf?id=P9qGwc6an8) · [返回索引](#contents)
+
+### [Cross-attention encoding models reveal dynamic spatiotemporal routing across human higher visual cortex](<https://openreview.net/forum?id=vI9sDMoXj0>) {#paper-vI9sDMoXj0}
+
+**中文标题**: 交叉注意力编码模型揭示人类高级视觉皮层的动态时空路由
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 交叉注意力fMRI编码模型预测自然视频响应，揭示高级视觉皮层动态路由
+
+**推荐等级**: 深度解读
+
+**关键词**: fMRI、人类、视觉皮层、视频编码模型、交叉注意力、时空动态
+
+**评分**: 7.69/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 交叉注意力编码模型揭示人类高级视觉皮层动态时空路由机制
+
+**核心优势**: 首次将交叉注意力机制扩展到视频fMRI编码，通过可解释的注意力图动态追踪物体，并揭示类别选择性网络的语义路由差异。
+
+**研究局限**: 仅基于短视频片段的fMRI数据，时空分辨率有限；模型依赖预训练视频特征，因果性解释不足。
+
+**目标读者**: 计算神经科学、系统神经科学、视觉神经科学和脑机接口研究者
+
+**推荐理由**: 该研究提出基于交叉注意力机制的fMRI编码模型，突破了传统线性映射的局限，能够捕捉自然视频中复杂的时空动态，显著提升了对人类高级视觉皮层单个体素反应的预测精度。这项工作不仅为理解大脑如何解析动态自然输入提供了新的计算框架，也展示了深度学习与神经影像结合在揭示动态神经表征方面的潜力，对计算神经科学和脑机接口研究具有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在固定骨干、读出与训练流程下，以V-JEPA-2特征在BMD视频fMRI上比较空间、时间、因子化和联合时空路由，联合路由在高级视觉区（尤其是外侧与背侧运动相关区，MT、EBA）对留出视频的预测有小幅但跨被试一致的提升，并经受被试水平配对检验与多重比较校正。审稿人分歧集中于：骨干/层是否用102个测试片段选择，存在泄漏疑虑；fMRI为TR=1.75秒、片段约3秒，仅一个体素每片段标量，无法约束片段内时间归因；注意力图追踪物体多为挑选示例、缺定量检验；场景/身体选择性在错配掩码对照下不显著优于对照，仅面孔较明确；因子化对照在注意力分数构造上不完全匹配；Schaefer-1000分区粒度未做敏感性分析。编辑建议优先做一次留出验证集上的复现：仅用训练/验证数据重选骨干与层，并在全部测试片段上以移动物体掩码量化联合与因子化注意力重叠，同时做遮蔽高注意力token的因果消融，报告预测下降。
+
+[论文与公开讨论](https://openreview.net/forum?id=vI9sDMoXj0) · [PDF](https://openreview.net/pdf?id=vI9sDMoXj0) · [返回索引](#contents)
+
+### [Do LLMs Know How a Person Handles Everyday Self-Control Conflicts? A Person--Episode Test with Experience Sampling](<https://openreview.net/forum?id=oT6ePufDzy>) {#paper-oT6ePufDzy}
+
+**中文标题**: 大型语言模型是否了解个人如何应对日常自我控制冲突？一项基于经验采样的个体-事件测试
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 用经验采样数据检验LLM模拟个体自我控制过程，属行为实验
+
+**推荐等级**: 简要提及
+
+**关键词**: LLM、经验取样、自我控制、个体差异、计算建模、行为预测、生态效度
+
+**评分**: 7.55/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: LLM模拟个体自我控制过程时，能捕捉群体共性与个体差异，却遗漏了情境动态与元认知调节，揭示了过程级评估的必要性。
+
+**核心优势**: 基于468名被试3750余次经验采样数据，对22个LLM进行多步过程测试，方法严谨且具生态效度，为LLM作为个体行为模型提供了细粒度诊断框架。
+
+**研究局限**: 仅聚焦自我控制领域，结论向其他心理过程的推广性待验证；且未深入探讨模型内部机制与神经表征的对应关系。
+
+**目标读者**: 计算精神病学、社会认知神经科学、AI心理学及人机交互研究者
+
+**推荐理由**: 该研究通过经验取样（ESM）构建“人-情境”测试，评估22个LLM能否重现个体在日常生活中自我控制冲突的策略选择、评价与监控过程。它超越了传统结果导向的评估，首次系统检验LLM对个体化心理过程的模拟能力，为计算精神病学、行为预测和个性化数字干预提供了关键方法学基础。对神经科学读者而言，这项研究提示LLM可作为模拟个体化认知-情感过程的计算工具，并推动生态化行为评估范式的发展。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在468名被试、3725个经验取样冲突情境中，22个大模型虽能大致刻画人群层面的策略与成功差异，却难以复现同一人在具体情境中的报告行为——填补策略集合的Jaccard中位数仅.142，低于留出集前三高频策略规则的.204；更丰富的人格描述仅改善跨人间典型成功预测，对情境内追踪几乎无增益，元认知调节的秩相关近于零。审稿人主要分歧在于：校准后策略预测可追平频率基线，且参照预测器与模型输出分辨率不对等（任务3目标有466/1130为半整数而模型仅整数），这削弱了与监督基线的误差比较；此外，这些结果只测量与自我报告的一致性，不足以推断底层心理过程。编辑建议的针对性复现检查是：在纳入同一训练折人群统计的校准条件下，将均值/岭回归预测与模型输出约束到同一整数网格，复核策略排序与成功预测误差差距是否仍成立。
+
+[论文与公开讨论](https://openreview.net/forum?id=oT6ePufDzy) · [PDF](https://openreview.net/pdf?id=oT6ePufDzy) · [返回索引](#contents)
+
+### [Knowing Where Without Reading What: Saliency-Induced Access Failure in MLLMs](<https://openreview.net/forum?id=Fwc9p8VlfU>) {#paper-Fwc9p8VlfU}
+
+**中文标题**: 知道在哪里却读不懂内容：MLLMs中显著性诱导的访问失败
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 认知神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 基于眼动注视显著性构建VQA基准，揭示多模态模型证据利用失败，与视觉注意/认知相关
+
+**推荐等级**: 简要提及
+
+**关键词**: 眼动追踪、视觉显著性、多模态大模型、注意捕获、基准测试、人类行为
+
+**评分**: 7.15/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 用眼动显著性冲突系统揭示MLLM“知道在哪里却读不对”的证据利用失败，并给出可诊断的基准与机制线索。
+
+**核心优势**: DECOY将眼动显著性分级、目标定位与答案正确性拆解为独立评测，能隔离“定位后抑制失败”，且24个模型与人类对比、逐层可解码性分析提供了较强的机制证据。
+
+**研究局限**: 仍属VQA基准与行为/表征诊断研究，缺乏因果干预与训练改进验证；摘要未展示跨数据集泛化、显著性度量效度与模型规模/提示敏感性控制，结论向通用多模态推理外推有限。
+
+**目标读者**: 多模态大模型评测与可解释性研究者、视觉注意力与认知神经科学交叉研究者、AI可靠性与对齐工程师
+
+**推荐理由**: DECOY基准利用眼动数据集构建视觉显著性与任务相关性冲突的场景，系统评估多模态大模型在定位证据后能否克服显著干扰。该研究揭示了模型在注意选择上的失败模式，与人类注意捕获和认知控制研究形成直接对话，为理解人工与生物视觉注意的异同提供了新视角。
+
+**综合评审与复现建议**: 最有证据支持的具体发现是：在2,163张图像、9,596道题构成的基准上，24个模型即使正确识别显著物并定位目标区域，仍产生高比例错误答案，最低为16.9%的干扰项关联答案率（人类1.9%），且错误随注视显著性格差单调上升；对318张图1,297道题的固定样本中，削弱干扰项使错误由61.4%降至47.9%，对照编辑为61.2%，移除干扰项修复62.6%失败。审稿人分歧在于：作者将“正确定位后答错”归为显著干扰抑制失败，但评审指出该指标混入非干扰错误（仅48.6%错误选干扰项），且定位、作答为独立查询，不能证明同一次推理中仍压制干扰；人类比较样本构成与顺序未见完整说明。编辑建议复现：在共同合格题目上，于同一次前向查询中联合要求定位与作答，并报告选干扰项错误率、移除修复率及纯候选特征探针的消融结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=Fwc9p8VlfU) · [PDF](https://openreview.net/pdf?id=Fwc9p8VlfU) · [返回索引](#contents)
+
+### [Hyperbolic Inverse Reinforcement Learning](<https://openreview.net/forum?id=V7TOJEo6ZT>) {#paper-V7TOJEo6ZT}
+
+**中文标题**: 双曲逆向强化学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 基于神经回路几何启发的IRL，用于人类博物馆导航行为建模
+
+**推荐等级**: 简要提及
+
+**关键词**: 逆强化学习、双曲几何、计算建模、特征学习、强化学习、神经表征
+
+**评分**: 7.06/10
+
+**同行评审**: 2、4、4 分 · 均分 3.33/4 · 平均置信度 3.33
+
+**亮点**: 用双曲几何参数化奖励函数，为逆向强化学习提供可解释的、能捕捉非可分 conjunctions 的新框架。
+
+**核心优势**: 首次将双曲几何引入 IRL，在低数据量和密集环境中表现优越，并在人类博物馆导航数据中揭示了非可分的 conjunctive 奖励结构，兼具预测精度与可解释性。
+
+**研究局限**: 方法在标准基准上仅与 SOTA 持平而非超越，双曲几何的计算开销与稳定性未充分讨论，且神经科学应用仅限单一场景，跨物种/任务泛化性有待验证。
+
+**目标读者**: 计算神经科学、强化学习、认知科学及行为建模研究者
+
+**推荐理由**: 该研究提出双曲逆强化学习（Hyperbolic IRL），首次将双曲几何引入奖励函数建模，以捕捉特征空间中的层次结构。受神经环路几何组织启发，该方法在预测准确性和可解释性上优于传统线性或神经网络IRL。对神经科学而言，它不仅为理解基于层次表征的决策提供了新工具，也为从行为数据中推断内在价值提供了几何先验，有望推动计算神经科学与强化学习理论的交叉。
+
+**综合评审与复现建议**: 最有证据支持的发现是：双曲距离奖励参数化在Objectworld及博物馆导航中与MaxEnt IRL、DeepIRL表现相当，并在低数据量与密集环境中显示优势；博物馆实验以15个参数拟合26名访客轨迹，揭示特征间非可分离的联合结构。评审主要分歧在于：这些交互可能只是固定访客坐标、改变展品距离时的不可行状态外推；共现相关性复用了训练访客，缺乏样本外验证；未与GPIRL等强基线比较，且奖励定义、arcosh定义域及轨迹级权重公式存在不一致。建议复现时仅用训练外访客，在可行位置组合上检验交互，并核对能否在相同曲率、预算与调参下复现低数据优势。
+
+[论文与公开讨论](https://openreview.net/forum?id=V7TOJEo6ZT) · [PDF](https://openreview.net/pdf?id=V7TOJEo6ZT) · [返回索引](#contents)
+
+### [Alignment of visual brain encoding models with individual perceptual similarity judgments](<https://openreview.net/forum?id=ug6avwOfLy>) {#paper-ug6avwOfLy}
+
+**中文标题**: 视觉脑编码模型与个体知觉相似性判断的对齐
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 脑编码模型对齐个体知觉相似性判断，NSD被试数据
+
+**推荐等级**: 简要提及
+
+**评分**: 6.98/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 利用个体相似性判断微调脑编码模型，使其内部表征更贴近个人知觉，并揭示个体间知觉相似性关联的缺失与恢复。
+
+**核心优势**: 首次将个性化知觉相似性判断融入脑编码模型微调，证明微调后模型能反映个体间知觉相似性的相关结构，为构建个体化、人脑对齐的视觉编码模型提供了可扩展框架。
+
+**研究局限**: 仅使用NSD中8名被试的100张图像相似性判断，样本量小且图像集有限；个性化相似性模型依赖于AligNet的迁移，可能引入归纳偏置；未在下游解码任务中验证微调带来的实际收益。
+
+**目标读者**: 计算神经科学、视觉神经影像、脑机接口与解码、以及关注个体差异的认知神经科学研究者
+
+**推荐理由**: 该研究通过微调脑编码模型以对齐个体知觉相似性判断，直接涉及视觉脑编码、个体知觉表征及解码，属于计算神经科学核心问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是：以相同初始化和目标微调同一基线编码器时，仅将监督相似度从群体改为个人，即可使编码器对留出图像的预测表征更贴合该被试的相似性判断，并使模型间相关结构复现人类知觉判断的个体间相关（审稿人3、4认为该对比和重复交叉验证支撑核心结论，但作者未测试解码下游收益）。主要分歧在于个人化收益与任务/图像集适配混杂，且约0.33的相关水平、预测精度代价及调参是否使用留出对尚未厘清。建议复现时用其余七人合并判断或他人个人化权重作对照，以同一留出集报告Δρ与Δr并检查调参独立性。
+
+[论文与公开讨论](https://openreview.net/forum?id=ug6avwOfLy) · [PDF](https://openreview.net/pdf?id=ug6avwOfLy) · [返回索引](#contents)
+
+### [Can You Hear My Mind? Catching Theory of Mind in Voice and Pragmatics](<https://openreview.net/forum?id=vOYDCZRZXY>) {#paper-vOYDCZRZXY}
+
+**中文标题**: 你能听见我的心思吗？捕捉语音与语用中的心理理论
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · 多模态ToM基准与预测编码启发推理，涉及社会认知实验
+
+**推荐等级**: 不推送
+
+**评分**: 6.95/10
+
+**同行评审**: 4、3、2、4 分 · 均分 3.25/4 · 平均置信度 3.50
+
+**亮点**: 首个多模态心智理论基准，揭示语音与语用线索对心理状态推理的关键作用，并提出受预测编码启发的免训练推理框架。
+
+**核心优势**: 构建了大规模、细粒度的多模态ToM基准Overtone（2,335个场景），系统评估了16个模型在语音语用线索下的心理状态推理能力，并提出了受神经科学预测编码启发的PEAR框架，在多个骨干模型上取得一致提升。
+
+**研究局限**: 作为基准与推理框架，尚未提供对神经机制的直接实验验证；PEAR的神经科学合理性主要基于类比，且评估局限于特定数据集，泛化到真实复杂社交场景的程度有待检验。
+
+**目标读者**: 多模态AI、社交计算、认知科学和计算神经科学领域的研究者，特别是关注心智理论建模与语音语用交互的学者。
+
+**分类依据**: 该研究构建多模态心理理论基准，涉及语音语用与心智推断，但主体是AI模型评估而非神经科学实验，对认知神经科学有方法学参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是Overtone基准填补了语音与语用线索用于心理状态推理的评估空白：2,335个人工录制场景采用同脚本设计，在固定语境与话语文本下改变语音表达，配合专家标注，使模型能否利用语音证据而非文本捷径可被直接检验；16个模型实验显示语音线索整合与心理状态表征一致性存在系统短板，PEAR在四个骨干上均有提升。审稿人主要分歧在于提升来源：缺少纯文本PEAR基线，难以区分通用推理改进与语音利用增益；PEAR机制偏工程化且实现细节不足；EM4只测联合正确性而非一致性，人类基线亦由三人汇总；仅文本与音频、不含视觉，图中却出现视觉线索。编辑建议复现时补做纯文本与音频+文本下的PEAR对比，并单独报告跨问题矛盾率，与正确率分离。
+
+[论文与公开讨论](https://openreview.net/forum?id=vOYDCZRZXY) · [PDF](https://openreview.net/pdf?id=vOYDCZRZXY) · [返回索引](#contents)
+
+### [Deep-ARViM: A Perceptual Visibility Metric and Benchmark for Augmented Reality Displays](<https://openreview.net/forum?id=6rS7W1iSeK>) {#paper-6rS7W1iSeK}
+
+**中文标题**: Deep-ARViM：增强现实显示器的感知可见性度量与基准
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 认知、感知与行为实验
+
+**相关性**: B · AR显示可见性心理物理实验，550名被试，感知实验研究
+
+**推荐等级**: 不推送
+
+**评分**: 6.80/10
+
+**同行评审**: 3、3、4 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: 首个面向光学透视AR显示的心理物理学习感知度量，将虚拟内容可见性建模为合成图像与背景光场间的潜变量距离，并提供大规模基准。
+
+**核心优势**: 构建了包含约6.8万次2AFC判断和2.1万次可见性匹配、550余名观察者的大规模心理物理数据集，证明二元监督可恢复共享的可见性潜变量并能零样本迁移至定量匹配任务。
+
+**研究局限**: 任务局限于OST-AR可见性这一较窄的感知维度，心理物理范式与模型架构相对常规；跨显示设备、真实动态场景与不同光照条件下的泛化能力，以及与神经科学视觉模型的定量对应仍待验证。
+
+**目标读者**: AR/VR显示与渲染研究者、人机交互与视觉感知研究者、计算视觉与计算神经科学中关注感知建模的读者
+
+**分类依据**: 研究聚焦AR显示器的感知可见性度量，包含心理物理实验与学习模型，与视觉感知和认知科学相关，但核心是工程应用而非神经科学本体，对视觉神经科学研究有跨界价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在sRGB合成、前景固定占背景25%且居中的静态刺激下，仅用67,984条2AFC判断训练的模型可达到与单个观察者预测他人相当的准确度，并零样本迁移到21,027条可见度匹配，DINOv2-LoRA在17人光学研究中达79.1%一致性加权准确率（低层基线68.6%）。审稿人分歧集中在内容泛化：有评审指出80/20按刺激对划分，作者确认70个前景均同时出现在训练与验证中，且无独立最终测试集；另有对HDR、真实设备域差及缺少闭环显示控制评估的质疑。建议复现时用前景或背景场景完全不重叠的独立测试集，核验2AFC与光学研究刺激未进入训练，并报告重采样不确定性。
+
+[论文与公开讨论](https://openreview.net/forum?id=6rS7W1iSeK) · [PDF](https://openreview.net/pdf?id=6rS7W1iSeK) · [返回索引](#contents)
+
+### 脑启发计算与神经形态（39 篇） {#topic-7}
+
+### [Perturbation Propagation: Scalable Local Learning without Weight Transport](<https://openreview.net/forum?id=5T4cPwU3Nh>) {#paper-5T4cPwU3Nh}
+
+**中文标题**: 扰动传播：无需权重传输的可扩展局部学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 局部学习无权重传输，在BrainScaleS-2神经形态芯片上训练验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 生物可塑性、权重传输、脉冲神经网络、局部学习、计算建模、神经形态计算
+
+**评分**: 8.17/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: PerProp：一种无需权重传输的可扩展局部学习算法，在数字和模拟硬件上均能高效训练深度网络。
+
+**核心优势**: 统一了前向-反向结构与局部测量，在Transformer、脉冲网络和神经形态芯片上验证了可扩展性和能效优势。
+
+**研究局限**: 模拟硬件的能效优势主要基于组件级估计而非全系统实测，且与反向传播的性能差距在复杂任务上仍需进一步评估。
+
+**目标读者**: 计算神经科学家、机器学习研究者、神经形态工程和类脑计算领域学者
+
+**推荐理由**: 该研究提出“扰动传播”学习算法，旨在解决反向传播的两个核心生物不可行性：精确导数与权重传输。通过局部扰动信号传播误差，算法在保持可扩展性的同时，仅需前向权重和局部可塑性，为模拟神经形态硬件上的低能耗学习提供了新路径。其理论框架连接了计算神经科学与机器学习，对理解大脑学习规则及设计节能AI硬件具有重要启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在GPT与Mamba-2语言模型中，PerProp在不复制前向权重转置的条件下，三随机种子实验的域内与域外结果优于所比较的反馈对齐及扰动类方法，其中Mamba损失接近反向传播；它还在BrainScaleS-2芯片上完成端到端片上更新，并优于匹配条件下的奖励调制STDP，但该任务仅为三类、准确率62.1%，规模很小。审稿人主要分歧在于贡献新颖性、缺少与Kolen-Pollack和权重镜像等学习反馈方法的直接基线、以及“局部学习”表述过强——PerProp仍保留逐层反向误差传播和激活存储；另有评审指出宽度增大时相对反向传播的损失差距扩大，增益缩放结论受批大小、深度与更新次数同时变化影响，且单种子、最大仅0.4B。领域主席倾向有条件接收，要求修改标题与过强论断，能耗数字仅为横杆投影。建议复现时在固定总token、两三个宽度和多种子下，同时扫描每层探针数与反馈学习率，报告反馈误差、验证损失、达到相同困惑度所需算力及实测运行时间，并加入仅线性读出对照。
+
+[论文与公开讨论](https://openreview.net/forum?id=5T4cPwU3Nh) · [PDF](https://openreview.net/pdf?id=5T4cPwU3Nh) · [返回索引](#contents)
+
+### [Distilling Neural Population Geometry into Transformers and GRUs for Motor Control](<https://openreview.net/forum?id=XrSLdoaBAk>) {#paper-XrSLdoaBAk}
+
+**中文标题**: 将神经群体几何蒸馏到Transformer和GRU中以实现运动控制
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 将猕猴运动皮层群体几何蒸馏到控制器，具神经机制意义
+
+**推荐等级**: 深度解读
+
+**关键词**: 运动皮层、神经群体几何、神经蒸馏、GRU、Transformer、非人灵长类、运动控制、脑机接口
+
+**评分**: 7.76/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 将生物神经群体几何结构直接蒸馏到人工控制器，实现更鲁棒的运动控制
+
+**核心优势**: 首次系统验证从猕猴运动皮层神经群体几何到人工控制器的直接迁移，并在多种目标方向和噪声条件下展示鲁棒性提升，机制上关联低纠缠和旋转平面组织。
+
+**研究局限**: 仅在模拟臂控制和有限数据集上验证，尚未在真实物理系统或更复杂任务中测试；与行为蒸馏相比优势幅度有限，且依赖侵入式神经数据。
+
+**目标读者**: 神经工程、脑机接口、计算神经科学和具身智能研究者
+
+**推荐理由**: 本文提出Neuro-Dist方法，将猕猴运动皮层的神经群体几何结构蒸馏到人工控制器（GRU和Transformer）中，使控制器在部署时无需神经数据即可实现高精度运动控制。该方法在模拟臂控制任务中优于包括运动蒸馏在内的五种基线，展示了神经群体结构作为归纳偏置的价值。这项工作为理解皮层群体编码的计算优势提供了新视角，并为脑机接口和神经假肢的控制器设计开辟了神经数据驱动的新途径。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在10/18项比较中，Neuro-Dist中位误差最低；按种子划分的汇总统计在训练和新目标方向显著优于全部六个对照，在学生留出目标上显著优于五个（Holm校正p&lt;0.05），并伴随较低的控制器状态轨迹缠结度。审稿人分歧集中在：优势究竟来自独特的皮层群体结构，还是来自行为基线在协方差谱、有效对齐梯度、平滑与子空间选择上并未匹配的表示条件化效应；领域主席认可方向性旋转平面等机制结果，但批评任务过于简单（平面二关节臂、40步、10厘米伸展），样本量小，且“新型神经接口”表述过强。建议直接以显式低缠结正则或匹配的行为教师作复现检查，检验收益是否由缠结机制承担。
+
+[论文与公开讨论](https://openreview.net/forum?id=XrSLdoaBAk) · [PDF](https://openreview.net/pdf?id=XrSLdoaBAk) · [返回索引](#contents)
+
+### [Dynamics-Projected Eligibility Traces for Online Training of Spiking Neural Networks](<https://openreview.net/forum?id=TyAXKrky6y>) {#paper-TyAXKrky6y}
+
+**中文标题**: 面向脉冲神经网络在线训练的动力学投影资格迹
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 动力学投影资格迹在线训练SNN，含多模态实验与内存对比
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、在线学习、资格迹、计算建模、反向传播、神经形态计算
+
+**评分**: 7.45/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: DPET通过将突触后时间雅可比投影为每层每样本一个标量衰减系数，实现了自适应突触前资格迹，为内存受限的脉冲神经网络在线训练提供了新方案。
+
+**核心优势**: 提出了一种简洁而有效的在线学习规则，利用最小二乘投影使资格迹衰减动态适应突触后动力学，在多种任务上优于现有在线方法，且训练内存显著低于BPTT。
+
+**研究局限**: 仅在ICLR会议上发表，尚未在神经科学期刊经过同行评议；实验主要基于分类任务，对更复杂的时序决策和生物合理性验证不足；与BPTT的精度差距仍需进一步缩小。
+
+**目标读者**: 计算神经科学、脉冲神经网络、类脑计算和在线学习算法研究者
+
+**推荐理由**: 该研究针对脉冲神经网络训练中BPTT内存随仿真时长线性增长的核心瓶颈，提出一种动力学投影资格迹在线学习规则，使权重敏感度直接遵循突触后膜电位动力学而非依赖固定衰减。对计算神经科学家而言，它连接了突触可塑性的生物学时间尺度与脉冲神经网络的工程可训练性，提供了一条无需完整时间展开的低内存在线学习路径，对类脑计算和神经形态硬件训练具有直接参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在线训练中，以每样本、每层一个最小二乘系数把突触后时间雅可比投影为标量衰减，可在保持单条突触前资格迹的同时自适应调整其衰减；在图像等任务上相对现有在线方法有提升，且训练内存显著低于BPTT。审稿人主要分歧在于：投影未区分神经元梯度贡献，最小化雅可比误差未必等于准确梯度近似；早期评审还质疑静态图像任务缺乏真正的时间信用分配，以及与检查点BPTT的公平比较。作者补充了DVS Gesture、SHD和检查点BPTT比较，领域主席据此认为吞吐与同内存约束下性能已获支持。建议复现检查：在SHD与DVS Gesture上，固定相同GPU内存预算，对比完整BPTT、检查点BPTT与DPET，并额外报告按梯度贡献加权的投影消融及真实时序扰动的准确率。
+
+[论文与公开讨论](https://openreview.net/forum?id=TyAXKrky6y) · [PDF](https://openreview.net/pdf?id=TyAXKrky6y) · [返回索引](#contents)
+
+### [Potential–Time Dual Representations for TTFS Transformer Conversion](<https://openreview.net/forum?id=QfqzKCr5nD>) {#paper-QfqzKCr5nD}
+
+**中文标题**: TTFS Transformer转换的电位-时间对偶表示
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · TTFS脉冲转换框架，含BrainScaleS-2硬件噪声建模
+
+**推荐等级**: 简要提及
+
+**关键词**: TTFS编码、脉冲神经网络、Transformer转换、时间噪声、计算建模、机器学习
+
+**评分**: 7.23/10
+
+**同行评审**: 4、2、3、2 分 · 均分 2.75/4 · 平均置信度 2.25
+
+**亮点**: 提出Φ/Ψ双表示框架，实现Transformer到TTFS脉冲神经网络的高保真转换，并首次用BrainScaleS-2硬件噪声建模验证鲁棒性。
+
+**核心优势**: 在多个预训练Transformer模型（ViT、RoBERTa、GPT-2、Llama 2 7B）上实现近乎无损的TTFS转换，并系统建模了脉冲时间噪声与截止期错过问题，结合神经形态硬件实测参数，方法扎实且可复现。
+
+**研究局限**: 主要局限于TTFS编码的转换框架，对更广泛的神经科学理论（如脉冲时序依赖可塑性、多突触集成）的启发性有限；实验评估以标准NLP/视觉任务为主，缺乏对生物合理性或能效优势的深入分析；且未与现有SNN转换方法进行充分对比。
+
+**目标读者**: 神经形态计算、脉冲神经网络、AI硬件加速以及计算神经科学领域的研究者与工程师
+
+**推荐理由**: 本文提出了一种将预训练Transformer转换为基于TTFS编码的连续时间脉冲神经网络（SNN）的Φ/Ψ转换框架，利用膜电位空间与脉冲时间空间的对偶关系，构建了一组固定原语算子，并系统评估了转换模型在时间噪声下的鲁棒性。该工作为SNN的构建与部署提供了新的理论工具和实用方法，对理解神经编码的时间维度以及开发低功耗神经形态计算具有重要参考价值，尤其适合关注计算神经科学和类脑智能的研究者阅读。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在理想连续时间仿真中，由五种固定原语组合实现的TTFS转换在ViT-B/16、RoBERTa、GPT-2及Llama 2 7B上几乎复现原模型，分类准确率最多下降0.11个百分点（SST-2为872例中少1例正确），WikiText-2困惑度绝对变化低于0.00021。审稿人主要分歧在于该一致性检查的贡献是否足够：领域主席认可统一构造及公开的负面稳健性结果，但多位审稿人指出，按BrainScaleS-2实测噪声标定时四类模型均接近随机水平，且仅有4/63个NP电路通过筛选、噪声随窗口线性缩放的假设未充分验证；GELU三次近似与有限钳位的误差也未分离。编辑建议补做一项针对性复现：在多个窗口宽度上实测噪声随窗口的缩放指数，并同时报告逐算子动态范围、分项误差分解及夹紧或每通道校准后的准确率。
+
+[论文与公开讨论](https://openreview.net/forum?id=QfqzKCr5nD) · [PDF](https://openreview.net/pdf?id=QfqzKCr5nD) · [返回索引](#contents)
+
+### [NeuroProp: Bio-Inspired Local STBP for Memory-Efficient Spiking Transformers](<https://openreview.net/forum?id=5ylJYMtX3n>) {#paper-5ylJYMtX3n}
+
+**中文标题**: NeuroProp：面向记忆高效脉冲Transformer的生物启发局部STBP
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 脉冲Transformer局部STBP与自适应内在可塑性，神经形态计算贡献
+
+**推荐等级**: 深度解读
+
+**关键词**: 脉冲神经网络、STBP、局部学习、Transformer、内存效率、反向传播、生物启发、计算建模
+
+**评分**: 7.14/10
+
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 受生物启发的局部STBP训练框架，在保持脉冲Transformer竞争力的同时大幅降低训练内存
+
+**核心优势**: 提出AdaIP机制将语义条件转化为通道级突触增益和膜偏置，有效补偿梯度隔离带来的精度损失，并在ImageNet-1K上达到71.30% top-1准确率。
+
+**研究局限**: 缺乏与全局长程STBP的全面精度对比，仅在特定脉冲Transformer架构上验证，AdaIP的神经科学合理性有待进一步实验支持。
+
+**目标读者**: 脉冲神经网络、类脑计算、高效深度学习及计算神经科学研究者
+
+**推荐理由**: NeuroProp提出了一种生物启发的局部化STBP框架，通过将脉冲Transformer划分为连续单元并阻断单元间的梯度传播，在保持代用梯度STBP训练能力的同时，将深度-时间激活图的内存需求从全局耦合降低为局部。该方法为直接训练深度脉冲神经网络提供了可扩展的工程路径，对计算神经科学中探索更符合生物合理性的局部学习规则具有方法学参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在受控CIFAR-100实验中，NeuroProp将SpikFormer和SDTv3的峰值训练内存分别降低48.29%和79.41%，并在不做全局STBP微调的条件下，于ImageNet-1K达到71.30% top-1准确率；其做法是在单元内保留完整代理梯度STBP、仅在单元边界截断梯度。审稿人主要分歧在于方法新颖性及AdaIP的独立贡献：有评审指出局部模块化与停止梯度并非新想法，且增益/偏置调制近似FiLM，局部分类头也接收语义信息，因而难以区分收益来自神经元调制还是额外条件输入；另有评审认为语义协调机制缺乏清晰解释和受控消融。编辑建议复现时做一项对照检查：在相同单元划分与训练预算下，比较AdaIP与标准FiLM及“仅向局部头提供语义信息”的消融，确认增益和偏置调制本身是否带来可重复的准确率提升。
+
+[论文与公开讨论](https://openreview.net/forum?id=5ylJYMtX3n) · [PDF](https://openreview.net/pdf?id=5ylJYMtX3n) · [返回索引](#contents)
+
+### [ACT-SNN: Activity-Constrained Two-Stage Conversion for Efficient Spiking Large Language Models](<https://openreview.net/forum?id=TlO7NHkqAg>) {#paper-TlO7NHkqAg}
+
+**中文标题**: ACT-SNN：活动约束的两阶段转换实现高效脉冲大语言模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · LLM转SNN两阶段转换，含活动约束与能耗-精度权衡实验
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、大语言模型、活动约束、两阶段转换、能效推断、多阈值神经元、basis变换
+
+**评分**: 7.12/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: ACT-SNN通过两阶段活动约束转换，在保持LLM零样本精度的同时将脉冲推理能耗降低49-64%，为绿色AI部署提供新路径。
+
+**核心优势**: 首次在LLM到SNN转换中显式引入活动约束，并设计等效的因果脉冲传播机制实现流水线推理，在70B规模模型上验证了精度-能耗的优越权衡。
+
+**研究局限**: 方法依赖特定的神经元和阈值设计，在更广泛的模型架构（如MoE）和硬件平台上的通用性尚未验证；能耗评估基于估计而非实际芯片测量，且缺乏与神经科学中脉冲活动约束的生理合理性对照。
+
+**目标读者**: 从事高效深度学习、脉冲神经网络、LLM推理优化和神经形态计算的AI与系统生物学家。
+
+**推荐理由**: 该研究提出ACT-SNN框架，通过活动约束的两阶段转换，将大语言模型高效转化为脉冲神经网络，在保持高转换精度的同时显著降低脉冲活动与能耗，并缓解层间时序累积导致的串行延迟。其核心创新在于基增强多阈值神经元（BA-MTN）联合学习基变换与活动约束，为脉冲神经网络在真实大规模任务中的能效优化提供了新思路。对神经科学读者而言，这项工作不仅展示了脉冲计算范式在复杂认知任务中的可行性，也为理解生物神经网络的高效能信息处理机制提供了计算模型参考。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在LLaMA-2、LLaMA-3和Qwen2.5（7B–70B）上，第一阶段在冻结原权重下联合学习基变换与通道阈值，并以活动预算约束重建—脉冲活动权衡；第二阶段用BA-SIF实现逐步脉冲传播。审稿人认可其转换精度与直接测得的脉冲活动下降，但主要分歧在于创新增量（FlatQuant式变换、差分算子沿用前人）、L1活动惩罚是代理量而非符号脉冲精确计数、非线性与变换乘法常以浮点计且能量与延迟仅理论/仿真（单Transformer块、聚合事件、解析补足），端到端硬件未验证，流水线加速依赖连续各阶段常驻。建议复现检查：固定4-bit权重和T_R=8，对比有无PCGrad的四组消融，直接统计+1/−1脉冲并核算xP、RMSNorm、SiLU、softmax的真实精度与访存传输成本。
+
+[论文与公开讨论](https://openreview.net/forum?id=TlO7NHkqAg) · [PDF](https://openreview.net/pdf?id=TlO7NHkqAg) · [返回索引](#contents)
+
+### [Softmax-Free Spiking Transformers for Language Modeling via Winner-Take-All Attention](<https://openreview.net/forum?id=dkrS44C3mg>) {#paper-dkrS44C3mg}
+
+**中文标题**: 基于赢者通吃注意力的无Softmax脉冲Transformer用于语言建模
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 软max-free脉冲Transformer语言建模，具神经形态部署价值
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、Transformer、注意力机制、神经形态计算、语言建模、WTA机制
+
+**评分**: 7.10/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.33
+
+**亮点**: 用无softmax的赢者通吃注意力机制，让脉冲Transformer首次系统性地扩展到语言建模任务。
+
+**核心优势**: 提出两种无softmax、脉冲驱动的自注意力模块（WSSA/CWSSA），并在16个NLP数据集上验证了编码器-解码器脉冲Transformer的端到端训练可行性。
+
+**研究局限**: 仅为会议论文预印本，实验基线可能不包含最新非脉冲Transformer；WTA机制的生物合理性论证不足，且未报告与标准softmax注意力在能耗-精度权衡上的严格定量对比。
+
+**目标读者**: 脉冲神经网络、神经形态计算、节能AI和语言模型架构研究者
+
+**推荐理由**: 该研究针对脉冲Transformer在语言建模中的计算瓶颈，提出无softmax的赢者通吃（WTA）注意力机制，实现了脉冲驱动的自注意力。这不仅显著降低能耗与计算复杂度，更契合神经形态硬件部署，为构建高效、生物启发的语言模型提供了新路径。对神经科学读者而言，WTA机制与皮层竞争性交互高度相似，为理解注意力与稀疏编码的神经实现提供了计算模型参考。
+
+**综合评审与复现建议**: 最有力的证据来自同架构内匹配消融：Hard WTA 在推理时产生 one-hot 注意力、省去 softmax，而在 GLUE、问答和常识推理的16个数据集上仅略逊于 softmax，并明显优于视觉取向的 SSA；解码器从0.4B扩到1B参数、预训练从0.1B增到0.5B token均见提升。评审分歧在于能耗结论：其基于操作数估计，且主要来自脉冲MLP层，未实测神经形态硬件，未计入QK二次计算、胜者选择与时间步开销；另有GLUE数据划分与协议不明、66.3与65.7结果需说明神经变体及重复性。编辑建议做等规模等token对照，明确划分与神经变体，重复运行并实测端到端能耗。
+
+[论文与公开讨论](https://openreview.net/forum?id=dkrS44C3mg) · [PDF](https://openreview.net/pdf?id=dkrS44C3mg) · [返回索引](#contents)
+
+### [Thresholds, Not Normalization: A Homeostatic Spiking Layer at Parity Without the Overhead](<https://openreview.net/forum?id=DJi2Bvtotc>) {#paper-DJi2Bvtotc}
+
+**中文标题**: 阈值而非归一化：以同等性能、无额外开销的稳态脉冲层
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 稳态脉冲层以阈值自适应替代归一化，含多数据集与模型验证
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、稳态可塑性、LIF神经元、阈值适应、计算建模、机器学习
+
+**评分**: 7.03/10
+
+**同行评审**: 4、3、3 分 · 均分 3.33/4 · 平均置信度 3.33
+
+**亮点**: 用可学习放电阈值替代脉冲神经网络中的归一化，实现推断时零统计量、完全批次独立的性能持平方案。
+
+**核心优势**: 概念替换干净且工程收益明确：HomeoLayer将BN/LN的批/层池化统一为阈值控制器，推断只需加减乘、无运行统计量，并在SHD/SSC/GSC/N-MNIST上与此前每时间步BN持平，展示了对现有自适应SNN模型（C-SiLIF、RadLIF）的可移植性。
+
+**研究局限**: 实验仅限四个事件流分类基准与两种架构，缺少与更先进归一化方法或大规模Transformer类SNN的对比；阈值控制器的稳定性条件与训练收敛性缺少理论保证，且摘要未给出推理延迟/能耗的实测数据，'无开销'主要停留在算法账面而非硬件实测。
+
+**目标读者**: 脉冲神经网络架构与训练方法研究者、神经形态计算与低功耗边缘AI工程师、计算神经科学中关注稳态可塑性与阈值适应机制的读者
+
+**推荐理由**: 该研究提出HomeoLayer，用阈值适应替代传统归一化，在脉冲神经网络中实现无额外开销的稳态调节。其核心创新在于将归一化负担从电流转移到阈值，利用ℓ2权重归一化和逐特征仿射变换，在训练中避免批归约与开方运算，推理时无需存储缩放参数。这一设计不仅提升了计算效率，更在机制上模拟了神经元的稳态可塑性，为理解生物神经系统的阈值调节提供了计算模型。对神经科学读者而言，它展示了如何从生物原理中提炼出高效算法，并启发了对神经元适应机制的深入思考。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在SHD、SSC、GSC、N-MNIST四个数据集与两种架构上，HomeoLayer按时间步与批归一化性能基本持平，且(据作者报告)不存运行统计量、推理仅需加法与乘法，并将控制器迁移到C-SiLIF与RadLIF时精度损失有限。评审分歧在于其计算优势是否成立：一位评审指出常规批归一化统计可折叠进权重且推理与批次无关，另有评审强调逐时间步在线阈值更新本身有统计、翻转与通信开销，缺少硬件实测与对免归一化方法的充分比较；同时短时窗适用性、超参数敏感性(更新率、增益下限、目标下限)与目标发放率共享假设尚存局限，评审还指出公式符号与实现不一致。建议做针对性复现检查：在固定超参数下核验更新符号与目标率参数化实现一致，并逐时间步测量推理操作、内存访问与能耗，与折叠后批归一化基线对比。
+
+[论文与公开讨论](https://openreview.net/forum?id=DJi2Bvtotc) · [PDF](https://openreview.net/pdf?id=DJi2Bvtotc) · [返回索引](#contents)
+
+### [Parallel Memristive-Friendly Reservoirs for Gradient-Free Long-Sequence Classification](<https://openreview.net/forum?id=KlnPPPCCiO>) {#paper-KlnPPPCCiO}
+
+**中文标题**: 面向梯度自由长序列分类的并行忆阻友好型储备池
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 忆阻器启发的储备池架构，面向神经形态硬件，含长序列分类
+
+**推荐等级**: 不推送
+
+**评分**: 6.43/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.00
+
+**亮点**: 冻结全部储层权重、仅训练线性读出，MARS以0.2–1.6秒训练在长序列分类上逼近甚至超过Mamba，挑战梯度训练的必要性。
+
+**核心优势**: 将忆阻器件波动-抑制动力学转化为并行可扫描的深度储层，彻底移除稠密循环矩阵与反向传播，训练速度比Mamba快201–13,780倍，同时保持与全训练序列模型竞争的分类精度。
+
+**研究局限**: 属于ICLR会议而非同行评审期刊顶刊；仅在六个长序列时间序列数据集上验证，且汇总了多数据集均值，缺乏大规模语言或复杂神经生理数据的统计检验与消融，结论目前局限于分类任务。
+
+**目标读者**: 计算神经科学、储层计算、序列建模和神经形态硬件研究者，以及对无梯度、低功耗边缘计算感兴趣的系统与应用工程师
+
+**分类依据**: 该研究属于计算与硬件机器学习领域，提出基于忆阻器动力学的无梯度深度储备池模型，并非神经科学本体，但其随机冻结循环结构与生物神经回路计算和神经形态硬件密切相关。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在六个长序列分类数据集上，MARS或MARS-LTF在两个数据集上取得最高平均准确率，并在六个中的五个高于Mamba；其特征产生权重随机初始化后全部冻结，仅用岭回归训练线性读出，在固定超参数下作者报告训练耗时0.2–1.6秒。审稿人的主要分歧在于：有审稿人质疑并行扫描公式推导（式13）与递推不数值等价，也有审稿人指出减性跳跃连接相对加性连接无明确收益、忆阻动力学特有贡献未被消融分离、数据集规模小且多样性不足；效率比较还混用了不同实现和硬件，且未计入约300次Optuna试验×5种子的搜索成本。编辑建议优先做一项定向复现：在同一输入上逐一比较顺序递推与并行扫描的数值输出（含负系数与长序列情形），确认实现是否裁剪或采用符号感知处理，同时报告同一硬件下的基线计时与超参数搜索总开销。
+
+[论文与公开讨论](https://openreview.net/forum?id=KlnPPPCCiO) · [PDF](https://openreview.net/pdf?id=KlnPPPCCiO) · [返回索引](#contents)
+
+### [SpikingPhoenix: Semantics-Preserving Execution Optimization for Direct SNN Training on GPUs](<https://openreview.net/forum?id=LH2gdpfVWQ>) {#paper-LH2gdpfVWQ}
+
+**中文标题**: SpikingPhoenix：在GPU上直接SNN训练的语义保持执行优化
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · SNN GPU训练优化，属神经形态计算
+
+**推荐等级**: 不推送
+
+**评分**: 6.15/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 在不改变参考训练更新的前提下，通过执行边界重组为GPU上的直接多步SNN训练带来1.4–2.7倍端到端加速，并严格保持语义等价
+
+**核心优势**: 语义保持的精确性验证与机制归因实验较为扎实：离散可观测量完全一致、浮点误差在数据类型容差内，并通过机制匹配实验与更新状态轨迹分别归因于扫描特化、反向局部重物化和GRAPH-V2重放保真度。
+
+**研究局限**: 属于工程/系统优化而非科学发现，增益主要来自CIFAR-10与无图ImageNet-1K循环负载，未覆盖稀疏事件驱动负载、更大通道/时间步规模与多GPU场景；对神经科学建模本身的理论或机制洞见有限。
+
+**目标读者**: SNN训练框架与GPU系统优化研究者、神经形态计算工程师，以及关注可复现高效训练的计算神经科学建模者
+
+**分类依据**: 该论文聚焦于脉冲神经网络在GPU上的高效训练方法，属于计算神经科学的方法学工具，虽非直接研究脑机制，但对SNN的大规模训练有重要推动作用。
+
+**综合评审与复现建议**: 最有证据支持的发现是数值语义保持：在混合精度溢出检测与安全跳过更新机制下，脉冲、膜状态、梯度和优化器状态均与参考更新一致；四个完整CIFAR-10日程端到端加速1.41–2.73×，无图ImageNet-1K上T=2,4,8的SEQUENCE加速1.37–1.45×。评审分歧集中在增益是否超出时序融合、重计算与CUDA Graph等已有技术组合，以及SEGMENT-K与外部分段控制的重计算工作量是否等价；另有完整Transformer最终精度缺失、部分SEW-ResNet18种子精度下降、等内存预算比较不足及ImageNet仅测SEQUENCE等局限。编辑建议复现时在同一时域划分下，要求并核对两者伪代码、保留张量列表与总神经元更新次数，并将图外工作纳入计时。
+
+[论文与公开讨论](https://openreview.net/forum?id=LH2gdpfVWQ) · [PDF](https://openreview.net/pdf?id=LH2gdpfVWQ) · [返回索引](#contents)
+
+### [Classifier Evidence Guided Token Selection for Spiking Transformers](<https://openreview.net/forum?id=RyGA2MQMOk>) {#paper-RyGA2MQMOk}
+
+**中文标题**: 面向脉冲Transformer的分类器证据引导Token选择
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外局限
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 脉冲Transformer令牌选择，神经形态视觉
+
+**推荐等级**: 不推送
+
+**评分**: 仅分类
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 无
+
+**核心优势**: 无
+
+**研究局限**: 无
+
+**目标读者**: 无
+
+**分类依据**: 该工作聚焦脉冲Transformer的token剪枝与推理效率，属神经形态计算/AI工程问题，未直接研究神经科学问题，仅与脉冲神经元模型有弱关联。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在QKFormer的第三阶段脉冲自注意力前，冻结分类器给出的逐token Dirichlet证据经时间聚合后确能作为Top-K保留的排序信号，在中等保留率下改善准确率—效率权衡，且通道置换对照显示排序效用基本不变、范数匹配随机头对照会反转排序，说明该效用主要来自类范数性质；作者报告QKFormer上分类器证据与特征范数的Spearman相关达0.914、Top集合重叠75%–85%。审稿人分歧在于：部分评审认为其相对简单特征范数选择的增益依赖设置，QKFormer上证据信号的高—低准确率差（80%/60%保留率下+7.23/+12.12）还小于时间RMS特征范数（+8.03/+12.52），而另一些评审肯定其机制分析与免训练可复用性；共同局限是附录A.2的MACs排除了稠密捕获前向、评分与Top-K开销，端到端加速未明，且DVS-CIFAR-10在40%保留率下CETS（55.40）低于随机（60.60±0.66）、DVS-Gesture上σ项使准确率下降0.34/1.39，MaxFormer上排序区分度亦减弱。编辑建议：在与特征范数相同保留率和相同数据集（含QKFormer、MaxFormer）下直接复现准确率对比，并做一次包含完整两遍评分与Top-K索引开销的端到端延迟/能耗测量。
+
+[论文与公开讨论](https://openreview.net/forum?id=RyGA2MQMOk) · [PDF](https://openreview.net/pdf?id=RyGA2MQMOk) · [返回索引](#contents)
+
+### [FastSNN: Accurate Post-Training Compression for Accelerating Spiking Neural Networks](<https://openreview.net/forum?id=elcVIsGXqC>) {#paper-elcVIsGXqC}
+
+**中文标题**: FastSNN：加速脉冲神经网络准确的后训练压缩
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外局限
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · SNN后训练压缩与脉冲翻转平衡，含神经形态芯片推理加速验证
+
+**推荐等级**: 不推送
+
+**评分**: 仅分类
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 无
+
+**核心优势**: 无
+
+**研究局限**: 无
+
+**目标读者**: 无
+
+**分类依据**: 该研究聚焦于脉冲神经网络（SNN）的后训练压缩算法，属于机器学习与边缘计算领域，虽SNN受神经科学启发，但本文目标为工程加速与存储优化，不直接探索脑机制或认知过程，对神经科学理论推动有限。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在87.5%非结构化剪枝下，FastSNN相对最先进方法平均提升9.09%，并在多数据集与SNN架构上取得CPU约2.3倍、神经形态芯片最高4.2倍推理加速；但部分增益是在高稀疏度和匹配压缩预算的补充实验中才得到确认。评审主要分歧在于：所提方法实际用局部重构项与最终损失Fisher项，是否直接实现“翻转平衡”仍受质疑，且低比特脉冲Transformer上并非始终占优；BOP下降也不等于能耗下降。另需核查分裂半方差估计器的无偏性。建议复现时在相同BN重校准协议下，比较含顺序剪枝—量化基线以及脉冲Transformer的准确率—延迟曲线，并报告实际能耗。
+
+[论文与公开讨论](https://openreview.net/forum?id=elcVIsGXqC) · [PDF](https://openreview.net/pdf?id=elcVIsGXqC) · [返回索引](#contents)
+
+### [Energy-Based Single-Layer Spiking Graph Neural Networks](<https://openreview.net/forum?id=spfSAOoqMf>) {#paper-spfSAOoqMf}
+
+**中文标题**: 基于能量的单层脉冲图神经网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外局限
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: B · 单层脉冲图神经网络，具能量最小化机制，属神经形态计算
+
+**推荐等级**: 不推送
+
+**评分**: 仅分类
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 无
+
+**核心优势**: 无
+
+**研究局限**: 无
+
+**目标读者**: 无
+
+**分类依据**: 该工作提出脉冲图神经网络计算模型，虽受生物脉冲神经元启发，但主要解决图学习中过平滑与推理延迟问题，未直接研究脑机制或神经科学问题。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在八个节点分类基准上，单层脉冲时序演化模型取得与脉冲GNN基线相当或更优的准确率，消融显示移除Hopfield电流仅降0.2–1.0个百分点；作者报告长时演化下准确率稳定、正Dirichlet能量及较低训练开销。评审主要分歧在于理论保证仅覆盖异步更新，而算法1采用同步硬阈值，且Theorem 1只保证膜电位不塌缩，未保证二值脉冲表示不塌缩；Hopfield记忆矩阵的规模、初始化和推理开销也存疑。建议复现时固定八个数据集的训练/测试划分，按Algorithm 1同步硬阈值运行，统计训练后σ₂(HI_ext)&gt;0比例，并同时记录阈值前后节点表示的成对差异与实测推理延迟，检验塌缩是否发生在脉冲输出层。
+
+[论文与公开讨论](https://openreview.net/forum?id=spfSAOoqMf) · [PDF](https://openreview.net/pdf?id=spfSAOoqMf) · [返回索引](#contents)
+
+### [When Weak Attention Goes Silent: Repairing Context-Amplified Attention Distortion in Spiking Language Models](<https://openreview.net/forum?id=0zJ8SGJr0a>) {#paper-0zJ8SGJr0a}
+
+**中文标题**: 当弱注意力沉寂：修复脉冲语言模型中语境放大的注意力失真
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 脉冲语言模型注意力修复，神经形态机制
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、注意力机制、语言模型、编码瓶颈、弱信号放大、计算建模
+
+**评分**: 8.32/10
+
+**同行评审**: 2、2、3、2 分 · 均分 2.25/4 · 平均置信度 3.25
+
+**亮点**: 脉冲语言模型中弱注意力被沉默的机制性诊断与下游校准修复，使少时间步SNN在长上下文检索上大幅追赶ANN。
+
+**核心优势**: 精准定位few-spike编码的零响应区为长上下文失效瓶颈，并提出仅修改post-Softmax响应参数的轻量修复，在多个LLaMA/Qwen模型上获得47.89/73.33个百分点的RULER/NeedleBench提升，且保持脉冲推理结构与预训练权重。
+
+**研究局限**: 方法局限于转换式SNN的后Softmax阶段，未涉及脉冲训练本身；评估限于语言建模与检索任务，缺少神经科学验证或与生物脉冲机制的对照；对极长上下文（&gt;64K）和不同编码方案的泛化性未充分展示。
+
+**目标读者**: 脉冲神经网络、类脑计算、高效LLM推理研究者，以及关注注意力机制与神经形态实现的计算神经科学家
+
+**推荐理由**: 该研究揭示脉冲神经网络在长上下文语言任务中性能下降的机制瓶颈：post-Softmax注意力的少脉冲编码因零响应区压制了弱但集体显著的注意力概率。通过受控干预定位并修复该失真，不仅提升了SNN语言模型的长程信息利用能力，也为理解生物神经系统中稀疏编码与弱信号整合提供了计算模型。对关注脉冲编码、注意力机制和类脑计算的神经科学家具有重要参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：低时间步ANN-to-SNN转换模型在短上下文困惑度与QA上接近ANN，却随长度增加丢失Softmax后弱注意力质量；模块替换实验将该瓶颈定位于few-spike编码的零响应区，DCPN在固定T=8和参数预算下使LLaMA-2-7B的4K RULER/NeedleBench由5.80/4.89升至44.49/57.86，Qwen3-8B 16K相对DMPC提升47.89/73.33个百分点。评审主要分歧在于：长上下文增益强于DMPC，但缺少已发表SpikingAttention、LAS、SpikeLLM的同协议复现，AV筛选并未优于MSE（5.688对5.607），且完整候选网格、头补偿、基线为发布或重拟合、离线成本及小样本消融置信区间不清。建议在相同候选池与确认预算下，对MSE与AV筛选做RULER/NeedleBench配对复现，并报告候选数、NLL评估次数和GPU小时。
+
+[论文与公开讨论](https://openreview.net/forum?id=0zJ8SGJr0a) · [PDF](https://openreview.net/pdf?id=0zJ8SGJr0a) · [返回索引](#contents)
+
+### [TRIM: Temporal-subspace Reconstruction Induced by Moments for Post-Training Structured Pruning of Spiking Neural Networks](<https://openreview.net/forum?id=meVGXdnvk6>) {#paper-meVGXdnvk6}
+
+**中文标题**: TRIM：基于矩的时间子空间重建用于脉冲神经网络的训练后结构化剪枝
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · SNN结构化剪枝，属神经形态计算效率，无生物机制或神经科学任务
+
+**推荐等级**: 深度解读
+
+**关键词**: 脉冲神经网络、结构化剪枝、训练后压缩、膜电位重建、计算建模、神经形态计算
+
+**评分**: 8.07/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 首个无需重训练或微调的脉冲神经网络后训练结构化剪枝框架，通过矩诱导的时间子空间重建实现高效压缩。
+
+**核心优势**: 提出TRIM方法，利用代理膜电位轨迹在固定时间子空间（均值和线性趋势）上的投影，将重建目标从完整轨迹匹配转变为保留低阶时间成分，在紧结构预算下实现竞争性准确率-压缩权衡，且完全无需微调。
+
+**研究局限**: 仅使用均值和线性趋势作为时间子空间可能无法捕捉SNN中更复杂的高阶时间动态；实验主要基于视觉SNN和脉冲语言模型，跨任务和跨模态的泛化性有待验证；与需要微调的方法相比，在极端压缩比下的性能优势可能有限。
+
+**目标读者**: 脉冲神经网络、模型压缩与高效深度学习、计算神经科学和边缘计算研究者
+
+**推荐理由**: 该研究提出了首个无需重训练或微调的脉冲神经网络（SNN）训练后结构化剪枝框架TRIM。通过基于少量校准集的膜电位重建代理基线，并利用矩诱导的时间子空间重建，TRIM在保持模型性能的同时显著压缩SNN规模。这项工作为神经形态计算和脑启发模型的高效部署提供了新思路，对计算神经科学中大规模脉冲网络的分析与模拟具有重要方法学意义。
+
+**综合评审与复现建议**: 最有证据支持的发现是：TRIM 在冻结预训练脉冲网络、仅用少量校准集且不做微调的条件下，通过对替代膜电位轨迹保留均值与线性趋势来选通道并闭式补偿剩余权重，在多种视觉SNN上通常优于全轨迹重建及OBC等基线，尤其在较高剪枝率下（如ImageNet-1K 50%剪枝较OBC高约8.1点；语言模型70%剪枝平均分72.2对未剪枝77.2），且剪枝110M模型约耗时3.87–8.60秒。评审主要分歧在于：轻度剪枝时与OBC接近且缺误差棒；ResNet20在T=2时TRIM与全轨迹重建按定义应等价，Table 1差异未解释；通道选择与权重补偿的贡献未分离；未报告实测延迟、短时微调恢复或替代时间基（仅均值、PCA、高维子空间）对照。建议优先做等价性复现检查：在相同校准样本和随机种子下，对T=2的ResNet20分别运行TRIM与全轨迹重建，核对是否因实现或超参差异产生表中精度差，并同时报告多次运行误差棒。
+
+[论文与公开讨论](https://openreview.net/forum?id=meVGXdnvk6) · [PDF](https://openreview.net/pdf?id=meVGXdnvk6) · [返回索引](#contents)
+
+### [Continuous Memory Machines](<https://openreview.net/forum?id=cKscm6ONRj>) {#paper-cKscm6ONRj}
+
+**中文标题**: 连续记忆机器
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 矩阵值长短时记忆循环架构，借鉴生物快慢时间尺度，但无神经数据或硬件验证
+
+**推荐等级**: 简要提及
+
+**关键词**: 循环神经网络、记忆机制、矩阵状态、多时间尺度、计算建模、连续时间模型
+
+**评分**: 7.97/10
+
+**同行评审**: 4、3、2、3 分 · 均分 3.00/4 · 平均置信度 3.50
+
+**亮点**: 为循环网络引入矩阵化短时与长时记忆双存储解耦，模拟生物的快速神经元级处理与长期保留并行。
+
+**核心优势**: 将短时神经元级活动模式与持久长时记忆通过Transformer双向读写解耦，在排序泛化与可解释注意力上展示了记忆分工的可分析性。
+
+**研究局限**: 作为会议论文缺乏与生物神经环路尺度的直接对应验证，且与现有记忆增强架构（如记忆Transformer、状态空间模型）的对比深度和跨任务稳健性仍待检验。
+
+**目标读者**: 循环神经网络架构研究者、计算神经科学与系统生物学中关注工作记忆与长时记忆解耦的学者。
+
+**推荐理由**: 该研究提出连续记忆机（CMM），通过矩阵值短时与长时记忆状态分离加工与存储，解决了传统RNN中单向量状态的信息瓶颈。其设计模拟了生物神经系统在快速神经元处理与长期保持之间的平衡，为理解大脑多时间尺度记忆机制提供了可计算的理论框架，并可能启发新型神经形态计算架构。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在序列排序上CMM取得所有模型最低测试损失，数倍优于去掉长时记忆的消融CMM-STM，并在K=20少样本回归中把准确率提高至两个消融模型的两倍以上，且消融窗口已覆盖整个回合，这支持循环更新的记忆参与了计算而非只提供历史访问。审稿人分歧集中在概括强度与机制归因：迷宫仅3个种子且波动大、Welch检验约p≈0.47，Copy任务长窗口消融反而更优，STM查询几乎只注意零值sink，故增益可能来自Transformer的FFN表达力而非记忆交互；此外参数匹配但未计算匹配，Copy-100每步约慢两倍、峰值显存约35倍。编辑建议补做FFN-only对照：去掉注意力和LTM、仅保留Transformer的FFN更新，在迷宫、排序与少样本回归上重跑并增加种子，同时测试推理时置零LTM的退化情况。
+
+[论文与公开讨论](https://openreview.net/forum?id=cKscm6ONRj) · [PDF](https://openreview.net/pdf?id=cKscm6ONRj) · [返回索引](#contents)
+
+### [ReLIF: Exploiting Temporal Parallelism through Finite-Time Coalescence in Spiking Neural Networks](<https://openreview.net/forum?id=avqoWQM7j2>) {#paper-avqoWQM7j2}
+
+**中文标题**: ReLIF：利用脉冲神经网络中的有限时间状态合并实现时间并行性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · SNN时序并行执行加速，属神经形态计算效率，无生物机制
+
+**推荐等级**: 深度解读
+
+**关键词**: 脉冲神经网络、时间并行、状态合并、计算建模、硬件加速、递归网络
+
+**评分**: 7.83/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: ReLIF通过有限时间状态合并实现脉冲神经网络的精确时间并行化，将串行瓶颈转化为并行加速。
+
+**核心优势**: 提出有限时间状态合并理论，并设计Coalescent Chunking精确执行方案，在保持精度的同时获得显著加速（最高22倍反向核加速）。
+
+**研究局限**: 主要针对LIF类神经元模型，对更复杂神经元动力学（如自适应阈值、多室模型）的适用性未验证；加速比依赖于输入序列的负值程度，实际工作负载下可能波动。
+
+**目标读者**: 计算神经科学、脉冲神经网络、深度学习系统优化研究者
+
+**推荐理由**: 该研究针对脉冲神经网络（SNN）因递归状态导致的时序串行瓶颈，提出ReLIF模型与Coalescent Chunking算法，通过有限时间状态合并实现时间并行化。这一创新不仅显著提升SNN仿真效率，为大规模脑模拟提供新工具，也深化了对神经元状态动态与计算并行性的理论理解，对计算神经科学和神经形态工程具有重要参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在固定τ_m=2的ReLIF下，经训练网络电流测得的约98%长度32 chunk在内部有限时间内合并到零态（平均约5步），理论证书与CUDA实现保证与逐步执行一致（零脉冲不匹配，误差≤2.4×10⁻⁷）；在保持神经元与接口不变、仅改调度的匹配串行CUDA ReLIF上，端到端推理与训练吞吐分别提升1.07–1.30倍和1.22–1.50倍，说明调度收益确实存在。审稿人主要分歧在于：38倍等头条加速混入了后端替换效应，τ_m、软重置与长时程任务缺乏消融，语言建模困惑度改善原因未解释，物理神经形态延迟未测。编辑建议优先复现：在τ_m∈{2,4,8}且固定随机种子下，加入匹配串行CUDA LIF与固定边界硬重置分块LIF，报告合并率、脉冲发放率、精度和吞吐，以分离合并动力学与实现收益。
+
+[论文与公开讨论](https://openreview.net/forum?id=avqoWQM7j2) · [PDF](https://openreview.net/pdf?id=avqoWQM7j2) · [返回索引](#contents)
+
+### [SpikeHENA: Spiking Hybrid Encoding and Nonlinear Approximation for Training-Free LLM-to-SNN Conversion](<https://openreview.net/forum?id=3useo7znsf>) {#paper-3useo7znsf}
+
+**中文标题**: SpikeHENA：用于免训练大语言模型到脉冲神经网络转换的脉冲混合编码与非线性近似
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · LLM到SNN免训练转换，工程效率导向无生物机制
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、LLM转换、非线性逼近、训练免转换、稀疏通信、时间步
+
+**评分**: 7.78/10
+
+**同行评审**: 2、4、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: SpikeHENA通过两阶段混合编码和专用脉冲非线性单元，实现了免训练的LLM到SNN高保真转换，在极少时间步下保持精度并大幅降低能耗。
+
+**核心优势**: 首次系统性地解决了LLM中Softmax、RMSNorm、SiLU等关键非线性操作的脉冲化难题，且无需重新训练，在BERT和四个LLM上验证了有效性，兼具方法创新与实用价值。
+
+**研究局限**: 实验仅涵盖零样本准确率和困惑度，缺乏对推理速度、硬件部署可行性和更广泛任务（如生成、推理）的评估；与前沿SNN转换方法（如基于校准或微调的方法）的全面比较不足。
+
+**目标读者**: 神经形态计算、脉冲神经网络、高效大模型部署及计算神经科学领域的研究者与工程师
+
+**推荐理由**: 该研究提出SpikeHENA框架，实现了预训练大语言模型到脉冲神经网络的无训练转换，通过混合编码与非线性逼近解决了Softmax、RMSNorm等关键操作在脉冲域难以高保真实现的瓶颈。对神经科学读者而言，这不仅展示了脉冲计算在复杂认知任务上的可行性，也为理解大脑稀疏编码与能量高效计算提供了可借鉴的工程模型。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在T=44时，SpikeHENA无需训练即可将BERT及四个LLM（含72B AWQ模型）转换，零样本平均准确率仅下降0.12–0.64个百分点，并将混合编码与脉冲化Softmax、RMSNorm、SiLU结合。审稿人的主要分歧在于效率证据：BERT实测显示吞吐量约高12.5%、GPU板级能耗低4.6%，但LLM的31.2%–32.5%仅为突触计算估计；计入访存与复用后，72B模型的节省可降至约6%–9%，且缺少神经形态硬件验证。另一局限是LLM实验缺少与LAS等方法的同预算比较，超短时间步表现未充分展示。建议复现时在相同权重截断和脉冲预算下，与LAS比较OPT/LLM的准确率，并同时报告完整能耗拆分。
+
+[论文与公开讨论](https://openreview.net/forum?id=3useo7znsf) · [PDF](https://openreview.net/pdf?id=3useo7znsf) · [返回索引](#contents)
+
+### [From Latent Loops to Better Navigation: Understanding Diffusion-Based World Models with Cognitive-Map-Inspired Dynamics](<https://openreview.net/forum?id=mzgHh8GjeF>) {#paper-mzgHh8GjeF}
+
+**中文标题**: 从潜在环路到更优导航：理解基于扩散的世界模型与认知地图启发的动力学
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 网格与位置细胞启发的导航模型，尚缺动物验证
+
+**推荐等级**: 深度解读
+
+**关键词**: 扩散模型、认知地图、持久同调、空间导航、表征学习、计算建模
+
+**评分**: 7.50/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 用认知地图理论解析扩散世界模型的潜在空间结构，并提出脑启发的网格-位置细胞动力学模块提升长程导航稳定性。
+
+**核心优势**: 首次将拓扑数据分析（持续同调）与认知地图理论结合，揭示扩散世界模型中的低维空间表征及其不稳定性，并设计结构化空间先验进行增强，方法新颖且实验支持充分。
+
+**研究局限**: 实验主要基于真实世界导航数据集，缺乏与神经生理数据的直接对比；因果性证据有限，且模型规模与泛化能力未充分探讨。
+
+**目标读者**: 计算神经科学、机器学习与机器人导航、认知科学研究者
+
+**推荐理由**: 本文通过认知地图理论视角，利用持久同调分析扩散式导航世界模型的潜空间结构，发现其自发形成低维空间表征，但该结构在层级和长时程自回归中不稳定。这一工作架起了计算神经科学与人工智能的桥梁，为理解导航中的地图样表征提供了新工具，并提示稳定性是未来模型优化的关键方向。
+
+**综合评审与复现建议**: 最有证据支持的发现来自消融实验：在冻结的扩散导航世界模型上加入动作条件化的多尺度网格—位置结构化条件后，在真实导航数据上，RECON的ATE由1.057降至0.959、FVD由191.096降至169.855，且优于通用MLP条件、恒等转移及去除胜者全取等变体；作者报告的持续同调分析还显示部分中间层存在环状潜在结构，H1持续性与轨迹误差相关（r=−0.492）。审稿人主要分歧在于：这些环是否真反映空间编码而非视觉—时间连续性，PCA(16维)加Isomap(10维)降维与绝对阈值0.1是否造成伪影，以及网格—位置分析到架构设计之间的机制联系是否成立；此外WTA如何反向传播、连续位移到离散环面的映射、跨训练随机种子与多骨干的稳定性均缺少交代。编辑建议优先复现一项对照：在保持视觉与时间统计不变、仅打乱空间对应的条件下重做持续性分析与导航评测，并同时报告原始潜表示及不同降维/阈值下的结果，以检验环结构与导航增益的空间归因。
+
+[论文与公开讨论](https://openreview.net/forum?id=mzgHh8GjeF) · [PDF](https://openreview.net/pdf?id=mzgHh8GjeF) · [返回索引](#contents)
+
+### [Score Broadcast and Decorrelation: A General Framework for Broadcast-Based Credit Assignment](<https://openreview.net/forum?id=k4jC1dafsQ>) {#paper-k4jC1dafsQ}
+
+**中文标题**: 分数广播与去相关：一种基于广播的信用分配的通用框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 广播式信用分配理论，为三因子学习规则提供神经科学依据
+
+**推荐等级**: 深度解读
+
+**关键词**: 信用分配、广播机制、反向传播、去相关、生物可塑性、计算建模、损失函数
+
+**评分**: 7.45/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 统一多种损失函数的广播式信用分配框架，为神经科学三因子学习规则提供严格数学基础。
+
+**核心优势**: 将EBD框架从MSE推广到一般可微损失，提出得分广播与去相关原则，理论优雅且具有神经科学启发性。
+
+**研究局限**: 实验仅在CIFAR-10和Tiny ImageNet上验证，缺乏更复杂任务和神经生理数据支持；理论假设较强，实际生物合理性待进一步检验。
+
+**目标读者**: 计算神经科学、机器学习理论、类脑计算和系统神经科学研究者
+
+**推荐理由**: 该研究提出了Score Broadcast and Decorrelation (SBD)框架，将基于广播的信用分配机制从均方误差损失推广到一般可微损失函数。SBD通过最优估计量的随机正交性实现隐藏层误差广播，无需反馈权重与前向权重匹配，为理解大脑如何解决信用分配问题提供了新的理论视角。该框架不仅深化了生物合理学习算法的理论基础，还为设计更高效的神经网络训练方法提供了可能，对计算神经科学和机器学习交叉领域具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：把广播信号由MSE误差推广为损失对末层输出的梯度（score），在CIFAR-10和Tiny ImageNet上较DFA、EBD、NN-GEVB明显改善；Tiny ImageNet上普通SBD与扩展SVE在同一优化设置下分别为28.3%和31.4%，支持SVE的增益，但CIFAR-10的对比同时改变了批大小（16到64）和初始学习率（1e-4到4e-4）。评审分歧在于理论增量是否足够：多数认为从MSE正交性到一般损失score是较直接的推广，且生物合理性未明显超越EBD；尚存局限包括仅限小规模图像分类、缺少Transformer或大输出维度验证、总体群最优正交性与有限特征/矩估计的实际更新之间联系未闭合，以及反驳阶段新增的Lyapunov收敛分析尚未独立核验。建议复现检查：在完全匹配的CIFAR-10设置下对比SBD与SVE，并报告有效秩与输出维度变化下的表现。
+
+[论文与公开讨论](https://openreview.net/forum?id=k4jC1dafsQ) · [PDF](https://openreview.net/pdf?id=k4jC1dafsQ) · [返回索引](#contents)
+
+### [Spiking DGCNN: Max-First Graph Spiking Networks for Efficient Point Cloud Learning](<https://openreview.net/forum?id=UAUwDIekdq>) {#paper-UAUwDIekdq}
+
+**中文标题**: 脉冲DGCNN：面向高效点云学习的最大优先图脉冲网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 脉冲图网络点云学习，Max-First规则与能耗估计，属神经形态计算
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、图神经网络、点云学习、EdgeConv、最大优先规则、能效计算、类脑计算、机器学习
+
+**评分**: 7.42/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 脉冲图神经网络中‘先最大池化后脉冲化’的规则，以极低能耗逼近传统点云网络精度，为事件驱动图学习提供新范式。
+
+**核心优势**: 提出Max-First Spiking Rule，解决了脉冲化EdgeConv中特征量化损害信用分配的瓶颈，在ModelNet40上以T=1达到91.77%，且能耗降低约50倍，方法简洁有效。
+
+**研究局限**: 仅在点云分类基准上验证，缺乏在更复杂图任务（如分子图、社交网络）上的泛化证据；APTEC模块的伪时间机制与生物合理性关联较弱，且与最新非脉冲图网络（如Graphormer）的对比缺失。
+
+**目标读者**: 脉冲神经网络、图神经网络、点云处理及神经形态计算领域的研究者与工程师
+
+**推荐理由**: 该研究针对脉冲神经网络与图点云网络结合时的性能退化问题，提出Max-First脉冲规则，在邻域聚合前保留连续特征以完成选择，再经脉冲神经元量化。这一设计显著提升了脉冲DGCNN的准确率与能效，为事件驱动视觉和类脑计算提供了新思路。对神经科学读者而言，它揭示了脉冲时序编码与图结构信息处理的兼容机制，有望启发更生物合理的视觉皮层模型与高效神经形态硬件。
+
+**综合评审与复现建议**: 最具证据支持的发现是：在骨干固定、仅改变算子顺序的消融中，将邻域最大值聚合置于脉冲生成之前，可把ModelNet40准确率从T=1的79.09%提升至91.77%、T=4的84.11%提升至92.18%，S3DIS mIoU也从38.38%升至48.18%（T=1），这一方向在分类与稠密预测上一致，属于可复用的实现层面结论。审稿人分歧集中在方法与能效范围：多位评审指出APTEC在S3DIS上反而降至42.23% mIoU，T=1即已获得多数阈值增益，伪时间积累与静态门控的区分不足；作者报告的五次运行统计与理论突触耗能估计由作者补充，审稿人仍认为kNN构建、T次膜更新与阈值计算未计入。建议复现检查：在T=1下用匹配有效阈值的静态门控替换APTEC，并同时报告相同输入规模下的实测时延与内存。
+
+[论文与公开讨论](https://openreview.net/forum?id=UAUwDIekdq) · [PDF](https://openreview.net/pdf?id=UAUwDIekdq) · [返回索引](#contents)
+
+### [Delta SNN: Learning Time-Variant Synaptic Weights in Spiking Neural Networks for Event Vision](<https://openreview.net/forum?id=rTpoNzwXu1>) {#paper-rTpoNzwXu1}
+
+**中文标题**: Delta SNN：脉冲神经网络中学习时变突触权重用于事件视觉
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 事件视觉SNN时变突触机制，但任务为通用视觉非神经科学
+
+**推荐等级**: 深度解读
+
+**关键词**: 脉冲神经网络、事件视觉、时变突触权重、深度学习、计算建模、神经形态工程
+
+**评分**: 7.42/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: Delta SNN通过时间可变异突触权重，在保持脉冲神经网络高效性的同时显著提升对事件视觉动态的建模能力。
+
+**核心优势**: 提出了一种轻量级的时间可变异突触框架，结合二值突触路由实现稀疏加法推理，在多个事件视觉任务上以极小开销持续超越强基线，并提供了理论表达能力增益的证明。
+
+**研究局限**: 实验仅在三个事件视觉任务上验证，缺乏与其他时序自适应方法（如时间注意力、动态权重）的系统比较；理论分析局限于表达能力，未涉及学习动态或泛化保证；实际硬件部署的能效优势尚未实测。
+
+**目标读者**: 脉冲神经网络、事件视觉、神经形态计算及边缘AI领域的研究者与工程师
+
+**推荐理由**: 本文针对脉冲神经网络（SNN）处理事件相机数据时权重共享的局限性，提出Delta SNN框架，通过学习时变突触权重来捕捉事件流的时空异质性。该工作将神经科学中的突触可塑性思想与深度学习相结合，为事件视觉任务提供了更灵活的计算模型，有望推动神经形态计算和生物 plausible 网络设计的发展。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在共享突触主干上加入紧凑的时变低秩调制与二值路由，可在三个事件视觉任务和多骨干上稳定提升性能，如Gen1 mAP@50:95由40.4%升至43.3%、HAR-DVS精度由49.2%升至51.4%，且Lava功能仿真支持其可用脉冲触发累加实现。评审分歧主要在理论：作者更正了理论并补充二值路由下的构造性分离；但评审指出式(9)仅比较上界、且时变投影与固定权LIF引理的适用性仍待严格论证。编辑建议补做一项参数与计算严格匹配的复现检查：在同一Gen1配置下对比原SNN强配置、静态辅助路径及Delta SNN，并同步报告单样本延迟与完整能耗核算。
+
+[论文与公开讨论](https://openreview.net/forum?id=rTpoNzwXu1) · [PDF](https://openreview.net/pdf?id=rTpoNzwXu1) · [返回索引](#contents)
+
+### [SpikeMoE: Brain-Inspired Competitive Routing for Flexible Spiking Mixture-of-Experts](<https://openreview.net/forum?id=HM2yW3MmCx>) {#paper-HM2yW3MmCx}
+
+**中文标题**: SpikeMoE：受脑启发的竞争性路由实现灵活的脉冲专家混合模型
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 脉冲MoE路由借鉴CA1竞争抑制，但仅基准性能验证
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、混合专家模型、海马CA1、侧抑制、k-WTA、计算建模、类脑计算
+
+**评分**: 7.05/10
+
+**同行评审**: 3、2、4 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 受海马CA1竞争抑制启发的脉冲k-WTA路由，将神经元级脉冲动力学与模型级稀疏专家选择统一到可端到端训练能效框架中。
+
+**核心优势**: 首次提出基于离散脉冲计数的竞争性Top-K路由机制（含侧抑制与不应期），并系统验证了SNN+MoE在视觉、语言与多模态缺失条件下的性能-能效折中。
+
+**研究局限**: 核心路由仅映射CA1竞争抑制的单一机制，缺乏对生物竞争动力学的定量拟合或实证；能量效率评估依赖仿真/理论估算而非真实神经形态硬件，对比基准以SNN基线为主，对ANN优势的边际贡献有限。
+
+**目标读者**: 脉冲神经网络与神经形态计算研究者、稀疏混合专家模型架构师，以及对生物路由机制启发的计算神经科学家。
+
+**推荐理由**: 该工作将海马CA1区的竞争-抑制机制抽象为脉冲k-WTA路由器，用于脉冲混合专家模型，实现了受生物启发的灵活条件计算。对神经科学读者而言，它展示了如何从环路竞争原理中提取可计算规则，并为研究脉冲活动驱动的专家选择提供了新视角。
+
+**综合评审与复现建议**: 现有证据最支持的具体发现是：在视觉、语言与多模态基准上，采用脉冲k-WTA路由器（含侧向抑制和不应期）的SpikeMoE相对SNN骨干取得提升，且在缺失模态条件下保持稳健，但该结论未与同骨干下的常规Top-K/softmax路由进行控制比较，因而无法单独归因于竞争性脉冲路由。审稿人主要分歧在于：三位评审认可架构思路和实验广度，但soundness评分仅1–2，指出MoE替换FFN本身、显式负载均衡损失、理论能量估计及两阶段缺失模态策略的判据不清均削弱归因；作者在回复中补充结果，领域主席据此接受。编辑建议复现检查：在同一SNN骨干、相同专家数与训练预算下，设置常规Top-K/softmax路由、k-WTA路由及负载均衡损失开关的因子对照，并报告专家利用熵与负载方差。
+
+[论文与公开讨论](https://openreview.net/forum?id=HM2yW3MmCx) · [PDF](https://openreview.net/pdf?id=HM2yW3MmCx) · [返回索引](#contents)
+
+### [Solver-Skipping Backpropagation: Efficient Training of Continuous-Time Neural Networks](<https://openreview.net/forum?id=WngfgqUByS>) {#paper-WngfgqUByS}
+
+**中文标题**: 求解器跳过反向传播：连续时间神经网络的高效训练
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学 / 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 连续时间网络训练加速，含自旋振荡器神经形态器件实验
+
+**推荐等级**: 深度解读
+
+**关键词**: 神经常微分方程、连续时间网络、反向传播、梯度近似、计算建模、高效训练
+
+**评分**: 7.05/10
+
+**同行评审**: 3、3、4 分 · 均分 3.33/4 · 平均置信度 2.00
+
+**亮点**: SSBP通过一步梯度近似将连续时间神经网络反向传播成本从O(Ls)降至O(1)，在不牺牲性能的前提下大幅提升训练效率。
+
+**核心优势**: 方法简洁有效，理论分析清晰，实验覆盖多种CTNN模型、任务和求解器，并在神经形态器件上验证了实用性，具有较高的可复现性和传播价值。
+
+**研究局限**: 一步梯度近似的理论保证可能依赖于特定条件（如求解器平滑性、步长），在更复杂动力学或刚性ODE上的泛化性未充分探讨；实验主要对比BPTT，缺乏与其它高效训练方法的系统比较；神经科学应用深度有限。
+
+**目标读者**: 计算神经科学、机器学习、神经形态工程及科学计算领域的研究者
+
+**推荐理由**: 该研究针对连续时间神经网络训练中ODE求解器反向传播带来的计算与内存瓶颈，提出Solver-Skipping Backpropagation（SSBP）方法：前向积分保持不变，但在反向传播中绕过求解器内部步骤，利用积分区间信息构造单步梯度近似。该策略在保持建模表达能力的同时显著降低训练开销，为神经常微分方程、脉冲神经网络等连续时间模型的大规模应用提供了可落地的优化思路，对计算神经科学中复杂动力学系统的拟合与推断具有直接方法学价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在保持前向积分不变的情况下，SSBP将反向传播计算与内存从O(Ls)降至O(1)，并在Neural ODE、CT-RNN、LTC及多种求解器上报告了与BPTT相当、训练时间和峰值内存显著降低的结果（五轮实验），附录还给出梯度公式与伪代码；但评审指出其与Euler Gradient Approximation的数学关系未厘清，主结果采用测试集最优epoch且窗口随机重叠划分，LTC还使用了任务特定的保持衰减变体而未在主表中并列标准版本，部分差异在1个标准差内。编辑建议复现时用验证集选检查点、记录级或时间顺序划分，并在匹配区间定义下将标准与变体LTC及一步粗求解器基线并列比较，同时报告梯度对齐随区间长度和序列长度的变化。
+
+[论文与公开讨论](https://openreview.net/forum?id=WngfgqUByS) · [PDF](https://openreview.net/pdf?id=WngfgqUByS) · [返回索引](#contents)
+
+### [KFC-SNN: A Kalman-Filtered Complex-Valued Spiking Neural Network for Robust Temporal Learning](<https://openreview.net/forum?id=FUoYzhoj4l>) {#paper-FUoYzhoj4l}
+
+**中文标题**: KFC-SNN：用于鲁棒时间学习的卡尔曼滤波复值脉冲神经网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 卡尔曼滤波复数脉冲网络，生物启发但仅音频文本分类
+
+**推荐等级**: 简要提及
+
+**关键词**: 脉冲神经网络、卡尔曼滤波、复数网络、时间学习、鲁棒性、计算建模
+
+**评分**: 7.01/10
+
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 将卡尔曼滤波的预测-校正原理与复数脉冲表示融合，为噪声环境下的脉冲神经网络时序学习提供了生物可解释的鲁棒计算框架。
+
+**核心优势**: 提出了一种统一的膜电位调节凸优化框架，将KF作为二次实例，并引入虚部脉冲实现活动依赖性抑制，在音频和长序列任务中展示了抗扰动能力。
+
+**研究局限**: 实验验证局限于音频和长文本分类，缺乏与主流SNN基线在更广泛时序任务（如神经形态数据集、强化学习）上的全面比较；复数脉冲的生物学合理性及硬件实现成本未充分讨论。
+
+**目标读者**: 脉冲神经网络、计算神经科学、神经形态工程及鲁棒时序机器学习研究者
+
+**推荐理由**: 该研究提出KFC-SNN，将卡尔曼滤波的预测-校正原理与复数脉冲神经网络结合，以增强时序学习的鲁棒性。其核心创新在于用估计理论框架重新诠释生物启发的门控机制，为理解神经元如何整合历史信息与当前输入提供了新视角。对神经科学读者而言，这项工作不仅展示了脉冲网络在噪声环境下的可靠性提升，更提示了预测编码与神经动力学之间的潜在联系，值得计算神经科学家关注。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在统一使用Hilbert编码的条件下，KFC-SNN在SHD和ESC-50随机噪声扰动下相对所比较的脉冲基线取得稳健性提升，完整四因素消融也支持虚部尖峰通路的抑制作用；但去除KF仅使扰动SHD准确率从81.20%降至80.12%，固定预测器效果与局部学习几乎相同，且局部学习将预测误差从1.18降至0.38时受扰准确率仅由80.9%升至81.3%，预测器质量与稳健性增益的对应关系不清。审稿人主要分歧在KF的独立贡献、复杂值相对实值双流设计的必要性，以及长序列实验与实测推理开销不足。建议在相同预测器、训练预算下比较差异自适应增益、固定增益和逐神经元可学习增益，并报告训练与推理时延随序列长度的变化。
+
+[论文与公开讨论](https://openreview.net/forum?id=FUoYzhoj4l) · [PDF](https://openreview.net/pdf?id=FUoYzhoj4l) · [返回索引](#contents)
+
+### [Vmem-$\varphi$: Low-Compute Out-of-Distribution Detection in Spiking Neural Networks from Membrane-Potential Statistics](<https://openreview.net/forum?id=F97F54tj13>) {#paper-F97F54tj13}
+
+**中文标题**: Vmem-φ：基于膜电位统计的脉冲神经网络低算力分布外检测
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · SNN膜电位统计用于事件相机OOD检测，属神经形态计算机制，但无生物或硬件实证
+
+**推荐等级**: 不推送
+
+**关键词**: 脉冲神经网络、膜电位、OOD检测、事件相机、低计算、神经形态计算
+
+**评分**: 7.00/10
+
+**同行评审**: 2、3、4 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 利用脉冲神经网络内部膜电位统计量实现低计算开销的分布外检测，并引入事件相机腐蚀基准Gen1-C。
+
+**核心优势**: 首次系统性地将亚阈值膜电位动态作为SNN中OOD检测的内部信号，方法简单且计算高效，同时提供了面向事件相机的腐蚀基准数据集，填补了SNN可靠性评估的空白。
+
+**研究局限**: 仅在单一事件相机数据集（Gen1）和特定腐蚀类型上验证，缺乏跨数据集、跨SNN架构的泛化性证明；与标准OOD检测方法的对比不充分，且未讨论膜电位统计对网络训练和推理的额外开销。
+
+**目标读者**: 脉冲神经网络、事件相机视觉、边缘AI与模型可靠性（OOD检测）研究者，以及计算神经科学中关注脉冲动力学与鲁棒性的学者
+
+**分类依据**: 本文提出利用脉冲神经元膜电位（Vmem）的亚阈值统计量进行分布外（OOD）检测，为低算力SNN部署提供了新思路。该方法不依赖模型输出或额外计算组件，直接挖掘神经元内部动力学信号，在事件相机目标检测等场景中具有实用价值。对神经科学读者而言，这展示了神经元亚阈值动态作为表征分布偏移的敏感指标，为理解SNN内部信息处理及开发神经形态计算中的鲁棒性监测提供了方法学启示。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在Prophesee Gen1的Gen1-C六类传感器型直方图扰动、五级严重度基准上，基于亚阈值膜电位统计的MDD在最高严重度下用64帧得分平均，对5/6类扰动AUROC超过0.88；Table 5报告MDD平均AUROC 0.809，最强基线0.624，且消融支持特征组合有用。评审主要分歧在于膜电位信号是否比输入事件统计、脉冲计数等更优尚未隔离——缺仅用输入统计的对照，且SpikeYOLO上空间dropout仅0.450–0.770、翻转极性近随机，轻度扰动弱；MCU计时未含膜电位采集与传输。编辑建议补做一项同协议复现：在相同序列与校准下，加跑纯输入直方图统计监测器，并以留一扰动族检验清洁拟合的泛化。
+
+[论文与公开讨论](https://openreview.net/forum?id=F97F54tj13) · [PDF](https://openreview.net/pdf?id=F97F54tj13) · [返回索引](#contents)
+
+### [Piecewise Few-Spikes Neurons: Nonlinear Function Approximation for Provable and Efficient ANN-to-SNN Conversion](<https://openreview.net/forum?id=YyzpHfaFn8>) {#paper-YyzpHfaFn8}
+
+**中文标题**: 分段少脉冲神经元：用于可证明且高效ANN-to-SNN转换的非线性函数逼近
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 分段少脉冲神经元改进ANN-to-SNN转换，属神经形态计算
+
+**推荐等级**: 简要提及
+
+**评分**: 6.86/10
+
+**同行评审**: 4、4、3 分 · 均分 3.67/4 · 平均置信度 2.67
+
+**亮点**: 为ANN-to-SNN转换提供可证明误差界的分段少脉冲神经元，理论严谨且高效。
+
+**核心优势**: 提出具有显式理论收敛保证和误差界的分段少脉冲神经元，在精度与延迟之间建立可量化的数学权衡。
+
+**研究局限**: 实验仅在标准视觉基准上验证，缺乏神经形态硬件部署和跨任务泛化证据；理论假设可能限制实际复杂网络的适用性。
+
+**目标读者**: 计算神经科学、脉冲神经网络、神经形态工程和机器学习理论研究者
+
+**推荐理由**: 该研究分析脉冲神经网络转换中的非线性表示与激活分辨率问题，并提出分段少脉冲神经元模型，属于计算神经科学中脉冲神经网络的理论与建模范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是PWFS在视觉与语言模型上较好地保持原始ANN精度：EfficientNet-B0达77.43%（ANN 77.72%），GPT-2在WikiText-103上困惑度37.47（ANN 37.38），并能逼近GELU、SiLU、Sigmoid，理论给出分段误差与编码误差合成上界（M+K步）。评审分歧在于：一位认为优势须限定为特定FS编码或构造性程序，且分段编码的通用表达力陈述受质疑；另一位指出同预算优势不稳定且依赖标定，Proposition C.3下界存在反例待更正，完整脉冲执行与端到端时延、能耗未验证。编辑建议进行匹配总时间步与输入范围的复现检查，并明确各网络算子是否真正转为脉冲计算。
+
+[论文与公开讨论](https://openreview.net/forum?id=YyzpHfaFn8) · [PDF](https://openreview.net/pdf?id=YyzpHfaFn8) · [返回索引](#contents)
+
+### [Fixed-Input State Dependence of Residual Transmission in Spiking Neural Networks](<https://openreview.net/forum?id=gbzRgMFFW6>) {#paper-gbzRgMFFW6}
+
+**中文标题**: 脉冲神经网络中残差传输的固定输入状态依赖性
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · SNN残差状态依赖机制，含DVS手势数据
+
+**推荐等级**: 不推送
+
+**评分**: 6.85/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 固定残差输入下SNN的脉冲输出仍依赖膜电位历史，揭示了阈值边界几何对脉冲身份与下游计算的精细控制。
+
+**核心优势**: 通过固定合并输入仅替换状态，严格隔离并刻画了SNN中状态依赖的残差传输，推导出精确切换判据，并在多个任务与模型上验证了阈值边界附近的集中切换现象，为理解SNN的时序计算提供了新视角。
+
+**研究局限**: 分析局限于LIF/PLIF等简化神经元模型，实际SNN中更复杂的树突计算与学习动态未涉及；实验主要基于视频伪造检测等特定任务，向更广泛神经科学问题的外推需谨慎。
+
+**目标读者**: 脉冲神经网络研究者、计算神经科学家、类脑计算与神经形态工程领域学者
+
+**分类依据**: 该研究分析脉冲神经网络中残差连接的状态依赖性，属于类脑计算与机器学习方法学，虽非直接神经科学本体，但对脉冲神经网络建模与类脑计算具有潜在推动作用。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在固定加法后的合并输入、仅替换保留膜状态时，LIF/PLIF 后加法神经元的脉冲开关精确发生在两个状态贡献跨过放电边界时；SpikeDF 中相邻跨视频状态替换使深层残差输出中 11.5–15.3% 翻转，而平均输出变化至多 0.74 个百分点，S3.0 处13.33%脉冲翻转仅对应−0.04个百分点平均发放率变化，且仅传播这些翻转脉冲即改变检测分数。审稿人分歧在于该阈值判据是否具有残差特异性、最近供体匹配能否代表自然状态波动；局限包括下游未递归重算、缺少计数与方向匹配的随机脉冲对照，以及边界占用诊断主要依赖单带宽八站点相关。编辑建议开展一次复现检查：在相同视频与时间窗内，对每站替换后按发放计数和方向匹配生成随机脉冲替代，并递归更新后续膜状态，比较翻转率、站点排序和检测分数是否仍保持。
+
+[论文与公开讨论](https://openreview.net/forum?id=gbzRgMFFW6) · [PDF](https://openreview.net/pdf?id=gbzRgMFFW6) · [返回索引](#contents)
+
+### [Pair-Aware Self-Contrastive Learning in Spiking Neural Networks](<https://openreview.net/forum?id=5NBFbyOBUZ>) {#paper-5NBFbyOBUZ}
+
+**中文标题**: 脉冲神经网络中的成对感知自对比学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 脉冲网络自对比学习改进，仅图像事件数据集验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.82/10
+
+**同行评审**: 3、2、3 分 · 均分 2.67/4 · 平均置信度 2.67
+
+**亮点**: 在脉冲神经网络中引入跨分支脉冲对应性评估，使局部自对比学习更契合关系型配对构建。
+
+**核心优势**: 针对SCFF中关系型配对与活动型 goodness 评估的不匹配问题，提出关系感知的局部 goodness 函数，并在多个静态图像和事件相机数据集上验证了显著性能提升（最高10.71个百分点）。
+
+**研究局限**: 方法本质上是SCFF的改进而非全新范式，且实验局限于基准数据集，缺乏对生物合理性或神经科学机制的深入探讨；跨架构泛化性未充分验证。
+
+**目标读者**: 脉冲神经网络、自监督学习、计算神经科学和类脑计算领域的研究者
+
+**推荐理由**: 该研究提出脉冲神经网络的新型自监督学习机制，直接关联计算神经科学中的生物合理学习与脉冲编码建模，属于核心域。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在固定骨干、神经元模型、配对构造、优化器与逐层训练预算的匹配对照下，引入跨分支脉冲对应性（相对边际发放活动的共激活关系信号）并与活动证据项结合，能在六个静态图像和两个事件数据集上稳定优于Spiking SCFF基线；CIFAR-10/CIFAR-100上13个共享阈值设置ordering一致，各自最优阈值下分别提升5.24与8.94个百分点（单种子扫描），CIFAR-100最高报告增益10.71个百分点。审稿人主要分歧在于：SCFF基线是否经过阈值或融合方式调优、特定关系统计量近乎可替换（中心Dice等与完整式相差约1个百分点），以及相对全局反向传播方法仍有明显差距、算力与能耗开销未量化。编辑建议做一项针对性复现：在CIFAR-100上对SCFF与本文方法分别进行方法特定的正负阈值标定（多随机种子），并在固定证据项条件下单独扫描关系项，以确认增益来自对应性准则而非阈值尺度不匹配。
+
+[论文与公开讨论](https://openreview.net/forum?id=5NBFbyOBUZ) · [PDF](https://openreview.net/pdf?id=5NBFbyOBUZ) · [返回索引](#contents)
+
+### [SpikeWeave: Spiking Self-attention across Thousands of Timesteps](<https://openreview.net/forum?id=NzTRW1A1Js>) {#paper-NzTRW1A1Js}
+
+**中文标题**: SpikeWeave：跨数千时间步的脉冲自注意力
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 脉冲自注意力与树突EMA机制，属神经形态计算，但仅序列基准无生物验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.73/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 时序脉冲自注意力架构将序列位置对齐到神经元时间步，利用树突指数移动平均实现长程上下文建模。
+
+**核心优势**: 提出多尺度树突指数移动平均（DEMA）模块，使树突痕迹跨胞体复位保留，并将脉冲自注意力扩展到数千时间步，同时保持稀疏事件驱动计算。
+
+**研究局限**: 实验仅在长序列建模基准上评估，缺乏与主流Transformer在同等计算预算下的直接比较，且未报告能耗的实测数据；消融实验不够全面，证据强度有限。
+
+**目标读者**: 脉冲神经网络、计算神经科学、高效序列建模和神经形态计算研究者
+
+**推荐理由**: 该研究提出利用脉冲神经元内在动力学进行长程序列建模的脉冲自注意力架构，直接属于计算神经科学中的神经形态计算与脉冲网络理论。
+
+**综合评审与复现建议**: 最有证据支持的发现是：该模型将神经元时间与序列位置一一对齐，并让树突指数移动平均（DEMA）状态在胞体复位后持续保留，从而形成跨块的长期上下文；在固定权重干预下，将树突状态在块边界复位后，模型精度由57.42%降至36.72%，配对区间不含零，说明该检点确实依赖跨块树突记忆。审稿人的主要分歧在于：该复位实验使用的是与主模型在归一化、FFN结构及宽度/块大小上不同的ListOps参考变体，且主要在验证子集上进行；同时，缺少与MEGA等连续EMA+分块注意力前驱及匹配非脉冲对照的比较，也缺少运行时间、峰值内存和能耗等实际效率测量，主实验多为单种子。编辑建议：在**完全一致的主模型配置**上复现块边界复位实验，并在独立测试集与多种子条件下报告精度变化及计算开销。
+
+[论文与公开讨论](https://openreview.net/forum?id=NzTRW1A1Js) · [PDF](https://openreview.net/pdf?id=NzTRW1A1Js) · [返回索引](#contents)
+
+### [CLAG-SNN: Compact Local, Abstract Global for Efficient Spiking 3D Point Cloud Recognition](<https://openreview.net/forum?id=QQ74GYa5tD>) {#paper-QQ74GYa5tD}
+
+**中文标题**: CLAG-SNN：用于高效脉冲三维点云识别的紧凑局部与抽象全局框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 仿生物视觉层级原则的脉冲点云识别，含能耗与精度实验
+
+**推荐等级**: 简要提及
+
+**评分**: 6.70/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 3.00
+
+**亮点**: 受生物视觉层级处理启发的脉冲神经网络框架，通过局部紧凑与全局抽象原则，在高效3D点云识别中实现精度与速度的平衡。
+
+**核心优势**: 提出CLAG原则并实例化为包含HSTC和NAAB的层级SNN框架，在多个3D点云基准上同时提升准确率、推理速度并降低能耗，且在小样本下表现稳健。
+
+**研究局限**: 与纯神经科学发现的直接关联较弱，生物合理性主要停留在概念启发层面，缺乏与真实神经数据的验证；实验仅限于3D点云识别任务，跨领域泛化性未知。
+
+**目标读者**: 脉冲神经网络、3D点云识别、神经形态计算和生物启发计算的研究者与工程师
+
+**推荐理由**: 该研究受生物视觉层级处理机制启发，构建脉冲神经网络的计算框架用于点云识别，属于计算与理论神经科学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是CLAG-SNN在点云分类、分割和检测基准上相对基线的经验性增益：作者报告精度提升的同时推理速度最高提高24.4%、理论能耗降低最多约三分之一，且仅用1%训练数据仍有3.32%增益，领域主席也据此认可接收。但审稿人指出证明不成立、假设3将核心关系直接设为前提，且局部HSIC作用于样本均值描述子、NAAB输入仅为坐标与属性均值，难以保证几何结构或语义抽象，理论能耗是否含SVD与Top-K开销亦未验证。建议复现时固定保留率，增设随机剪枝、均值保持损失及反转局部/全局HSIC方向对照，并报告完整端到端耗时与能耗。
+
+[论文与公开讨论](https://openreview.net/forum?id=QQ74GYa5tD) · [PDF](https://openreview.net/pdf?id=QQ74GYa5tD) · [返回索引](#contents)
+
+### [Informed Plastic Attractors for Adaptive Few-Shot Learning](<https://openreview.net/forum?id=bixmDdl5TS>) {#paper-bixmDdl5TS}
+
+**中文标题**: 面向自适应少样本学习的知情可塑性吸引子
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · Hebbian可塑性吸引子少样本学习，属神经形态/生物启发学习
+
+**推荐等级**: 不推送
+
+**评分**: 6.68/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.00
+
+**亮点**: 用信息瓶颈解析设计赫布可塑性矩阵，把梯度无关的权重动力学化为可证明收缩的吸引子，实现无梯度、无回放的少样本自适应。
+
+**核心优势**: 理论刻画与工程效率兼顾：给出期望质心模式的唯一局部收缩不动点与样本级前激活能量耗散分析，并以匹配对照剥离原型细化与可塑头的独立贡献；在CIFAR-100少样本类增量设定下无需梯度或回放即超过NCM及多种增量学习基线。
+
+**研究局限**: 验证仍局限于CIFAR-100与单一ResNet-12骨干，单样本流式设定对真实开放世界的数据分布漂移、噪声标签与长尾不平衡的鲁棒性证据不足；与需大批量查询池的直推式方法的比较带有设定偏差，且理论保证依赖线性化假设，向深度网络训练阶段的普适性尚待检验。
+
+**目标读者**: 少样本与持续学习研究者、计算神经科学中研究突触可塑性与吸引子动力学的学者、边缘部署与终身学习系统工程师
+
+**分类依据**: 该文提出以信息瓶颈设计Hebbian可塑性矩阵的梯度无关学习规则，与神经可塑性建模和生物合理学习算法密切相关，但本体为机器学习理论，非神经科学实证研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在冻结ResNet-12的CIFAR-100少样本类增量学习中，IPA仅凭K个标注样本初始化原型，随后以无梯度、无回放的单样本流更新头部，并在所有会话中高于NCM；在匹配无标签数据访问下亦匹配或超过NCM，且批量转导方法仅在大而均衡的查询池中胜出。审稿人主要分歧在于Hebbian头部的独立贡献：IPA-Approx使用软置信加权原型细化而NCM-r用硬最近质心，二者同时改变头部与细化机制，且去除BC项仅使FSCIL平均精度变化0.12点，LPjD仍不确信，Thch则接受补充对照；另有理论条件（横向对称是否足以保证全权重不动点）和元学习划分、学习率（正文10⁻²与Table 6的10⁻³不一致）及无标签数据预算未充分控制的局限。建议复现时加入与IPA-Approx在预处理、初始化、温度、运行计数、样本顺序和更新预算上完全匹配的“软NCM细化但无Hebbian更新”对照，仅报告二者在相同流上的差值。
+
+[论文与公开讨论](https://openreview.net/forum?id=bixmDdl5TS) · [PDF](https://openreview.net/pdf?id=bixmDdl5TS) · [返回索引](#contents)
+
+### [Time-Adaptive Fractional Spiking Network for Irregular Multivariate Time Series Forecasting](<https://openreview.net/forum?id=IEAVz5ihi7>) {#paper-IEAVz5ihi7}
+
+**中文标题**: 面向不规则多变量时间序列预测的时间自适应分数阶脉冲网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 时间自适应分数阶LIF脉冲网络用于不规则时序预测，含生物启发机制
+
+**推荐等级**: 不推送
+
+**评分**: 6.67/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 将实际观测间隔与分数阶记忆核引入脉冲神经元的膜电位演化，为不规则多元时间序列提供事件驱动的区间感知建模范式。
+
+**核心优势**: TAF-LIF神经元把真实采样间隔与分数阶长时记忆机制耦合进LIF动力学，配合多粒度时间表示与全局周期信息，在不规则采样下保留稀疏事件语义，方法设计与IMTS的部分可观测性在概念上较为契合。
+
+**研究局限**: 本质上是ICLR层次的预测性能改进工作，缺乏对时间自适应分数阶动力学可解释性的理论分析或神经科学实证；实验限于常规公开数据集，未验证跨域迁移，摘要也未给出相对强基线的增益幅度与消融细节，顶刊级证据链不足。
+
+**目标读者**: 从事不规则时间序列建模、脉冲神经网络、事件驱动计算以及计算神经科学中时序动力学建模的研究者与工程师
+
+**分类依据**: 该研究提出脉冲神经网络新架构用于不规则时间序列预测，虽非直接神经科学发现，但其事件驱动稀疏计算范式对计算神经科学的时间编码建模具有潜在迁移价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是TAF-LIF在固定TAFNet骨干、相同训练设置下优于普通LIF、f-LIF和EA-LIF，且四个真实数据集上对比ANN与SNN基线表现有竞争力；评审认为非均匀时间戳分数阶加权与区间自适应τk的公式化合理，补充消融和统计检验支持两核心机制。主要分歧在于增益幅度：MIMIC上MSE仅从f-LIF的0.4246±0.0039降至0.4237±0.0041，且所有数据集均取K=2（历史项至多含一个先前状态增量），增大K并不单调提升，故"持久分数阶记忆"的作用证据有限；此外完整框架尚不支持严格在线增量推理，非可微脉冲的训练机制与复杂度统计需更清晰。建议复现一项解耦对照：在相同骨干下分别仅启用非均匀时间戳分数阶加权（固定τk）与仅启用区间自适应τk，配合逐种子配对检验，并核查K≥2时的历史记忆贡献。
+
+[论文与公开讨论](https://openreview.net/forum?id=IEAVz5ihi7) · [PDF](https://openreview.net/pdf?id=IEAVz5ihi7) · [返回索引](#contents)
+
+### [A Dendritic Neuron with Intra-Branch Nonlinear Modulation for Sequence Modeling](<https://openreview.net/forum?id=E0fwXNGh5P>) {#paper-E0fwXNGh5P}
+
+**中文标题**: 一种用于序列建模的具有分支内非线性调制的树突神经元
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 树突神经元非线性读出，受皮层锥体树突启发，序列任务验证
+
+**推荐等级**: 简要提及
+
+**评分**: 6.45/10
+
+**同行评审**: 2、3、3、2 分 · 均分 2.50/4 · 平均置信度 2.50
+
+**亮点**: 受皮层锥体神经元树突不对称交互启发的非线性读出神经元模型，在长序列建模中实现高效表现。
+
+**核心优势**: 提出远端调制近端读出的机制，模拟树突区室功能分工，并在多个序列任务上验证了单分支条件下的竞争力，S4+NR-DN在Long Range Arena达到87.53%的平均准确率。
+
+**研究局限**: 生物学合理性主要基于类比而非直接实验验证；与现有树突神经元模型的消融对比不够充分；实验主要依赖基准性能，缺乏对内部机制的系统分析。
+
+**目标读者**: 计算神经科学家、机器学习架构研究者、序列建模与神经形态计算领域学者
+
+**推荐理由**: 该研究受皮层锥体树突的区室化非线性整合启发，构建树突神经元计算模型用于序列建模，属于计算神经科学核心范畴。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在相同S4骨干下，NR-DN在LRA六项任务上平均87.53%，高于S4的86.09%和S4-MMDEND的86.10%，且每个神经元仅一个活跃分支；但增益主要来自该模型与S4-MMDEND等对比，尚不能单独归因于DMPR。审稿人的主要分歧是：两位评审肯定其轻量、可嵌入性和与既有神经元的比较，另两位则指出缺少在同一NR-DN架构内替换线性读出或关闭DMPR（γ=0、m=0）的直接消融，未与DendSN及GLU等门控比较，S-CIFAR/SSC种子与误差报告不足，公式、附录与Fig.3(c)数值还存在不一致；DMPR的“抑制线性坍缩”理论仅证明多组分非线性管道不等于单一卷积。复现检查建议在固定骨干、模板、τ初始化与训练日程下，对S-CIFAR100和至少一项LRA，将DMPR替换为线性读出与γ=0，并报告多随机种子均值、标准差及训练后的γ、|m|分布。
+
+[论文与公开讨论](https://openreview.net/forum?id=E0fwXNGh5P) · [PDF](https://openreview.net/pdf?id=E0fwXNGh5P) · [返回索引](#contents)
+
+### [Improved Certified Robustness and Adversarial Attacks for Rate-Encoded Spiking Neural Networks](<https://openreview.net/forum?id=OqQi651YHl>) {#paper-OqQi651YHl}
+
+**中文标题**: 速率编码脉冲神经网络的改进认证鲁棒性与对抗攻击
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 率编码SNN鲁棒性认证与对抗攻击，属神经形态计算理论
+
+**推荐等级**: 不推送
+
+**评分**: 6.44/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 将脉冲神经网络认证鲁棒性半径从指数衰减改进为线性衰减，并统一扩展到有符号率编码，显著缩小了理论与实证鲁棒性的差距。
+
+**核心优势**: 理论贡献清晰且具有实用性：将认证半径的T指数依赖降为线性，使认证鲁棒性在更大延迟下仍具实际意义；同时提出SEA-PGD攻击，形成攻防兼备的完整评估，实验覆盖多个数据集和编码方式。
+
+**研究局限**: 研究局限于率编码SNN的l1认证鲁棒性，未涉及更广泛的编码方案或真实神经形态硬件部署；理论改进虽显著，但距离弥合SNN与ANN鲁棒性鸿沟仍有距离；对神经科学本身的直接启示有限。
+
+**目标读者**: 脉冲神经网络、对抗机器学习、神经形态计算及可信AI领域的研究者与工程师
+
+**分类依据**: 该研究聚焦脉冲神经网络的对抗鲁棒性理论，虽属机器学习与神经形态计算，但与计算神经科学中SNN建模与鲁棒性分析有潜在交叉价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在Bernoulli平滑的发放率编码SNN中，作者将$l_1$认证半径从评审确认的指数衰减$\frac{p_a-p_b}{2T3^{T-1}}$改进为随延迟$T$线性变化的$\frac{p_a-p_b}{2(T+1)}$，并扩展到signed rate encoding；CIFAR-10、CIFAR-100和SVHN上SEA-PGD均优于原SEA。主要局限是理论依赖Bernoulli编码而非SNN动力学，且实验固定时间步；评审还质疑SVHN signed率编码下SEA攻击后精度反升至93.05%与89.35%的原因及式(14)中$z\operatorname{sign}(g)$可能越界。建议复现时固定$T$，核对signed编码攻击实现与翻转后的尖峰取值，并逐项验证上述SVHN精度反升。
+
+[论文与公开讨论](https://openreview.net/forum?id=OqQi651YHl) · [PDF](https://openreview.net/pdf?id=OqQi651YHl) · [返回索引](#contents)
+
+### [Learning Stable Spike Representations for Robust ANN-to-SNN Conversion](<https://openreview.net/forum?id=KDGN82jDWv>) {#paper-KDGN82jDWv}
+
+**中文标题**: 学习稳定的脉冲表征以实现鲁棒的ANN到SNN转换
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · ANN-to-SNN转换鲁棒性正则化，属神经形态计算但无生物机制
+
+**推荐等级**: 不推送
+
+**评分**: 6.25/10
+
+**同行评审**: 4、3、2 分 · 均分 3.00/4 · 平均置信度 3.67
+
+**亮点**: 揭示ANN到SNN转换中鲁棒性由扰动放大与离散脉冲状态间距的交互决定，并提出无需噪声注入的源训练正则化器。
+
+**核心优势**: 理论分析清晰，将转换后稳定性分解为可量化的层级代理指标，并据此设计简单有效的正则化项，在多个数据集和网络上大幅提升强噪声下的准确率。
+
+**研究局限**: 研究局限于图像分类任务和经典转换框架，未涉及更复杂的时序任务或神经形态硬件部署；鲁棒性提升的神经科学合理性论证不足，且仅在CIFAR规模验证，缺乏ImageNet等大规模基准。
+
+**目标读者**: 脉冲神经网络、类脑计算、高效深度学习以及计算神经科学领域的研究者与工程师。
+
+**分类依据**: 该研究属于类脑计算与脉冲神经网络转换的机器学习方法，并非直接解析脑机制，但脉冲表征稳定性分析对计算神经科学中神经编码与鲁棒性建模具有明确迁移价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在VGG-16和ResNet-18、CIFAR-10/100四种设置下，SSSR在强内部高斯扰动（输入IF层后逐时间步注入）中相对最强L1/L2基线的准确率提升最高达75.44个百分点，同时作者报告其与干净准确率差距在3.79个百分点内。审稿人的主要分歧在于：基线强度、干净准确率下降及准确率—鲁棒性权衡、噪声模型的实际相关性，以及高噪声下绝对性能有限；领域主席认为补充的匹配配置与多扰动评估支持了主张。编辑建议复现时在相同QCFS超参数和转换协议下，加测0↔1脉冲翻转错误与不同σ，报告干净准确率及绝对鲁棒准确率。
+
+[论文与公开讨论](https://openreview.net/forum?id=KDGN82jDWv) · [PDF](https://openreview.net/pdf?id=KDGN82jDWv) · [返回索引](#contents)
+
+### [How Reliable Is Online Training Through Time? A Convergence and Diagnostic Framework for Spiking Neural Networks](<https://openreview.net/forum?id=AnBc0UnaAA>) {#paper-AnBc0UnaAA}
+
+**中文标题**: 在线时间训练有多可靠？脉冲神经网络的收敛性与诊断框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · SNN在线训练收敛理论，属神经形态训练方法，无生物机制
+
+**推荐等级**: 不推送
+
+**评分**: 6.14/10
+
+**同行评审**: 3、3、2 分 · 均分 2.67/4 · 平均置信度 3.67
+
+**亮点**: 为脉冲神经网络在线训练OTTT建立非渐近收敛保证，并把近似偏差拆解为硬软失配与时间解耦两项可诊断指标
+
+**核心优势**: 首次给出有限步硬脉冲风险上界，将OTTT的系统性偏差显式分解为阈值尾部控制的硬软失配与软OTTT/软BPTT梯度差异，并配套可操作的检查点诊断，把理论保证与实证诊断连接起来
+
+**研究局限**: 理论依赖平滑性、轨迹稳定性与受限PL等较强假设，且参考目标为平滑模型而非原始离散脉冲目标；实验仅展示诊断与精度的相关性，缺乏跨架构/尺度外部验证和与BPTT的严格公平对比
+
+**目标读者**: 脉冲神经网络训练、神经形态计算与深度学习优化理论研究者，以及关注生物合理学习规则的计算神经科学家
+
+**分类依据**: 该研究聚焦脉冲神经网络在线时间训练的收敛性理论，虽与神经科学计算模型相关，但本质为机器学习优化理论，非直接神经科学问题。
+
+**综合评审与复现建议**: 最有证据支持的具体发现是：在固定序列内OTTT_A的前馈LIF网络中，将OTTT_A相对全软BPTT的偏差拆分为阈值尾函数控制的硬软失配与软OTTT/全软BPTT梯度差控制的时间解耦项，并在平滑性、方差、轨迹稳定性和受限PL假设下导出直接作用于硬脉冲风险的有限步界；在CIFAR-10/100、CIFAR10-DVS和DVS Gesture（VGG11，5个种子）上，两类偏差随任务呈不同表现。审稿人分歧在于该界是否实用：假设与残差未在具体网络中实例化，时间步增加时稳定性因子可能快速增长；实验限于小基准、单一架构和固定短时程，且缺少硬前锋值加替代梯度全BPTT的2×2对照，诊断与精度仅呈种子级相关而非因果。编辑建议复现时在同一检查点做减少主导偏差的干预，并系统改变时间步与膜时间常数，检验精度是否随之改善。
+
+[论文与公开讨论](https://openreview.net/forum?id=AnBc0UnaAA) · [PDF](https://openreview.net/pdf?id=AnBc0UnaAA) · [返回索引](#contents)
+
+### [TC-CRP: Budgeted Integer Learning through Zero-Sum Weight Transfers](<https://openreview.net/forum?id=HyG8Kz813a>) {#paper-HyG8Kz813a}
+
+**中文标题**: TC-CRP：通过零和权重迁移实现的预算约束整数学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 受突触容量约束的整数权重更新规则，神经形态机制但仅图像任务
+
+**推荐等级**: 不推送
+
+**评分**: 6.05/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.33
+
+**亮点**: 将突触可塑性的生物物理约束转化为预算受限的零和整数权重更新规则，为低功耗神经形态学习提供可解释框架。
+
+**核心优势**: 提出了一个显式管理写入预算、保持整数约束与行平衡的更新机制，并在有限写入次数下通过方向性选择优于随机基线，兼具理论清晰度与工程可实施性。
+
+**研究局限**: 实验仅在两个图像任务上验证，缺乏与主流梯度压缩方法（如top-k、量化SGD）的系统对比，也未在真实神经形态硬件上展示，且理论最优性局限于无约束全执行情形，实际批次与预算交互下的收敛性分析不足。
+
+**目标读者**: 神经形态计算、低功耗边缘AI、计算神经科学中研究突触可塑性与学习规则的研究者。
+
+**分类依据**: 该研究受生物突触容量约束启发，提出预算受限的整数权重更新学习规则，与神经形态计算和突触可塑性建模相关，但核心为机器学习算法，并非神经科学本体。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在相同逻辑写入次数下，按方向排序选择成对±1零和更新在MNIST与Fashion-MNIST上稳定优于随机坐标对照；整数权重、行和守恒、坐标界与累计写入预算的可执行性及条件性逐行对齐最优性有明确定理保证。审稿人主要分歧在于历史记忆（尤其H2执行减法）的收益是否稳定：其置信区间含零、任务间方向不一致，且仅单层线性TTFS读数层、绝对精度偏低，缺少同写入预算的更强基线与物理编程成本。建议复现时固定预算与批次配额，在MNIST/Fashion-MNIST同写入计数下比较A、CUM、H2与随机选择，并报告完整置信区间和H2−CUM逐种子差值。
+
+[论文与公开讨论](https://openreview.net/forum?id=HyG8Kz813a) · [PDF](https://openreview.net/pdf?id=HyG8Kz813a) · [返回索引](#contents)
+
+### [NyS-Binary: A Feature-Free, Algebraic Framework for Binary Node Representation Learning](<https://openreview.net/forum?id=fbvBYNTB0C>) {#paper-fbvBYNTB0C}
+
+**中文标题**: NyS-Binary：一种无特征、代数化的二值节点表示学习框架
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 脑启发计算与神经形态
+
+**相关性**: C · 二值图哈希支持脉冲神经形态分类器，但非核心贡献
+
+**推荐等级**: 不推送
+
+**评分**: 5.85/10
+
+**同行评审**: 4、2、2、3 分 · 均分 2.75/4 · 平均置信度 2.50
+
+**亮点**: 无特征二值图哈希框架在保持拓扑结构的同时实现极速编码，并原生适配神经形态分类器。
+
+**核心优势**: 提出了一种无需节点属性、纯基于拓扑的代数哈希方法，在多个基准上优于现有二值哈希基线，且构建速度极快，并展示了与脉冲神经网络的兼容性。
+
+**研究局限**: 方法在极端异配图上表现不佳，且主要针对图节点分类任务，对神经科学更广泛的网络分析场景（如动态连接组、多尺度脑网络）的适用性尚未验证。
+
+**目标读者**: 图表示学习、网络科学、神经形态计算以及计算神经科学中从事脑网络分析的研究者
+
+**分类依据**: 该研究提出图二值哈希的通用算法框架，虽非直接神经科学问题，但可用于脑网络连接组压缩与神经图数据高效表示，具备跨领域迁移价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：NyS‑Binary 在十个节点分类基准、九类下游分类器上，以约250位二进码取得最高平均准确率，且构建仅需不到一秒、较 NodeSketch 快一个数量级以上，并能在极端标签稀缺下保持竞争性；评审普遍认可其效率—精度权衡与实验广度。主要分歧在于方法新颖性与理论支撑是否充分，以及基线公平性：有评审指出 NodeSig 被降至250位、NodeSketch 仅取最低有效位，另有评审认为性能未获理论证明。复现检查建议：按 Eq.(4)(5) 统一的 α、μ 与混合/阈值规则重跑 Tables 1–2，核对代码中 get_v1_blend_from_r_struct 及 m、τ 默认值差异，并分别单列同配与异配数据集结果。
+
+[论文与公开讨论](https://openreview.net/forum?id=fbvBYNTB0C) · [PDF](https://openreview.net/pdf?id=fbvBYNTB0C) · [返回索引](#contents)
+
+### 影像、姿态与实验方法迁移（15 篇） {#topic-8}
+
+### [Neurodata Without Boredom: Benchmarking Agentic AI for Data Reuse](<https://openreview.net/forum?id=nMfoOlJcm6>) {#paper-nMfoOlJcm6}
+
+**中文标题**: 神经数据不再枯燥：面向数据复用的智能体AI基准测试
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 域外高影响
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: A · 小鼠神经群体记录数据复用基准，明确神经解码任务与流程评估
+
+**推荐等级**: 深度解读
+
+**关键词**: Agentic AI、数据复用、小鼠、神经群体记录、基准测试、计算建模
+
+**评分**: 8.02/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 2.33
+
+**亮点**: 首个系统评估智能体AI在神经数据重用中的端到端可靠性，揭示其错误模式并建立可复用的基准与评估框架。
+
+**核心优势**: 构建了基于真实论文的神经数据重用基准，结合结果与过程双维度评估，并开源所有参考解决方案与智能体轨迹，为社区提供可复现的测试平台。
+
+**研究局限**: 基准仅涵盖八篇近期小鼠神经群体记录论文，数据模态和任务类型有限，结论的普适性仍需在更广泛的数据集和物种中验证。
+
+**目标读者**: 计算神经科学家、神经信息学研究者、AI辅助科学发现开发者及数据共享政策制定者
+
+**推荐理由**: 该研究针对神经科学数据高度碎片化、复用成本高的痛点，构建了首个评估智能体AI（Agentic AI）自动化数据复用能力的基准测试。作者选取八篇大规模小鼠神经群体记录论文，涵盖多样记录模态与实验范式，系统量化了LLM在解析代码、文档与数据格式上的表现。这项工作为神经科学数据生态的自动化与标准化提供了关键方法学工具，有望显著降低数据复用的门槛，推动跨实验室协作与可重复研究。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在8项小鼠大规模神经群体记录数据上，编码智能体虽在多数子任务表现良好，但罕见端到端无错转换；作者以“解码器训练”为下游任务，用结果指标及两名人类评审独立评分的流程量表（每对数据集–智能体运行3次、各评1,236项决策）识别出可执行代码和聚合解码精度掩盖的科学显著错误。审稿人主要分歧在于：结果检查可能误拒合理替代方案，“concerning”与“incorrect”被合并计入失败；且模型/提示比较依赖自动评审（对第一评审的精确率0.292–0.342、逐试验相关0.47），新版配置缺少盲法人类验证。编辑建议：在未见数据集上对随机抽样的新版配置输出做盲法复评，并单独报告经裁定的“错误”与“可辩护替代”，检验排名与改进是否保持。
+
+[论文与公开讨论](https://openreview.net/forum?id=nMfoOlJcm6) · [PDF](https://openreview.net/pdf?id=nMfoOlJcm6) · [返回索引](#contents)
+
+### [Neuromotor Hierarchy Network: Physiological Inductive Biases for Generalizable Forearm sEMG Decoding](<https://openreview.net/forum?id=ORoshkNHjF>) {#paper-ORoshkNHjF}
+
+**中文标题**: 神经运动层级网络：用于可泛化前臂表面肌电解码的生理归纳偏置
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 感觉与运动神经科学 / 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: A · sEMG解码手部姿态与打字，直接神经运动接口证据
+
+**推荐等级**: 深度解读
+
+**关键词**: sEMG、运动解码、层级网络、生理归纳偏置、跨被试泛化、可穿戴接口
+
+**评分**: 7.62/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 受神经运动层级启发的sEMG解码架构，以更少参数实现跨用户泛化并显著降低误差。
+
+**核心优势**: 将生理归纳偏置（层级结构、多时间尺度整合、运动基元）系统融入网络设计，在emg2pose和emg2qwerty两个基准上同时取得参数效率与泛化性能的领先。
+
+**研究局限**: 生理机制的理论分析较为简化，且实验仅基于两个公开数据集，缺乏对神经肌肉疾病人群或更广泛任务（如假肢控制）的验证。
+
+**目标读者**: 神经工程、肌电接口、可穿戴计算及运动控制研究者
+
+**推荐理由**: 该研究提出神经运动层级网络（NHN），通过学习紧凑的神经运动潜表征，将记录变异性与协调运动活动显式分离，从而提升前臂sEMG跨用户、跨会话的运动解码泛化能力。其核心创新在于引入生理归纳偏置，使模型动力学与多尺度神经肌肉控制层级对齐，为 wearable 神经接口的群体规模应用提供了可解释且可迁移的建模范式。对运动控制、肌电接口及计算神经科学读者均有参考价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：NHN在emg2pose三种泛化划分、Regression与Tracking设置下均降低用户平均角度误差0.52%–2.84%，参数少48.42%–48.51%；在emg2qwerty上较SplashNet-Upscale的beam-search字符错误率，零样本降19.40%、微调后降30.42%，参数少65.86%。评审分歧主要在：对最强姿态基线的精度优势很小（如Tracking仅0.05°–0.09°），且训练预算与增强条件未匹配，统计显著性未检验；组件消融主要在emg2pose，打字任务缺少重训练消融。另有评审质疑“生理启发”缺乏与肌协同量的定量对照。编辑建议优先复现：全数据下以相同训练配方和预测头容量重训最强姿态基线，并报告逐种子差异及置信区间。
+
+[论文与公开讨论](https://openreview.net/forum?id=ORoshkNHjF) · [PDF](https://openreview.net/pdf?id=ORoshkNHjF) · [返回索引](#contents)
+
+### [Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions](<https://openreview.net/forum?id=enNFbX4WOc>) {#paper-enNFbX4WOc}
+
+**中文标题**: 神经纤维算子：在对跖对称球面纤维函数上学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: A · dMRI纤维方向分布角超分辨，明确神经影像任务与离体验证，直接方法贡献
+
+**推荐等级**: 深度解读
+
+**关键词**: 扩散磁共振、白质纤维、神经算子、球面几何、角超分辨率、FOD
+
+**评分**: 7.45/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.67
+
+**亮点**: 将FOD角度超分辨率重新定义为球面算子学习问题，利用反跖对称性设计神经算子，实现跨数据集泛化。
+
+**核心优势**: 首次将神经算子与球面反跖对称性结合，在三个互补数据集（包括离体生物验证）上展示出优越的泛化能力和精度-效率权衡。
+
+**研究局限**: 临床转化证据仍限于方法学验证，缺乏大规模前瞻性临床效用评估；对非dMRI专家而言，球面算子概念的理解门槛较高。
+
+**目标读者**: 扩散磁共振成像、计算神经影像、医学图像分析及神经算子研究者
+
+**推荐理由**: 该论文将扩散磁共振中的纤维取向分布（FOD）角超分辨率问题重新定义为球面算子学习，并提出了基于对跖对称性的神经纤维算子（NFO）。该方法首次显式利用FOD的球面-native几何特性，克服了传统回归方法忽略几何结构的局限，在临床白质完整性评估中具有重要潜力。对神经科学读者而言，这不仅提供了一种高效高精度的FOD预测工具，也展示了几何深度学习在神经影像分析中的新范式。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在HCP-YA、MGH和离体胼胝体三套dMRI数据上，NFONet（9×9×9邻域、2.74M参数）的角相关指标一致优于FOD-Net和FOD-Swin-Net，并在跨扫描仪、跨年龄及活体到离体的零漂移迁移中保持优势；作者补充的消融显示光谱分支（尤其离体胼胝体）贡献显著。审稿人主要分歧在于：该算子实际退化为按偶数阶SH系数逐阶标量加权，与GSNO/SFNO高度相似，且消融未充分隔离各组件；推理最慢（282.86 s/样本，对比7.14 s）与“高效”表述矛盾；CSD生成的参考FOD可能带来算法偏倚。编辑建议做一项受控消融：同一NFONet框架下替换为GSNO谱算子与纯1×1卷积加残差/邻域聚合，在相同划分上比较偶阶SH各阶系数误差与推理耗时。
+
+[论文与公开讨论](https://openreview.net/forum?id=enNFbX4WOc) · [PDF](https://openreview.net/pdf?id=enNFbX4WOc) · [返回索引](#contents)
+
+### [SNAP: Neuron Segmentation from Supervoxels and Pairwise Affinities](<https://openreview.net/forum?id=Tp6EgV7NEH>) {#paper-Tp6EgV7NEH}
+
+**中文标题**: SNAP：基于超体素与成对亲和度的神经元分割
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: A · 面向电镜神经连接组数据的神经元分割方法，直接服务神经科学成像
+
+**推荐等级**: 深度解读
+
+**关键词**: 连接组学、电子显微镜、神经元分割、超体素、亲和力图、机器学习、图像分割
+
+**评分**: 7.30/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 联合预测超体素与成对亲和力，以极简聚合推理实现神经分割SOTA并澄清评测协议不一致。
+
+**核心优势**: 方法去除了复杂后处理与超参调优，推理流程简单可复现，同时在AC3/AC4和FIB-25上达到SOTA并系统梳理了数据集划分与评测设置的不一致。
+
+**研究局限**: 核心仍是基于亲和力的分割范式内的务实改进而非概念颠覆；仅在两套电子显微连接组基准上验证，跨模态（如光学成像）与更复杂神经纤维追踪场景的泛化尚未充分证明；缺少与近期基于Transformer/图神经网络的神经分割方法的直接比较。
+
+**目标读者**: 连接组学与电子显微神经分割研究者、计算神经解剖学与生物图像分析工程师、以及关注可复现评测标准的系统神经科学家
+
+**推荐理由**: SNAP提出了一种联合预测超体素及其相互亲和力的神经元分割方法，将推理简化为基于亲和力的凝聚过程，避免了复杂的后处理调参。在AC3/AC4和FIB-25基准上达到最先进性能，推理时间与传统方法相当。该方法为连接组学中大规模神经元重建提供了高效、可扩展的解决方案，对理解神经环路结构具有重要价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是SNAP在AC3/AC4与FIB-25上显著降低split误差，VOI分别由FGNet的0.797降至0.615、由FFN的1.056降至0.700，且推理时间与传统亲和力方法相近（135.89 s对104.35 s）。评审分歧集中在两点：虽补充了detached-P（VOI 1.099对1.061）和匹配watershed比较，仍未隔离联合学习与更强亲和力架构的贡献；FIB-25上merge误差略高（0.069对0.053），全量推理的显存与吞吐及校读成本未量化。编辑建议补做同骨干、同训练预算下“冻结/截断P梯度”与“传统watershed”的对照，并报告全量阈值扫描的VOI、split/merge及峰值显存。
+
+[论文与公开讨论](https://openreview.net/forum?id=Tp6EgV7NEH) · [PDF](https://openreview.net/pdf?id=Tp6EgV7NEH) · [返回索引](#contents)
+
+### [GED: Gaussian Expected Deformation for Mask-Free Damaged-Section Registration](<https://openreview.net/forum?id=Z8PGaZfqXS>) {#paper-Z8PGaZfqXS}
+
+**中文标题**: GED：用于无掩模损伤切片配准的高斯期望形变
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: A · 针对电镜切片折叠撕裂的配准方法，明确神经科学成像任务
+
+**推荐等级**: 简要提及
+
+**关键词**: 电子显微镜、图像配准、连接组学、高斯过程、序列切片、无掩膜
+
+**评分**: 7.20/10
+
+**同行评审**: 2、2、2、3 分 · 均分 2.25/4 · 平均置信度 2.50
+
+**亮点**: 无掩码、各向异性高斯基元可同时表达平滑形变与损伤突变，显著降低损伤边界附近的配准误差。
+
+**核心优势**: 方法设计新颖，利用各向异性高斯支撑沿损伤边界延伸、垂直方向收窄，无需损伤掩码即可抑制跨边界运动混合；在合成基准上有效端点误差降低89.7%，近损伤区误差降低83.4%，并附有消融与权重可视化支撑。
+
+**研究局限**: 仅在合成基准上验证，缺乏真实连续切片电镜数据与神经科学下游任务（如突触连接组重建）的实证；与GPO的对比单一，未与更多最新配准方法比较；方法依赖顺序RANSAC初始化和每对优化，计算开销与参数敏感性未充分讨论。
+
+**目标读者**: 计算神经科学、连接组学、生物医学图像配准与计算机视觉研究者
+
+**推荐理由**: 该研究针对序列切片电镜连接组学中褶皱和撕裂导致的非刚性形变问题，提出无掩膜的GED配准方法。利用各向异性高斯基元建模局部运动，结合序列RANSAC提取多运动组，在损伤边界处自适应调整支撑域，减少不兼容运动的混合。方法无需手动标注损伤掩膜，为大规模连接组重建提供了更稳健的配准工具，有望提升神经环路图谱的自动化重建精度与效率。
+
+**综合评审与复现建议**: 最有证据支持的具体发现是：在固定对应点与初始化的对照消融中，各向异性高斯支撑将损伤附近EPE降低约0.32像素（95% CI 0.27–0.37），且在660对合成图像上，GED相对GPO把有效EPE从2.09降至0.215像素、近损伤EPE从6.66降至1.10像素。评审的主要分歧在归因与真实数据稳健性：审稿人指出原稿未给局部位移场、匹配流程不一致，且均值受DOLW7单对折叠主导；领域主席综合意见称作者回应中GPO在GED同一内点池上近损伤EPE为6.664→6.638像素，说明差距非由匹配差异造成。编辑建议针对真实折叠数据补充逐对中位数与胜率，并检查零损伤对照中支撑覆盖与归一化是否产生衰减伪影。
+
+[论文与公开讨论](https://openreview.net/forum?id=Z8PGaZfqXS) · [PDF](https://openreview.net/pdf?id=Z8PGaZfqXS) · [返回索引](#contents)
+
+### [Atlases Are Already Inside: Recovering Population Templates from Pretrained Diffusion Models](<https://openreview.net/forum?id=tj74nTn0z5>) {#paper-tj74nTn0z5}
+
+**中文标题**: 图谱已在其中：从预训练扩散模型中恢复群体模板
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · 扩散模型推断脑MRI群体图谱，具体神经影像任务但方法通用
+
+**推荐等级**: 简要提及
+
+**关键词**: 扩散模型、脑图谱、群体模板、无需训练、推理采样、神经影像
+
+**评分**: 7.86/10
+
+**同行评审**: 2、3、3 分 · 均分 2.67/4 · 平均置信度 3.33
+
+**亮点**: 无需重训练即可从预训练扩散模型中提取群体解剖图谱，将图谱构建变为生成建模的副产品
+
+**核心优势**: 提出了一种推理时采样器，能从任意随机种子收敛到群体中心解剖（内在图谱），无需配准或额外数据，并展示了跨模态（脑MRI、胸片、人脸、3D形状）的通用性。
+
+**研究局限**: 目前仅在相对受限的模态上验证，缺乏对复杂病理亚群或高维异质群体的鲁棒性评估；内在图谱的生物学可解释性及与临床标准的对齐仍需深入。
+
+**目标读者**: 医学影像分析、计算神经科学、生成模型研究者以及需要群体模板的临床研究人员
+
+**推荐理由**: 本文提出一种无需重新训练的推理采样器，能从预训练扩散模型中直接提取群体中心解剖结构（内在图谱）。该方法避免了形变配准，单次推理即可获得群体模板，在脑影像等多领域适用。对神经科学而言，这为快速构建脑图谱提供了全新途径，尤其适合数据稀缺或新模态场景，有望推动群体水平脑模板的自动化生成。
+
+**综合评审与复现建议**: 最有证据支持的发现是：对预训练DDPM在反向采样中去掉注入噪声、仅迭代条件均值，可使任意随机种子收敛到同一幅图像（跨种子SSIM≥0.99、相关0.9999），在脑MRI、胸片、人脸和3D形状上无需重新训练；在固定ANTs配准协议下，该模板在多个数据集上Dice最佳或次佳，并在三个留出脑队列上最居中，年龄条件模型还复现了健康衰老的CSF扩张趋势。审稿人主要分歧在于：作者未严格定义模板是均值、众数还是众中最优/最可能图像，后验均值迭代在非线性条件下不保证收敛到特定统计量；方法依赖预对齐和背景归一化，且不输出形变场，计算优势未与优化法充分比较，缺少同生成器对照（DDIM/PF-ODE、随机样本均值）及Dalca 2019等条件形变模板基线，Table 1缺方差。编辑建议的复现检查是：用已知模板经受控形变生成的合成数据，明确定义群体中心，系统变化子群比例、平移与旋转，检验恢复模板是否随群体中心改变并在未对齐条件下仍保持解剖意义。
+
+[论文与公开讨论](https://openreview.net/forum?id=tj74nTn0z5) · [PDF](https://openreview.net/pdf?id=tj74nTn0z5) · [返回索引](#contents)
+
+### [CANDI: Continuous Amortized Implicit Neural Representations for Neuroimaging Data](<https://openreview.net/forum?id=ZgM6N1hmsW>) {#paper-ZgM6N1hmsW}
+
+**中文标题**: CANDI：面向神经影像数据的连续摊销隐式神经表示
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学 / 计算与理论神经科学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · 提出连续隐式神经表示用于fMRI重建与EEG电极空间查询，具体神经影像任务
+
+**推荐等级**: 深度解读
+
+**关键词**: 隐式神经表征、连续场建模、摊销推理、神经影像解码、跨被试泛化、计算建模
+
+**评分**: 7.56/10
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 用连续隐式神经表示统一建模fMRI和EEG，实现跨被试摊销推理与任意空间查询。
+
+**核心优势**: 将选择性状态空间模型与球谐位置编码结合，在保持线性时间复杂度的同时，显著提升EEG未见电极的空间查询性能，并支持下游任务。
+
+**研究局限**: 实验主要基于特定数据集（4D fMRI和EEG），跨模态泛化能力及在更多神经影像模态（如MEG、PET）上的有效性尚未充分验证。
+
+**目标读者**: 神经影像方法学、计算神经科学、脑机接口和机器学习交叉领域的研究者
+
+**推荐理由**: CANDI提出了一种基于隐式神经表征的连续摊销框架，将神经活动建模为连续时空场，克服了传统离散采样（如体素网格、固定电极）的局限性。其核心创新在于通过摊销推理实现跨被试的快速解码，无需测试时优化，显著提升了神经影像分析的泛化性与效率。该方法为fMRI、EEG/MEG等多模态数据提供了统一的连续场表示，有望推动脑活动解码从离散几何向连续场范式的转变。
+
+**综合评审与复现建议**: 最有证据支持的发现是EEG在训练中完全留出40%–87.5%电极位置、并跨被试测试时，CANDI在两个数据集、三种稀疏尺度上均优于SSI和ZUNA（如8倍稀疏下PhysioNet NMSE为0.5767，对比1.4379和0.8952），直接支持其连续空间查询能力；fMRI则展示重建与内存可扩展性。审稿人主要分歧在于：所谓“fMRI重建”实为对已预处理HCP体积的自编码，任意分辨率未真正检验；SLB、SHPE与弯曲损失的作用未被充分隔离，EEG下游提升仅约1个百分点且分割非被试独立，统计不确定性与基线配置也不完整。建议复现时在相同Mamba编码器与训练预算下，对照连续坐标解码器和离散解码器，并补充被试级重复实验，同时单独报告SHPE、弯曲损失的组合消融。
+
+[论文与公开讨论](https://openreview.net/forum?id=ZgM6N1hmsW) · [PDF](https://openreview.net/pdf?id=ZgM6N1hmsW) · [返回索引](#contents)
+
+### [From Which to When: Multiple Instance Learning for Temporal Localization in Time Series](<https://openreview.net/forum?id=PgihJ5B0yl>) {#paper-PgihJ5B0yl}
+
+**中文标题**: 从何时到何时：用于时间序列时间定位的多实例学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · 睡眠分期与心电时序定位，含行为/生理数据
+
+**推荐等级**: 简要提及
+
+**关键词**: 多实例学习、时间序列、时间定位、弱监督学习、计算建模、行为分析
+
+**评分**: 7.19/10
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.67
+
+**亮点**: 弱监督时间序列定位：仅凭序列级标签实现实例级时序定位，兼顾分类与可解释性。
+
+**核心优势**: 提出类稀疏池化与局部软目标传播，在多个时序数据集上同时提升定位与分类性能，方法简洁且易于迁移。
+
+**研究局限**: 局限于现有基准数据集，缺乏神经科学真实场景（如钙成像、电生理）的验证，且与最新时序定位方法的对比不足。
+
+**目标读者**: 时间序列分析、弱监督学习、计算神经科学及生物医学信号处理研究者
+
+**推荐理由**: 该研究将多实例学习从时间序列分类扩展到时间定位，解决了仅凭序列级标签推断事件发生时刻的难题。提出的稀疏、类别分离的证据选择原则和未选实例监督策略，为神经科学中常见的弱标注时间序列数据（如行为视频、电生理记录）提供了精确时间定位的新思路。方法具有普适性，有望推动行为分析、脑机接口等领域的自动化解析。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在共享编码器、训练预算与验证集袋级mAP选模的受控设置下，StepMIL在六个数据集（人类活动识别、睡眠分期与心电）上实例macro-F1和Cohen's κ均最高，袋级mAP在五/六数据集最高；推理时仅为逐时间步argmax，无额外参数或前向开销，LSTP仅训练期作用。审稿人主要分歧在于：稀疏证据选择与伪标签传播已有先例，创新性有限；Proposition 1只说明袋标签不唯一确定实例标签，不直接支撑性能；若干±1标准差区间与最优基线重叠且缺配对显著性检验与消融不确定度；DOD-H与HMC为30秒分辨率，OPPORTUNITY是否允许同时间步双手势未明；部分基线超参未列全。建议复现已有的k=0.125T设置，并补做极端k≪n_c与k≫n_c的敏感性配对检验，同时在完整基线超参和有效标签分辨率下核对结论。
+
+[论文与公开讨论](https://openreview.net/forum?id=PgihJ5B0yl) · [PDF](https://openreview.net/pdf?id=PgihJ5B0yl) · [返回索引](#contents)
+
+### [Geometric Feature Learning for Functional Data Valued on the Symmetric Positive Definite Manifold](<https://openreview.net/forum?id=lRQA08VHtX>) {#paper-lRQA08VHtX}
+
+**中文标题**: 定义在对称正定流形上的函数数据的几何特征学习
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · SPD流形函数网络用于fMRI表征学习，具体神经影像应用
+
+**推荐等级**: 简要提及
+
+**关键词**: SPD流形、函数型神经网络、黎曼几何、轨迹学习、脑网络、计算建模
+
+**评分**: 7.05/10
+
+**同行评审**: 3、2、2 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 用内蕴黎曼层与函数层连续建模SPD轨迹，把fMRI矩阵时间序列变成可微、可解释的几何表征。
+
+**核心优势**: 首次将SPD流形函数数据、连续时间函数神经网络与端到端矩阵分解反向传播结合，并在fMRI高维SPD轨迹上展示了实用价值，方法学组合清晰且可扩展。
+
+**研究局限**: 实验仍局限于若干fMRI数据集，缺乏大规模多中心泛化与下游临床任务的严密验证；矩阵分解层的高计算成本和数值稳定性、以及“可解释性”承诺的定量评估尚不充分。
+
+**目标读者**: 计算神经科学、神经影像方法学、几何深度学习以及系统生物学中处理矩阵值纵向数据的读者
+
+**推荐理由**: 本文提出MatFAE，一种在对称正定（SPD）矩阵流形上学习连续轨迹的函数型神经网络。与常规离散序列模型不同，它将轨迹视为连续函数，可编码一阶导数等动态特征，并保持流形的内在几何结构。该方法对神经科学中脑功能连接矩阵、EEG/EMG协方差序列、运动轨迹等SPD值数据的建模具有直接价值，为分析动态脑网络提供了新的几何深度学习工具。
+
+**综合评审与复现建议**: 最有证据支持的发现是：将多头BiMap、Fréchet均值池化与测地收缩组合后，MatFAE在6个静息态fMRI数据集（30秒窗、4秒步长）上的聚类与分类总体优于TSRVF、GeoAtt、SPDNet、PGA、DC、PDM等基线，并在10个合成场景中的多数场景取得最佳结果；消融、分类实验及对SPD输入的功能权重可解释性提供了一定支持。审稿人主要分歧在于：架构多为SPDNet式BiMap与FAEclust功能编码器的整合，时间专用性与一阶导数建模证据不足；Lipschitz上界未证明复合映射收缩；真实数据AMI仅0.030–0.137，且LE重建受共享子空间约束。建议以参数匹配的向量化log映射FAEclust作真实数据对照，并核查折叠外调参及增益显著性。
+
+[论文与公开讨论](https://openreview.net/forum?id=lRQA08VHtX) · [PDF](https://openreview.net/pdf?id=lRQA08VHtX) · [返回索引](#contents)
+
+### [Conditional Flow Matching for Transport Between Markov Processes](<https://openreview.net/forum?id=wZj8oLznJK>) {#paper-wZj8oLznJK}
+
+**中文标题**: 马尔可夫过程间传输的条件流匹配方法
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 计算与理论神经科学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · EEG图像检索任务，THINGS-EEG2上提升top-5准确率，属BCI/EEG解码
+
+**推荐等级**: 简要提及
+
+**关键词**: 生成模型、马尔可夫过程、轨迹转换、时间序列、计算建模、方法学
+
+**评分**: 7.01/10
+
+**同行评审**: 2、4、3 分 · 均分 3.00/4 · 平均置信度 2.33
+
+**亮点**: 将条件流匹配扩展到马尔可夫过程之间的轨迹传输，为时间序列域适应提供理论保证与EEG解码实证。
+
+**核心优势**: 首次为马尔可夫过程间的条件流匹配建立有限样本误差界，并给出混合时间依赖的下界，理论贡献扎实；在THINGS-EEG2上以11.82%相对提升验证了实际价值。
+
+**研究局限**: 实证仅限EEG图像检索单一任务，且依赖预训练编码器冻结，对更广泛神经科学场景（如钙成像、多通道电生理）的泛化性尚未验证。
+
+**目标读者**: 从事时间序列域适应、脑机接口解码、生成模型与统计学习理论的研究者，以及计算神经科学和系统生物学中处理非平稳神经轨迹的学者。
+
+**推荐理由**: 该研究提出条件流匹配算法，用于在两个马尔可夫过程轨迹之间进行转换，保持目标马尔可夫结构。虽然源于机器学习，但对神经科学中多种序列转换任务（如神经轨迹对齐、行为序列生成、脑状态转换建模）具有直接方法学价值。其递归生成框架可应用于神经动力学建模和跨条件数据转换，为计算神经科学提供了新的工具。
+
+**综合评审与复现建议**: 最有证据支持的发现来自理论部分：对马尔可夫过程的轨迹传输，条件流匹配在适当正则性与初始化假设下总体流复现目标分布；有限样本误差界多出与混合时间成比例的因子，且高斯条件转移的下界构造表明该依赖在最坏情形下不可消除，这是本文最扎实的贡献。审稿人主要分歧在于EEG检索实验能否支持方法优势：评审指出流匹配与检索损失联合训练、新增参数更多且使用32步长历史超出理论范围，缺少同规模适配器、去掉流匹配损失的对照及其他跨被试方法；此外合成实验仅验单步精度而未测长轨迹误差累积，有限速度类假设也限制了对神经网络的适用性。领域主席建议补充五种 rollout 长度的轨迹级结果。编辑建议复现检查：固定ENIGMA编码器与投影网络，按4,096张校准图像逐被试比较“联合训练流匹配+时序映射”与“同时序映射但仅检索损失”的Top-5准确率，并报告误差随 rollout 长度的变化。
+
+[论文与公开讨论](https://openreview.net/forum?id=wZj8oLznJK) · [PDF](https://openreview.net/pdf?id=wZj8oLznJK) · [返回索引](#contents)
+
+### [Learning from K-Space: Acquisition-Informed Pretraining for Label-Efficient Segmentation from Undersampled 3D MRI](<https://openreview.net/forum?id=SSc3MnQumR>) {#paper-SSc3MnQumR}
+
+**中文标题**: 从k空间学习：面向欠采样3D MRI的采集信息自监督预训练与标签高效分割
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · 欠采样k空间预训练用于脑肿瘤MRI分割，具体神经影像任务
+
+**推荐等级**: 简要提及
+
+**评分**: 6.85/10
+
+**同行评审**: 2、2、3 分 · 均分 2.33/4 · 平均置信度 2.67
+
+**亮点**: 直接从欠采样k空间预训练，利用肿瘤相关频谱偏差提升标签高效3D MRI分割。
+
+**核心优势**: 首次系统揭示k空间频谱残差与肿瘤空间对应的结构化偏差，并作为软先验引导自监督预训练，方法新颖且与临床加速采集场景紧密契合。
+
+**研究局限**: 仅在脑肿瘤MRI上验证，跨病灶类型、跨模态泛化性不足；依赖特定采样轨迹，实际部署时对扫描仪协议变化的鲁棒性未充分探讨。
+
+**目标读者**: 医学影像分析、计算神经影像、MRI物理与重建、自监督学习研究者
+
+**推荐理由**: 该研究提出基于k空间的自监督学习框架用于3D脑肿瘤分割，属于神经影像方法学，对临床神经科学和脑肿瘤诊断具有直接价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在BraTS 2024经回顾模拟k空间（4倍笛卡尔欠采样）条件下，双域编码结合切片级病灶存在分支与软门控，可在有限标注下改善TC/ET分割并抑制假阳性；作者报告平均受试者级Dice为0.601、非空HD95为12.693。审稿人主要分歧在于谱残差是否为“病理特异”：其无GT定位精确率仅0.340，且缺乏随机频带、高通或打乱先验等零对照；消融又是累积而非析因，谱先验单独加入甚至使Dice由0.544降至0.428，因此其独立贡献与仅用合成k空间的泛化性存疑。领域主席建议将其表述为粗略提示并接受。建议复现“重建预训练+存在分支软门控、不含谱先验”的对照，并核对各组件增益及所用数据划分。
+
+[论文与公开讨论](https://openreview.net/forum?id=SSc3MnQumR) · [PDF](https://openreview.net/pdf?id=SSc3MnQumR) · [返回索引](#contents)
+
+### [Variable Elimination Networks: Learning Gaussian Potentials for Graph-Wide Conditional Inference](<https://openreview.net/forum?id=DiVwmT4kNy>) {#paper-DiVwmT4kNy}
+
+**中文标题**: 变量消除网络：学习高斯势能用于全图条件推断
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外高影响
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: B · 含EEG状态恢复任务，图条件推断方法
+
+**推荐等级**: 不推送
+
+**评分**: 6.75/10
+
+**同行评审**: 2、3、2 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 将可微高斯消元与图神经网络结合，实现图上稀疏观测的全局条件推断，突破传统消息传递的深度限制。
+
+**核心优势**: 通过可微的精确高斯消元（Schur/Cholesky/Woodbury）实现长程依赖的全局推断，在多个真实基准（水、电、气、EEG、空气质量）上显著优于强基线，并提供理论保证（正定性、置换等变性）。
+
+**研究局限**: 方法均质网络架构，依赖高斯假设和稀疏场可解性，在非高斯、强非线性或超大规模图上的可扩展性未充分验证；理论保证主要限于标量正耦合系统。
+
+**目标读者**: 图机器学习、概率推断、计算神经科学、系统生物学及科学计算领域的研究者
+
+**分类依据**: 该研究提出一种新的图神经网络架构，用于图上条件推断，虽非直接神经科学，但对脑网络分析和神经数据建模有潜在方法学价值。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在GasLib上，VEN相对压力条件水力MAP估计器将NRMSE降低约12.1%，相对岭回归及所评估学习图基线至少降低85.6%和89.5%；但领域主席指出摘要应报告更强基线并限定增益幅度。评审主要分歧在于方法新颖性及比较公平性：有评审质疑其与已有可微高斯CRF/GMRF的区别，学习基线多为2–3层GCN/GINE，DGMRF比较还同时改变了源网络与训练目标。编辑建议在固定拓扑与传感器布置、更换数据划分和生成种子的复现中，以匹配源网络容量和训练目标的DGMRF与GraphGPS作对照，并核查源网络是否接触同一批观测值。
+
+[论文与公开讨论](https://openreview.net/forum?id=DiVwmT4kNy) · [PDF](https://openreview.net/pdf?id=DiVwmT4kNy) · [返回索引](#contents)
+
+### [Does the Mask Know Where to Cut? Separating Topology from Weight Placement in Rewiring Nulls](<https://openreview.net/forum?id=SFsylGwgkZ>) {#paper-SFsylGwgkZ}
+
+**中文标题**: 掩码知道在哪里剪切吗？在重连零模型中分离拓扑与权重放置
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 方法学
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: C · 连接组储层网络权重放置分析，机制相关
+
+**推荐等级**: 不推送
+
+**关键词**: 网络重连、零模型、加权网络、统计检验、连接组、计算建模
+
+**评分**: 7.00/10
+
+**同行评审**: 1、3、3 分 · 均分 2.33/4 · 平均置信度 2.33
+
+**亮点**: 拆解重连零模型中的拓扑与权重放置，提供精确有限样本检验并揭示传统统计量的混合本质
+
+**核心优势**: 提出严格的统计分解框架，在连接组储层和剪枝网络等场景中实证表明权重放置贡献显著甚至决定统计符号，对网络零模型方法论有纠偏价值。
+
+**研究局限**: 主要面向网络重连方法学社区，对一般神经科学读者的直接吸引力有限；实证仅覆盖两类网络，跨领域普适性有待更多验证。
+
+**目标读者**: 网络科学、计算神经科学、系统生物学及机器学习可解释性研究者，尤其是使用零模型检验网络结构的研究者。
+
+**分类依据**: 该研究针对加权网络重连零模型中的核心混淆问题——拓扑与权重放置的不可分性，提出了严格的数学分解和精确有限样本检验。对于神经科学中广泛应用的连接组和功能网络分析，这一方法能更准确地判断网络统计量是否真正反映拓扑结构，避免将权重分布效应误判为连接模式效应，从而提升脑网络研究的统计严谨性。
+
+**综合评审与复现建议**: 最有证据支持的发现是：在迭代幅度剪枝（IMP）的LeNet-300-100、95%及以上稀疏度下，每个所测种子的权重放置效应均显著；在connectome reservoir中，权重放置解释大部分零模型方差，并对记忆容量决定统计量符号——但该结论仅基于五个图和一个任务，且未系统评估采样预算K、零模型集合规模和重连支持数。三位评审均认可问题重要且分解清晰，qAma则质疑新颖性有限、未解释ResNet-20与VGG-16的差异。复现检查建议：在LeNet/MNIST上系统扫描K与零模型抽样规模，并加入50%中等稀疏度，检验95%以上观察到的显著放置效应是否随预算或稀疏度改变。
+
+[论文与公开讨论](https://openreview.net/forum?id=SFsylGwgkZ) · [PDF](https://openreview.net/pdf?id=SFsylGwgkZ) · [返回索引](#contents)
+
+### [Spectral Attention Coresets via Vector Balancing](<https://openreview.net/forum?id=EZP3iNLKPJ>) {#paper-EZP3iNLKPJ}
+
+**中文标题**: 基于向量平衡的谱注意力核心集
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外局限
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: C · 注意力coreset方法，在EEG协方差矩阵上验证，神经应用有限
+
+**推荐等级**: 不推送
+
+**评分**: 仅分类
+
+**同行评审**: 3、4、3 分 · 均分 3.33/4 · 平均置信度 2.00
+
+**亮点**: 无
+
+**核心优势**: 无
+
+**研究局限**: 无
+
+**目标读者**: 无
+
+**分类依据**: 该研究属于机器学习理论与算法，聚焦Transformer KV缓存压缩的矩阵值核心集构造，不直接涉及脑或认知机制，仅对神经数据建模有间接工具价值。
+
+**综合评审与复现建议**: 最有证据支持的是理论层面：将值空间改为对称矩阵并以算子范数度量误差后，核集规模由值子空间的谱高斯宽度ω(W)控制，共享秩r范围时有2√r下界，且因果版本用一条符号链服务所有前缀。审稿人一致肯定证明严谨、EEG协方差小半径（ρ≤4）实验有说服力，但指出实验未隔离谱因子：默认Λ=I使算法等价于展平值上的游走，所用贪心c→0变体无定理覆盖，理论上受保证的算法在真实LLM中因ρ中位数53.7而空洞。建议复现时固定因果可用的键中心，并在ω(W)与√dimW预测分歧的合成实例上比较实测误差与谱宽度预测。
+
+[论文与公开讨论](https://openreview.net/forum?id=EZP3iNLKPJ) · [PDF](https://openreview.net/pdf?id=EZP3iNLKPJ) · [返回索引](#contents)
+
+### [Pseudo-Hyperbolic Neural Networks](<https://openreview.net/forum?id=GPLFJxsOgP>) {#paper-GPLFJxsOgP}
+
+**中文标题**: 伪双曲神经网络
+
+**期刊**: ICLR 2027 · 主会录用
+
+**研究领域**: 域外局限
+
+**专题方向**: 影像、姿态与实验方法迁移
+
+**相关性**: C · 伪双曲几何用于EEG解码，有具体神经应用但证据有限
+
+**推荐等级**: 不推送
+
+**评分**: 仅分类
+
+**同行评审**: 3、3、3 分 · 均分 3.00/4 · 平均置信度 3.00
+
+**亮点**: 无
+
+**核心优势**: 无
+
+**研究局限**: 无
+
+**目标读者**: 无
+
+**分类依据**: 该研究提出伪双曲流形上的机器学习分类器，属于表示学习理论，与神经科学问题无直接关联，迁移价值有限。
+
+**综合评审与复现建议**: 最有证据支持的具体发现是：QMLR在类空分支上的精确点-超平面判别式在受限容许集内具有最小距离解释，且在Cora、Airport、SSVEP、ERN等任务上，类空与类时两分支经可学习门控组合通常优于单分支（图3显示两分支偏好不同；表3显示注意力模块对完整模型有明显增益）。审稿人的主要分歧在于方法可靠性：类时分支采用替代评分，几何意义不清；注意力模块依赖的类空成对条件⟨h_j,h_k⟩_Q≤β未被实现显式保证；性能提升不一致，部分任务落后基线，且缺少匹配的非线性头对照。编辑建议优先复现注意力模块在多类时维下是否可能产生零或正伪范数输入，并记录β、签名与温度等条件的实际处理。
+
+[论文与公开讨论](https://openreview.net/forum?id=GPLFJxsOgP) · [PDF](https://openreview.net/pdf?id=GPLFJxsOgP) · [返回索引](#contents)
+
+## 📚 分方向选读（12 篇） {#reading-guide}
+
+### 自由行为与姿态
+
+- **FreeCAB｜连续自由活动中的三维姿态与 CA1 钙活动。** 58 个整理后的会话同步采集背侧 CA1 微型显微镜钙成像和多视角行为。在五种基线中，三维姿态作为编码输入都比二维位置取得更高的 Pearson 相关，但解释方差未一致改善，三维姿态也更难从神经活动解码。运动时位置解码更强，因此复用时适合按速度分层再比较模型。公开的审稿数据包包含对齐信号及处理后的姿态，原始多相机视频的覆盖范围见数据卡。 [查看本篇评估](#paper-X5SIoxj5CC) · [原文](https://openreview.net/forum?id=X5SIoxj5CC) · [FreeCAB 数据卡](https://huggingface.co/datasets/anonymousfreecab/FreeCAB-Review)
+
+- **sRP-SSM｜从小鼠神经记录和三维姿态提取共享动力学。** 球面潜状态结合跨模态证据，在自由活动小鼠的同步记录上改善跨模态检索、未来预测与关键点解码。作者还用起立片段检验神经到行为及姿态到神经频谱的预测。实数据摘要描述一只小鼠，复用时适合另做跨鼠划分并检查结果是否主要由起立等高信号动作驱动。 [查看本篇评估](#paper-HVz5y26OP3) · [原文](https://openreview.net/forum?id=HVz5y26OP3)
+
+- **Modeling Fly Social Behavior｜从个体坐标系预测果蝇群体运动。** 模型为每只果蝇分别输入以自身为中心的感知线索，预测其相对运动，使交互由个体之间的反复响应产生。在 MABe22 果蝇轨迹上优于世界坐标系的表示，并用删减实验检查输入表征的贡献。准备迁移到小鼠时，可沿用两套坐标系对照，另测个体遮挡下视野和姿态估计误差。 [查看本篇评估](#paper-qoFdybfMUk) · [原文](https://openreview.net/forum?id=qoFdybfMUk) · [MABe22 数据](https://data.caltech.edu/records/rdsa8-rde65)
+
+### 群体记录与跨动物迁移
+
+- **Zenith｜把未见动物的神经元表示送入同一个解码器。** 预训练编码器把每次 spike sorting 得到的无序神经元群体表示为可迁移的输入，Time-Patch 在 Transformer 内保留单元级 token。IBL 和 Allen 的奖励解码零样本平衡准确率分别约为 83% 和 85%。使用 IBL 目标动物 25% 的试次微调时，轮速和奖励解码超过文中全量微调基线。复用时应把奖励与连续行为任务分别报告，留出动物后再核对各任务的适配收益。 [查看本篇评估](#paper-JzDxBbSw8L) · [原文](https://openreview.net/forum?id=JzDxBbSw8L) · [IBL 数据](https://www.internationalbrainlab.com/brainwide-map) · [Allen 数据](https://allensdk.readthedocs.io/en/latest/visual_behavior_neuropixels.html)
+
+- **SCRYER｜预测单元活动时检索同录群体。** 对每个目标神经元，模型检索有帮助的同录单元，再结合目标本身的历史活动生成预测。评测覆盖 IBL 小鼠多脑区电生理和小鼠、线虫、斑马鱼的钙成像，学习到的表示还反映脑区来源。适合和按会话平均群体输入的模型比较，尤其要核对目标神经元可访问哪些同录信号、训练和测试的动物是否重合。 [查看本篇评估](#paper-GPDuKKavPF) · [原文](https://openreview.net/forum?id=GPDuKKavPF) · [IBL 数据](https://www.internationalbrainlab.com/brainwide-map)
+
+- **CAPT｜用冻结骨干测试跨实验室、跨物种的钙活动迁移。** 作者先用小鼠钙活动预训练连续自回归 Transformer，再在独立小鼠、斑马鱼幼体和线虫数据上测试预测及行为解码。迁移时冻结骨干，更新神经元、会话嵌入或任务头。在线虫数据中又用 NeuroPAL 标注检查细胞身份相关结构。复现时应把各数据集的适配参数与监督量列清楚，才能判断跨物种收益所需的成本。 [查看本篇评估](#paper-SpaUF4wO1r) · [原文](https://openreview.net/forum?id=SpaUF4wO1r)
+
+- **pSCA｜解析单试次 spike 中的稀疏成分。** 泊松稀疏成分分析通过掩码训练的卷积自编码器，对小鼠和猴皮层的群体放电做去噪及分解，所得成分与任务事件、行为变量相对应。读时可参照作者在不同数据中的可解释成分，检验自己的信号是否满足时间稀疏和子空间正交假设。成分与行为对齐主要提供关联证据。 [查看本篇评估](#paper-L0aAEhQKo6) · [原文](https://openreview.net/forum?id=L0aAEhQKo6)
+
+- **NeuroLens｜跨日单元变化时追踪学习表征。** 自监督编码器将不断变化的记录群体映射进共享潜空间，再预测未来潜状态。作者在小鼠视觉决策记录上观察到随训练逐步分离的选择表征，并在人类皮层内记录及 FALCON 任务中评估解码。用于学习研究时，可把同一学习阶段的跨日解码稳定性作为对照，将记录群体漂移与任务相关表征变化分别检查。 [查看本篇评估](#paper-lEfFuKX6oA) · [原文](https://openreview.net/forum?id=lEfFuKX6oA) · [FALCON 数据入口](https://snel-repo.github.io/falcon/datasets)
+
+- **FILM｜用最长 277 天的记录比较固定解码器。** 数据来自两只非人灵长类，含 512 通道柔性电极记录与二维光标运动学，共 178 个会话、三个动物与任务子集。与既有 Utah 阵列数据相比，任务相关通道中位数为 167 比 16，匹配通道数后运动调谐漂移更慢。现有解码器仍在长时间间隔下明显退化。复用时可按天数间隔比较冻结模型和少量目标日重校准，同时留意两套硬件数据来自不同采集条件。 [查看本篇评估](#paper-6NOzuabYdr) · [原文](https://openreview.net/forum?id=6NOzuabYdr)
+
+- **BREM-NET｜分别拟合行为相关动力学和神经残差。** 模型对 spike counts、LFP 和行为信号使用各自的统计形式与时间分辨率，在两套独立公开数据上得到可用于行为解码的低维子空间，同时保留能改善神经预测的残差动力学。适合多种信号采样不同步时比较联合推断与单模态建模。复现时可按时间差分层检查不同步处理是否有收益，并核对训练行为标签和解码测试的切分。 [查看本篇评估](#paper-RJjgy3e1fh) · [原文](https://openreview.net/forum?id=RJjgy3e1fh)
+
+### 连接组图像处理
+
+- **GED｜修复褶皱和撕裂附近的连续切片配准。** 方法用携带局部运动的各向异性高斯表示电子显微切片形变，减轻损伤边界两侧的运动混合。相对 GPO，合成基准上的有效区域端点误差由 2.09 降至 0.215 像素，近损伤误差由 6.66 降至 1.10 像素。适合把近损伤误差单列为指标，再用真实损伤切片检验细长神经突起是否保持连续。 [查看本篇评估](#paper-Z8PGaZfqXS) · [原文](https://openreview.net/forum?id=Z8PGaZfqXS)
+
+- **SNAP｜用超体素及其配对亲和度分割神经元。** 方法联合预测超体素与亲和度，以亲和度驱动聚合。论文在 AC3/AC4 和 FIB-25 基准上报告领先成绩，推理时间接近常规亲和度方法，并指出不同工作采用的切分和评估设置存在差异。实作时值得先对齐评测体积与数据切分，再比较错误合并、断裂和后处理成本。 [查看本篇评估](#paper-Tp6EgV7NEH) · [原文](https://openreview.net/forum?id=Tp6EgV7NEH)
+
+## 工作坊阅读线索 {#workshops}
+
+[官方征集页](https://iclr.cc/Conferences/2027/CallForWorkshops)列出 2027 年 4 月 29–30 日的工作坊和 2 月 26 日的论文通知节点。本次未核实独立工作坊论文清单，未计入主会。后续可优先查找跨动物神经解码、行为视频评测和脑机接口的开放数据与基准。
+
+## 语料范围与筛选依据 {#coverage}
+
+[会议日程](https://iclr.cc/Conferences/2027/Dates) · [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Conference) · [nielsr 整理的公开快照，CC BY 4.0](https://huggingface.co/datasets/nielsr/iclr-2027-reviews/tree/8d94772af773e1a3ec1ab4736a8192954e797f4c)
+
+12 月 20 日快照中，42,762 个不同论坛包含 7,561 篇撤稿、2,250 篇直接拒稿。余下 32,951 篇按论坛 ID 匹配决定，10,876 篇录用、19 篇有条件录用、22,056 篇拒稿。全会录用统计与神经科学筛选均限明确录用，有条件录用另列。会议展示类型与署名待官方资料核实。
+
+对全部明确录用论文做标题语义标注，再将命中和含糊标题与初版关键词候选、已知漏检合并。559 篇经摘要复核，305 篇判为不相关。编辑复查再剔除 17 篇，包括机器人布料展开和纯文本幻觉检测等。标题未显露具体应用的研究仍可能漏检。迁移类保留有神经实验、标本或数据依据的研究，应用前仍需另验数据分布与实验条件。
+
+最终保留初版 467 篇候选中的 230 篇，新增 7 篇。周报评估采用 deepseek-flash，按论坛 ID、模型和原始输入核对复用。独立评审短评不参与周报打分。
+
+### 评审意见短评的成本抽样
+
+按正式评审文本长度分位取样，8 篇有两种输入的完整用量记录。两种请求均用 DeepSeek Flash，关闭思考模式，采用同一摘要指令。
+
+| 输入 | 平均输入 token | 平均输出 token | 每篇费用上界（元） |
+| --- | ---: | ---: | ---: |
+| 仅领域主席综合意见 | 282 | 82 | 0.0012 |
+| 综合意见及全部正式评审 | 2722 | 104 | 0.0063 |
+
+上述为早期 8 篇短评试验。本次正式分析增加了论文摘要和复现建议，共使用 723,717 个输入 token、48,172 个输出 token。按每百万输入 2 元、输出 8 元的假设估算，约 1.83 元，实际费用以账单为准。
+
+## 逐篇索引 {#contents}
+
+<nav aria-label="逐篇索引">
+<details><summary>动物行为、姿态与形态（3 篇）</summary><ul>
+<li><a href="#paper-HVz5y26OP3">Spherical Recognition-Parameterized State Space Models for Learning Shared Neural and Behavioral Dynamics</a> · 深度解读</li>
+<li><a href="#paper-qoFdybfMUk">Modeling Fly Social Behavior with Agent-Centric Pose Forecasting</a> · 深度解读</li>
+<li><a href="#paper-Z4dlVT9XRr">VastMAT: A Large-Scale Multi-Category Benchmark for Multi-Animal Tracking</a> · 不推送</li>
+</ul></details>
+<details><summary>神经记录、解码与动力学（18 篇）</summary><ul>
+<li><a href="#paper-JzDxBbSw8L">Pretrained Neuron-Level Representations Enable Across-Subject Zero-Shot Transfer of Neural Decoders</a> · 深度解读</li>
+<li><a href="#paper-SpaUF4wO1r">CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics</a> · 深度解读</li>
+<li><a href="#paper-lEfFuKX6oA">NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings</a> · 深度解读</li>
+<li><a href="#paper-Gwb4cEKt4W">Visual Representations in the Human Medial Temporal Lobe During Naturalistic Movie Viewing</a> · 深度解读</li>
+<li><a href="#paper-HgbFRA7qA5">Inferring Neural Dynamics with Variational Schrödinger Bridges</a> · 深度解读</li>
+<li><a href="#paper-n4jJegAcQz">BrainWideBench: Benchmarking large-scale pretraining and across-animal transfer in multi-region neural recordings</a> · 深度解读</li>
+<li><a href="#paper-GPDuKKavPF">Scryer: A scalable framework for forecasting neural population activity</a> · 深度解读</li>
+<li><a href="#paper-OF4BXL8CpL">BiXformer: A Bidirectional Cross Attention Transformer for Disentangling Inter-Regional Neural Dynamics</a> · 深度解读</li>
+<li><a href="#paper-X5SIoxj5CC">FreeCAB: A Benchmark for Neural Encoding and Decoding from Freely Moving Hippocampal Calcium Imaging</a> · 深度解读</li>
+<li><a href="#paper-qZzjRVKN17">Concept-Aligned Neuronal Representation Transfer Across Brain States</a> · 深度解读</li>
+<li><a href="#paper-6NOzuabYdr">FILM: A Dataset of Flexible-Electrode Intracortical Recordings for Longitudinal Motor Decoding</a> · 深度解读</li>
+<li><a href="#paper-L0aAEhQKo6">Poisson Sparse Component Analysis: A method to parse single-trial neural population activity into factors reflecting distinct neural processes</a> · 深度解读</li>
+<li><a href="#paper-ChOPovfJX1">SPIRE: Shared-Private Representation Learning for Continuous Multi-Region LFP under Perturbation</a> · 简要提及</li>
+<li><a href="#paper-RJjgy3e1fh">Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series</a> · 简要提及</li>
+<li><a href="#paper-RzS0d7tlJP">BURST: Generator-First Spike-Count Generation with Adaptive Dispersion for Cross-Day Neuroprosthesis Calibration</a> · 简要提及</li>
+<li><a href="#paper-1lPQ5rtf7r">Improving geometric consistency of neuronal functional embeddings</a> · 简要提及</li>
+<li><a href="#paper-XJM5zCwMcm">Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings</a> · 简要提及</li>
+<li><a href="#paper-3dOXrNy9Hh">Exploring Diffusion Transformers for Cross-Modal Augmentation in Multimodal Brain State Decoding</a> · 简要提及</li>
+</ul></details>
+<details><summary>脑电、脑磁与脑机接口（74 篇）</summary><ul>
+<li><a href="#paper-lwPX4Nyq8J">Teaching Neural Decoders with Language</a> · 深度解读</li>
+<li><a href="#paper-falM6GwzJq">DANCE: Detect and Classify Events in EEG</a> · 深度解读</li>
+<li><a href="#paper-mALVTjwHBq">PHASE: A Physiology-Guided Hierarchical Foundation Model for Intracranial EEG</a> · 深度解读</li>
+<li><a href="#paper-3i4lkzke7g">Mind World Models: Joint Learning of Motor EEG Representations and Action-Conditioned World Dynamics</a> · 深度解读</li>
+<li><a href="#paper-GQawqCzvfq">CANDLE: Cortical Null-Space Decomposition for Noninvasive Brain Source Imaging</a> · 深度解读</li>
+<li><a href="#paper-8OuDiCC4lw">MOST-OPSD: Dual-Level Speech-Prior Distillation for High-Performance Language BCIs</a> · 深度解读</li>
+<li><a href="#paper-Gz6H1YZtjC">Removing Timing Shortcuts Improves Non-Invasive Brain-to-Text</a> · 深度解读</li>
+<li><a href="#paper-aBDrWF4tpW">LENS: Linking Phoneme, Word, and Sentence Supervision for Brain-to-Text Decoding</a> · 深度解读</li>
+<li><a href="#paper-WIgQUeXY6v">SPAN: Set-Prediction Adaptation for Continuous Biosignal Event Decoding</a> · 深度解读</li>
+<li><a href="#paper-BBbDsl4JxS">EntiNeuro: Multi-Entity Visual Decoding and Video Reconstruction from EEG Signals</a> · 深度解读</li>
+<li><a href="#paper-VwJQinKGlB">From Phonemes to Sentences in the Brain: Composing Neural Primitives for Speech Data Synthesis</a> · 深度解读</li>
+<li><a href="#paper-dPVQubEmwg">NeuroAction: Aligning EEG to Discrete Motion Primitives for Continuous Motion Decoding</a> · 简要提及</li>
+<li><a href="#paper-ojCFDyIsq6">NeuroX-EEG: Scalp Field Inpainting for Zero-Shot EEG Super-Resolution</a> · 简要提及</li>
+<li><a href="#paper-NRggRMmx1h">Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design</a> · 简要提及</li>
+<li><a href="#paper-vnnSEgZpnD">Instruct, Reason, Decode: Fine-Grained Semantic Instruction and Reasoning for EEG-to-Text Decoding</a> · 简要提及</li>
+<li><a href="#paper-AvTHamK9hj">BIT BUDGET: HOW MUCH INFORMATION DOES EEG ADD BEYOND A FROZEN LANGUAGE PRIOR?</a> · 深度解读</li>
+<li><a href="#paper-1BgLPiFs5i">Promises and Perils of EEG Foundation Models: On the Role of  Pretraining</a> · 深度解读</li>
+<li><a href="#paper-JdSRS0BDoS">BOLDFlow: Network-Level Recovery of fMRI Connectivity from EEG via Conditional Flow Matching</a> · 深度解读</li>
+<li><a href="#paper-KJQOfdoqqI">PhysioTRACE: Provenance-Aware Stress Tests for Physiological Foundation Models</a> · 深度解读</li>
+<li><a href="#paper-VcgYbGuRnf">Does Attention Matter in Motor Imagery EEG Decoders? Diagnosing and Repairing Attention Failure</a> · 深度解读</li>
+<li><a href="#paper-XFjtmKHspO">Neural State Prediction: Obstructing Shortcut Learning in EEG Foundation Models</a> · 深度解读</li>
+<li><a href="#paper-b72UtULvGP">EEG Does Not Spell What You Read: Semantic Neighbourhood Synthesis for Open-Vocabulary EEG-to-Text</a> · 深度解读</li>
+<li><a href="#paper-40OL9kOMSX">PI-EMG: Enhancing Surface Electromyographic Decoding using Privileged Information</a> · 简要提及</li>
+<li><a href="#paper-n6UYUuQcyI">EvoBrain: Continual Learning of EEG Foundation Models Across Heterogeneous BCI Tasks</a> · 深度解读</li>
+<li><a href="#paper-NehFZdk5Jv">Latent-Space Predictive Learning for EEG Foundation Models via Geometric Modeling and Masking</a> · 深度解读</li>
+<li><a href="#paper-ttj5xR0Agb">A Common Measure of Communication for Speech Brain-Computer Interfaces</a> · 深度解读</li>
+<li><a href="#paper-7Hlf4ThBes">Visualizing the Invisible: Generative Visual Grounding Empowers Universal EEG Understanding in MLLMs</a> · 深度解读</li>
+<li><a href="#paper-vGevyOeTXG">One-Step Latent-free EEG Generation with Mean-Field Flow</a> · 深度解读</li>
+<li><a href="#paper-GHdqwWT2Rp">From Static Descriptions to State Dynamics: Multi-Scale Pretraining for EEG Transfer</a> · 深度解读</li>
+<li><a href="#paper-f1oZ3j4ojP">Organize Once, Adapt Efficiently: Target-Conditioned Hypergraph Retrieval for Few-Shot Motor Imagery EEG Adaptation</a> · 深度解读</li>
+<li><a href="#paper-HGxmIPIXBk">Beyond Accuracy: Robustness, Interpretability and Expressiveness of EEG Foundation Models</a> · 深度解读</li>
+<li><a href="#paper-6UekdpgCft">NeuroAccord: Time–Space–Frequency Guided Continual Learning for Large EEG Models</a> · 深度解读</li>
+<li><a href="#paper-HcMQvlIC8F">GLAFE: Whole-Brain EEG-to-FMRI Prediction via Global–Local Modeling</a> · 深度解读</li>
+<li><a href="#paper-JRCs5DMSdV">Rethinking Self-Supervised Learning for Intracranial EEG: Electrode-Origin Prediction</a> · 深度解读</li>
+<li><a href="#paper-vXtOh1O1xt">Learning EEG Structure in Its Native Coordinates: Operator-Preconditioned Multi-View Pretraining</a> · 深度解读</li>
+<li><a href="#paper-XwbL97Ct2Z">SCoRE: Learnable Reflection Equivariance for Cross-Subject EEG Decoding</a> · 深度解读</li>
+<li><a href="#paper-i8mS0RauMb">Empowering Brain-Computer Interface Decoding with Large Language Models</a> · 深度解读</li>
+<li><a href="#paper-i6WMPcoUB4">Latent Brain State-Guided Mixture-of-Experts for EEG-to-fMRI Reconstruction</a> · 深度解读</li>
+<li><a href="#paper-qskQEF5nGW">Useful or Merely Different? Paired-Control Evaluation for Neural Conditioning of Language Models</a> · 简要提及</li>
+<li><a href="#paper-30iIfyLndS">NeuroEvolve: Learning What EEG to Generate for Foundation Model Adaptation</a> · 深度解读</li>
+<li><a href="#paper-JvtsUUXYk2">NeuroAct: Advancing EEG Analysis and Decoding via Dual-Loop Autonomous Research</a> · 深度解读</li>
+<li><a href="#paper-2rS4h4KlVA">Brain-Conditioned Action Policies for Neural Motor Decoding</a> · 深度解读</li>
+<li><a href="#paper-IpaGueuAft">Learning Brain-Aligned Visual Representation with Adaptive Temporal Recalibration for EEG-Based Visual Decoding</a> · 深度解读</li>
+<li><a href="#paper-vOYhrGXdrQ">CaMBRAIN: Real-time, Continuous EEG Inference with Causal State Space Models</a> · 深度解读</li>
+<li><a href="#paper-9QdMLgXMOk">PACE: PROGRESSIVE AFFECTIVE ALIGNMENT FOR EEG FOUNDATION MODELS</a> · 深度解读</li>
+<li><a href="#paper-NFMLqAiQOE">OmniBrain: An Experience-Driven Agent for Evidence-Grounded Clinical EEG Diagnosis</a> · 深度解读</li>
+<li><a href="#paper-BMFkVzbSsO">NeuroWeave: Frequency-Factorized Multi-Slot Discrete Targets for Masked EEG Pre-Training</a> · 深度解读</li>
+<li><a href="#paper-LaGB9LEo2J">DANCE: Domain-Aware Network-Coupling Encoder for Coordinate-Free Intracranial EEG Representation Learning</a> · 深度解读</li>
+<li><a href="#paper-whosb2J6SI">Hierarchical Latent Factorization for Non-invasive Sequential Motor Decoding</a> · 深度解读</li>
+<li><a href="#paper-46Fo90wuC2">PairCal: Training-Free Paired-Support Calibration for Cross-Subject EEG-to-Image Retrieval</a> · 深度解读</li>
+<li><a href="#paper-X1WIOe5bEj">BrainNEST: Negotiated Share with Routed Memory in Federated Continual Learning of Large EEG Models</a> · 深度解读</li>
+<li><a href="#paper-CYaKCtbwGB">RPT: Resultant-Power Transport for Data-Free Continual EEG Model Merging</a> · 深度解读</li>
+<li><a href="#paper-8j6mtcH7np">PASF: Persistence-Aware Spectral Filtering for Test-Time Adaptation in Sleep Staging</a> · 简要提及</li>
+<li><a href="#paper-S1JZfLsLID">Beyond Patch-Level EEG Reconstruction: Contrastive Pretraining and Multiscale Convolutional Transformer for EEG Decoding</a> · 简要提及</li>
+<li><a href="#paper-WR7MuVZTH0">AdaRelate: Learning to Acquire Multiscale Evidence for EEG Emotion Recognition</a> · 简要提及</li>
+<li><a href="#paper-KvMIeBWgq8">Ewen: A Covariate-Aware EEG Foundation Model for Physiological Interpretation</a> · 简要提及</li>
+<li><a href="#paper-0eLmEWkKWY">STRUM: A Dyadic Multimodal Benchmark for Comparison of Physiological Modalities</a> · 简要提及</li>
+<li><a href="#paper-ALuByLcgi0">BraVista: A Visual Language Framework for Multi-Task EEG Decoding</a> · 简要提及</li>
+<li><a href="#paper-hphaxV0AGr">IESSEEG: An Open EEG Dataset Towards Better Understanding of Infantile Epileptic Spasms Syndrome</a> · 简要提及</li>
+<li><a href="#paper-bVzQ1Z3T1p">GLANCE: Global–Local Alignment of Neural and Contextual Embeddings for Brain–Language Sentence Retrieval</a> · 简要提及</li>
+<li><a href="#paper-aiLfCzBoHV">SpikeEEG-3D: Spiking Neural Networks for 3D Visual Decoding from EEG</a> · 简要提及</li>
+<li><a href="#paper-wsfJ3c1ZGt">Counteracting Detrimental Propagation across Space and Time in EEG</a> · 简要提及</li>
+<li><a href="#paper-JNAe5EpbjI">NeuroDETR: Multiscale Discrete Spatiotemporal Tokenization for Asynchronous EEG Event Detection</a> · 简要提及</li>
+<li><a href="#paper-1nCeO53bQq">DualBrain: Modeling Bidirectional Spatiotemporal Dependencies in EEG Foundation Models</a> · 简要提及</li>
+<li><a href="#paper-lcoqj6d9OS">RAGMO-NET: REGIME-AWARE GRAPH MEMORY OPTIMIZATION NETWORK FOR EEG</a> · 简要提及</li>
+<li><a href="#paper-iHej9De1qL">EXIST: Explicit-Guided Spatiotemporal Supervision for EEG Emotion Recognition</a> · 简要提及</li>
+<li><a href="#paper-QChRzNBzza">BrainMamba: A Scalable EEG Foundation Model for Coupled Multi-Channel Spatiotemporal Evolution</a> · 简要提及</li>
+<li><a href="#paper-xuuGeDYUIb">BrainBench: Benchmarking Large Language Models for Comprehensive EEG Understanding</a> · 简要提及</li>
+<li><a href="#paper-F3joF1TsqO">MontageFlow: Montage-Consistent High Fidelity Bipolar EEG Generation</a> · 简要提及</li>
+<li><a href="#paper-qd6JcY55hS">ShortEEG-Bench: A Comprehensive Benchmark for EEG Foundation Models under Short-Window Protocols</a> · 简要提及</li>
+<li><a href="#paper-4KoN3KmndE">RIGS-EEG: Graph-Spectral Reconstruction with Additive Common-Reference Equivariance for Missing EEG Channel Recovery</a> · 简要提及</li>
+<li><a href="#paper-BAK1Eap6u2">SemLoop: Closing the Loop Between Semantic Relevance and EEG Foundation Model Utility</a> · 简要提及</li>
+<li><a href="#paper-czygDRL3wv">HB-IGCL: Heart-Brain Instance-Global Contrastive Learning for Emotion Recognition using Long-duration ECG and EEG</a> · 简要提及</li>
+<li><a href="#paper-d3k0gdclVC">NeurDuo-EEG: A Long-Sequence EEG Foundation Model with Persistent State and Explicit Memory</a> · 简要提及</li>
+</ul></details>
+<details><summary>脑影像、连接组与神经病学（42 篇）</summary><ul>
+<li><a href="#paper-sQHRHjOQ7m">BrainExplore: Large-Scale Discovery of Interpretable Visual Representations in the Human Brain</a> · 深度解读</li>
+<li><a href="#paper-qVSLfPnTVM">Multi-perspective videos and 3D poses capturing multi-task Parkinson’s disease assessments and deep brain stimulation treatment effects</a> · 深度解读</li>
+<li><a href="#paper-57B7QuQIk6">Which Stimuli to Scan? Small Image-Set Selection for Image-to-fmri Encoder Training</a> · 深度解读</li>
+<li><a href="#paper-CqEHkct4Dm">Topographic Soft Matching Distance (TSMD): A Framework for Comparing the Spatial Organization of Neural Tuning</a> · 深度解读</li>
+<li><a href="#paper-CJ5flUjgS0">Decoding Naturalistic Speech from fMRI with Temporal Modeling and Multimodal Alignment</a> · 深度解读</li>
+<li><a href="#paper-nH30NJqLzs">SABER: Subject-Adaptive and Boundary-Aware Deep Multi-modal Clustering Network for Infant Group-Level Cortical Parcellation</a> · 深度解读</li>
+<li><a href="#paper-0WCcHHgrvl">Modality-agnostic brain-tuning of text and speech representations</a> · 深度解读</li>
+<li><a href="#paper-zIwd356WGa">FoGConcept: Identifying Interpretable Movement Concepts for Freezing-of-Gait Detection from Multi-Scale IMU Signals</a> · 深度解读</li>
+<li><a href="#paper-UFhrCgyAS1">BiSURE: Toward a Unified Neural Representation for Visual Encoding and Decoding</a> · 深度解读</li>
+<li><a href="#paper-BYfFscESp0">Fisher information mispredicts prior sensitivity: curvature-correlated residuals, not noise</a> · 简要提及</li>
+<li><a href="#paper-43WxhCxz0w">Learning Brain Hypergraphs from Pairwise-Irreducible Interactions</a> · 深度解读</li>
+<li><a href="#paper-7LOmFpuhE9">CAMOS: Coupled Oscillatory State-Space Model for Multimodal Clinical Time-Series</a> · 简要提及</li>
+<li><a href="#paper-NH8Eqmd9je">TRACE: Trajectory Reconstruction and Clustering from Sparse Evidence for Disease Subtyping and Staging</a> · 简要提及</li>
+<li><a href="#paper-NXCIy3ulhn">BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks</a> · 深度解读</li>
+<li><a href="#paper-RX2UGTRAKz">Do fMRI Encoding Models Preserve Cross-Subject Transfer? Diagnosing and Reducing the Brain--Model Transfer Gap</a> · 深度解读</li>
+<li><a href="#paper-cokrboeKon">MindLoop: Closed-Loop Brain Supervision for fMRI-to-Image Reconstruction</a> · 深度解读</li>
+<li><a href="#paper-zV3mnmHXGQ">Beyond Site Agreement: Re-estimation for Brain Network Generalization</a> · 深度解读</li>
+<li><a href="#paper-AzKzbKycKI">Flattening the Connectome Spectrum: A Spectral Filter for FC Induces a Pretraining Target for fMRI Encoders</a> · 深度解读</li>
+<li><a href="#paper-Kh9cce1kjv">Brain alignment of reasoning and action representations from vision–language and action models during naturalistic gameplay</a> · 深度解读</li>
+<li><a href="#paper-wcPaLT8GKW">A Connectome Interpreter for Brain Foundation Model: From Direct to Directed Connectivity</a> · 深度解读</li>
+<li><a href="#paper-MpWfEs4E4v">Cognitive Expert Language Models Better Align with the Corresponding Brain Systems</a> · 深度解读</li>
+<li><a href="#paper-ia58NSYkwT">Alzheimer&#x27;s Disease Classification via Score-Derived Spectral Coupling from Longitudinal Cortical Data</a> · 深度解读</li>
+<li><a href="#paper-xluHvDanmo">FMD-IMHF: Foundation Model Distillation and Hypergraph Fusion for Neurodegenerative Disease Diagnosis with Incomplete Multimodal Data</a> · 深度解读</li>
+<li><a href="#paper-0PMR7eHERh">Aligning Multimodal Patient Evidence with Biomedical Knowledge Graphs for Clinical LLMs</a> · 简要提及</li>
+<li><a href="#paper-QrdC1Pq5Q1">SAIL: Sparse Autoencoders for Interpretable Alignment of Human Vision and Multimodal Large Language Models</a> · 深度解读</li>
+<li><a href="#paper-VsfKX3cZm9">Align, Then Adapt: Few-Shot fMRI Visual Reconstruction for New Subjects</a> · 深度解读</li>
+<li><a href="#paper-YXMCrebFiU">Beyond Hierarchical Alignment: Distilling Teacher Diversity for Brain Visual Decoding</a> · 深度解读</li>
+<li><a href="#paper-iohlEQGDm5">Latent Prediction Yields Cross-Subject Alignable Representations in Sensory-Evoked fMRI</a> · 深度解读</li>
+<li><a href="#paper-8XSTiawhII">CortexLink: Reconstructing Long Videos from fMRI with Event-Level Semantic Consensus and Continuous Geometry</a> · 深度解读</li>
+<li><a href="#paper-EyfLgNSMJk">CoFlu-Brain: An fMRI Connectivity Foundation Model with Cofluctuation-Based Pretraining</a> · 深度解读</li>
+<li><a href="#paper-RaooFcPDMg">CHIME: Multimodal Prediction of Histone Modification Profiles across Adult Mouse Brain Cell Types</a> · 深度解读</li>
+<li><a href="#paper-dUPhKzzejI">CALIPER: Multimodal Disease Staging and Velocity Estimation from Clinical Snapshots</a> · 深度解读</li>
+<li><a href="#paper-6kMvoKMrX3">Wallbreaker: Breaking the Vision-Imagery Barrier through Cortical Hierarchy-Driven Neural Decoding</a> · 深度解读</li>
+<li><a href="#paper-tLa5gXpUyP">Reliable Neuroimaging Model Interpretation via Closed-Form ROI Influence Posteriors</a> · 深度解读</li>
+<li><a href="#paper-pgcODLzF8Q">Reduce, Then Encode: Multiscale Volumetric Reduction for 2D Foundation Models in Brain MRI</a> · 深度解读</li>
+<li><a href="#paper-Qad1mUrExr">DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer&#x27;s Disease</a> · 简要提及</li>
+<li><a href="#paper-iQ0n4eljPQ">Task-conditioned probing of instruction-tuned multimodal LLMs: Region-specific brain alignment patterns under naturalistic stimuli</a> · 简要提及</li>
+<li><a href="#paper-WLQIFZs0pZ">Mixture of Wavelets on Simplicial Complex for Analysis of Brain Connectome with Neurodegeneration</a> · 简要提及</li>
+<li><a href="#paper-H1HqsImpwT">ACUMEN: Decision-Aware Multimodal Distillation for Adaptive Cognitive Assessment</a> · 简要提及</li>
+<li><a href="#paper-C7gKNd4S4R">Energy-Driven Higher-Order Graph State Evolution for Brain Network Analysis</a> · 简要提及</li>
+<li><a href="#paper-OBTQhjU5At">Provable Guarantees for Learning Pure Latent High-dimensional Structural Equation Models</a> · 简要提及</li>
+<li><a href="#paper-7CJ9zfBspD">Bayesian optimization on amortized search space</a> · 简要提及</li>
+</ul></details>
+<details><summary>神经回路与计算模型（31 篇）</summary><ul>
+<li><a href="#paper-ImKOctG8Ly">Intrinsic Goals for Autonomous Agents: Hierarchical Exploration Captures Future Volitional Action in Drosophila</a> · 深度解读</li>
+<li><a href="#paper-JduaNIDbtl">Sensory Geometry Sets the Reference Frame of Multimodal Spatial Codes</a> · 深度解读</li>
+<li><a href="#paper-tVPpEk8Sfp">Identifying Neural Dynamics Using Nonlinear Interventional State Space Models</a> · 深度解读</li>
+<li><a href="#paper-XADFmfQ4xU">A Group-Theoretic Perspective on Neural Path Integration</a> · 深度解读</li>
+<li><a href="#paper-eLLVmc3fat">Oscillatory Phase Coding Emerges in Adaptive RNNs for Flexible Working Memory</a> · 深度解读</li>
+<li><a href="#paper-6v4Si7sR7o">Learning and Dynamically Deploying Ordinal Schemas for Sequence Working Memory in RNNs</a> · 深度解读</li>
+<li><a href="#paper-JOrZJOce7d">BrainDyn: A Sheaf Neural ODE for Forecasting and Generating Brain Dynamics</a> · 深度解读</li>
+<li><a href="#paper-M9cjZO1K9C">Efficiency and robustness partition the solution space for memory in recurrent networks</a> · 深度解读</li>
+<li><a href="#paper-AL9I4VjoM4">Theta sweeps accelerate cognitive map learning by broadcasting information to unvisited regions</a> · 简要提及</li>
+<li><a href="#paper-bI5Ipzccvt">Closed-form predictive coding via hierarchical Gaussian filters</a> · 深度解读</li>
+<li><a href="#paper-52RWGzTY5B">Correlations Are Ruining Your Gradient Descent</a> · 简要提及</li>
+<li><a href="#paper-l8cRwOCaUt">Circular Predictive Coding Models Unlock Test-Time Computation</a> · 深度解读</li>
+<li><a href="#paper-BEwseckHht">Natural Gradient Learning in Predictive Coding through Lateral Circuits</a> · 深度解读</li>
+<li><a href="#paper-S7QxxP5hFE">Centered Kernel Distance: Dimension-Free Error Bounds for Comparing Neural Representations</a> · 深度解读</li>
+<li><a href="#paper-yYLwwxqwDv">When Good Brain Predictors Make Bad Brain Controllers: A Regression Theory of Prediction–Control Dissociation</a> · 深度解读</li>
+<li><a href="#paper-AU3xgZmeHw">Learning a Synergy Basis from Reward Alone</a> · 深度解读</li>
+<li><a href="#paper-pfzlSEhvqC">Intrinsic timescale placement shapes temporal computation and learning in recurrent networks</a> · 深度解读</li>
+<li><a href="#paper-ytGJC4pIq7">A Flow Matching Framework for Neural Representational Dissimilarity</a> · 深度解读</li>
+<li><a href="#paper-qYLljrZmmE">Langevin Temporal Predictive Coding: From Point Estimates to Posterior Distributions</a> · 深度解读</li>
+<li><a href="#paper-D22zAVF9SH">RESPONSE CALIBRATION FOR NEURAL POPULATION MODELS</a> · 深度解读</li>
+<li><a href="#paper-5zAuIXvciA">Geometry of Cognitive Maps in Minimal Representations</a> · 简要提及</li>
+<li><a href="#paper-tQl7mn9iR0">Learning nonlinear embeddings for control of neural dynamics</a> · 简要提及</li>
+<li><a href="#paper-yL0Llp2CSU">Partitioning Neural Co-Variability</a> · 简要提及</li>
+<li><a href="#paper-Fc65UgrsSH">Unsupervised Sparse Expansion for Continual Learning in Fly-Inspired Spiking Networks</a> · 简要提及</li>
+<li><a href="#paper-vB03LB7mFv">Reassessing the Biological Plausiblity of Backpropagation</a> · 深度解读</li>
+<li><a href="#paper-7YXKKMgXl2">The Readout Decides Which Hopfield Networks Have a Constant-Metric Energy</a> · 深度解读</li>
+<li><a href="#paper-szwn5MfjXy">When Do Spikes Matter? Timing Beyond Rates</a> · 深度解读</li>
+<li><a href="#paper-Xc6fDpUQEP">Meta-Learned Stateful Plasticity: Local Rules for Online Learning</a> · 深度解读</li>
+<li><a href="#paper-XFPQRE2EWA">Timing of memory integration shapes representations of causal uncertainty</a> · 简要提及</li>
+<li><a href="#paper-wYnpdJ6D4c">ReGraph: A Computational Account of Emergent Generalization in the &quot;What&quot; and &quot;Where&quot; Dual Visual Streams</a> · 简要提及</li>
+<li><a href="#paper-mOi88wJx9h">Rescuing Points Trapped Inside Incorrect Decision Regions: Evaluating Forward-Forward Learning Beyond Accuracy</a> · 不推送</li>
+</ul></details>
+<details><summary>认知、感知与行为实验（15 篇）</summary><ul>
+<li><a href="#paper-ocT8JYyJ19">Interpreting Brain Responses to Language with Sparse Features from Language Models</a> · 深度解读</li>
+<li><a href="#paper-8HyrzEICxi">Predictability Is Not Provenance: Rethinking Next-Word Prediction in LLM-Based Neural Encoding</a> · 深度解读</li>
+<li><a href="#paper-TEk0otWLkb">Receptive-field-constrained stimulus optimization for human early and intermediate visual cortex</a> · 深度解读</li>
+<li><a href="#paper-5rpUaMPD3a">Process Matters more than Output for Distinguishing Humans from Machines</a> · 深度解读</li>
+<li><a href="#paper-HhzviI53Cr">Closing the Perception-Action Loop with Human-Aligned Vision-Language Models</a> · 深度解读</li>
+<li><a href="#paper-B17yL0u5sl">Representational Similarity Analysis: Countering Incompleteness with Functional Neuronal Organization</a> · 深度解读</li>
+<li><a href="#paper-zW1rC1dm94">Backpropagation Misaligns with the Hierarchy of Brain Responses to Images</a> · 深度解读</li>
+<li><a href="#paper-P9qGwc6an8">Pretraining Domain Shapes Auditory Neural Predictivity Differently Across Species</a> · 深度解读</li>
+<li><a href="#paper-vI9sDMoXj0">Cross-attention encoding models reveal dynamic spatiotemporal routing across human higher visual cortex</a> · 深度解读</li>
+<li><a href="#paper-oT6ePufDzy">Do LLMs Know How a Person Handles Everyday Self-Control Conflicts? A Person--Episode Test with Experience Sampling</a> · 简要提及</li>
+<li><a href="#paper-Fwc9p8VlfU">Knowing Where Without Reading What: Saliency-Induced Access Failure in MLLMs</a> · 简要提及</li>
+<li><a href="#paper-V7TOJEo6ZT">Hyperbolic Inverse Reinforcement Learning</a> · 简要提及</li>
+<li><a href="#paper-ug6avwOfLy">Alignment of visual brain encoding models with individual perceptual similarity judgments</a> · 简要提及</li>
+<li><a href="#paper-vOYDCZRZXY">Can You Hear My Mind? Catching Theory of Mind in Voice and Pragmatics</a> · 不推送</li>
+<li><a href="#paper-6rS7W1iSeK">Deep-ARViM: A Perceptual Visibility Metric and Benchmark for Augmented Reality Displays</a> · 不推送</li>
+</ul></details>
+<details><summary>脑启发计算与神经形态（39 篇）</summary><ul>
+<li><a href="#paper-5T4cPwU3Nh">Perturbation Propagation: Scalable Local Learning without Weight Transport</a> · 深度解读</li>
+<li><a href="#paper-XrSLdoaBAk">Distilling Neural Population Geometry into Transformers and GRUs for Motor Control</a> · 深度解读</li>
+<li><a href="#paper-TyAXKrky6y">Dynamics-Projected Eligibility Traces for Online Training of Spiking Neural Networks</a> · 简要提及</li>
+<li><a href="#paper-QfqzKCr5nD">Potential–Time Dual Representations for TTFS Transformer Conversion</a> · 简要提及</li>
+<li><a href="#paper-5ylJYMtX3n">NeuroProp: Bio-Inspired Local STBP for Memory-Efficient Spiking Transformers</a> · 深度解读</li>
+<li><a href="#paper-TlO7NHkqAg">ACT-SNN: Activity-Constrained Two-Stage Conversion for Efficient Spiking Large Language Models</a> · 简要提及</li>
+<li><a href="#paper-dkrS44C3mg">Softmax-Free Spiking Transformers for Language Modeling via Winner-Take-All Attention</a> · 简要提及</li>
+<li><a href="#paper-DJi2Bvtotc">Thresholds, Not Normalization: A Homeostatic Spiking Layer at Parity Without the Overhead</a> · 简要提及</li>
+<li><a href="#paper-KlnPPPCCiO">Parallel Memristive-Friendly Reservoirs for Gradient-Free Long-Sequence Classification</a> · 不推送</li>
+<li><a href="#paper-LH2gdpfVWQ">SpikingPhoenix: Semantics-Preserving Execution Optimization for Direct SNN Training on GPUs</a> · 不推送</li>
+<li><a href="#paper-RyGA2MQMOk">Classifier Evidence Guided Token Selection for Spiking Transformers</a> · 不推送</li>
+<li><a href="#paper-elcVIsGXqC">FastSNN: Accurate Post-Training Compression for Accelerating Spiking Neural Networks</a> · 不推送</li>
+<li><a href="#paper-spfSAOoqMf">Energy-Based Single-Layer Spiking Graph Neural Networks</a> · 不推送</li>
+<li><a href="#paper-0zJ8SGJr0a">When Weak Attention Goes Silent: Repairing Context-Amplified Attention Distortion in Spiking Language Models</a> · 简要提及</li>
+<li><a href="#paper-meVGXdnvk6">TRIM: Temporal-subspace Reconstruction Induced by Moments for Post-Training Structured Pruning of Spiking Neural Networks</a> · 深度解读</li>
+<li><a href="#paper-cKscm6ONRj">Continuous Memory Machines</a> · 简要提及</li>
+<li><a href="#paper-avqoWQM7j2">ReLIF: Exploiting Temporal Parallelism through Finite-Time Coalescence in Spiking Neural Networks</a> · 深度解读</li>
+<li><a href="#paper-3useo7znsf">SpikeHENA: Spiking Hybrid Encoding and Nonlinear Approximation for Training-Free LLM-to-SNN Conversion</a> · 简要提及</li>
+<li><a href="#paper-mzgHh8GjeF">From Latent Loops to Better Navigation: Understanding Diffusion-Based World Models with Cognitive-Map-Inspired Dynamics</a> · 深度解读</li>
+<li><a href="#paper-k4jC1dafsQ">Score Broadcast and Decorrelation: A General Framework for Broadcast-Based Credit Assignment</a> · 深度解读</li>
+<li><a href="#paper-UAUwDIekdq">Spiking DGCNN: Max-First Graph Spiking Networks for Efficient Point Cloud Learning</a> · 简要提及</li>
+<li><a href="#paper-rTpoNzwXu1">Delta SNN: Learning Time-Variant Synaptic Weights in Spiking Neural Networks for Event Vision</a> · 深度解读</li>
+<li><a href="#paper-HM2yW3MmCx">SpikeMoE: Brain-Inspired Competitive Routing for Flexible Spiking Mixture-of-Experts</a> · 简要提及</li>
+<li><a href="#paper-WngfgqUByS">Solver-Skipping Backpropagation: Efficient Training of Continuous-Time Neural Networks</a> · 深度解读</li>
+<li><a href="#paper-FUoYzhoj4l">KFC-SNN: A Kalman-Filtered Complex-Valued Spiking Neural Network for Robust Temporal Learning</a> · 简要提及</li>
+<li><a href="#paper-F97F54tj13">Vmem-$\varphi$: Low-Compute Out-of-Distribution Detection in Spiking Neural Networks from Membrane-Potential Statistics</a> · 不推送</li>
+<li><a href="#paper-YyzpHfaFn8">Piecewise Few-Spikes Neurons: Nonlinear Function Approximation for Provable and Efficient ANN-to-SNN Conversion</a> · 简要提及</li>
+<li><a href="#paper-gbzRgMFFW6">Fixed-Input State Dependence of Residual Transmission in Spiking Neural Networks</a> · 不推送</li>
+<li><a href="#paper-5NBFbyOBUZ">Pair-Aware Self-Contrastive Learning in Spiking Neural Networks</a> · 简要提及</li>
+<li><a href="#paper-NzTRW1A1Js">SpikeWeave: Spiking Self-attention across Thousands of Timesteps</a> · 简要提及</li>
+<li><a href="#paper-QQ74GYa5tD">CLAG-SNN: Compact Local, Abstract Global for Efficient Spiking 3D Point Cloud Recognition</a> · 简要提及</li>
+<li><a href="#paper-bixmDdl5TS">Informed Plastic Attractors for Adaptive Few-Shot Learning</a> · 不推送</li>
+<li><a href="#paper-IEAVz5ihi7">Time-Adaptive Fractional Spiking Network for Irregular Multivariate Time Series Forecasting</a> · 不推送</li>
+<li><a href="#paper-E0fwXNGh5P">A Dendritic Neuron with Intra-Branch Nonlinear Modulation for Sequence Modeling</a> · 简要提及</li>
+<li><a href="#paper-OqQi651YHl">Improved Certified Robustness and Adversarial Attacks for Rate-Encoded Spiking Neural Networks</a> · 不推送</li>
+<li><a href="#paper-KDGN82jDWv">Learning Stable Spike Representations for Robust ANN-to-SNN Conversion</a> · 不推送</li>
+<li><a href="#paper-AnBc0UnaAA">How Reliable Is Online Training Through Time? A Convergence and Diagnostic Framework for Spiking Neural Networks</a> · 不推送</li>
+<li><a href="#paper-HyG8Kz813a">TC-CRP: Budgeted Integer Learning through Zero-Sum Weight Transfers</a> · 不推送</li>
+<li><a href="#paper-fbvBYNTB0C">NyS-Binary: A Feature-Free, Algebraic Framework for Binary Node Representation Learning</a> · 不推送</li>
+</ul></details>
+<details><summary>影像、姿态与实验方法迁移（15 篇）</summary><ul>
+<li><a href="#paper-nMfoOlJcm6">Neurodata Without Boredom: Benchmarking Agentic AI for Data Reuse</a> · 深度解读</li>
+<li><a href="#paper-ORoshkNHjF">Neuromotor Hierarchy Network: Physiological Inductive Biases for Generalizable Forearm sEMG Decoding</a> · 深度解读</li>
+<li><a href="#paper-enNFbX4WOc">Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions</a> · 深度解读</li>
+<li><a href="#paper-Tp6EgV7NEH">SNAP: Neuron Segmentation from Supervoxels and Pairwise Affinities</a> · 深度解读</li>
+<li><a href="#paper-Z8PGaZfqXS">GED: Gaussian Expected Deformation for Mask-Free Damaged-Section Registration</a> · 简要提及</li>
+<li><a href="#paper-tj74nTn0z5">Atlases Are Already Inside: Recovering Population Templates from Pretrained Diffusion Models</a> · 简要提及</li>
+<li><a href="#paper-ZgM6N1hmsW">CANDI: Continuous Amortized Implicit Neural Representations for Neuroimaging Data</a> · 深度解读</li>
+<li><a href="#paper-PgihJ5B0yl">From Which to When: Multiple Instance Learning for Temporal Localization in Time Series</a> · 简要提及</li>
+<li><a href="#paper-lRQA08VHtX">Geometric Feature Learning for Functional Data Valued on the Symmetric Positive Definite Manifold</a> · 简要提及</li>
+<li><a href="#paper-wZj8oLznJK">Conditional Flow Matching for Transport Between Markov Processes</a> · 简要提及</li>
+<li><a href="#paper-SSc3MnQumR">Learning from K-Space: Acquisition-Informed Pretraining for Label-Efficient Segmentation from Undersampled 3D MRI</a> · 简要提及</li>
+<li><a href="#paper-DiVwmT4kNy">Variable Elimination Networks: Learning Gaussian Potentials for Graph-Wide Conditional Inference</a> · 不推送</li>
+<li><a href="#paper-SFsylGwgkZ">Does the Mask Know Where to Cut? Separating Topology from Weight Placement in Rewiring Nulls</a> · 不推送</li>
+<li><a href="#paper-EZP3iNLKPJ">Spectral Attention Coresets via Vector Balancing</a> · 不推送</li>
+<li><a href="#paper-GPLFJxsOgP">Pseudo-Hyperbolic Neural Networks</a> · 不推送</li>
+</ul></details>
+</nav>

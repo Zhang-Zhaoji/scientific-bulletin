@@ -120,6 +120,10 @@ python -B scripts/build_pages.py --input-dir LLM_Results --output-dir tmps/site_
 
 正式站点使用 `docs/`。[GitHub Pages 工作流](.github/workflows/pages.yml) 在推送到 `main` 或手动触发时构建并部署网站。抓取、评估和本地预览均不会自动推送。
 
+## 会议专题与作者统计
+
+以[NeurIPS 2026 终稿](LLM_Results/report_20261205_specialissue.md)为基准，先采集各正式轨道的**全部录用论文**和署名信息，再按最终入选论文 ID 从同一数据集提取神经科学子集。两组并列报告论文、作者档案、作者—论文人次、机构和地区覆盖率、地图与排名。条件录用另列。详见[双范围统计与验收](scripts/conference/README.md#双范围统计)。
+
 ## 数据来源与统计口径
 
 - **期刊**　[来源清单](scripts/supplement_bulletin_sources.py) 包含 Nature 系列、Science、Science Advances、Cell Press、PNAS、Brain、eLife、PLOS 等。Nature Communications 官网覆盖生物与健康栏目。PubMed 和 Europe PMC 按实际刊名与别名核验，检索词与发表刊名分别保存。

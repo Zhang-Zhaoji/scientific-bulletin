@@ -1,0 +1,32 @@
+{
+  "accepted": {
+    "papers": 10876,
+    "no_byline": 10876,
+    "located": 0,
+    "complete": 0,
+    "partial": 0,
+    "unlocated_with_byline": 0,
+    "regions": null,
+    "profiles": null,
+    "names": null,
+    "pairs": null,
+    "located_pairs": null,
+    "unresolved": null,
+    "no_institution": null
+  },
+  "neuroscience": {
+    "papers": 237,
+    "no_byline": 237,
+    "located": 0,
+    "complete": 0,
+    "partial": 0,
+    "unlocated_with_byline": 0,
+    "regions": null,
+    "profiles": null,
+    "names": null,
+    "pairs": null,
+    "located_pairs": null,
+    "unresolved": null,
+    "no_institution": null
+  }
+}

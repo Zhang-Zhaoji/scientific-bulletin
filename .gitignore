@@ -7,3 +7,6 @@ tmps/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Local researcher identity and request cache
+/data/researchers.db*

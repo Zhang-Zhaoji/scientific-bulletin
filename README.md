@@ -120,6 +120,10 @@ python -B scripts/build_pages.py --input-dir LLM_Results --output-dir tmps/site_
 
 The published site uses `docs/`. The [GitHub Pages workflow](.github/workflows/pages.yml) builds and deploys on pushes to `main` or manual dispatch. Collection, evaluation and local previews do not push changes.
 
+## Conference coverage
+
+Start from **all accepted papers** across the official tracks. Collect author IDs, bylines and affiliations once for the full conference. Derive the neuroscience subset by joining final selection IDs to that same snapshot. Report both populations side by side, including missing data, distinct profiles, author–paper pairs, country maps and rankings. Keep conditional decisions separate. See the [conference workflow](scripts/conference/README.md#双范围统计) and [NeurIPS 2026](LLM_Results/report_20261205_specialissue.md).
+
 ## Sources and counting rules
 
 - **Journals.** The [source list](scripts/supplement_bulletin_sources.py) includes Nature journals, Science, Science Advances, Cell Press titles, PNAS, Brain, eLife and PLOS. Nature Communications coverage uses biological and health science subject pages. PubMed and Europe PMC matches are checked against journal names and aliases.
