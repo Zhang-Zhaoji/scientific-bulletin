@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>神经科学快讯·special issue｜有了 AI 帮忙，我们又能在知乎更新了 | Neuroscience Bulletin</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+  <header>
+    <div class="wrap site-head">
+      <a class="brand" href="index.html">Neuroscience Bulletin</a>
+      <nav class="nav">
+        <a href="search.html">搜索</a>
+        <a href="dashboard.html">统计</a>
+        <a href="resources.html">Resources</a>
+        <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/issues">Reports</a>
+        <a href="https://github.com/Zhang-Zhaoji/scientific-bulletin/">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <button class="favorite-tray-button" type="button" data-favorite-open aria-label="打开收藏夹">
+    <img src="assets/icons/folder.svg" alt="">
+    <span data-favorite-count>0</span>
+  </button>
+  <aside class="favorite-drawer" data-favorite-drawer hidden aria-label="收藏夹">
+    <div class="favorite-drawer-head">
+      <div>
+        <strong>收藏夹</strong>
+        <span data-favorite-summary>暂无收藏</span>
+      </div>
+      <button class="favorite-close" type="button" data-favorite-close aria-label="关闭收藏夹">×</button>
+    </div>
+    <div class="favorite-list" data-favorite-list></div>
+    <div class="favorite-actions">
+      <button type="button" data-favorite-copy>复制 Markdown</button>
+      <button type="button" data-favorite-download>下载 .md</button>
+      <button type="button" data-favorite-clear>清空</button>
+    </div>
+  </aside>
+
+  <aside class="floating-toc" aria-label="目录">
+    <div class="floating-toc-title">
+      <span>目录</span>
+      <span class="reading-progress-percent">0%</span>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-value"></span></div>
+    <nav>
+      <a class="toc-level-2" href="#_1" data-target="_1">这回，谁来复制粘贴？</a>
+      <a class="toc-level-2" href="#_2" data-target="_2">一周有几百篇论文，知乎上看哪几篇？</a>
+      <a class="toc-level-2" href="#_3" data-target="_3">为什么还要留一个网站？</a>
+      <a class="toc-level-2" href="#resources" data-target="resources">Resources｜读完论文，想找一堂课怎么办？</a>
+      <a class="toc-level-2" href="#biogossip" data-target="biogossip">BioGossip｜论文发出来以后，故事还没结束</a>
+    </nav>
+  </aside>
+  <section class="cover-hero"><img src="assets/covers/specialissue/20261227.png" alt=""></section>
+  <main class="wrap">
+    <article class="paper">
+<h1 id="special-issue-ai">神经科学快讯·special issue｜有了 AI 帮忙，我们又能在知乎更新了</h1>
+<p><em>2026 年 12 月 27 日 · 知乎专栏恢复更新特刊</em></p>
+<p>之前，我在专栏简介里写过这样一段话。</p>
+<blockquote>
+<p>因为知乎无法自动发文章，过去的专栏都是我手动复制粘贴调节格式发出来的，但是精力有限无法继续同步更新了。</p>
+</blockquote>
+<p><img alt="知乎专栏原来的简介，下面已经显示有 60 篇内容" src="assets/specialissue/10/01-intro.png" /></p>
+<p><em>截图里有个时间差。简介还停在「无法继续同步更新」，下面的文章数已经从 37 变成了 60。</em></p>
+<p>多出来的 23 篇，是七月到十二月的第 020–042 期。现在都能在<a href="https://zhuanlan.zhihu.com/c_2016331747525157941">知乎专栏</a>里读到了。</p>
+<p><strong>以后每期《神经科学快讯》在知乎发一篇精选版，完整报告继续放在<a href="https://zhang-zhaoji.github.io/scientific-bulletin/">我们自己的网站</a>。</strong></p>
+<h2 id="_1">这回，谁来复制粘贴？</h2>
+<p>当初停更知乎的时候，周报其实一直在做。每次写完，看着电脑里已经排好版的 Markdown 文件，我都要再想一遍，这周有没有时间把它搬到知乎？</p>
+<p>文字倒还好办。麻烦的是，电脑里的三张统计图得一张张放回正文，文章封面得另外选。碰上一篇放不下的，还得找个合适的地方拆成上下篇。一周没顾上，下一周就得补两期。</p>
+<p>这次我们换了个问法。既然我能打开浏览器，找到文件，点「导入」，再把图片贴进去，能不能让 AI 也照着做一遍？</p>
+<p>我们就这样试了 ChatGPT 的 <strong>Computer Use</strong>。它可以在浏览器里看页面、点按钮、选文件。先在 Edge 里发了一条测试想法，接着用一篇测试文章试了三件事。Markdown 能不能导进去？正文能不能贴图？能不能单独选一张本地图片做封面？</p>
+<p>三件事都做到了。我们定下篇幅、选稿规则和阅读顺序，让 AI 从本地周报里整理出精选稿，再逐期导入知乎、上传封面、选话题，勾选「包含 AI 辅助创作」。结果第一篇长文就出了个小插曲。</p>
+<p>文献来源图下面，应该是一张地区分布图。结果，文献来源图出现了两遍。</p>
+<p>后来我们让它等一张图上传完，再贴下一张。插图前后还要对一遍正文，免得图片加载时页面一动，删掉的恰好是旁边那行说明。最后打开已发布的文章，检查文献链接、三张图和专栏收录情况。</p>
+<p><img alt="知乎专栏中连续更新的第 042、041、040 和 039 期" src="assets/specialissue/10/02-column.png" /></p>
+<p><em>补发后的专栏。每期一篇，封面上的日期沿用当期周报的日期。</em></p>
+<p>把这部分工作交给 AI 以后，我们终于有时间多想一想，<strong>假如一位读者只打算读十篇，这周该把哪十篇放在最前面？</strong></p>
+<h2 id="_2">一周有几百篇论文，知乎上看哪几篇？</h2>
+<p>拿<a href="https://zhuanlan.zhihu.com/p/2120333250619098481">第 042 期</a>来说，这一周我们评估了 708 篇文献，<a href="https://zhang-zhaoji.github.io/scientific-bulletin/report_20261226.html">完整报告</a>收录了 385 篇，知乎版选了其中的 145 篇。</p>
+<p>说是精简版，145 篇听起来也不少。所以我们把它分成了几种读法。</p>
+<p><strong>想大致看看这一周发生了什么，先读文献概览。</strong> 来源、地区和评分分布放在最前面。图旁边会写清楚统计了哪些论文，避免把这一周评估过的文献和最后入选的 145 篇混在一起。</p>
+<p><strong>想认真读几个故事，接着看本周十篇重点。</strong> 第 042 期有个很有意思的实验。研究者给幼鸟的一个脑区降温，等幼鸟学会那首歌，它反而唱得更快了。最值得留意的是，降温发生在幼鸟<strong>听成鸟示范</strong>的时候。听一首歌时记下来的节奏，怎么会影响日后自己唱歌的速度？这个问题，值得多用几段话讲清楚。</p>
+<p><strong>有自己的研究方向，可以直接往后翻。</strong> 剩下的 135 篇按领域编排，点刊名就能找到原文。每周论文数量不同，入选线也会跟着篇幅调整。我们会优先保留神经科学研究，也给其他领域里可能用得上的方法留些位置。</p>
+<h2 id="_3">为什么还要留一个网站？</h2>
+<p>假如读完幼鸟这篇，你还想知道，过去几个月有没有人研究过鸟儿唱歌时怎么听见自己的声音？</p>
+<p>这时候，逐期翻周报就有点累了。在网站的<a href="https://zhang-zhaoji.github.io/scientific-bulletin/search.html">论文搜索</a>里输入「鸣禽」，截图时找到了 6 条结果。从鸣禽的完整基因组，到求偶鸣唱时的听觉反馈，原本散落在不同周报里的文章就排在了一起。</p>
+<p><img alt="网站论文搜索框中输入鸣禽后的实际结果" src="assets/specialissue/10/03-search.png" /></p>
+<p><em>搜「鸣禽」时的结果。点标题可以回到论文所在的那一期。</em></p>
+<p>如果你感兴趣的是一段时间里的研究分布，可以打开<a href="https://zhang-zhaoji.github.io/scientific-bulletin/dashboard.html">数据统计</a>，选日期和研究领域。比如只看最近四周，再把范围缩小到系统与环路神经科学，看看我们收录的研究来自哪些地区。</p>
+<p><img alt="网站数据统计页的日期、研究领域筛选和两张地区分布图" src="assets/specialissue/10/04-dashboard.png" /></p>
+<p><em>这里统计的是快讯收录的文献。我们的来源和选稿方式也会影响你在图上看到的分布。</em></p>
+<p>所以，想每周在信息流里翻一翻，留在知乎就好。想把某个问题一路查下去，可以从知乎跳到网站。从第 021 期起，我们把当期完整版的链接放在了文章开头。</p>
+<h2 id="resources">Resources｜读完论文，想找一堂课怎么办？</h2>
+<p>我们最近还在做一个<a href="https://zhang-zhaoji.github.io/scientific-bulletin/resources.html">报告录像目录</a>。起因也很简单。读一篇论文，作者用半句话带过一个分析步骤，自己真要学的时候，可能得找一堂课。</p>
+<p>比如，论文里说用多回波 fMRI 去噪。为什么要在不同时间把信号多读几次？拿到一组数据以后，怎么知道其中一次读出有没有问题？</p>
+<p>这正好是人脑图谱组织（OHBM）多回波 fMRI 实践课的前两讲。第一讲从信号和噪声说起，第二讲就拿一组扫描来讲质量检查。把两讲按顺序放在一起，比单独存两条视频链接好找多了。</p>
+<p><img alt="Resources 录像目录和本周新增录像" src="assets/specialissue/10/05-resources.png" /></p>
+<p><em>截至 12 月 26 日，目录里有 71 场录像，分成 7 个研究方向。<a href="https://zhang-zhaoji.github.io/scientific-bulletin/resources_2026-12-26.html">本次新增 49 场</a>，其中 40 场是本周上线，9 场是往期补录。</em></p>
+<p>录像仍在主办方或原平台播放。我们把中文导读、讲者、时长、原题和播放入口放在一起。想从头学一门方法，可以按讲次看。想解决手头的一个问题，就直接搜关键词，挑需要的那一讲。</p>
+<p><img alt="多回波 fMRI 实践课程的前几讲，包含回波、质量检查和去噪" src="assets/specialissue/10/06-series.png" /></p>
+<p><em>在目录里搜「多回波」，能找到 11 讲。<a href="https://zhang-zhaoji.github.io/scientific-bulletin/resources.html#group-脑成像与信号分析">从第一讲开始看</a>，或者直接跳到第二讲的质量检查。</em></p>
+<p>至于知乎怎么更新 Resources，我们想试试每次挑一个具体问题，串起两三讲，写清楚从哪一讲开始、听到哪里就够用了。完整目录留在网站上，随时可以回去查。</p>
+<h2 id="biogossip">BioGossip｜论文发出来以后，故事还没结束</h2>
+<p>还有一个正在试做的栏目，我们给它起了个很直白的名字，<strong>BioGossip，生物学吃瓜周报</strong>。</p>
+<p><img alt="BioGossip 第 000 期中文长读试刊，封面故事为一条河当了第一作者，一位编辑辞了职" src="assets/specialissue/10/07-biogossip.png" /></p>
+<p><em>第 000 期本地试刊，暂未上线。封面上那条河确实出现在了<a href="https://journals.plos.org/water/article?id=10.1371/journal.pwat.0000104">论文的作者栏</a>里。</em></p>
+<p>不过，试刊里我最想拿来和这个专栏的读者讨论的，是另一场争论。</p>
+<p>一个人中风后抬不起手。另一个人盯着屏幕上的脑活动信号，经过训练，学会了让信号升高，做动作的表现也变好了。<strong>要弄清一条脑回路对动作究竟起什么作用，哪一种证据更有说服力？</strong></p>
+<p>一篇讨论脑功能定位的<a href="https://www.nature.com/articles/s41583-022-00583-8">文章</a>比较了几种研究方法。几年后，另一组研究者<a href="https://www.nature.com/articles/s41583-026-01119-0">写信提出异议</a>，认为神经反馈能提供的证据被低估了。<a href="https://www.nature.com/articles/s41583-026-01118-1">原作者的回复</a>里，有个很值得琢磨的时间差。</p>
+<p>假设为了让屏幕上的柱子升高，你开始在脑子里反复想象自己抬手。几天后，柱子升高了，动作也做得更好了。究竟是调节了脑信号，让你做得更好？还是反复练习抬手这件事，同时改变了脑信号和动作表现？</p>
+<p>只看训练前后两次测量，这两种解释可能长得一模一样。</p>
+<p>这就是我们想在 BioGossip 里多写几段的地方。先用几句话把争议讲明白，感兴趣的人可以展开读下去，看看原文说了什么，来信具体质疑哪一步，作者又回应了什么。遇到撤稿、更正或署名争议，也把时间线和当事各方的公开说法放在一起，分清已经确认的事实和仍有分歧的判断。</p>
+<p>试刊已经做了十个故事。以后多久出一期、哪些故事适合在知乎单独展开，我们还在琢磨。</p>
+<p>假如下一篇专题从这两个方向里选一个，你想先看<strong>「多回波 fMRI，从哪一讲开始听？」</strong>，还是<strong>「脑损伤和神经反馈，谁更能说明因果关系？」</strong></p>
+<p>欢迎在<a href="https://zhuanlan.zhihu.com/p/2120347226824259113">知乎原文</a>的评论里点题。</p>
+<p><em>本文由 AI 辅助整理。</em></p>
+    </article>
+  </main>
+  <script>
+    (function () {
+      var toc = document.querySelector(".floating-toc");
+      if (!toc) return;
+      var progressBar = toc.querySelector(".reading-progress-value");
+      var progressText = toc.querySelector(".reading-progress-percent");
+      var links = Array.prototype.slice.call(toc.querySelectorAll("a[data-target]"));
+      var headings = links
+        .map(function (link) { return document.getElementById(link.dataset.target); })
+        .filter(Boolean);
+
+      function updateToc() {
+        var doc = document.documentElement;
+        var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+        progressBar.style.width = pct.toFixed(0) + "%";
+        progressText.textContent = pct.toFixed(0) + "%";
+
+        var active = headings[0];
+        headings.forEach(function (heading) {
+          if (heading.getBoundingClientRect().top <= 130) active = heading;
+        });
+        links.forEach(function (link) {
+          link.classList.toggle("active", active && link.dataset.target === active.id);
+        });
+      }
+
+      updateToc();
+      window.addEventListener("scroll", updateToc, { passive: true });
+      window.addEventListener("resize", updateToc);
+    })();
+  </script>
+  <script>
+    (function () {
+      var STORAGE_KEY = "scientific-bulletin:favorites";
+      var drawer = document.querySelector("[data-favorite-drawer]");
+      var list = document.querySelector("[data-favorite-list]");
+      var countNodes = Array.prototype.slice.call(document.querySelectorAll("[data-favorite-count]"));
+      var summary = document.querySelector("[data-favorite-summary]");
+      if (!drawer || !list) return;
+
+      function loadFavorites() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveFavorites(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function favoriteFromCard(card) {
+        return {
+          id: card.dataset.favoriteId,
+          title: card.dataset.favoriteTitle || "Untitled",
+          url: card.dataset.favoriteUrl || location.href,
+          pageTitle: document.title.replace(/\s+\|\s+Neuroscience Bulletin$/, ""),
+          pageUrl: location.href.split("#")[0],
+          markdown: card.dataset.favoriteMarkdown || card.innerText.trim()
+        };
+      }
+
+      function toMarkdown(items) {
+        if (!items.length) return "# 神经科学快讯收藏\n\n暂无收藏。\n";
+        var lines = ["# 神经科学快讯收藏", ""];
+        items.forEach(function (item, index) {
+          lines.push("## " + (index + 1) + ". " + item.title);
+          lines.push("");
+          if (item.url) lines.push("- 链接: " + item.url);
+          if (item.pageTitle) lines.push("- 来源报告: [" + item.pageTitle + "](" + item.pageUrl + ")");
+          lines.push("");
+          lines.push(item.markdown || item.title);
+          lines.push("");
+          lines.push("---");
+          lines.push("");
+        });
+        return lines.join("\n");
+      }
+
+      function downloadText(filename, text) {
+        var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function updateButtons(items) {
+        var ids = new Set(items.map(function (item) { return item.id; }));
+        document.querySelectorAll("[data-favorite-toggle]").forEach(function (button) {
+          var card = button.closest(".article-card");
+          var active = card && ids.has(card.dataset.favoriteId);
+          button.classList.toggle("active", Boolean(active));
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+          button.querySelector("span").textContent = active ? "已收藏" : "收藏";
+        });
+      }
+
+      function renderFavorites() {
+        var items = loadFavorites();
+        countNodes.forEach(function (node) { node.textContent = String(items.length); });
+        if (summary) summary.textContent = items.length ? items.length + " 篇文章" : "暂无收藏";
+        if (!items.length) {
+          list.innerHTML = '<p class="favorite-empty">还没有收藏文章。</p>';
+        } else {
+          list.innerHTML = items.map(function (item) {
+            return '<article class="favorite-item">'
+              + '<a href="' + escapeHtml(item.url || item.pageUrl || "#") + '">' + escapeHtml(item.title) + '</a>'
+              + '<button type="button" data-favorite-remove="' + escapeHtml(item.id) + '">移除</button>'
+              + '</article>';
+          }).join("");
+        }
+        updateButtons(items);
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (char) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+        });
+      }
+
+      document.addEventListener("click", function (event) {
+        var open = event.target.closest("[data-favorite-open]");
+        if (open) {
+          drawer.hidden = false;
+          renderFavorites();
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-close]")) {
+          drawer.hidden = true;
+          return;
+        }
+
+        var toggle = event.target.closest("[data-favorite-toggle]");
+        if (toggle) {
+          var card = toggle.closest(".article-card");
+          if (!card) return;
+          var items = loadFavorites();
+          var existingIndex = items.findIndex(function (item) { return item.id === card.dataset.favoriteId; });
+          if (existingIndex >= 0) {
+            items.splice(existingIndex, 1);
+          } else {
+            items.push(favoriteFromCard(card));
+          }
+          saveFavorites(items);
+          renderFavorites();
+          return;
+        }
+
+        var remove = event.target.closest("[data-favorite-remove]");
+        if (remove) {
+          saveFavorites(loadFavorites().filter(function (item) { return item.id !== remove.dataset.favoriteRemove; }));
+          renderFavorites();
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-copy]")) {
+          navigator.clipboard.writeText(toMarkdown(loadFavorites()));
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-download]")) {
+          downloadText("favorites.md", toMarkdown(loadFavorites()));
+          return;
+        }
+
+        if (event.target.closest("[data-favorite-clear]")) {
+          saveFavorites([]);
+          renderFavorites();
+        }
+      });
+
+      renderFavorites();
+    })();
+  </script>
+</body>
+</html>
