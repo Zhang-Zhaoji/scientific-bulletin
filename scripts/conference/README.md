@@ -52,15 +52,31 @@ python -B scripts/conference/sources_iclr_coverage.py
 
 当前发布卡片读取 full_reviews.jsonl。使用固定快照的 notes.parquet，先运行 review_scores.py，再用 python -B scripts/conference/review_full.py 读取每篇的全部正式评审字段及综合评议，按 ID、评审份数和原始评分逐项核对后生成模型分析。调用按模型、提示和全文哈希复用。review_meta.py 与 meta.jsonl 保留作早期成本对照，不覆盖独立的周报分。换快照后重新核对样本量、成本和署名状态。
 
+## 登录后批量核验 ICLR 2027 署名
+
+先在仓库根目录配置下节的账号和环境。全会首次核验或会议变更公开状态后，用新的运行目录执行以下命令。中断后复用同一目录会从上页最后一个 ID 继续，已完整的目录只做离线汇总。
+
+```powershell
+conda run -n crawler python -uB scripts/conference/audit_iclr_bylines.py tmps/iclr2027/bylines-1226 --interval 5
+python -B scripts/conference/coverage.py
+```
+
+按 Submission 邀请分页读取，使用 sort=id、after 和首屏 count，每页最多 1,000 条。全量读取只为与冻结的录用清单匹配，正式分母仍取 decisions.csv 的 Accept。以 selection.jsonl 独立核对专题 ID。每页保存 ID、核验状态和游标，不保存登录响应。requests.jsonl 记录数据请求时间、HTTP 状态和限流头，summary.json 汇总两组覆盖和实测间隔，audit.csv 列出逐篇状态。unavailable 表示未能核验公开且一一对应的作者与档案 ID，不能据此推断单独某字段必然为空。若只有这一状态，等待署名公开后再更新，避免对相同论文逐一重复查询。
+
+2026-12-26 登录会话的 /notes 响应头为 RateLimit-Policy: 1500;w=3600。该值仅适用于本次实测。均摊 2.4 秒一次，批量脚本在每次响应后至少等待 5 秒，按剩余额度与重置时间延长。遇到 429 结束并持久化退避，优先遵守更长的 Retry-After。其他接口单独核对。单篇入口用于补漏，默认间隔更长。
+
 ## 研究者缓存和评审精简
 
 在仓库根目录运行。data/researchers.db 是本地可重建缓存，独立于周报库，不提交个人档案。NeurIPS 站内编号限定在当届，OpenReview 只接收公开的 ~ 标识，不按姓名合并。bylines 保留每篇署名，evidence 保留论文级机构证据，careers 仅作按时间核验的线索。
 
 ```powershell
 python -B scripts/conference/researchers.py --seed tmps/neurips2026_initial/all_tracks_geo/paper_author_geography.jsonl
-python -B scripts/conference/researchers.py --requests 10
+conda run -n crawler python -B scripts/conference/researchers.py --check-login
+conda run -n crawler python -B scripts/conference/researchers.py --requests 10
 ```
 
-单进程、按需启动，第二条命令最多查询 10 次。成功记录复用，作者档案 180 天后可刷新。每次请求至少间隔 5 秒，429 退出本轮并持久化源级退避（60 秒起，优先更长的 Retry-After）。缺失一周后复查。不会自动创建后台计划。
+联网使用安装了 openreview-py 和 python-dotenv 的 crawler 环境，读取根目录 .env 的 OPEN_REVIEW_USER_NAME 和 OPEN_REVIEW_USER_PASSWORD。第二条仅检查登录，第三条先登录再用同一会话最多查询 10 次。登录失败即停，不回退匿名访问。禁止记录认证响应、密码或令牌。登录成功后先抽查公开署名，若不可见，暂停批量请求。单进程、按需启动。成功记录复用，作者档案 180 天后可刷新。数据请求默认间隔 60 秒，--interval 最低 5 秒，429 退出本轮并持久化源级退避（60 秒起，优先更长的 Retry-After）。缺失一周后复查。不会自动创建后台计划。
 
 固定版本快照只需 sha、subs.parquet、reviews.parquet 和 decisions_meta.parquet。后者保留决定、综合评议和无法从正式评审表恢复的原始评审。联网时临时下载完整 notes.parquet，逐条核对后仅保留精简结果及来源记录。旧目录里的完整文件不会自动删除。joined.parquet 是可重建的中间结果。完整论坛讨论若另做作者回复分析，需要重新取得同一版本。用 python -B scripts/conference/review_full.py --verify-only 核对已有模型输入签名，无需调用模型。
+
+公开预印本的作者与单位单独保存。参见[ICLR 2027 预印本署名复核及离线重算](../../getfiles/iclr2027/preprint_affiliations/README.md)。

@@ -99,6 +99,10 @@ def ingest(c,kind,key,title,data,now):
         if len(profiles)!=1 or profiles[0].get("id")!=key:
             return "missing"
         history=profiles[0]["content"].get("history",[])
+        if isinstance(history,dict):
+            if "everyone" not in history.get("readers",["everyone"]):
+                return "unavailable"
+            history=history.get("value",[])
         pid=c.execute("SELECT person FROM identifiers WHERE provider='openreview' AND external_id=?",(key,)).fetchone()[0]
         if not history:
             return "missing"
@@ -109,7 +113,7 @@ def ingest(c,kind,key,title,data,now):
     return "ok"
 
 
-def step(c,get=requests.get,clock=time.time):
+def step(c,get,clock=time.time,interval=60):
     now=int(clock())
     due,strikes=c.execute("SELECT due,strikes FROM throttle WHERE id=1").fetchone()
     if due>now:
@@ -133,7 +137,7 @@ def step(c,get=requests.get,clock=time.time):
         status="invalid_response"
     now=int(clock())
     limited=code in (401,403,429) or code>=500 or code==0 or status=="invalid_response"
-    wait=delay(header,now,strikes) if limited else 5
+    wait=delay(header,now,strikes) if limited else interval
     if code in (401,403):
         wait=max(wait,DAY)
     if status=="ok" and kind=="note":
@@ -148,13 +152,61 @@ def step(c,get=requests.get,clock=time.time):
     return not limited
 
 
+def authenticated_client():
+    """Sign in once. Never redirect credentials or fall back to anonymous reads."""
+    import os
+    import openreview
+    from dotenv import dotenv_values
+    cfg=dotenv_values(ROOT/".env",interpolate=False)
+    username=cfg.get("OPEN_REVIEW_USER_NAME")
+    password=cfg.get("OPEN_REVIEW_USER_PASSWORD")
+    if not username or not password:
+        raise SystemExit("OpenReview credentials missing")
+    if os.getenv("OPENREVIEW_USERNAME") or os.getenv("OPENREVIEW_PASSWORD"):
+        raise SystemExit("Conflicting SDK auto-login environment variables")
+    client=openreview.api.OpenReviewClient(baseurl=API.rstrip("/"))
+    client.session.mount("https://",requests.adapters.HTTPAdapter(max_retries=0))
+    post=client.session.post
+    def login_post(url,**kwargs):
+        if url!=API+"login":
+            raise SystemExit("Unexpected authentication endpoint")
+        resp=post(url,timeout=30,allow_redirects=False,**kwargs)
+        print("OpenReview login HTTP",resp.status_code)
+        if resp.status_code!=200:
+            retry=resp.headers.get("Retry-After","")
+            print("Retry-After seconds",retry if retry.isdigit() else "unspecified")
+            print("response format","JSON" if "json" in resp.headers.get("Content-Type","") else "other")
+            raise SystemExit("Login failed. No paper requests sent.")
+        if resp.json().get("mfaPending"):
+            raise SystemExit("OpenReview requires MFA. No paper requests sent.")
+        return resp
+    client.session.post=login_post
+    try:
+        client.login_user(username,password)
+        if not client.headers.get("Authorization"):
+            raise SystemExit("Missing authorization after login")
+    except Exception as exc:
+        raise SystemExit("Login failed: "+type(exc).__name__) from None
+    finally:
+        client.session.post=post
+    return client
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--db",type=Path,default=DEFAULT)
     p.add_argument("--seed",type=Path)
     p.add_argument("--seed-iclr",action="store_true")
     p.add_argument("--requests",type=int,default=0)
+    p.add_argument("--check-login",action="store_true",help="Test login only")
+    p.add_argument("--interval",type=int,default=60)
     args=p.parse_args()
+    if args.check_login:
+        authenticated_client().session.close()
+        print("Authenticated. No paper requests sent.")
+        return
+    if args.interval<5:
+        p.error("--interval must be at least 5 seconds")
     c=sqlite3.connect(args.db)
     c.executescript(SCHEMA)
     if args.seed_iclr:
@@ -163,11 +215,20 @@ def main():
     if args.seed:
         with c:
             seed(c,args.seed)
+    if args.requests and c.execute("SELECT due FROM throttle").fetchone()[0]>time.time():
+        print("Cooling down. No login or data request sent.")
+        args.requests=0
+    if args.requests:
+        client=authenticated_client()
+        def get(url,**kwargs):
+            return client.session.get(url,headers=client.headers,**kwargs)
     for i in range(args.requests):
         if i:
-            time.sleep(5)
-        if not step(c):
+            time.sleep(args.interval)
+        if not step(c,get=get,interval=args.interval):
             break
+    if args.requests:
+        client.session.close()
     print({t:c.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("people","bylines","evidence","careers","queue","calls")})
     print(c.execute("PRAGMA integrity_check").fetchone(),c.execute("PRAGMA foreign_key_check").fetchall())
     c.close()
