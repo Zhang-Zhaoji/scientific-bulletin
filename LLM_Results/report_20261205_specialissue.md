@@ -209,13 +209,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: BEAST3D：基于高斯泼溅的多视角视频动物行为分析与神经编码
 
-**作者**: Yanchen Wang, Lenny Aharon, Wangshu Zhu, Kyle Daruwalla, Linghua Zhang, Jiaru Zou 等
+**作者**: Yanchen Wang, Lenny Aharon, Wangshu Zhu, Kyle Daruwalla, Linghua Zhang, Jiaru Zou, Selmaan N Chettih, X Helen Hou, Liam Paninski, Matthew Whiteway
 
 **单位**: Cold Spring Harbor Laboratory；Columbia University；Florida State University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -243,13 +243,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 利用状态依赖扩散模型推断内部脑状态如何塑造神经反应
 
-**作者**: Kaiwen Sheng, Yiqi Jiang, Yuyang Song, Gaurav Tyagi, Haotian Ye, Fangzhao Zhang 等
+**作者**: Kaiwen Sheng, Yiqi Jiang, Yuyang Song, Gaurav Tyagi, Haotian Ye, Fangzhao Zhang, Ruiming Du, Pengxiao Wang, Stefano Ermon, Karl Deisseroth, Anish Mitra
 
 **单位**: Cornell University；Peking University；Stanford University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -283,7 +283,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -317,7 +317,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -351,7 +351,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学
 
@@ -381,7 +381,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 系统与环路神经科学
 
@@ -445,7 +445,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 感觉与运动神经科学 / 方法学
 
@@ -479,7 +479,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 系统与环路神经科学
 
@@ -507,13 +507,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 共享觅食任务中的视觉鲁棒性与神经对齐：小鼠 vs. AI 基准
 
-**作者**: Marius Schneider, Joe Canzano, Yuchen Hou, Jing Peng, Anjali Deepu, Utsab Karan 等
+**作者**: Marius Schneider, Joe Canzano, Yuchen Hou, Jing Peng, Anjali Deepu, Utsab Karan, Phu-Hoa Pham, Chi-Nguyen Tran, Dao S Minh, Phu-Quy Nguyen-Lam, Trung-Kiet Huynh, Simone Azeglio, Spencer Smith, Michael Beyeler
 
 **单位**: Ho Chi Minh City University of Science；Indian Institute of Technology Kharagpur；Kyoto University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: France、India、Japan、United States、Vietnam
+**国家/地区**: France、India、Japan、United States、Vietnam
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -541,13 +541,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 谁在鸣叫？V33DA：一个物理验证的多模态斑胸草雀群体发声归属基准
 
-**作者**: Maris Basha, Yuhang Wang, Xiaoran Chen, Longbiao Cheng, Luca N Yapura, Anja T Zai 等
+**作者**: Maris Basha, Yuhang Wang, Xiaoran Chen, Longbiao Cheng, Luca N Yapura, Anja T Zai, Mathieu Salzmann, Richard Hahnloser
 
 **单位**: ETH Zurich；Howard Hughes Medical Institute；Swiss Data Science Center 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Switzerland、United States
+**国家/地区**: Switzerland、United States
 
 **研究领域**: 域外高影响
 
@@ -577,7 +577,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -611,7 +611,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Norway
+**国家/地区**: Norway
 
 **研究领域**: 域外高影响
 
@@ -635,13 +635,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 人工与生物神经网络学习过程中的信息平面动力学
 
-**作者**: Nikita Pospelov, Olga Ivashkina, Plusnin Viktor, Olga Rogozhnikova, Anna Ivanova, Ksenia Toropova 等
+**作者**: Nikita Pospelov, Olga Ivashkina, Plusnin Viktor, Olga Rogozhnikova, Anna Ivanova, Ksenia Toropova, Konstantin Anokhin
 
 **单位**: Lomonosov Moscow State University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Russia
+**国家/地区**: Russia
 
 **研究领域**: 计算与理论神经科学
 
@@ -671,7 +671,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -695,7 +695,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 系统与环路神经科学
 
@@ -729,7 +729,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -757,13 +757,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Meow-Omni 1：面向猫科动物行为学的多模态大型语言模型
 
-**作者**: Jucheng Hu, Zhangquan Chen, Yulin Chen, Chengjie Hong, Liang Zhou, Tairan Wang 等
+**作者**: Jucheng Hu, Zhangquan Chen, Yulin Chen, Chengjie Hong, Liang Zhou, Tairan Wang, Sifei Li, Giulio Zhu, Feng Zhou, Yiheng Zeng, Suorong Yang, Dongzhan Zhou
 
 **单位**: Chinese University of Hong Kong；Nanjing University；Shanghai Artificial Intelligence Laboratory 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、United Kingdom
+**国家/地区**: China、Hong Kong、United Kingdom
 
 **研究领域**: 域外局限
 
@@ -781,13 +781,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: SAM 3D Animal：野外图像中可提示的动物三维重建
 
-**作者**: Xuyi Hu, Jin Lyu, Jiuming Liu, Yebin Liu, Silvia Zuffi, Liang An 等
+**作者**: Xuyi Hu, Jin Lyu, Jiuming Liu, Yebin Liu, Silvia Zuffi, Liang An, Stefan Goetz
 
 **单位**: Nanjing University；Southern University of Science and Technology；Tsinghua University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: China、United Kingdom
+**国家/地区**: China、United Kingdom
 
 **研究领域**: 域外局限
 
@@ -805,13 +805,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: BAMBI数据集：森林野生动物的多模态无人机俯视记录
 
-**作者**: Christoph Praschl, Hugo Markoff, Anna Maschek, Wolfram Jantsch, Stephanie Wohlfahrt, Anton H Jørgensen 等
+**作者**: Christoph Praschl, Hugo Markoff, Anna Maschek, Wolfram Jantsch, Stephanie Wohlfahrt, Anton H Jørgensen, Christian E Mogensen, Mathias B Skadhauge, Sara Beery, Michael Ørsted, David C Schedl
 
 **单位**: Aalborg University；Staatliche Hochschule für Gestaltung Karlsruhe；TU Wien 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Austria、Denmark、Germany
+**国家/地区**: Austria、Denmark、Germany
 
 **研究领域**: 域外局限
 
@@ -829,13 +829,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: TrackFish3D：基于多视角视频的鱼群自监督3D追踪
 
-**作者**: Patt Phurtivilai, Zhiyang (Frank) Dou, Yifan Wu, Kinfung Chu, Yuan Liu, Lei Yang 等
+**作者**: Patt Phurtivilai, Zhiyang (Frank) Dou, Yifan Wu, Kinfung Chu, Yuan Liu, Lei Yang, Wenping Wang, Taku Komura
 
 **单位**: Texas A&amp;M University；University of Hong Kong；Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、United States
+**国家/地区**: China、Hong Kong、United States
 
 **研究领域**: 域外高影响
 
@@ -871,7 +871,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -895,7 +895,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: New Zealand
+**国家/地区**: New Zealand
 
 **研究领域**: 域外局限
 
@@ -913,13 +913,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MOVEBENCH：全球尺度野生动物运动预测基准
 
-**作者**: Justin Kay, Shir Bar, Ellen O Aikens, Martin Becker, Francesca Cagnacci, Juliet Cohen 等
+**作者**: Justin Kay, Shir Bar, Ellen O Aikens, Martin Becker, Francesca Cagnacci, Juliet Cohen, Scott W Forrest, Jessica Kendall-Bar, Madeleine Lucas, Macon Overcast, Meredith S Palmer, Will Rogers, Nicholas J Russo, Christian Rutz, Larissa T Beumer, Michael B Brown, Ying-Chi Chan, Sarah C Davidson, Diego E Soto, Anne G Hertel, Roland Kays, Benjamin Koger, Guram Mikaberidze, Thomas Mueller, Ruth Oliver, Thorsten Papenbrock, Robert Patchett, Jared A Stabach, Dane Taylor, Scott W Yanco, Sara Beery
 
 **单位**: Colorado State University；Fondazione Edmund Mach；Harvard University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 口头报告
 
-**研究地区**: Australia、Germany、Italy、Singapore、Svalbard and Jan Mayen、United Kingdom、United States
+**国家/地区**: Australia、Germany、Italy、Singapore、Svalbard and Jan Mayen、United Kingdom、United States
 
 **研究领域**: 域外局限
 
@@ -937,13 +937,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: OpenWhistle：宽吻海豚发声的大规模纵向数据集与基准
 
-**作者**: Faadil Mustun, Chiara Semenzin, Roberto Dessi, Pablo Robin Guerrero, pierre orhan, Alexis Emanuelli 等
+**作者**: Faadil Mustun, Chiara Semenzin, Roberto Dessi, Pablo Robin Guerrero, pierre orhan, Alexis Emanuelli, Emanuele Rossi, Yair Lakretz, Gonzalo de Polavieja, Germán Sumbre
 
 **单位**: Champalimaud Foundation；Sapienza University of Rome
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · Spotlight
 
-**研究地区**: France、Italy、Portugal
+**国家/地区**: France、Italy、Portugal
 
 **研究领域**: 域外局限
 
@@ -961,13 +961,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: WildBox：非洲稀树草原野生动物无人机单目3D检测数据集与基准
 
-**作者**: Vandita Shukla, Kilian Meier, Lucie Laporte-Devylder, Camille R Saint-Jean, Jenna M Kline, Blair R Costelloe 等
+**作者**: Vandita Shukla, Kilian Meier, Lucie Laporte-Devylder, Camille R Saint-Jean, Jenna M Kline, Blair R Costelloe, Devis Tuia, Fabio Remondino, Benjamin Risse
 
 **单位**: Fondazione Bruno Kessler；Massachusetts Institute of Technology；Max Planck Institute of Animal Behavior 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Denmark、Germany、Italy、Switzerland、United Kingdom、United States
+**国家/地区**: Denmark、Germany、Italy、Switzerland、United Kingdom、United States
 
 **研究领域**: 域外局限
 
@@ -985,13 +985,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: CFC26：构建用于声纳鱼类计数部署的评估
 
-**作者**: Madison Van Horn, Suzanne Stathatos, Sevan Brodjian, Justin Kay, Kai Van Brunt, Erik Young 等
+**作者**: Madison Van Horn, Suzanne Stathatos, Sevan Brodjian, Justin Kay, Kai Van Brunt, Erik Young, Sara Beery, Pietro Perona, Michael Hobley
 
 **单位**: California Institute of Technology；Massachusetts Institute of Technology；University of Washington
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -1017,7 +1017,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: France、Japan
+**国家/地区**: France、Japan
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1051,7 +1051,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland
+**国家/地区**: Switzerland
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1079,13 +1079,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Brain2voice 2.0：高性能语音合成脑机接口
 
-**作者**: Maitreyee Wairagkar, Aparna Srinivasan, Nicholas S Card, Tyler Singer-Clark, Xianda Hou, Carrina Iacobacci 等
+**作者**: Maitreyee Wairagkar, Aparna Srinivasan, Nicholas S Card, Tyler Singer-Clark, Xianda Hou, Carrina Iacobacci, Lee Miller, Leigh Hochberg, David Brandman, Sergey D Stavisky
 
 **单位**: University of California, Davis
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -1149,7 +1149,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Belgium
+**国家/地区**: Belgium
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1183,7 +1183,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany、United States
+**国家/地区**: Germany、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1211,13 +1211,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 评估神经数据分词器：评估脉冲活动学习表征的框架
 
-**作者**: Federico D&#x27;Agostino, Alex Gilbert, Susanne Keller, Jaivardhan Kapoor, Nicolas Reategui, Vedang Lad 等
+**作者**: Federico D'Agostino, Alex Gilbert, Susanne Keller, Jaivardhan Kapoor, Nicolas Reategui, Vedang Lad, Matthias Kümmerer, Jai Bhagat, Emin Orhan, Hasan A Bedel, Nikos Karantzas, Fabian Sinz, Surya Ganguli, Jakob H Macke, Sophia Sanborn, Alexander Ecker, Katrin Franke, Matthias Bethge, Andreas Tolias, Konstantin Willeke
 
 **单位**: ELLIS Institute Tübingen；Oak Ridge National Laboratory；Stanford University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 口头报告
 
-**研究地区**: Germany、United Kingdom、United States
+**国家/地区**: Germany、United Kingdom、United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1251,7 +1251,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -1281,7 +1281,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -1315,7 +1315,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1349,7 +1349,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1377,13 +1377,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 在共享神经-行为潜空间中学习可解释的切换动力学
 
-**作者**: Yongxu Zhang, Josue Ortega Caro, Rachel L Oren, Michael J Higley, Jessica Cardin, Anne Churchland 等
+**作者**: Yongxu Zhang, Josue Ortega Caro, Rachel L Oren, Michael J Higley, Jessica Cardin, Anne Churchland, Shreya Saxena
 
 **单位**: Cold Spring Harbor Laboratory；Yale University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1417,7 +1417,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada
+**国家/地区**: Canada
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1451,7 +1451,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1479,13 +1479,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 面向部分观测神经动力学的预测性表征学习
 
-**作者**: Xinyi Li, Zhichao Liang, Hongjun Jiang, Yian Zhu, Guanyi Zhao, Xuejian Yang 等
+**作者**: Xinyi Li, Zhichao Liang, Hongjun Jiang, Yian Zhu, Guanyi Zhao, Xuejian Yang, Xiaoqi Chen, Kexin Lou, Quanying Liu
 
 **单位**: Chinese University of Hong Kong, Shenzhen；Shenzhen University of Advanced Technology；Southern University of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1519,7 +1519,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1553,7 +1553,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1587,7 +1587,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1621,7 +1621,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1655,7 +1655,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1689,7 +1689,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1723,7 +1723,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -1747,13 +1747,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Brain-OF：面向fMRI、EEG与MEG的全功能基础模型
 
-**作者**: Hanning Guo, Hanwen Bi, Farah Abdellatif, Andrei Galbenus, N. J Shah, Abigail Morrison 等
+**作者**: Hanning Guo, Hanwen Bi, Farah Abdellatif, Andrei Galbenus, N. J Shah, Abigail Morrison, Jürgen Dammers
 
 **单位**: Forschungszentrum Jülich；RWTH Aachen University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1787,7 +1787,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Australia、China
+**国家/地区**: Australia、China
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1821,7 +1821,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 临床与转化神经科学
 
@@ -1885,7 +1885,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -1919,7 +1919,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -1947,13 +1947,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: HarmonICA：用于动态收缩期间运动单位分解的准时不变独立成分分析
 
-**作者**: Alexander K Clarke, Dimitrios Chalatsis, Agnese Grison, Irene Mendez Guerra, Noura Ezaz-Nikpay, Pranav Mamidanna 等
+**作者**: Alexander K Clarke, Dimitrios Chalatsis, Agnese Grison, Irene Mendez Guerra, Noura Ezaz-Nikpay, Pranav Mamidanna, Shihan Ma, Silvia Muceli, Dario Farina
 
 **单位**: Chalmers University of Technology；Imperial College London
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Sweden、United Kingdom
+**国家/地区**: Sweden、United Kingdom
 
 **研究领域**: 方法学 / 感觉与运动神经科学
 
@@ -1987,7 +1987,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Israel、United Kingdom
+**国家/地区**: Israel、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2015,13 +2015,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: LFPformer：几何感知的自监督电生理表征学习
 
-**作者**: Subhrajit Dey, Ping-Jung Lu, Visweswar Parupudi, Malhar Patel, Margaret-Estefani Conde Paredes, Mihály Vöröslakos 等
+**作者**: Subhrajit Dey, Ping-Jung Lu, Visweswar Parupudi, Malhar Patel, Margaret-Estefani Conde Paredes, Mihály Vöröslakos, Anna Maslarova, Gyorgy Buzsaki, Saurabh Vyas, Erdem Varol
 
 **单位**: Carnegie Mellon University；Columbia University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学
 
@@ -2051,7 +2051,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -2075,13 +2075,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 长期嗅觉神经解码的多层级对齐框架
 
-**作者**: Xu Bohao, Jiawei Zeng, Gang Yu, Lei Wang, Duanduan Chen, Xiaoying Tang 等
+**作者**: Xu Bohao, Jiawei Zeng, Gang Yu, Lei Wang, Duanduan Chen, Xiaoying Tang, Tianyi Qian
 
 **单位**: Beijing Institute of Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2115,7 +2115,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2149,7 +2149,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada
+**国家/地区**: Canada
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2177,13 +2177,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 神经场流形：揭示局部场电位的流形几何
 
-**作者**: Kasra Fallah, Haoyu Chen, Rudramani Singha, Eunji Kong, Gergely Turi, Attila Losonczy 等
+**作者**: Kasra Fallah, Haoyu Chen, Rudramani Singha, Eunji Kong, Gergely Turi, Attila Losonczy, Erfan Zabeh
 
 **单位**: Columbia University；Southwestern Medical Center
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2211,13 +2211,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 神经元身份作为分析神经群体动力学的组织基础
 
-**作者**: Seungjae Han, Joshua Y You, Soi Kim, Minho Eom, Jinho Park, Seunghee Park 等
+**作者**: Seungjae Han, Joshua Y You, Soi Kim, Minho Eom, Jinho Park, Seunghee Park, Byeongwook Lee, Young-Gyu Yoon
 
 **单位**: Korea Advanced Institute of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2251,7 +2251,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada
+**国家/地区**: Canada
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -2285,7 +2285,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada
+**国家/地区**: Canada
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2313,13 +2313,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 解锁意志：通过多区域ECoG的可解释图学习进行主动意图解码
 
-**作者**: Kaizhong Zheng, JiaJunMA, Hongru Liu, Xinjian LI, Wei Xi, Liangjun Chen 等
+**作者**: Kaizhong Zheng, JiaJunMA, Hongru Liu, Xinjian LI, Wei Xi, Liangjun Chen, Badong Chen
 
 **单位**: Tsinghua University；Xi&#x27;an Jiaotong University；Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2353,7 +2353,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea、United Kingdom
+**国家/地区**: South Korea、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2389,7 +2389,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2417,13 +2417,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: BrainPro：面向大型EEG模型的过程条件预训练与地形检索
 
-**作者**: Yi Ding, Muyun Jiang, Weibang Jiang, Shuailei Zhang, XINLIANG ZHOU, Chenyu Liu 等
+**作者**: Yi Ding, Muyun Jiang, Weibang Jiang, Shuailei Zhang, XINLIANG ZHOU, Chenyu Liu, Shanglin Li, Yong Li, Cuntai Guan
 
 **单位**: Berlin Institute for the Foundations of Learning and Data；Meituan (China)；Nanyang Technological University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Germany、Singapore
+**国家/地区**: China、Germany、Singapore
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2457,7 +2457,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -2485,13 +2485,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: DEFT：面向脑电基础模型的解缠增强微调
 
-**作者**: Yuqiu Deng, Muyun Jiang, Zongpeng Zhang, Mingqing Xiao, Yansen Wang, Peiliang Gong 等
+**作者**: Yuqiu Deng, Muyun Jiang, Zongpeng Zhang, Mingqing Xiao, Yansen Wang, Peiliang Gong, XINLIANG ZHOU, Yi Ding, Ziyu Jia, Cuntai Guan, Chenyu Liu
 
 **单位**: Chinese Academy of Sciences；Nanyang Technological University；Peking University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 方法学
 
@@ -2521,7 +2521,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2579,13 +2579,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: FETTUCCINE：移动设备上快速高效的脑到文本解码
 
-**作者**: Jonathan McCart, Pranav Deevi, Mehdi Azabou, Nanda H Krishna, Caleb A McKinney, Nicholas S Card 等
+**作者**: Jonathan McCart, Pranav Deevi, Mehdi Azabou, Nanda H Krishna, Caleb A McKinney, Nicholas S Card, Sergey D Stavisky, Chethan Pandarinath
 
 **单位**: Emory University；Georgia Institute of Technology；University of California, Davis 等
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: Canada、United States
+**国家/地区**: Canada、United States
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -2619,7 +2619,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2647,13 +2647,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: LEAF：面向脑机接口的语言-脑电对齐基础模型
 
-**作者**: Muyun Jiang, Shuailei Zhang, Zhenjie Yang, Wu Mengjun, Wei Zhang, Weibang Jiang 等
+**作者**: Muyun Jiang, Shuailei Zhang, Zhenjie Yang, Wu Mengjun, Wei Zhang, Weibang Jiang, Chenyu Liu, Zhiwei Guo, Rui Liu, Shangen Zhang, Yong Li, Yi Ding, Cuntai Guan
 
 **单位**: Meituan (China)；Nanyang Technological University；University of Hong Kong 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、Singapore
+**国家/地区**: China、Hong Kong、Singapore
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2681,13 +2681,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: LibriBrain100：用于大规模神经语音解码的一百小时广度与深度MEG数据
 
-**作者**: Francesco Mantegna, Dulhan Jayalath, Gereon Elvers, Tasha Kim, Benjamin Ballyk, SungJun Cho 等
+**作者**: Francesco Mantegna, Dulhan Jayalath, Gereon Elvers, Tasha Kim, Benjamin Ballyk, SungJun Cho, Teyun Kwon, Luisa Kurth, Miran Özdogan, Gilad Landau, Pratik Somaiya, Natalie Voets, Mark Woolrich, Oiwi Parker Jones
 
 **单位**: University of Lincoln；University of Oxford
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 方法学 / 认知神经科学
 
@@ -2715,13 +2715,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MAGE：迈向可泛化的多时间尺度脑电表征
 
-**作者**: Tuan-Kiet Doan, Van Chien Nguyen, Trung-Hieu Tran, Quang Hung Pham, Ngoc-Son Vu, Huy Phan 等
+**作者**: Tuan-Kiet Doan, Van Chien Nguyen, Trung-Hieu Tran, Quang Hung Pham, Ngoc-Son Vu, Huy Phan, Phi Le Nguyen, Duc-Han LE, Nikola Simidjievski, Van-Tam Nguyen
 
 **单位**: Hanoi University of Science and Technology；Institut Polytechnique de Paris；ParisTech 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: France、Vietnam
+**国家/地区**: France、Vietnam
 
 **研究领域**: 方法学
 
@@ -2745,13 +2745,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MindAlign：融合脑电、视觉与语言实现零样本视觉解码
 
-**作者**: Zexuan Chen, Sichao Liu, Runhao Lu, Huichao Qi, Alexandra Woolgar, Xi V Wang 等
+**作者**: Zexuan Chen, Sichao Liu, Runhao Lu, Huichao Qi, Alexandra Woolgar, Xi V Wang, Lihui Wang
 
 **单位**: KTH Royal Institute of Technology；Karolinska Institutet；McGill University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: Canada、Sweden、United Kingdom
+**国家/地区**: Canada、Sweden、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -2785,7 +2785,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan、United States
+**国家/地区**: Japan、United States
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -2813,13 +2813,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: NeuroAtlas：面向临床脑电图与脑机接口的基础模型基准评测
 
-**作者**: Konstantinos Kontras, Trui Osselaer, Stylianos G Mouslech, Angeliki I. Karaiskou, Guido Gagliardi, Thomas Strypsteen 等
+**作者**: Konstantinos Kontras, Trui Osselaer, Stylianos G Mouslech, Angeliki I. Karaiskou, Guido Gagliardi, Thomas Strypsteen, Mohammad Hossein Badiei, Anku Rani, Maarten Vanmarcke, Miguel Bhagubai, Chanakya Ekbote, Jaedong Hwang, Christos Chatzichristos, Paul Liang, Maarten De Vos
 
 **单位**: KU Leuven；Massachusetts Institute of Technology
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Belgium、United States
+**国家/地区**: Belgium、United States
 
 **研究领域**: 方法学 / 临床与转化神经科学
 
@@ -2853,7 +2853,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2887,7 +2887,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2915,13 +2915,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 静息调优：利用静息态信号实现脑电基础模型的个体化高效适应
 
-**作者**: Yinuo Zhang, Xinyu Fu, Qing Wang, Yinte Zhang, Junjie Yu, Kexin Lou 等
+**作者**: Yinuo Zhang, Xinyu Fu, Qing Wang, Yinte Zhang, Junjie Yu, Kexin Lou, Quanying Liu
 
 **单位**: South China University of Technology；Southern University of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2955,7 +2955,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -2983,13 +2983,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EEG基础模型从人类大脑信号中捕捉到了什么？
 
-**作者**: Ling Tang, Qian Chen, Jilin Mei, Houshi Xu, Quanshi Zhang, Jing Shao 等
+**作者**: Ling Tang, Qian Chen, Jilin Mei, Houshi Xu, Quanshi Zhang, Jing Shao, Na Zou, Xia Hu, Dongrui Liu
 
 **单位**: Fudan University；Hong Kong University of Science and Technology；Shanghai Artificial Intelligence Laboratory 等
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: China、Hong Kong
+**国家/地区**: China、Hong Kong
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -3023,7 +3023,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: India
+**国家/地区**: India
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -3057,7 +3057,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United Arab Emirates
+**国家/地区**: China、United Arab Emirates
 
 **研究领域**: 计算与理论神经科学
 
@@ -3087,7 +3087,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -3111,13 +3111,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EEG 基准评测需要任务规范层：NeuroDoc 用于规则手册引导的可执行基准构建
 
-**作者**: Chengxuan Qin, 致格 陈, Pengshu, Rui Yang, JiPing Cui, Yikai Dong 等
+**作者**: Chengxuan Qin, 致格 陈, Pengshu, Rui Yang, JiPing Cui, Yikai Dong, Jun Li, Liu Peng, Zhida Shang, Mingze Tang, KC Tan, Jibin Wu
 
 **单位**: Chinese Institute for Brain Research；Hong Kong Polytechnic University；University of Liverpool 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China、Hong Kong、United Kingdom
+**国家/地区**: China、Hong Kong、United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3151,7 +3151,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Denmark、Finland、Macao
+**国家/地区**: Denmark、Finland、Macao
 
 **研究领域**: 认知神经科学 / 方法学
 
@@ -3185,7 +3185,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3219,7 +3219,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学
 
@@ -3249,7 +3249,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 方法学
 
@@ -3273,13 +3273,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 通过稀疏自编码器实现EEG基础模型的机制可解释性
 
-**作者**: William Lehn-Schiøler, Magnus R Kjaer, Rahul Thapa, Magnus G Pedersen, Anton M Storgaard, Nick Williams 等
+**作者**: William Lehn-Schiøler, Magnus R Kjaer, Rahul Thapa, Magnus G Pedersen, Anton M Storgaard, Nick Williams, Andreas Brink-Kjaer, Tue Lehn-schiøler, Sadasivan Puthusserypady, James Zou, Lars Kai Hansen
 
 **单位**: Stanford University；Technical University of Denmark
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Denmark、United States
+**国家/地区**: Denmark、United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3313,7 +3313,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学
 
@@ -3343,7 +3343,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -3371,13 +3371,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Neuro-KE：面向语义锚定脑电基础模型的知识引导接口
 
-**作者**: 涵睿 陈, Xiang Chen, Haotian Deng, Kexin Lou, Shinan Wang, Chen Wei 等
+**作者**: 涵睿 陈, Xiang Chen, Haotian Deng, Kexin Lou, Shinan Wang, Chen Wei, Quanying Liu
 
 **单位**: Southern University of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学
 
@@ -3401,13 +3401,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: NeuroRVQ：面向生成式基础模型的多尺度生物信号分词器
 
-**作者**: Konstantinos Barmpas, Na Lee, Dimitrios Chalatsis, William Raftery, Yannis Panagakis, Dimitrios Adamos 等
+**作者**: Konstantinos Barmpas, Na Lee, Dimitrios Chalatsis, William Raftery, Yannis Panagakis, Dimitrios Adamos, N Laskaris, Alexandros Koliousis, Dario Farina, Stefanos Zafeiriou
 
 **单位**: Athena Research and Innovation Center In Information Communication &amp; Knowledge Technologies；Imperial College London；National and Kapodistrian University of Athens 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Greece、United Kingdom
+**国家/地区**: Greece、United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3441,7 +3441,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: France、The Netherlands
+**国家/地区**: France、The Netherlands
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3505,7 +3505,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea、United Kingdom
+**国家/地区**: South Korea、United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3539,7 +3539,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Singapore、United Kingdom
+**国家/地区**: Singapore、United Kingdom
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3573,7 +3573,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -3599,13 +3599,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: B\[FM\]²：基于流匹配与SplitUNet的脑基础模型
 
-**作者**: Jaedong Hwang, Kathleen Zhang, David Dai, Konstantinos Kontras, Maarten De Vos, Ila Fiete 等
+**作者**: Jaedong Hwang, Kathleen Zhang, David Dai, Konstantinos Kontras, Maarten De Vos, Ila Fiete, Paul Liang
 
 **单位**: KU Leuven；Massachusetts Institute of Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Belgium、United States
+**国家/地区**: Belgium、United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3663,13 +3663,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 偏差、测量误差与双重 dipping：GNN 卷积何时能帮助大脑连接组预测？
 
-**作者**: Tommaso Castellani, Jiaqi Li, Muriah D Wheelock, Rezwana R Razzaque, Helmut Laufs, Hong Chen 等
+**作者**: Tommaso Castellani, Jiaqi Li, Muriah D Wheelock, Rezwana R Razzaque, Helmut Laufs, Hong Chen, Claire Donnat
 
 **单位**: Columbia University；University of Chicago；Washington University in St. Louis
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -3703,7 +3703,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -3737,7 +3737,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3771,7 +3771,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Poland
+**国家/地区**: Poland
 
 **研究领域**: 临床与转化神经科学
 
@@ -3801,7 +3801,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -3835,7 +3835,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Austria
+**国家/地区**: Austria
 
 **研究领域**: 临床与转化神经科学 / 方法学
 
@@ -3893,13 +3893,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 面向近红外视频睡眠分期的受试者相对微动与睡眠动力学
 
-**作者**: Kunmin Jang, Yourim Choi, Hun Heo, Heonjun Lee, Suahn Bae, Dongik Park 等
+**作者**: Kunmin Jang, Yourim Choi, Hun Heo, Heonjun Lee, Suahn Bae, Dongik Park, Hyun-Woo Shin, Hyung-Sin Kim
 
 **单位**: Seoul National University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -3929,7 +3929,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学
 
@@ -3953,13 +3953,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 评估MRI形态测量流程的科学主张稳定性框架
 
-**作者**: Duy-Cat Can, Dang-Duat Tran, Anh-Khang Nguyen, Bao Tran, Trung-Hieu Do, Van T Nguyen 等
+**作者**: Duy-Cat Can, Dang-Duat Tran, Anh-Khang Nguyen, Bao Tran, Trung-Hieu Do, Van T Nguyen, Duy-Thanh VU, Oliver Y Chén, Hoang-Quynh Le
 
 **单位**: Centre Hospitalier Universitaire Vaudois；Hanoi Medical University；University of Lausanne 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Switzerland、Vietnam
+**国家/地区**: Switzerland、Vietnam
 
 **研究领域**: 方法学 / 认知神经科学
 
@@ -3993,7 +3993,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -4017,13 +4017,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: AnaDiffusion：用于可控三维脑MRI生成的解剖组合式潜在扩散模型
 
-**作者**: Tracy Han, Lulin Liu, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang 等
+**作者**: Tracy Han, Lulin Liu, Bangya Liu, Yuanhao Cai, Nuo Chen, Jade Wang, Ziqian Xie, Chenyu You, Shuiwang Ji, Degui Zhi, Zhiwen Fan
 
 **单位**: Johns Hopkins University；Stanford University；State University of New York 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -4053,7 +4053,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 认知神经科学 / 方法学
 
@@ -4081,7 +4081,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 利用TRIBE v2数据增强提升脑到图像解码
 
-**作者**: Yohann Benchetrit, Marlene Careil, Simon Dahan, Hubert Banville, Stéphane d&#x27;Ascoli, Jean-Remi King
+**作者**: Yohann Benchetrit, Marlene Careil, Simon Dahan, Hubert Banville, Stéphane d'Ascoli, Jean-Remi King
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
@@ -4117,7 +4117,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy、United Kingdom
+**国家/地区**: Italy、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -4145,13 +4145,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: BrainEM：连接组学中电镜神经元分割的大规模多样化基准
 
-**作者**: Zhenghua Li, Lanyue Zhang, Zekang Yang, Kai Li, Yuwei Peng, Song-Hai Shi 等
+**作者**: Zhenghua Li, Lanyue Zhang, Zekang Yang, Kai Li, Yuwei Peng, Song-Hai Shi, Xiaolin Hu
 
 **单位**: Tsinghua University
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -4179,13 +4179,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: BrainTRACE：在脑MRI临床推理中追踪纵向、多模态和体积证据
 
-**作者**: Qizhen Lan, Mengchen Fan, Hang Zhang, Jingwei Duan, Moule Lin, Jialin Chen 等
+**作者**: Qizhen Lan, Mengchen Fan, Hang Zhang, Jingwei Duan, Moule Lin, Jialin Chen, Baocheng Geng, Xiaoqian Jiang
 
 **单位**: The University of Texas Health Science Center at Houston；The University of Texas MD Anderson Cancer Center；Trinity College Dublin 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Ireland、United States
+**国家/地区**: Ireland、United States
 
 **研究领域**: 域外高影响
 
@@ -4221,7 +4221,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: China、United Kingdom
+**国家/地区**: China、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -4249,13 +4249,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Cephalonauts One：用于解码人脑自然语音的深度fMRI数据集
 
-**作者**: Antoine Collas, Louis Jalouzot, Géraud Ilinca, Corentin Caris, Romain Valabregue, Ahmed Hassayoune 等
+**作者**: Antoine Collas, Louis Jalouzot, Géraud Ilinca, Corentin Caris, Romain Valabregue, Ahmed Hassayoune, David Gonçalves, Madeleine Hueber, Thaddée Delebarre, Savatovsky Julien, Clara Fonteneau, Charles Maussion, Bertrand Thirion, Alexis Thual
 
 **单位**: Institut national de recherche en sciences et technologies du numérique；École Polytechnique Fédérale de Lausanne
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: France、Switzerland
+**国家/地区**: France、Switzerland
 
 **研究领域**: 方法学
 
@@ -4279,13 +4279,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 基于分辨率无关神经算子的由粗到细三维MRI重建
 
-**作者**: Jiayun (Peter) Wang, Ram Daftari, Weijie Gan, Valentin Duruisseaux, Ruibo Wang, Armeet Jatyani 等
+**作者**: Jiayun (Peter) Wang, Ram Daftari, Weijie Gan, Valentin Duruisseaux, Ruibo Wang, Armeet Jatyani, Boris Bonev, Animashree Anandkumar
 
 **单位**: California Institute of Technology；Delft University of Technology；Indian Institute of Technology Kanpur 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: India、The Netherlands、United States
+**国家/地区**: India、The Netherlands、United States
 
 **研究领域**: 域外高影响
 
@@ -4321,7 +4321,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -4375,13 +4375,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: DBPS：具有平衡端点-群体控制的Doob桥后验采样器用于非配对神经退行性病理传输
 
-**作者**: Xinyu Guo, Jiajia Xie, Xin He, Christophe Ye, Batuhan Nursal, Hongyu Xue 等
+**作者**: Xinyu Guo, Jiajia Xie, Xin He, Christophe Ye, Batuhan Nursal, Hongyu Xue, Cassie Mitchell
 
 **单位**: Georgia Institute of Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 方法学
 
@@ -4411,7 +4411,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy、The Netherlands
+**国家/地区**: Italy、The Netherlands
 
 **研究领域**: 感觉与运动神经科学 / 方法学
 
@@ -4445,7 +4445,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -4475,13 +4475,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: FlatClip：通过皮层平展图复用图像基础模型进行fMRI表征学习
 
-**作者**: Mo WANG, Wenhao Ye, Zihan Ning, Jiayu Zuo, Junfeng XIA, Hongkai Wen 等
+**作者**: Mo WANG, Wenhao Ye, Zihan Ning, Jiayu Zuo, Junfeng XIA, Hongkai Wen, Quanying Liu
 
 **单位**: Shenzhen University；Southern University of Science and Technology；University of Warwick
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United Kingdom
+**国家/地区**: China、United Kingdom
 
 **研究领域**: 方法学
 
@@ -4511,7 +4511,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Denmark、Finland
+**国家/地区**: Denmark、Finland
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -4539,13 +4539,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 信息瓶颈引导的自适应超图Transformer用于脑疾病诊断
 
-**作者**: Jingxi Feng, Xudong Chen, Yifan Zhang, Heming Xu, Hongcheng Han, Xijing Wang 等
+**作者**: Jingxi Feng, Xudong Chen, Yifan Zhang, Heming Xu, Hongcheng Han, Xijing Wang, Dong Zhang, Shaoyi Du
 
 **单位**: Xi&#x27;an Jiaotong University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 临床与转化神经科学
 
@@ -4575,7 +4575,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea、United States
+**国家/地区**: South Korea、United States
 
 **研究领域**: 方法学 / 计算与理论神经科学
 
@@ -4603,13 +4603,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 注意参数：基于共享张量核心的轻量高效大脑视觉解码
 
-**作者**: Haodong Jing, Panqi Yang, Rongchao Zhang, Junhao Jia, Hoi Leong Lee, Zhipeng Liu 等
+**作者**: Haodong Jing, Panqi Yang, Rongchao Zhang, Junhao Jia, Hoi Leong Lee, Zhipeng Liu, Yongqiang Ma, Nanning Zheng
 
 **单位**: Hangzhou Dianzi University；Peking University；Universiti Malaysia Perlis 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Malaysia
+**国家/地区**: China、Malaysia
 
 **研究领域**: 计算与理论神经科学
 
@@ -4633,13 +4633,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MindShape：基于超二次约束的fMRI高保真三维重建
 
-**作者**: Xiaoquan Shen, Ming Li, Jianxiong Gao, Jiaxuan Chen, Xiangru Huang, Yanwei Fu 等
+**作者**: Xiaoquan Shen, Ming Li, Jianxiong Gao, Jiaxuan Chen, Xiangru Huang, Yanwei Fu, Gang Pan
 
 **单位**: Fudan University；Westlake University；Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 认知神经科学 / 方法学
 
@@ -4673,7 +4673,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland
+**国家/地区**: Switzerland
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -4701,13 +4701,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: OpenBrain：面向全脑MRI分区的可审计生成标签发布
 
-**作者**: Qizhen Lan, Yu-Chun Hsu, YUXIANG WEI, Lijing Zhu, Zenan Sun, Liang He 等
+**作者**: Qizhen Lan, Yu-Chun Hsu, YUXIANG WEI, Lijing Zhu, Zenan Sun, Liang He, Lishan Yu, Xiaoqian Jiang
 
 **单位**: Georgia Institute of Technology；The University of Texas Health Science Center at Houston；Tongji University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 方法学 / 临床与转化神经科学
 
@@ -4735,13 +4735,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 面向脑网络结构-功能耦合的正交稀疏子图对齐方法
 
-**作者**: Haonan Gao, Daeyoung Ham, Yifei Zhang, Xinyuan Tian, Shengxian Ding, Zhao 等
+**作者**: Haonan Gao, Daeyoung Ham, Yifei Zhang, Xinyuan Tian, Shengxian Ding, Zhao, Tianxi Li
 
 **单位**: University of Virginia；Yale University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -4775,7 +4775,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Spain、United States
+**国家/地区**: Spain、United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -4809,7 +4809,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 临床与转化神经科学
 
@@ -4839,7 +4839,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -4863,13 +4863,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 教导大语言模型在资源匮乏的癫痫护理中推荐与转诊
 
-**作者**: Shreyas Rajesh, Kartik Sharma, Tonmoy Monsoor, Mehmet Yigit Turali, Richard Idro, Juliana Kayaga 等
+**作者**: Shreyas Rajesh, Kartik Sharma, Tonmoy Monsoor, Mehmet Yigit Turali, Richard Idro, Juliana Kayaga, Robert Sebunya, Tracy T Namata, Jessica N Pasqua, vwani Roychowdhury, Rajarshi Mazumder
 
 **单位**: Makerere University；Nsambya Hospital；University of California, Los Angeles
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Uganda、United States
+**国家/地区**: Uganda、United States
 
 **研究领域**: 域外高影响
 
@@ -4905,7 +4905,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、United Kingdom
+**国家/地区**: China、Hong Kong、United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -4933,13 +4933,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: WASP：用于胎儿脑部MRI–超声学习的弱对齐时空配对
 
-**作者**: Francesco Correnti, Gabriele Magrini, Marco Mistretta, Niccolò Biondi, Pietro Pala, Alessandro Ramalli 等
+**作者**: Francesco Correnti, Gabriele Magrini, Marco Mistretta, Niccolò Biondi, Pietro Pala, Alessandro Ramalli, simona fiori, Andrew Bagdanov, Matteo Lenge
 
 **单位**: Istituti di Ricovero e Cura a Carattere Scientifico；University of Florence；University of Trento
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy
+**国家/地区**: Italy
 
 **研究领域**: 域外高影响
 
@@ -4963,13 +4963,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: FOCUS：从基础视觉编码器到多模态大语言模型的视网膜模型泛化基准测试
 
-**作者**: David Restrepo, Chenwei Wu, Luis Nakayama, Miguel L Martins, Stergios Christodoulidis, Maria Vakalopoulou 等
+**作者**: David Restrepo, Chenwei Wu, Luis Nakayama, Miguel L Martins, Stergios Christodoulidis, Maria Vakalopoulou, Enzo Ferrante
 
 **单位**: Aalborg University；CentraleSupélec；Massachusetts Institute of Technology 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Argentina、Denmark、France、United States
+**国家/地区**: Argentina、Denmark、France、United States
 
 **研究领域**: 域外局限
 
@@ -4993,7 +4993,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -5029,7 +5029,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: Austria、Spain、The Netherlands
+**国家/地区**: Austria、Spain、The Netherlands
 
 **研究领域**: 域外高影响
 
@@ -5085,13 +5085,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: PsyHospital：用于评估精神科临床问诊的虚拟环境
 
-**作者**: Yuming Yang, Xiao Sun, Yuanwei Zou, Zhengxiao Wu, Jiang Zhong, Haoyang Zeng 等
+**作者**: Yuming Yang, Xiao Sun, Yuanwei Zou, Zhengxiao Wu, Jiang Zhong, Haoyang Zeng, Jingwang Huang, Kaiwen Wei
 
 **单位**: Chongqing University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -5129,7 +5129,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -5163,7 +5163,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 感觉与运动神经科学
 
@@ -5197,7 +5197,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Israel、United States
+**国家/地区**: Israel、United States
 
 **研究领域**: 计算与理论神经科学 / 发育神经科学
 
@@ -5231,7 +5231,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -5261,7 +5261,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -5295,7 +5295,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -5329,7 +5329,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Norway
+**国家/地区**: Norway
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5363,7 +5363,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -5397,7 +5397,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: Israel
+**国家/地区**: Israel
 
 **研究领域**: 计算与理论神经科学
 
@@ -5431,7 +5431,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: India、Ireland
+**国家/地区**: India、Ireland
 
 **研究领域**: 系统与环路神经科学 / 计算与理论神经科学
 
@@ -5465,7 +5465,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 计算与理论神经科学 / 系统与环路神经科学
 
@@ -5499,7 +5499,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 系统与环路神经科学
 
@@ -5533,7 +5533,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: Italy
+**国家/地区**: Italy
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5597,7 +5597,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5631,7 +5631,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -5659,13 +5659,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 利用神经算子大规模捕捉人类神经元的膜动力学与放电时序
 
-**作者**: Luca Ghafourpour, Cindy Zhao, Valentin Duruisseaux, Bahareh Tolooshams, Philip Wong, Costas Anastassiou 等
+**作者**: Luca Ghafourpour, Cindy Zhao, Valentin Duruisseaux, Bahareh Tolooshams, Philip Wong, Costas Anastassiou, Animashree Anandkumar
 
 **单位**: Athena Research and Innovation Center In Information Communication &amp; Knowledge Technologies；California Institute of Technology；Cedars-Sinai Medical Center 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada、Greece、United Kingdom、United States
+**国家/地区**: Canada、Greece、United Kingdom、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5729,7 +5729,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 计算与理论神经科学 / 系统与环路神经科学
 
@@ -5793,7 +5793,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Taiwan
+**国家/地区**: Taiwan
 
 **研究领域**: 计算与理论神经科学 / 系统与环路神经科学
 
@@ -5821,13 +5821,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 具身神经计算：生物神经网络培养物与规模化任务驱动验证的接口框架
 
-**作者**: Johnson Zhou, Daniel Tanneberg, Forough Habibollahi, Alon Loeffler, Kiaran Lawson, Valentina Baccetti 等
+**作者**: Johnson Zhou, Daniel Tanneberg, Forough Habibollahi, Alon Loeffler, Kiaran Lawson, Valentina Baccetti, Kwaku D Abu-Bonsrah, Candice Desouza, Finn Doensen, Bradley Watmuff, Daria Kornienko, Azin Azadi, Justin L Bourke, Bernhard Sendhoff, Brett J. Kagan
 
 **单位**: Honda Research Institute, USA；Melbourne Institute of Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Australia、United States
+**国家/地区**: Australia、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5861,7 +5861,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5895,7 +5895,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: France、United States
+**国家/地区**: France、United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -5925,7 +5925,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -5955,7 +5955,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: Spain、United Kingdom、United States
+**国家/地区**: Spain、United Kingdom、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -5989,7 +5989,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy
+**国家/地区**: Italy
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -6023,7 +6023,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -6053,7 +6053,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -6117,7 +6117,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -6177,7 +6177,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -6211,7 +6211,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Sweden
+**国家/地区**: Sweden
 
 **研究领域**: 计算与理论神经科学
 
@@ -6243,7 +6243,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -6271,13 +6271,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: PULSE：用于长时程日常活动中感觉运动协调的同步五模态数据集
 
-**作者**: Wolin Liang, Yang Gao, Peiyu Yan, YueXiang Hu, Yingjing Xiao, Xiongfeng Ying 等
+**作者**: Wolin Liang, Yang Gao, Peiyu Yan, YueXiang Hu, Yingjing Xiao, Xiongfeng Ying, YingNian Guo, Cheng Zhang, Zhanpeng Jin
 
 **单位**: East China Normal University；South China University of Technology
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · Spotlight
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -6313,7 +6313,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy、The Netherlands
+**国家/地区**: Italy、The Netherlands
 
 **研究领域**: 域外高影响
 
@@ -6343,7 +6343,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -6377,7 +6377,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -6407,7 +6407,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -6441,7 +6441,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan
+**国家/地区**: Japan
 
 **研究领域**: 域外高影响
 
@@ -6471,7 +6471,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · Spotlight
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -6501,7 +6501,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 口头报告
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学 / 方法学
 
@@ -6535,7 +6535,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Finland、United Kingdom
+**国家/地区**: China、Finland、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -6565,7 +6565,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -6601,7 +6601,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -6637,7 +6637,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Russia
+**国家/地区**: Russia
 
 **研究领域**: 方法学
 
@@ -6667,7 +6667,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -6701,7 +6701,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 计算与理论神经科学
 
@@ -6725,13 +6725,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 区分类人抽象推理评估中的表现与能力
 
-**作者**: Claas Beger, Ryan Yi, Shuhao Fu, Kaleda K Denton, Arseny Moskvichev, Sarah Tsai 等
+**作者**: Claas Beger, Ryan Yi, Shuhao Fu, Kaleda K Denton, Arseny Moskvichev, Sarah Tsai, Sivasankaran Rajamanickam, Melanie Mitchell
 
 **单位**: Sandia National Laboratories；Santa Fe Institute
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -6767,7 +6767,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 认知神经科学
 
@@ -6797,7 +6797,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -6821,13 +6821,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EgoBabyVLM：基于自然第一人称视频数据的跨模态学习基准评测
 
-**作者**: Dongyan Lin, Phillip Rust, Angel Villar-Corrales, Alvin Tan, Mahi Luthra, Charles-Éric Saint-James 等
+**作者**: Dongyan Lin, Phillip Rust, Angel Villar-Corrales, Alvin Tan, Mahi Luthra, Charles-Éric Saint-James, Robin Algayres, Rashel Moritz, Vanessa Stark, Surya Parimi, Jiayi Shen, Youssef Benchekroun, Yosuke Higuchi, Angelo Ortiz Tandazo, Martin Gleize, Nicolas Hamilakis, manel khentout, Sho Tsuji, Balázs Kégl, Juan Pino, Michael C Frank, Emmanuel Dupoux
 
 **单位**: Cornell University；Facility for Antiproton and Ion Research；Mohamed bin Zayed University of Artificial Intelligence 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: France、Germany、United Arab Emirates、United States
+**国家/地区**: France、Germany、United Arab Emirates、United States
 
 **研究领域**: 域外高影响
 
@@ -6851,13 +6851,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EmoPhone：面向真实场景移动与可穿戴情感感知的多波次数据集
 
-**作者**: Panyu Zhang, minseo Park, Soowon Kang, Ismatzoda Tomiris, Azizbek Mustafakulov, Otabek Najimov 等
+**作者**: Panyu Zhang, minseo Park, Soowon Kang, Ismatzoda Tomiris, Azizbek Mustafakulov, Otabek Najimov, Woohyeok Choi, JUMABEK Alikhanov, Surjya Ghosh, Uichin Lee
 
 **单位**: Bristol Institute for Transfusion Sciences；Gachon University；Inha University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: South Korea、United Kingdom
+**国家/地区**: South Korea、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -6887,7 +6887,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Switzerland、United States
+**国家/地区**: Switzerland、United States
 
 **研究领域**: 域外高影响
 
@@ -6917,7 +6917,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Australia
+**国家/地区**: Australia
 
 **研究领域**: 域外高影响
 
@@ -6947,7 +6947,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -6981,7 +6981,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: Canada、United Kingdom
+**国家/地区**: Canada、United Kingdom
 
 **研究领域**: 认知神经科学
 
@@ -7011,7 +7011,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 感觉与运动神经科学
 
@@ -7045,7 +7045,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -7079,7 +7079,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: France、United States
+**国家/地区**: France、United States
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -7113,7 +7113,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Germany、Qatar、United States
+**国家/地区**: Germany、Qatar、United States
 
 **研究领域**: 域外高影响
 
@@ -7149,7 +7149,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada
+**国家/地区**: Canada
 
 **研究领域**: 计算与理论神经科学 / 认知神经科学
 
@@ -7183,7 +7183,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -7211,13 +7211,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 游戏的理由：前沿大型推理模型与人类游戏学习者之间的行为与大脑对齐
 
-**作者**: Botos Csaba, Sreejan Kumar, Austin T D Andrews, Laurence T Hunt, Josh Tenenbaum, Christopher Summerfield 等
+**作者**: Botos Csaba, Sreejan Kumar, Austin T D Andrews, Laurence T Hunt, Josh Tenenbaum, Christopher Summerfield, Rui Costa, Marcelo G Mattar, Momchil Tomov
 
 **单位**: Harvard University；University of Bern；University of Oxford
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland、United Kingdom、United States
+**国家/地区**: Switzerland、United Kingdom、United States
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -7245,13 +7245,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 人类与语言模型在不确定性下的推理
 
-**作者**: Gonçalo Guiomar, Elia Torre, Victoria Shavina, Pehuen Moure, Mario Giulianelli, Shih-Chii Liu 等
+**作者**: Gonçalo Guiomar, Elia Torre, Victoria Shavina, Pehuen Moure, Mario Giulianelli, Shih-Chii Liu, Valerio Mante
 
 **单位**: ETH Zurich；University of London；University of Zurich
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland、United Kingdom
+**国家/地区**: Switzerland、United Kingdom
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -7285,7 +7285,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 认知神经科学 / 计算与理论神经科学
 
@@ -7319,7 +7319,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -7375,13 +7375,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 兴趣问题：理解人类与语言模型对数学问题有趣性的判断
 
-**作者**: Shubhra Mishra, Yuka Machino, Gabriel Poesia, Albert Q. Jiang, Joy Hsu, Adrian Weller 等
+**作者**: Shubhra Mishra, Yuka Machino, Gabriel Poesia, Albert Q. Jiang, Joy Hsu, Adrian Weller, Challenger Mishra, Josh Tenenbaum, David Broman, Mateja Jamnik, Cedegao (Ced) Zhang, Katie Collins
 
 **单位**: KTH Royal Institute of Technology；Massachusetts Institute of Technology；Mistral AI (France) 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: France、Sweden、United Kingdom、United States
+**国家/地区**: France、Sweden、United Kingdom、United States
 
 **研究领域**: 域外高影响
 
@@ -7405,13 +7405,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: AI行为评估应植根于贯穿Marr层次的心里物理学
 
-**作者**: Jonas Mueller, Bernhard Egger, Bjoern Eskofier, Pasquale Minervini, ANTONIO RIZZO, Marco Valentino 等
+**作者**: Jonas Mueller, Bernhard Egger, Bjoern Eskofier, Pasquale Minervini, ANTONIO RIZZO, Marco Valentino, Dario Zanca
 
 **单位**: Friedrich-Alexander-Universität Erlangen-Nürnberg；Ludwig-Maximilians-Universität München；University of Sheffield
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: Germany、United Kingdom
+**国家/地区**: Germany、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -7447,7 +7447,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Greece、United Kingdom
+**国家/地区**: Greece、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -7477,7 +7477,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -7501,13 +7501,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 增强视觉基础模型中的注视推理以实现注视跟随
 
-**作者**: SHIJING WANG, Yaping Huang, CHAOQUN CUI, David Wong, Yihua Cheng, Alexandros Neophytou 等
+**作者**: SHIJING WANG, Yaping Huang, CHAOQUN CUI, David Wong, Yihua Cheng, Alexandros Neophytou, Hyung Jin Chang
 
 **单位**: Beijing Institute of Technology；Beijing Jiaotong University；Chinese Academy of Sciences 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United Kingdom
+**国家/地区**: China、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -7531,13 +7531,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 视觉处理的评估应以人为中心，而非以指标为中心
 
-**作者**: Fanghua Yu, Jinfan Hu, Zhiyuan You, Xiang Yin, Hongyu An, Xinqi Lin 等
+**作者**: Fanghua Yu, Jinfan Hu, Zhiyuan You, Xiang Yin, Hongyu An, Xinqi Lin, Hongyang Li, Chao Dong, Jinjin Gu
 
 **单位**: Chinese Academy of Sciences；Chinese University of Hong Kong；Fudan University 等
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: Bulgaria、China、Hong Kong
+**国家/地区**: Bulgaria、China、Hong Kong
 
 **研究领域**: 域外高影响
 
@@ -7561,13 +7561,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: GaitLingo：基于语言先验的自监督步态表征学习
 
-**作者**: Chenye Wang, Zhengxiang Lan, Saihui Hou, Zhikang Liu, Xingqun Qi, Yongzhen Huang 等
+**作者**: Chenye Wang, Zhengxiang Lan, Saihui Hou, Zhikang Liu, Xingqun Qi, Yongzhen Huang, Sirui Han
 
 **单位**: Beijing Normal University；Hong Kong University of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong
+**国家/地区**: China、Hong Kong
 
 **研究领域**: 域外局限
 
@@ -7591,7 +7591,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学
 
@@ -7615,13 +7615,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: GRASP：学习基于多人非语言互动的社会推理
 
-**作者**: Junho Kim, Xu Cao, Houze Yang, Bikram Boote, Ana Jojic, Fiona Ryan 等
+**作者**: Junho Kim, Xu Cao, Houze Yang, Bikram Boote, Ana Jojic, Fiona Ryan, Bolin Lai, Sangmin Lee, James Rehg
 
 **单位**: University of California, Berkeley；University of Illinois Urbana-Champaign
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -7645,13 +7645,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: HuPER：一种受人类启发的语音感知框架
 
-**作者**: Chenxu Guo, Jiachen Lian, Louis Liu, Baihe Huang, Shriyaa Narayanan, Bixing Wu 等
+**作者**: Chenxu Guo, Jiachen Lian, Louis Liu, Baihe Huang, Shriyaa Narayanan, Bixing Wu, Zoe Ezzes, Jet Vonk, Zachary Miller, Cheol Jun Cho, Maria Luisa Gorno Tempini, Gopala Anumanchipalli
 
 **单位**: University of California San Diego；University of California, Berkeley；University of California, San Francisco 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 域外高影响
 
@@ -7687,7 +7687,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -7723,7 +7723,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -7753,7 +7753,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 计算与理论神经科学
 
@@ -7777,13 +7777,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 古生物启发的视觉：从探索色彩视觉演化到启发相机设计
 
-**作者**: Yijie Lu, Zhimin Zong, Junjie Zhang, Shenghan Su, Lin Gu, Ziteng Cui 等
+**作者**: Yijie Lu, Zhimin Zong, Junjie Zhang, Shenghan Su, Lin Gu, Ziteng Cui, Zeyun Zhao, Yan Pu, Jing Lu, Daisuke Kojima, Ruogu Fang
 
 **单位**: Chinese Academy of Sciences；Institute of Vertebrate Paleontology and Paleoanthropology；Peking University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、Japan、United States
+**国家/地区**: China、Hong Kong、Japan、United States
 
 **研究领域**: 感觉与运动神经科学 / 计算与理论神经科学
 
@@ -7817,7 +7817,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学
 
@@ -7847,7 +7847,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Greece、Portugal
+**国家/地区**: Greece、Portugal
 
 **研究领域**: 域外高影响
 
@@ -7877,13 +7877,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: The Prestige：利用魔术表演基准测试认知视觉推理
 
-**作者**: Shuo Wen, Beixi Du, Edwin Meriaux, Junming Shi, Chloe Si, David Meger 等
+**作者**: Shuo Wen, Beixi Du, Edwin Meriaux, Junming Shi, Chloe Si, David Meger, Doina Precup, Gregory Dudek
 
 **单位**: Cornell University；McGill University
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Canada、United States
+**国家/地区**: Canada、United States
 
 **研究领域**: 域外高影响
 
@@ -7907,13 +7907,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 迈向真实世界人类行为模拟：在长时程、跨场景、异质行为轨迹上基准测试大语言模型
 
-**作者**: Jiawei Chen, Ruoxi Xu, Boxi Cao, Ruotong Pan, Zhang yunfei, Yifei Hu 等
+**作者**: Jiawei Chen, Ruoxi Xu, Boxi Cao, Ruotong Pan, Zhang yunfei, Yifei Hu, Yong Du, Tingting Gao, Han Li, Yaojie Lu, Yingfei Sun, Xianpei Han, Le Sun, Xiangyu Wu, Hongyu Lin
 
 **单位**: Chinese Academy of Sciences；Institute of Software；University of Chinese Academy of Sciences
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -7949,7 +7949,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 认知神经科学
 
@@ -7979,7 +7979,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Russia
+**国家/地区**: Russia
 
 **研究领域**: 域外局限
 
@@ -8005,7 +8005,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Norway
+**国家/地区**: Norway
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8039,7 +8039,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8073,7 +8073,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Finland、Italy
+**国家/地区**: Finland、Italy
 
 **研究领域**: 域外高影响
 
@@ -8109,7 +8109,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Türkiye
+**国家/地区**: Türkiye
 
 **研究领域**: 计算与理论神经科学
 
@@ -8139,7 +8139,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan
+**国家/地区**: Japan
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8173,7 +8173,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Italy、The Netherlands
+**国家/地区**: Italy、The Netherlands
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8207,7 +8207,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Austria
+**国家/地区**: Austria
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8241,7 +8241,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Austria、Germany
+**国家/地区**: Austria、Germany
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8269,13 +8269,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 基于输入驱动无导数更新的深度脉冲神经网络高效训练
 
-**作者**: Yongbo Zhang, Xinzhe Li, Katsuma Inoue, Mitsumasa Nakajima, Toshikazu Hashimoto, Yasuo Kuniyoshi 等
+**作者**: Yongbo Zhang, Xinzhe Li, Katsuma Inoue, Mitsumasa Nakajima, Toshikazu Hashimoto, Yasuo Kuniyoshi, Kohei Nakajima
 
 **单位**: The University of Tokyo
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan
+**国家/地区**: Japan
 
 **研究领域**: 计算与理论神经科学
 
@@ -8305,7 +8305,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -8329,13 +8329,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: GramStatTexNet：高效、可解释、受神经启发的纹理合成分析
 
-**作者**: Vasha DuTell, Zeyu Yun, Anne Harrington, Yuan Sheng Fang, Mark Hamilton, Christian Koevesdi 等
+**作者**: Vasha DuTell, Zeyu Yun, Anne Harrington, Yuan Sheng Fang, Mark Hamilton, Christian Koevesdi, Edward Adelson, Bill Freeman, Ruth Rosenholtz
 
 **单位**: Kepler Computing Inc. (United States)；Massachusetts Institute of Technology；University of California, Berkeley
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -8365,7 +8365,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 域外局限
 
@@ -8389,7 +8389,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Austria
+**国家/地区**: Austria
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8423,7 +8423,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan、United States
+**国家/地区**: Japan、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8457,7 +8457,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Taiwan
+**国家/地区**: Taiwan
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8491,7 +8491,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8519,13 +8519,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 神经元自适应提升脉冲神经网络表征容量与鲁棒性
 
-**作者**: Zhuobin Yang, Liao Yu, Yeyao Bao, Jian Zhang, Lv L Fu, Daqing Guo 等
+**作者**: Zhuobin Yang, Liao Yu, Yeyao Bao, Jian Zhang, Lv L Fu, Daqing Guo, Xiaohong Li, Yunliang Zang
 
 **单位**: Beihang University；Tianjin University；University of Electronic Science and Technology of China
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -8555,7 +8555,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8589,7 +8589,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8623,7 +8623,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 立场论文轨 · 录用
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -8659,7 +8659,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany、United States
+**国家/地区**: Germany、United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8693,7 +8693,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -8717,13 +8717,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Spike-SFT：面向高效脉冲神经网络的选择性参数增强与融合
 
-**作者**: Xiubo Liang, Jinxing Han, Hongyi Duan, Zhenxing Li, Yuke Li, Haoqi Zhu 等
+**作者**: Xiubo Liang, Jinxing Han, Hongyi Duan, Zhenxing Li, Yuke Li, Haoqi Zhu, Yu Zhao, Hongzhi Wang
 
 **单位**: Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -8753,7 +8753,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -8771,13 +8771,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 休眠脉冲神经元：一种面向高效脉冲神经网络的状态驱动机制
 
-**作者**: Ruichen Ma, Yicai Chen, Pujun Zhou, Yue Zuo, Chongyang Li, Shuang Liu 等
+**作者**: Ruichen Ma, Yicai Chen, Pujun Zhou, Yue Zuo, Chongyang Li, Shuang Liu, Shaogang Hu, Guanchao Qiao
 
 **单位**: University of Electronic Science and Technology of China
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -8807,7 +8807,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -8841,7 +8841,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -8871,7 +8871,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -8895,13 +8895,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: AdderDiff：具有注意力增强的全加法脉冲扩散模型
 
-**作者**: Yuhan Zhang, Yuanpei Chen, Zhou Jie, Weihang Peng, Xiaode Liu, Yinglei Wang 等
+**作者**: Yuhan Zhang, Yuanpei Chen, Zhou Jie, Weihang Peng, Xiaode Liu, Yinglei Wang, Yufei Guo
 
 **单位**: Beihang University；China Aerospace Science and Industry Corporation (China)；Peking University
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -8931,7 +8931,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -8961,7 +8961,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: The Netherlands
+**国家/地区**: The Netherlands
 
 **研究领域**: 域外高影响
 
@@ -8991,7 +8991,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -9027,7 +9027,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -9057,7 +9057,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -9093,7 +9093,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -9123,7 +9123,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 计算与理论神经科学
 
@@ -9147,13 +9147,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 遗忘并非总是坏事：一种受神经启发的记忆修复机制用于修复被投毒的LLM智能体
 
-**作者**: Lei Liu, Yunji Liang, Xiaowen Zhang, Jingqi Liu, Qi Li, Bin Guo 等
+**作者**: Lei Liu, Yunji Liang, Xiaowen Zhang, Jingqi Liu, Qi Li, Bin Guo, Zhiwen Yu
 
 **单位**: Harbin Engineering University；National University of Singapore；Northwestern Polytechnical University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 域外高影响
 
@@ -9177,13 +9177,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: FreshMem：受大脑启发的频率-空间混合记忆用于流式视频理解
 
-**作者**: Kangcong Li, Peng Ye, Lin Zhang, Chao Wang, Huafeng Qin, Jiayuan Fan 等
+**作者**: Kangcong Li, Peng Ye, Lin Zhang, Chao Wang, Huafeng Qin, Jiayuan Fan, Tao Chen
 
 **单位**: Chongqing Technology and Business University；Fudan University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -9213,7 +9213,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -9237,13 +9237,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: NeuroInk：面向手写文本识别的类视网膜脉冲序列建模
 
-**作者**: Xiubo Liang, Jinxing Han, Hongyi Duan, Qizhen Jiang, Yuke Li, Haoqi Zhu 等
+**作者**: Xiubo Liang, Jinxing Han, Hongyi Duan, Qizhen Jiang, Yuke Li, Haoqi Zhu, Yu Zhao, Hongzhi Wang
 
 **单位**: Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -9273,7 +9273,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Belgium
+**国家/地区**: Belgium
 
 **研究领域**: 域外高影响
 
@@ -9297,13 +9297,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: PhGPO：信息素引导的策略优化用于长时程工具规划
 
-**作者**: Yu Li, Guangfeng Cai, shengtian yang, Han Luo, Shuo Han, Xu He 等
+**作者**: Yu Li, Guangfeng Cai, shengtian yang, Han Luo, Shuo Han, Xu He, Dong Li, Lei Feng
 
 **单位**: Chinese Academy of Sciences；Nanyang Technological University；Southeast University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 域外高影响
 
@@ -9333,7 +9333,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -9357,13 +9357,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 用于循环脉冲神经网络无梯度优化的信号自适应信赖域方法
 
-**作者**: Jinhao Li, Yuhao Sun, Zhiyuan Ma, Hao He, Xinche Zhang, Xing Chen 等
+**作者**: Jinhao Li, Yuhao Sun, Zhiyuan Ma, Hao He, Xinche Zhang, Xing Chen, Li Jin, Sen Song
 
 **单位**: Tsinghua University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -9387,13 +9387,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Spik-NeRF v2：利用±I-LIF突破脉冲神经辐射场的极限
 
-**作者**: Chen Cheng, Qinlong Lan, Gang Wan, Hao Guo, Lei Liu, Zhanji Wei 等
+**作者**: Chen Cheng, Qinlong Lan, Gang Wan, Hao Guo, Lei Liu, Zhanji Wei, Wu Yitian, Yufei Guo
 
 **单位**: China Aerospace Science and Industry Corporation (China)；Nanjing University of Aeronautics and Astronautics；National University of Defense Technology 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -9411,13 +9411,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: SpikeSTAG：用于多变量时间序列预测的树突状房室脉冲图网络
 
-**作者**: Bang Hu, Changze Lv, Junyi Wang, mingjieli, Xiaoqing Zheng, Fan Zhang 等
+**作者**: Bang Hu, Changze Lv, Junyi Wang, mingjieli, Xiaoqing Zheng, Fan Zhang, wei cao
 
 **单位**: Fudan University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -9447,7 +9447,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 计算与理论神经科学 / 方法学
 
@@ -9475,13 +9475,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 多模态大语言模型中的认知超级感知
 
-**作者**: Boyi Li, Yifan Shen, YUANZHE LIU, Yifan Xu, Jiateng Liu, Xinzhuo Li 等
+**作者**: Boyi Li, Yifan Shen, YUANZHE LIU, Yifan Xu, Jiateng Liu, Xinzhuo Li, Zhengyuan Li, Jingyuan Zhu, Yunhan Zhong, Lan Fangzhou, Jianguo Cao, James Rehg, Heng Ji, Ismini Lourentzou, Xu Cao
 
 **单位**: National University of Singapore；Purdue University System；University of Illinois Urbana-Champaign 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Singapore、United States
+**国家/地区**: Singapore、United States
 
 **研究领域**: 域外高影响
 
@@ -9511,7 +9511,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 计算与理论神经科学
 
@@ -9535,13 +9535,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 基于上下文调制的卷积神经网络Cannistraci-Hebb通道级动态稀疏训练
 
-**作者**: Wenjing Wu, Hanming Li, Xizheng Deng, Jialin Zhao, Yingtao Zhang, Yusong Wang 等
+**作者**: Wenjing Wu, Hanming Li, Xizheng Deng, Jialin Zhao, Yingtao Zhang, Yusong Wang, Carlo Vittorio Cannistraci
 
 **单位**: National University of Singapore；Tsinghua University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 域外高影响
 
@@ -9573,7 +9573,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland
+**国家/地区**: Switzerland
 
 **研究领域**: 域外高影响
 
@@ -9603,13 +9603,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: AnyMo：几何感知的、与设置无关的真实场景人体运动建模
 
-**作者**: Baiyu Chen, Zechen Li, Wilson Wongso, Lihuan Li, Xiachong LIN, Hao Xue 等
+**作者**: Baiyu Chen, Zechen Li, Wilson Wongso, Lihuan Li, Xiachong LIN, Hao Xue, Benjamin Tag, Flora Salim
 
 **单位**: The Hong Kong University of Science and Technology (Guangzhou)；UNSW Sydney
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Australia、China
+**国家/地区**: Australia、China
 
 **研究领域**: 域外高影响
 
@@ -9633,7 +9633,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: AVI-HT：自适应视觉-惯性融合用于3D手套手部追踪
 
-**作者**: Ziyi Kou, Ankit Kumar, Mia Huang, Taylor Niehues, Vatsal Mehta, Ergys Ristani 等
+**作者**: Ziyi Kou, Ankit Kumar, Mia Huang, Taylor Niehues, Vatsal Mehta, Ergys Ristani, Li Guan
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
@@ -9665,7 +9665,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany、United Kingdom
+**国家/地区**: Germany、United Kingdom
 
 **研究领域**: 域外局限
 
@@ -9683,13 +9683,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: ComPose：何时信任手部进行物体姿态跟踪
 
-**作者**: Jisu Shin, Junoh Lee, JunGyu Lee, Inhwan Bae, Dohyeon Lee, Hokyun Im 等
+**作者**: Jisu Shin, Junoh Lee, JunGyu Lee, Inhwan Bae, Dohyeon Lee, Hokyun Im, Youngwoon Lee, Hae-Gon Jeon
 
 **单位**: Daegu Gyeongbuk Institute of Science and Technology；Pohang University of Science and Technology；Yonsei University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -9707,13 +9707,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: DexHLM：面向人形机器人的第一视角灵巧人体移动操作数据集与触觉预测
 
-**作者**: Zhenyu Wei, Haoyang Luo, Chixuan Zhang, Guo Chen, Suting Ni, Siyuan Huang 等
+**作者**: Zhenyu Wei, Haoyang Luo, Chixuan Zhang, Guo Chen, Suting Ni, Siyuan Huang, Baoxiong Jia, Jingya Wang
 
 **单位**: Beijing Institute for General Artificial Intelligence；ShanghaiTech University；University of California, Los Angeles
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 域外高影响
 
@@ -9737,13 +9737,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Ego-HMB：通过运动桥扩散模型从第一人称图像桥接人体运动
 
-**作者**: Gaoge Han, yongkang cheng, shaoli huang, Jing Zhang, Mingming Gong, Fakhri Karray 等
+**作者**: Gaoge Han, yongkang cheng, shaoli huang, Jing Zhang, Mingming Gong, Fakhri Karray, Tongliang Liu
 
 **单位**: Mohamed bin Zayed University of Artificial Intelligence；University of Waterloo；Wuhan University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada、China、United Arab Emirates
+**国家/地区**: Canada、China、United Arab Emirates
 
 **研究领域**: 域外局限
 
@@ -9767,7 +9767,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -9791,7 +9791,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan、United States
+**国家/地区**: Japan、United States
 
 **研究领域**: 域外高影响
 
@@ -9815,13 +9815,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EgoSurgHands：用于开放手术训练的第一人称3D手部姿态数据集与基准
 
-**作者**: Ankit Pal, Guillaume Kugener, Sofia Volpi, Joshua Schwartz, Alex Idarraga, Pranav Rajpurkar 等
+**作者**: Ankit Pal, Guillaume Kugener, Sofia Volpi, Joshua Schwartz, Alex Idarraga, Pranav Rajpurkar, Gabriel A Brat
 
 **单位**: Beth Israel Deaconess Medical Center；Harvard University；Lahey Hospital and Medical Center
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -9845,7 +9845,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -9901,7 +9901,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 方法学
 
@@ -9925,13 +9925,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 磁共振无配对图像翻译：伪度量薛定谔桥方法
 
-**作者**: Shuwen Wei, Samuel Remedios, Zhangxing Bian, Shimeng Wang, Jinwei Zhang, Junyu Chen 等
+**作者**: Shuwen Wei, Samuel Remedios, Zhangxing Bian, Shimeng Wang, Jinwei Zhang, Junyu Chen, Yihao Liu, Lianrui Zuo, Muhammad Faizyab Ali Chaudhary, Blake Dewey, Aaron Carass, Jerry L Prince
 
 **单位**: Johns Hopkins Medicine；Johns Hopkins University；Vanderbilt University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -9955,13 +9955,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MotorSense：用于动作理解的运动表征视频-EMG数据集
 
-**作者**: Eadom T Dessalene, Michael Maynord, Amir Hossein Shahidzadeh, Botao He, Yasamin Tabatabaee, Ruoshi Liu 等
+**作者**: Eadom T Dessalene, Michael Maynord, Amir Hossein Shahidzadeh, Botao He, Yasamin Tabatabaee, Ruoshi Liu, Ruohan Gao, Paul Liang, Yiannis Aloimonos
 
 **单位**: Carnegie Mellon University；University of Maryland, College Park
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 感觉与运动神经科学 / 方法学
 
@@ -9989,13 +9989,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: MyoChallenge 2025：基准设计、竞赛结果及对人类运动智能的启示
 
-**作者**: Cheryl Wang, Chun Kwang Tan, Balint Hodossy, Shirui Lyu, Jun Guo, Wentao Zhao 等
+**作者**: Cheryl Wang, Chun Kwang Tan, Balint Hodossy, Shirui Lyu, Jun Guo, Wentao Zhao, Huaping Liu, Chengkun Li, Merkourios Simos, Bianca Ziliotto, Alexander Mathis, Siyuan Liu, Jiahao Chen, Shanlin Zhong, Bo Jiang, Ci Song, Yaoye Zhu, Chenhui Zuo, Yanan Sui, Irfan Refai, Massimo Sartori, Guillaume Durandau, Vikash Kumar, Vittorio Caggiano
 
 **单位**: Chinese Academy of Sciences；Imperial College London；King&#x27;s College London 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Canada、China、Switzerland、The Netherlands、United Kingdom
+**国家/地区**: Canada、China、Switzerland、The Netherlands、United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -10031,7 +10031,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland、United States
+**国家/地区**: Switzerland、United States
 
 **研究领域**: 域外高影响
 
@@ -10067,7 +10067,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: China、United Arab Emirates
+**国家/地区**: China、United Arab Emirates
 
 **研究领域**: 域外高影响
 
@@ -10097,13 +10097,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: RoMo Hands：大规模结构丰富的文本到手部动作数据集
 
-**作者**: Yizhak Ben-Shabat, Jiahao Zhang, Joseph Liu, Seonghyeon Moon, Young-Yoon Lee, Haomiao Jiang 等
+**作者**: Yizhak Ben-Shabat, Jiahao Zhang, Joseph Liu, Seonghyeon Moon, Young-Yoon Lee, Haomiao Jiang, Oren Jacob, Mubbasir Kapadia
 
 **单位**: Australian National University；Rutgers, The State University of New Jersey
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Australia、United States
+**国家/地区**: Australia、United States
 
 **研究领域**: 域外高影响
 
@@ -10127,13 +10127,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 3DABSeg：基于多尺度特征融合专家混合的自适应3D踝骨分割
 
-**作者**: Xiaoling Luo, Yuhan Tang, Yang Zhang, Tianxing Zhao, Xiaowen Fu, Xiaowen Huang 等
+**作者**: Xiaoling Luo, Yuhan Tang, Yang Zhang, Tianxing Zhao, Xiaowen Fu, Xiaowen Huang, Hongbo Le, Xi Zhou, Linlin Shen
 
 **单位**: Shenzhen University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -10157,7 +10157,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Japan
+**国家/地区**: Japan
 
 **研究领域**: 域外高影响
 
@@ -10187,7 +10187,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -10223,7 +10223,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Singapore
+**国家/地区**: Singapore
 
 **研究领域**: 域外高影响
 
@@ -10253,7 +10253,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -10277,7 +10277,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -10313,7 +10313,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -10337,7 +10337,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -10361,13 +10361,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 数据集集合：3D医学图像数据集大规模数据聚合的挑战
 
-**作者**: Yannick Kirchhoff, Saikat Roy, Elisa Stegmeier, Hamideh Haghiri, Constantin Ulrich, Maximilian R Rokuss 等
+**作者**: Yannick Kirchhoff, Saikat Roy, Elisa Stegmeier, Hamideh Haghiri, Constantin Ulrich, Maximilian R Rokuss, Tassilo Wald, Karol Gotkowski, Benjamin Hamm, Raphael Stock, Nico Disch, Michael Baumgartner, Dimitrios Bounias, Anand Deshpande, Stefan Dinkelacker, Stefan Dvoretskii, Katharina Eckstein, Selen Erkan, Jessica Kächele, Kim-Celine Kahl, Balint Kovacs, Lucas Kulla, Moritz Langenberg, Philipp Schader, Stephen Schaumann, Darya Trofimova, Shuhan Xiao, Sebastian Ziegler, David Zimmerer, Marco Nolden, Fabian Isensee, Klaus Maier-Hein, Ralf Floca
 
 **单位**: Association of Local Public Health Agencies；German Cancer Research Center；Heidelberg University 等
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Canada、Germany、The Netherlands
+**国家/地区**: Canada、Germany、The Netherlands
 
 **研究领域**: 域外高影响
 
@@ -10397,13 +10397,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: DeformMaster：一种从视频中学习可变形物体的交互式物理-神经世界模型
 
-**作者**: Can Li, Zhoujian Li, Ren Li, Jie Gu, lei lei, Jingmin Chen 等
+**作者**: Can Li, Zhoujian Li, Ren Li, Jie Gu, lei lei, Jingmin Chen, Lei Sun
 
 **单位**: Nankai University；Southern University of Science and Technology；University of Science and Technology of China 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -10439,7 +10439,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -10475,7 +10475,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Australia
+**国家/地区**: Australia
 
 **研究领域**: 域外局限
 
@@ -10493,13 +10493,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: EIHMR：面向全局人体网格恢复的人-相机协同估计
 
-**作者**: Junchen Ge, Zhengqi Zhang, Hanglei Jin, Shuzhao Xie, Yuzhihuang, Jingwei Xu 等
+**作者**: Junchen Ge, Zhengqi Zhang, Hanglei Jin, Shuzhao Xie, Yuzhihuang, Jingwei Xu, Jingyan Jiang, Zhi Wang
 
 **单位**: Shanghai Institute of Geological Survey；Shenzhen Technology University；Tsinghua University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -10523,7 +10523,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -10547,7 +10547,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Israel
+**国家/地区**: Israel
 
 **研究领域**: 域外局限
 
@@ -10565,13 +10565,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: InstantHand：基于单图像的前馈3D高斯泼溅可动画手部虚拟形象重建
 
-**作者**: Chanho Kim, Muhammad Salman Ali, Kyeonghwan Gwak, Muhammad Shaheryar, Incheol Park, Jeongwan On 等
+**作者**: Chanho Kim, Muhammad Salman Ali, Kyeonghwan Gwak, Muhammad Shaheryar, Incheol Park, Jeongwan On, Seungryul Baek
 
 **单位**: Agency for Defense Development；Ulsan National Institute of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -10589,13 +10589,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 三维医学影像的知识迁移缩放定律
 
-**作者**: Ho Hin Lee, Dongna Du, Chu Wang, Yuankai Huo, Shi Gu, James Gee 等
+**作者**: Ho Hin Lee, Dongna Du, Chu Wang, Yuankai Huo, Shi Gu, James Gee, Yifan Wu
 
 **单位**: University of Pennsylvania；Vanderbilt University；Zhejiang University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 域外局限
 
@@ -10619,7 +10619,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -10655,7 +10655,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: France、South Korea
+**国家/地区**: France、South Korea
 
 **研究领域**: 域外高影响
 
@@ -10679,13 +10679,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: M-plicits：基于嵌套多尺度残差的神经隐式曲面
 
-**作者**: Vinícius Da Silva, Isabelle R de Melo, Matheus Levy de Lima Bessa, Guilherme Schardong, Luiz Schirmer, Andre Araujo 等
+**作者**: Vinícius Da Silva, Isabelle R de Melo, Matheus Levy de Lima Bessa, Guilherme Schardong, Luiz Schirmer, Andre Araujo, Nuno Gonçalves, HELIO C LOPES, Alberto Raposo, Luiz Velho, Tiago Novello
 
 **单位**: Instituto Nacional de Matemática Pura e Aplicada；Pontifícia Universidade Católica do Rio de Janeiro；Universidade Federal de Santa Maria 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Brazil、Portugal
+**国家/地区**: Brazil、Portugal
 
 **研究领域**: 域外高影响
 
@@ -10709,13 +10709,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 流形引导的内窥镜立体视差估计中立体-单目精炼方法
 
-**作者**: Jiewen Yang, Yi Zhong, Bin Pu, Xingbo Dong, Ming Zheng, Qika Lin 等
+**作者**: Jiewen Yang, Yi Zhong, Bin Pu, Xingbo Dong, Ming Zheng, Qika Lin, Kai He, Xuechen Zhang
 
 **单位**: Anhui University；Hong Kong University of Science and Technology；National University of Singapore
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong、Singapore
+**国家/地区**: China、Hong Kong、Singapore
 
 **研究领域**: 域外局限
 
@@ -10739,7 +10739,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -10777,13 +10777,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 融合语言、视觉与物体的多模态上下文感知人体运动生成
 
-**作者**: Junyu Shi, Yong Sun, Zhiyuan Zhang, Lijiang LIU, Yuxin He, Zhengjie Zhang 等
+**作者**: Junyu Shi, Yong Sun, Zhiyuan Zhang, Lijiang LIU, Yuxin He, Zhengjie Zhang, Qiang Nie
 
 **单位**: Hong Kong University of Science and Technology；The Hong Kong University of Science and Technology (Guangzhou)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong
+**国家/地区**: China、Hong Kong
 
 **研究领域**: 域外局限
 
@@ -10807,7 +10807,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: Japan、Malaysia
+**国家/地区**: Japan、Malaysia
 
 **研究领域**: 域外局限
 
@@ -10831,7 +10831,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -10855,7 +10855,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -10873,13 +10873,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: PhyMotion：面向物理落地人体视频生成的结构化三维运动奖励
 
-**作者**: Yidong Huang, Zun Wang, Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon 等
+**作者**: Yidong Huang, Zun Wang, Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon, Jaemin Cho, Yue Zhang, Mohit Bansal
 
 **单位**: Johns Hopkins University；LG AI Research (South Korea)；Nanyang Technological University 等
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Singapore、South Korea、United States
+**国家/地区**: Singapore、South Korea、United States
 
 **研究领域**: 域外局限
 
@@ -10897,13 +10897,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: PointZero：用于学习可迁移3D动力学的3D点轨迹补全
 
-**作者**: Bardienus Duisterhof, Kaifeng Zhang, Adam Hung, Bowen Wen, Stan Birchfield, Yunzhu Li 等
+**作者**: Bardienus Duisterhof, Kaifeng Zhang, Adam Hung, Bowen Wen, Stan Birchfield, Yunzhu Li, Deva Ramanan, Jeffrey Ichnowski
 
 **单位**: Carnegie Mellon University；Columbia University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -10939,7 +10939,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -10963,7 +10963,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Hong Kong、United States
+**国家/地区**: Hong Kong、United States
 
 **研究领域**: 域外局限
 
@@ -10987,7 +10987,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -11017,7 +11017,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 域外高影响
 
@@ -11041,13 +11041,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 医学图像分割中训练信号的渐进校准：诊断并校正训练信号中的结构错位
 
-**作者**: Xinyan Zhao, Haijing Liu, Zhuan Cui, Tian Guan, Yonghong He, Wen Tang 等
+**作者**: Xinyan Zhao, Haijing Liu, Zhuan Cui, Tian Guan, Yonghong He, Wen Tang, Qiming He
 
 **单位**: Tsinghua Shenzhen International Graduate School；Tsinghua University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11071,7 +11071,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany
+**国家/地区**: Germany
 
 **研究领域**: 域外局限
 
@@ -11095,7 +11095,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11119,7 +11119,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11163,13 +11163,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: SUGAR：可扩展的、由人类视频驱动的可泛化人形机器人全身协调操作学习框架
 
-**作者**: Tianshu Wu, Xiangqi Kong, Yue Chen, Qize Yu, Hang Ye, Jia Li 等
+**作者**: Tianshu Wu, Xiangqi Kong, Yue Chen, Qize Yu, Hang Ye, Jia Li, Yizhou Wang, Hao Dong
 
 **单位**: Beihang University；Huazhong University of Science and Technology；Peking University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外高影响
 
@@ -11199,13 +11199,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 用于活细胞动态三维虚拟染色的DynaCell评估套件
 
-**作者**: Alexandr Kalinin, Dihan Zheng, Taylla Milena Theodoro, Ivan Ivanov, Eduardo Hirata-Miyasaki, See-Chi Lee 等
+**作者**: Alexandr Kalinin, Dihan Zheng, Taylla Milena Theodoro, Ivan Ivanov, Eduardo Hirata-Miyasaki, See-Chi Lee, Aofei Liu, Sricharan Reddy Varra, Talon Chandler, Soorya Pradeep, Chad Liu, Manuel D Leonetti, Carolina Arias, Bo Huang, Shalin Mehta
 
 **单位**: Chan Zuckerberg Biohub San Francisco；Chan Zuckerberg Initiative (United States)；University of California, San Francisco
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -11241,7 +11241,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Hong Kong
+**国家/地区**: Hong Kong
 
 **研究领域**: 域外局限
 
@@ -11265,7 +11265,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Hong Kong、United States
+**国家/地区**: Hong Kong、United States
 
 **研究领域**: 域外局限
 
@@ -11283,13 +11283,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: UniCon3R：从单目视频进行统一接触感知的4D人体-场景重建
 
-**作者**: TANUJ SUR, Shashank Tripathi, Nikos Athanasiou, Ha Linh Nguyen, Kai Xu, Michael Black 等
+**作者**: TANUJ SUR, Shashank Tripathi, Nikos Athanasiou, Ha Linh Nguyen, Kai Xu, Michael Black, Angela Yao
 
 **单位**: Max Planck Institute for Intelligent Systems；National University of Singapore
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany、Singapore
+**国家/地区**: Germany、Singapore
 
 **研究领域**: 域外局限
 
@@ -11313,7 +11313,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Israel
+**国家/地区**: Israel
 
 **研究领域**: 域外局限
 
@@ -11331,13 +11331,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: ViDiHand：视频扩散模型在手部运动重建中的惊人有效性
 
-**作者**: Yuxi Wang, Chengkai Jin, Yufei Liu, Wenqi Ouyang, Tianyi Wei, Zhiwei Zeng 等
+**作者**: Yuxi Wang, Chengkai Jin, Yufei Liu, Wenqi Ouyang, Tianyi Wei, Zhiwei Zeng, Siyuan Huang, Zhiqi Shen, Xingang Pan
 
 **单位**: Nanyang Technological University；Shanghai Jiao Tong University
 
 **期刊**: NeurIPS 2026 · 主会 · Spotlight
 
-**研究地区**: China、Singapore
+**国家/地区**: China、Singapore
 
 **研究领域**: 域外高影响
 
@@ -11373,7 +11373,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United Kingdom
+**国家/地区**: United Kingdom
 
 **研究领域**: 域外高影响
 
@@ -11403,7 +11403,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Finland
+**国家/地区**: Finland
 
 **研究领域**: 域外局限
 
@@ -11421,13 +11421,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: π²：一个简单的二维到三维配准框架
 
-**作者**: Hao Deng, Xiangtai Yang, Guangmingzi Yang, Xijing Wang, MaYuanxiao, Sisi Li 等
+**作者**: Hao Deng, Xiangtai Yang, Guangmingzi Yang, Xijing Wang, MaYuanxiao, Sisi Li, Zhiqiang Tian, Shaoyi Du
 
 **单位**: Xi&#x27;an Jiaotong University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11445,13 +11445,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Camera3R：基于异构相机模型的前馈三维重建
 
-**作者**: Ruxiao Duan, Yunwen (Verse) Zhou, Erin Hong, Dongxu Zhao, Eric Turner, Federico Tombari 等
+**作者**: Ruxiao Duan, Yunwen (Verse) Zhou, Erin Hong, Dongxu Zhao, Eric Turner, Federico Tombari, Alex Wong
 
 **单位**: Yale University
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 
@@ -11475,7 +11475,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Hong Kong
+**国家/地区**: Hong Kong
 
 **研究领域**: 域外局限
 
@@ -11499,7 +11499,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11543,7 +11543,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11567,7 +11567,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外局限
 
@@ -11591,7 +11591,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Canada、Japan、United States
+**国家/地区**: Canada、Japan、United States
 
 **研究领域**: 域外高影响
 
@@ -11621,7 +11621,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 数据与评估轨 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -11651,7 +11651,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、United States
+**国家/地区**: China、United States
 
 **研究领域**: 域外局限
 
@@ -11675,7 +11675,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外高影响
 
@@ -11711,7 +11711,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11729,13 +11729,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: 通用可泛化鲁棒点云配准的任意配准模型
 
-**作者**: Zheng Qin, Junhua Xi, Yan Huang, JiaHong Lai, Anwen Huang, Qiong Li 等
+**作者**: Zheng Qin, Junhua Xi, Yan Huang, JiaHong Lai, Anwen Huang, Qiong Li, Guangda Zhang, Kai Xu
 
 **单位**: National University of Defense Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11759,7 +11759,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11783,7 +11783,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Switzerland
+**国家/地区**: Switzerland
 
 **研究领域**: 域外局限
 
@@ -11807,7 +11807,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Germany、United Kingdom
+**国家/地区**: Germany、United Kingdom
 
 **研究领域**: 域外局限
 
@@ -11831,7 +11831,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China
+**国家/地区**: China
 
 **研究领域**: 域外局限
 
@@ -11849,13 +11849,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: Seg3DParts：基于分割的可控部件级三维生成
 
-**作者**: Jiantao Lin, Meixi Chen, Yingjie Xu, Chenbo FU, Leyi Wu, Hao Chen 等
+**作者**: Jiantao Lin, Meixi Chen, Yingjie Xu, Chenbo FU, Leyi Wu, Hao Chen, Yinchuan Li, Yingcong Chen
 
 **单位**: Chinese University of Hong Kong；Hong Kong University of Science and Technology；The Hong Kong University of Science and Technology (Guangzhou)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: China、Hong Kong
+**国家/地区**: China、Hong Kong
 
 **研究领域**: 域外局限
 
@@ -11879,7 +11879,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: Israel
+**国家/地区**: Israel
 
 **研究领域**: 域外局限
 
@@ -11897,13 +11897,13 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **中文标题**: TrackCraft3R：重新利用视频扩散Transformer进行稠密3D追踪
 
-**作者**: Jisu Nam, Jahyeok Koo, Soowon Son, Jaewoo Jung, Honggyu An, Junhwa Hur 等
+**作者**: Jisu Nam, Jahyeok Koo, Soowon Son, Jaewoo Jung, Honggyu An, Junhwa Hur, Seungryong Kim
 
 **单位**: Korea Advanced Institute of Science and Technology
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: South Korea
+**国家/地区**: South Korea
 
 **研究领域**: 域外高影响
 
@@ -11933,7 +11933,7 @@ Alicia Zeng · 主会 口头报告 · [查看本篇评估](#paper-151712)
 
 **期刊**: NeurIPS 2026 · 主会 · 海报
 
-**研究地区**: United States
+**国家/地区**: United States
 
 **研究领域**: 域外局限
 

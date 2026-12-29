@@ -1,0 +1,453 @@
+{
+  "10.1038/s41467-026-80637-y": {
+    "source": "https://openalex.org/W7253975482",
+    "title": "Decoding autosomal random monoallelic expression in mouse olfactory sensory neurons by allele-specific single-cell multi-omic sequencing",
+    "authors": [
+      "Tingting Huang",
+      "Jing Tan",
+      "Jiawen Yang",
+      "Peiyu Shi",
+      "Weixing Zhang",
+      "Wasiyu Yuan",
+      "Yage Nie",
+      "Yicong Xu",
+      "Xinhui Li",
+      "Yiheng Li",
+      "Qing Ma",
+      "Guan-Zheng Luo",
+      "Jin Xu"
+    ],
+    "positions": [
+      12
+    ],
+    "units": [
+      "Sun Yat-sen University",
+      "Chinese Academy of Sciences",
+      "Shenzhen Institutes of Advanced Technology",
+      "Shenzhen Key Laboratory of Synthetic Genomics",
+      "Shenzhen Institute of Synthetic Biology",
+      "University of Southern California",
+      "Center for Excellence in Molecular Cell Science"
+    ],
+    "countries": [
+      "China",
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-80539-z": {
+    "source": "https://openalex.org/W7253943201",
+    "title": "Posterior cingulate cortex-centered default mode network dynamics encode shared affective appraisal during narrative comprehension",
+    "authors": [
+      "Seohyun Park",
+      "Hayoung Ryu",
+      "Seohyeon Lee",
+      "Lian Yoo",
+      "Jihye Jeon",
+      "M. Justin Kim"
+    ],
+    "positions": [
+      5
+    ],
+    "units": [
+      "Sungkyunkwan University",
+      "Institute for Basic Science"
+    ],
+    "countries": [
+      "South Korea"
+    ]
+  },
+  "10.1038/s41467-026-81224-x": {
+    "source": "https://openalex.org/W7253993384",
+    "title": "Gene-targeted inducers of proximity that engage CBP/EP300 utilize their protein scaffolding and catalytic functions",
+    "authors": [
+      "Adithi Danda",
+      "Qi Liu",
+      "Bruce Hayward",
+      "Lei Han",
+      "Wojciech Rosikiewicz",
+      "Vernon J. Ebegboni",
+      "Bryan Glazer",
+      "Walter H. Lang",
+      "Ashraf Mohammed",
+      "Luxin Sun",
+      "Kelsi Kramer",
+      "Daman Kumari",
+      "Preeti Dabas",
+      "Jake Slavish",
+      "Anang A. Shelat",
+      "Ernst Schönbrunn",
+      "Adam D. Durbin",
+      "Beisi Xu",
+      "Karen Usdin",
+      "Jun Qi",
+      "Aseem Z. Ansari"
+    ],
+    "positions": [
+      19,
+      20
+    ],
+    "units": [
+      "St. Jude Children's Research Hospital",
+      "Harvard University",
+      "Dana-Farber Cancer Institute",
+      "National Institutes of Health",
+      "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "Moffitt Cancer Center"
+    ],
+    "countries": [
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-80672-9": {
+    "source": "https://openalex.org/W7253882312",
+    "title": "Human gaze-based attention during natural reading enhances language model-brain alignment of sentence-level semantic representations",
+    "authors": [
+      "Wei Zhou",
+      "Xiaohui Cui",
+      "Bingyan Qiao",
+      "Sile Wang",
+      "Yanchao Bi"
+    ],
+    "positions": [
+      0,
+      4
+    ],
+    "units": [
+      "Capital Normal University",
+      "Xuchang University",
+      "Beijing Normal University",
+      "State Key Laboratory of Cognitive Neuroscience and Learning",
+      "South China Normal University",
+      "Peking University"
+    ],
+    "countries": [
+      "China"
+    ]
+  },
+  "10.1038/s41467-026-81183-3": {
+    "source": "https://openalex.org/W4416396591",
+    "title": "Neural signatures representing threats along the predatory imminence continuum during dynamic predator-prey interaction",
+    "authors": [
+      "Yanan Qing",
+      "Luxuan Yang",
+      "Yuanyuan Zhang",
+      "Xianyang Gan",
+      "Jiayuan Wang",
+      "Lanqing Cheng",
+      "Song Qi",
+      "Qiong Zhang",
+      "Dean Mobbs",
+      "Benjamin Becker",
+      "Keith M. Kendrick",
+      "Shuxia Yao"
+    ],
+    "positions": [
+      11
+    ],
+    "units": [
+      "University of Electronic Science and Technology of China",
+      "Sichuan Academy of Medical Sciences & Sichuan Provincial People's Hospital",
+      "National Institute of Mental Health",
+      "California Institute of Technology",
+      "University of Hong Kong"
+    ],
+    "countries": [
+      "China",
+      "United States",
+      "Japan",
+      "Czechia",
+      "Hong Kong"
+    ]
+  },
+  "10.1038/s41467-026-81288-9": {
+    "source": "https://openalex.org/W4407077263",
+    "title": "VIP interneurons control hippocampal place cell remapping through transient disinhibition in novel environments",
+    "authors": [
+      "Máté Neubrandt",
+      "Nora Lenkey",
+      "Koen Vervaeke"
+    ],
+    "positions": [
+      0,
+      2
+    ],
+    "units": [
+      "University of Oslo"
+    ],
+    "countries": [
+      "Norway"
+    ]
+  },
+  "10.1038/s41467-026-81171-7": {
+    "source": "https://openalex.org/W7253883566",
+    "title": "Rheb trafficking along the endosome-to-lysosome network mediates Group I mGluR activation of mTORC1 in neuronal dendrites",
+    "authors": [
+      "Alexander J. Platero",
+      "Alex Maya-Romero",
+      "Shuo Li",
+      "Kyungdo Kim",
+      "Snehal Raskar",
+      "Santosh Renuse",
+      "Chan Hyun Na",
+      "Shigeki Watanabe",
+      "Paul F. Worley"
+    ],
+    "positions": [
+      8
+    ],
+    "units": [
+      "Johns Hopkins University"
+    ],
+    "countries": [
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-80589-3": {
+    "source": "https://openalex.org/W7253827926",
+    "title": "Versatile mammalian genome editing with an engineered TnpB system for in vivo therapeutic rescue and multiplex gene-edited pigs",
+    "authors": [
+      "Zhiyong He",
+      "Jingyou Tan",
+      "Zhao Ma",
+      "Yongyue Wang",
+      "Pan Li",
+      "Honglin Huang",
+      "Zhaoyu Zhang",
+      "Yuyang Xie",
+      "Shenjiong Feng",
+      "Weijun Sun",
+      "Fei Gao",
+      "Li Chen",
+      "Sen Wu",
+      "Xuguang Du"
+    ],
+    "positions": [
+      11,
+      12,
+      13
+    ],
+    "units": [
+      "China Agricultural University",
+      "ZheJiang Academy of Agricultural Sciences"
+    ],
+    "countries": [
+      "China"
+    ]
+  },
+  "10.1038/s41467-026-81256-3": {
+    "source": "https://openalex.org/W7253892175",
+    "title": "An ultrasound-driven biphasic stimulator based on acoustic gratings for biomedical applications",
+    "authors": [
+      "Tao Zhang",
+      "Yaqi Huang",
+      "Hongyu Ma",
+      "Zhen Wang",
+      "Jiang Liu",
+      "Yulong Chen",
+      "Zeqing Liu",
+      "Guoyi Yu",
+      "Jun Ou-Yang",
+      "Xiaofei Yang",
+      "Furong Wang",
+      "Yong Li",
+      "Benpeng Zhu"
+    ],
+    "positions": [
+      10,
+      11,
+      12
+    ],
+    "units": [
+      "Huazhong University of Science and Technology",
+      "Tongji University",
+      "National Institutes of Health",
+      "National Institute of Dental and Craniofacial Research"
+    ],
+    "countries": [
+      "China",
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-81273-2": {
+    "source": "https://openalex.org/W6943977905",
+    "title": "Health risks of living alone and loneliness vary systematically across 58 nations",
+    "authors": [
+      "Micaela Rodriguez",
+      "Chayce R. Baldwin",
+      "Alexandra S. Wormley",
+      "Carley Vornlocher",
+      "Ethan Kross",
+      "Maya Tamir",
+      "Shinobu Kitayama"
+    ],
+    "positions": [
+      0
+    ],
+    "units": [
+      "University of Michigan",
+      "Yale University",
+      "Arizona State University",
+      "Hebrew University of Jerusalem"
+    ],
+    "countries": [
+      "United States",
+      "Israel"
+    ]
+  },
+  "10.1038/s41467-026-80748-6": {
+    "source": "https://openalex.org/W7253598780",
+    "title": "AllerMap enables allergen-independent, epitope-resolved IgE profiling and candidate allergen nomination at population scale",
+    "authors": [
+      "Wen-jing Du",
+      "Chao Wang",
+      "Zi-gan Sha",
+      "Zhangkai J. Cheng",
+      "Liu Yang",
+      "Jun-mei Yang",
+      "Meng Zhang",
+      "Jun-biao Xue",
+      "Huan Qi",
+      "Ming-liang Ma",
+      "Chuan-sheng Hu",
+      "Yang Li",
+      "Shu-juan Guo",
+      "Luo-xing Cai",
+      "Zhi-jun Jie",
+      "Yu Guo",
+      "Rui Liu",
+      "Yu-qi Chen",
+      "Tao Zhang",
+      "Sheng-ce Tao"
+    ],
+    "positions": [
+      18,
+      19
+    ],
+    "units": [
+      "Shanghai Jiao Tong University",
+      "Xi'an Jiaotong University",
+      "First Affiliated Hospital of Guangzhou Medical University",
+      "State Key Laboratory of Respiratory Disease",
+      "Guangzhou Institute of Respiratory Health",
+      "Guangzhou Medical University",
+      "Zhengzhou Children's Hospital",
+      "Fudan University"
+    ],
+    "countries": [
+      "China"
+    ]
+  },
+  "10.1038/s41467-026-80808-x": {
+    "source": "https://openalex.org/W7253178732",
+    "title": "Nuclear pH sensing by TFEB condensate interfaces governs autophagy-lysosome flux",
+    "authors": [
+      "Dan Wang",
+      "Liqin Hu",
+      "Yuhang Li",
+      "Weiting Li",
+      "Tengfeng Yan",
+      "Hongxin Shu",
+      "Qin Zhang",
+      "Zheng Wang"
+    ],
+    "positions": [
+      7
+    ],
+    "units": [
+      "Nanchang University",
+      "Second Affiliated Hospital of Nanchang University"
+    ],
+    "countries": [
+      "China"
+    ]
+  },
+  "10.1038/s41467-026-80275-4": {
+    "source": "https://openalex.org/W7253217964",
+    "title": "EIF4A1-dependent translation mediates APOE2-driven synaptic regulation and attenuates Alzheimer’s disease–associated pathways in human neurons",
+    "authors": [
+      "Tyne L. M. McHugh",
+      "Nikola T. Markov",
+      "Joanna Bons",
+      "Long Wu",
+      "Carlos Galicia Aguirre",
+      "Brian Rossmiller",
+      "Cristian Geronimo-Olvera",
+      "Sally K. Mak",
+      "Grant Kauwe",
+      "Kenneth A. Wilson",
+      "Samah Shah",
+      "Kizito-Tshitoko Tshilenge",
+      "David Furman",
+      "Birgit Schilling",
+      "Tara E. Tracy",
+      "Lisa M. Ellerby"
+    ],
+    "positions": [
+      14,
+      15
+    ],
+    "units": [
+      "University of Southern California",
+      "Buck Institute for Research on Aging"
+    ],
+    "countries": [
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-81239-4": {
+    "source": "https://openalex.org/W7253392923",
+    "title": "Behavioral state dynamically scales innate defense behavior through an antagonistic midbrain circuit",
+    "authors": [
+      "Jinxing Wei",
+      "Cuiyu Xiao",
+      "Guang-Wei Zhang",
+      "Can Tao",
+      "Haifu Li",
+      "Junxiang J. Huang",
+      "Yuan E. Zhang",
+      "Huizhong W. Tao",
+      "Li I. Zhang"
+    ],
+    "positions": [
+      7,
+      8
+    ],
+    "units": [
+      "University of Southern California"
+    ],
+    "countries": [
+      "United States"
+    ]
+  },
+  "10.1038/s41467-026-80964-0": {
+    "source": "https://openalex.org/W7253431604",
+    "title": "Longitudinal machine learning and snRNA-seq reveal stroke-specific behavioral and transcriptional signatures in mice",
+    "authors": [
+      "Atharv Panditrao",
+      "Vanessa W. Y. Kan",
+      "Ángel Cruz-Lociel",
+      "Kaili Gefen-Vlassopoulos",
+      "Maria del Mar Sanchez-Martin",
+      "Elsa Gonzalez-Cubero",
+      "Marta D’Ambra",
+      "Refugio J. Lara",
+      "Merna Morcos",
+      "Lulin Li",
+      "Alyssa Bonfoey",
+      "Jian Luo",
+      "Irene L. Llorente"
+    ],
+    "positions": [
+      12
+    ],
+    "units": [
+      "Stanford Medicine",
+      "Stanford University",
+      "VA Palo Alto Health Care System",
+      "Palo Alto Veterans Institute for Research"
+    ],
+    "countries": [
+      "United States"
+    ]
+  }
+}

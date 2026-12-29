@@ -119,7 +119,7 @@
 
 **中文标题**: 脑的苦涩教训：利用自监督学习扩展语音解码
 
-**作者**: Dulhan Jayalath, Gilad Landau, Brendan Shillingford et al.
+**作者**: Dulhan Jayalath, Gilad Landau, Brendan Shillingford, Mark Woolrich, Oiwi Parker Jones
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -151,7 +151,7 @@
 
 **中文标题**: 低秩张量迁移（LoRT）：用于可迁移张量回归的方法
 
-**作者**: Andong Wang, Yuning Qiu, Zhong Jin et al.
+**作者**: Andong Wang, Yuning Qiu, Zhong Jin, Guoxu Zhou, Qibin Zhao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -181,7 +181,7 @@
 
 **中文标题**: 预训练图对比掩码自编码器是脑电图的强大蒸馏器
 
-**作者**: Xinxu Wei, kanhao zhao, Yong Jiao et al.
+**作者**: Xinxu Wei, kanhao zhao, Yong Jiao, Hua Xie, Lifang He, Yu Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -241,7 +241,7 @@
 
 **中文标题**: 大型脑波基础模型是否已经足够？来自微调的见解
 
-**作者**: Na Lee, Konstantinos Barmpas, Yannis Panagakis et al.
+**作者**: Na Lee, Konstantinos Barmpas, Yannis Panagakis, Dimitrios Adamos, Nikolaos Laskaris, Stefanos Zafeiriou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -261,7 +261,7 @@
 
 **中文标题**: 克服多模态心理理论推理中的多步复杂性：一种可扩展的贝叶斯规划器
 
-**作者**: Chunhui Zhang, Zhongyu Ouyang, Kwonjoon Lee et al.
+**作者**: Chunhui Zhang, Zhongyu Ouyang, Kwonjoon Lee, Nakul Agarwal, Sean Dae Houlihan, Soroush Vosoughi, Shao-Yuan Lo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -281,7 +281,7 @@
 
 **中文标题**: KoopSTD：通过时间尺度解耦近似Koopman谱的动态系统可靠相似性分析
 
-**作者**: Shimin Zhang, Ziyuan Ye, Yinsong Yan et al.
+**作者**: Shimin Zhang, Ziyuan Ye, Yinsong Yan, Zeyang Song, Yujie Wu, Jibin Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -371,7 +371,7 @@
 
 **中文标题**: 树突局部学习：迈向生物合理算法
 
-**作者**: Changze Lv, Jingwen Xu, Yiyang Lu et al.
+**作者**: Changze Lv, Jingwen Xu, Yiyang Lu, Xiaohua Wang, Zhenghua Wang, Zhibo Xu, Di Yu, Xin Du, Xiaoqing Zheng, Xuanjing Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -401,7 +401,7 @@
 
 **中文标题**: 何时脉冲？理解离散时间脉冲神经网络的表示能力
 
-**作者**: Duc Anh Nguyen, Ernesto Araya, Adalbert Fono et al.
+**作者**: Duc Anh Nguyen, Ernesto Araya, Adalbert Fono, Gitta Kutyniok
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -431,7 +431,7 @@
 
 **中文标题**: 线性循环神经网络中的学习动力学
 
-**作者**: Alexandra Maria Proca, Clémentine Carla Juliette Dominé, Murray Shanahan et al.
+**作者**: Alexandra Maria Proca, Clémentine Carla Juliette Dominé, Murray Shanahan, Pedro A. M. Mediano
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -491,7 +491,7 @@
 
 **中文标题**: 学习的最佳时机：通过生物启发的间隔效应促进知识蒸馏的泛化能力
 
-**作者**: Guanglong Sun, Hongwei Yan, Liyuan Wang et al.
+**作者**: Guanglong Sun, Hongwei Yan, Liyuan Wang, Qian Li, Bo Lei, Yi Zhong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -521,7 +521,7 @@
 
 **中文标题**: 大语言模型中涌现的符号机制支持抽象推理
 
-**作者**: Yukang Yang, Declan Iain Campbell, Kaixuan Huang et al.
+**作者**: Yukang Yang, Declan Iain Campbell, Kaixuan Huang, Mengdi Wang, Jonathan D. Cohen, Taylor Whittington Webb
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -551,7 +551,7 @@
 
 **中文标题**: 神经表征一致性从概率神经-行为表征对齐中涌现
 
-**作者**: Yu Zhu, Chunfeng Song, Wanli Ouyang et al.
+**作者**: Yu Zhu, Chunfeng Song, Wanli Ouyang, Shan Yu, Tiejun Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -581,7 +581,7 @@
 
 **中文标题**: 具有常数时间复杂度的脉冲神经网络高效并行训练方法
 
-**作者**: Wanjin Feng, Xingyu Gao, Wenqian Du et al.
+**作者**: Wanjin Feng, Xingyu Gao, Wenqian Du, Hailong Shi, Peilin Zhao, Pengcheng Wu, Chunyan Miao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -641,7 +641,7 @@
 
 **中文标题**: 从人类和动物行为中发现符号认知模型
 
-**作者**: Pablo Samuel Castro, Nenad Tomasev, Ankit Anand et al.
+**作者**: Pablo Samuel Castro, Nenad Tomasev, Ankit Anand, Navodita Sharma, Rishika Mohanta, Aparna Dev, Kuba Perlin, Siddhant Jain, Kyle Levin, Noemi Elteto, Will Dabney, Alexander Novikov, Glenn C Turner, Maria K Eckstein, Nathaniel D. Daw, Kevin J Miller, Kim Stachenfeld
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -671,7 +671,7 @@
 
 **中文标题**: MindAligner：基于有限fMRI数据的跨被试视觉解码的显式脑功能对齐
 
-**作者**: Yuqin Dai, Zhouheng Yao, Chunfeng Song et al.
+**作者**: Yuqin Dai, Zhouheng Yao, Chunfeng Song, Qihao Zheng, Weijian Mai, Kunyu Peng, Shuai Lu, Wanli Ouyang, Jian Yang, Jiamin Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -731,7 +731,7 @@
 
 **中文标题**: 大规模神经编码与解码
 
-**作者**: Yizi Zhang, Yanchen Wang, Mehdi Azabou et al.
+**作者**: Yizi Zhang, Yanchen Wang, Mehdi Azabou, Alexandre Andre, Zixuan Wang, Hanrui Lyu, International Brain Laboratory, Eva L Dyer, Liam Paninski, Cole Lincoln Hurwitz
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -761,7 +761,7 @@
 
 **中文标题**: 更快更强：当ANN-SNN转换遇上并行脉冲计算
 
-**作者**: Zecheng Hao, Qichao Ma, Kang Chen et al.
+**作者**: Zecheng Hao, Qichao Ma, Kang Chen, Yi Zhang, Zhaofei Yu, Tiejun Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -821,7 +821,7 @@
 
 **中文标题**: 超越懒富二分的特征学习：来自表征几何的洞察
 
-**作者**: Chi-Ning Chou, Hang Le, Yichen Wang et al.
+**作者**: Chi-Ning Chou, Hang Le, Yichen Wang, SueYeon Chung
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -851,7 +851,7 @@
 
 **中文标题**: 我们真的需要在脑网络建模中传递消息吗？
 
-**作者**: Liang Yang, Yuwei Liu, Jiaming Zhuo et al.
+**作者**: Liang Yang, Yuwei Liu, Jiaming Zhuo, Di Jin, Chuan Wang, Zhen Wang, Xiaochun Cao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -881,7 +881,7 @@
 
 **中文标题**: 学习时变多区域脑通信的可扩展马尔可夫高斯过程
 
-**作者**: Weihan Li, Yule Wang, Chengrui Li et al.
+**作者**: Weihan Li, Yule Wang, Chengrui Li, Anqi Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -911,7 +911,7 @@
 
 **中文标题**: RNNs中短时记忆机制的动态相
 
-**作者**: Bariscan Kurtkaya, Fatih Dinc, Mert Yuksekgonul et al.
+**作者**: Bariscan Kurtkaya, Fatih Dinc, Mert Yuksekgonul, Marta Blanco-Pozo, Ege Cirakman, Mark Schnitzer, Yucel Yemez, Hidenori Tanaka, Peng Yuan, Nina Miolane
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -941,7 +941,7 @@
 
 **中文标题**: 人类对齐的图像模型改善从大脑的视觉解码
 
-**作者**: Nona Rajabi, Antonio H. Ribeiro, Miguel Vasco et al.
+**作者**: Nona Rajabi, Antonio H. Ribeiro, Miguel Vasco, Farzaneh Taleb, Mårten Björkman, Danica Kragic
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -971,7 +971,7 @@
 
 **中文标题**: 使用深度循环网络从神经数据推断流场
 
-**作者**: Timothy Doyeon Kim, Thomas Zhihao Luo, Tankut Can et al.
+**作者**: Timothy Doyeon Kim, Thomas Zhihao Luo, Tankut Can, Kamesh Krishnamurthy, Jonathan W. Pillow, Carlos D Brody
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1001,7 +1001,7 @@
 
 **中文标题**: 一个多区域脑模型以阐明海马体在空间嵌入决策中的作用
 
-**作者**: Yi Xie, Jaedong Hwang, Carlos D Brody et al.
+**作者**: Yi Xie, Jaedong Hwang, Carlos D Brody, David W. Tank, Ila R Fiete
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1031,7 +1031,7 @@
 
 **中文标题**: TS-SNN：脉冲神经网络的时间移位模块
 
-**作者**: Kairong Yu, Tianqing Zhang, Qi Xu et al.
+**作者**: Kairong Yu, Tianqing Zhang, Qi Xu, Gang Pan, Hongwei Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1061,7 +1061,7 @@
 
 **中文标题**: NeuroTree：面向精神健康障碍的层次化功能脑通路解码
 
-**作者**: Jun-En Ding, Dongsheng Luo, Chenwei Wu et al.
+**作者**: Jun-En Ding, Dongsheng Luo, Chenwei Wu, Feng Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1121,7 +1121,7 @@
 
 **中文标题**: BSO：二元脉冲在线优化算法
 
-**作者**: Yu Liang, Yu Yang, Wenjie Wei et al.
+**作者**: Yu Liang, Yu Yang, Wenjie Wei, Ammar Belatreche, Shuai Wang, Malu Zhang, Yang Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1181,7 +1181,7 @@
 
 **中文标题**: SAN：在可扩展模型的参数高效微调中假设长期突触发育和神经印迹机制
 
-**作者**: Gaole Dai, Chun-Kai Fan, Yiming Tang et al.
+**作者**: Gaole Dai, Chun-Kai Fan, Yiming Tang, Zhi Zhang, Yuan Zhang, Yulu Gan, Qizhe Zhang, Cheng-Ching Tseng, Shanghang Zhang, Tiejun Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1241,7 +1241,7 @@
 
 **中文标题**: 基于TTFS的脉冲Transformer无损转换
 
-**作者**: Lusen Zhao, Zihan Huang, Jianhao Ding et al.
+**作者**: Lusen Zhao, Zihan Huang, Jianhao Ding, Zhaofei Yu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1271,7 +1271,7 @@
 
 **中文标题**: 具有切换奖励和历史依赖性的逆强化学习用于表征动物行为
 
-**作者**: Jingyang Ke, Feiyang Wu, Jiyi Wang et al.
+**作者**: Jingyang Ke, Feiyang Wu, Jiyi Wang, Jeffrey Markowitz, Anqi Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1301,7 +1301,7 @@
 
 **中文标题**: 奖励最大化过程中位置野重组的模型
 
-**作者**: M Ganesh Kumar, Blake Bordelon, Jacob A Zavatone-Veth et al.
+**作者**: M Ganesh Kumar, Blake Bordelon, Jacob A Zavatone-Veth, Cengiz Pehlevan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1361,7 +1361,7 @@
 
 **中文标题**: ReverB-SNN：为脉冲神经网络反转权重和激活的比特
 
-**作者**: Yufei Guo, Yuhan Zhang, Zhou Jie et al.
+**作者**: Yufei Guo, Yuhan Zhang, Zhou Jie, Xiaode Liu, Xin Tong, Yuanpei Chen, Weihang Peng, Zhe Ma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1379,7 +1379,7 @@
 
 **中文标题**: 基于流匹配的少试次神经适应与稳定潜动态
 
-**作者**: Puli Wang, Yu Qi, Yueming Wang et al.
+**作者**: Puli Wang, Yu Qi, Yueming Wang, Gang Pan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1415,7 +1415,7 @@
 
 **中文标题**: 老鼠与机器：真实世界小鼠与强化学习代理的学习比较
 
-**作者**: Shuo Han, German Espinosa, Junda Huang et al.
+**作者**: Shuo Han, German Espinosa, Junda Huang, Daniel Dombeck, Malcolm A. MacIver, Bradly C. Stadie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1435,7 +1435,7 @@
 
 **中文标题**: 在人工神经网络感知边界上合成图像以揭示和操纵人类感知变异性
 
-**作者**: Chen Wei, Chi Zhang, Jiachen Zou et al.
+**作者**: Chen Wei, Chi Zhang, Jiachen Zou, Haotian Deng, Dietmar Heinke, Quanying Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1465,7 +1465,7 @@
 
 **中文标题**: 从黑箱到透明心智：多模态大语言模型中心理理论的评估与增强
 
-**作者**: Xinyang Li, Siqi Liu, Bochao Zou et al.
+**作者**: Xinyang Li, Siqi Liu, Bochao Zou, Jiansheng Chen, Huimin Ma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1495,7 +1495,7 @@
 
 **中文标题**: 轮廓整合支撑类人视觉
 
-**作者**: Ben Lonnqvist, Elsa Scialom, Abdulkadir Gokce et al.
+**作者**: Ben Lonnqvist, Elsa Scialom, Abdulkadir Gokce, Zehra Merchant, Michael Herzog, Martin Schrimpf
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1525,7 +1525,7 @@
 
 **中文标题**: MindLLM：一种与受试者无关且多功能的fMRI到文本解码模型
 
-**作者**: Weikang Qiu, Zheng Huang, Haoyu Hu et al.
+**作者**: Weikang Qiu, Zheng Huang, Haoyu Hu, Aosong Feng, Yujun Yan, Rex Ying
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1555,7 +1555,7 @@
 
 **中文标题**: 多模态语言模型中的核心知识缺陷
 
-**作者**: Yijiang Li, Qingying Gao, Tianwei Zhao et al.
+**作者**: Yijiang Li, Qingying Gao, Tianwei Zhao, Bingyang Wang, Haoran Sun, Haiyun Lyu, Robert D. Hawkins, Nuno Vasconcelos, Tal Golan, Dezhi Luo, Hokin Deng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1585,7 +1585,7 @@
 
 **中文标题**: 习惯化扩散规划实现高效有效的决策
 
-**作者**: Haofei Lu, Yifei Shen, Dongsheng Li et al.
+**作者**: Haofei Lu, Yifei Shen, Dongsheng Li, Junliang Xing, Dongqi Han
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1655,7 +1655,7 @@
 
 **中文标题**: IT^3：幂等测试时训练
 
-**作者**: Nikita Durasov, Assaf Shocher, Doruk Oner et al.
+**作者**: Nikita Durasov, Assaf Shocher, Doruk Oner, Gal Chechik, Alexei A Efros, Pascal Fua
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1675,7 +1675,7 @@
 
 **中文标题**: 扩散模型训练过程中如何提高组合泛化和创造力
 
-**作者**: Alessandro Favero, Antonio Sclocchi, Francesco Cagnetta et al.
+**作者**: Alessandro Favero, Antonio Sclocchi, Francesco Cagnetta, Pascal Frossard, Matthieu Wyart
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1695,7 +1695,7 @@
 
 **中文标题**: 基于智能体序贯证伪的假设自动化验证
 
-**作者**: Kexin Huang, Ying Jin, Ryan Li et al.
+**作者**: Kexin Huang, Ying Jin, Ryan Li, Michael Y. Li, Emmanuel Candes, Jure Leskovec
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1735,7 +1735,7 @@
 
 **中文标题**: 深度集成的不均衡益处
 
-**作者**: Kajetan Schweighofer, Adrian Arnaiz-Rodriguez, Sepp Hochreiter et al.
+**作者**: Kajetan Schweighofer, Adrian Arnaiz-Rodriguez, Sepp Hochreiter, Nuria M Oliver
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1795,7 +1795,7 @@
 
 **中文标题**: 超越传感器数据：来自可穿戴设备的行为数据的基础模型改善健康预测
 
-**作者**: Eray Erturk, Fahad Kamran, Salar Abbaspourazad et al.
+**作者**: Eray Erturk, Fahad Kamran, Salar Abbaspourazad, Sean Jewell, Harsh Sharma, Yujie Li, Sinead Williamson, Nicholas J Foti, Joseph Futoma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1815,7 +1815,7 @@
 
 **中文标题**: Transformer能否在上下文中学习完整的贝叶斯推理？
 
-**作者**: Arik Reuter, Tim G. J. Rudner, Vincent Fortuin et al.
+**作者**: Arik Reuter, Tim G. J. Rudner, Vincent Fortuin, David Rügamer
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1855,7 +1855,7 @@
 
 **中文标题**: 非线性Transformer可在推理时进行特征学习
 
-**作者**: Naoki Nishikawa, Yujin Song, Kazusato Oko et al.
+**作者**: Naoki Nishikawa, Yujin Song, Kazusato Oko, Denny Wu, Taiji Suzuki
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1875,7 +1875,7 @@
 
 **中文标题**: 无需任何训练，大语言模型也能看能听
 
-**作者**: Kumar Ashutosh, Yossi Gandelsman, Xinlei Chen et al.
+**作者**: Kumar Ashutosh, Yossi Gandelsman, Xinlei Chen, Ishan Misra, Rohit Girdhar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1915,7 +1915,7 @@
 
 **中文标题**: 训练一个通用好奇智能体
 
-**作者**: Fahim Tajwar, Yiding Jiang, Abitha Thankaraj et al.
+**作者**: Fahim Tajwar, Yiding Jiang, Abitha Thankaraj, Sumaita Sadia Rahman, J Zico Kolter, Jeff Schneider, Russ Salakhutdinov
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1955,7 +1955,7 @@
 
 **中文标题**: QuEST：使用1比特权重和激活值的大型语言模型稳定训练
 
-**作者**: Andrei Panferov, Jiale Chen, Soroush Tabesh et al.
+**作者**: Andrei Panferov, Jiale Chen, Soroush Tabesh, Mahdi Nikdan, Dan Alistarh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -1975,7 +1975,7 @@
 
 **中文标题**: VisionTS：视觉掩码自编码器成为零样本时间序列预测的免费午餐
 
-**作者**: Mouxiang Chen, Lefei Shen, Zhuo Li et al.
+**作者**: Mouxiang Chen, Lefei Shen, Zhuo Li, Xiaoyun Joy Wang, Jianling Sun, Chenghao Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2035,7 +2035,7 @@
 
 **中文标题**: 使用口语语言模型进行长篇语音生成
 
-**作者**: Se Jin Park, Julian Salazar, Aren Jansen et al.
+**作者**: Se Jin Park, Julian Salazar, Aren Jansen, Keisuke Kinoshita, Yong Man Ro, RJ Skerry-Ryan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2075,7 +2075,7 @@
 
 **中文标题**: 生成式干预模型用于因果扰动建模
 
-**作者**: Nora Schneider, Lars Lorch, Niki Kilbertus et al.
+**作者**: Nora Schneider, Lars Lorch, Niki Kilbertus, Bernhard Schölkopf, Andreas Krause
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2095,7 +2095,7 @@
 
 **中文标题**: 通用稀疏自编码器：可解释的跨模型概念对齐
 
-**作者**: Harrish Thasarathan, Julian Forsyth, Thomas Fel et al.
+**作者**: Harrish Thasarathan, Julian Forsyth, Thomas Fel, Matthew Kowal, Konstantinos G. Derpanis
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2115,7 +2115,7 @@
 
 **中文标题**: 大卫与歌利亚：小规模单步模型通过分数后训练击败大规模扩散模型
 
-**作者**: Weijian Luo, colin zhang, Debing Zhang et al.
+**作者**: Weijian Luo, colin zhang, Debing Zhang, Zhengyang Geng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2135,7 +2135,7 @@
 
 **中文标题**: 鲁棒自主性源自自我对弈
 
-**作者**: Marco Francis Cusumano-Towner, David Hafner, Alexander Hertzberg et al.
+**作者**: Marco Francis Cusumano-Towner, David Hafner, Alexander Hertzberg, Brody Huval, Aleksei Petrenko, Eugene Vinitsky, Erik Wijmans, Taylor W. Killian, Stuart Bowers, Ozan Sener, Philipp Kraehenbuehl, Vladlen Koltun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2155,7 +2155,7 @@
 
 **中文标题**: FlashTP：用于机器学习原子间势的融合、稀疏感知张量积
 
-**作者**: Seung Yul Lee, Hojoon Kim, Yutack Park et al.
+**作者**: Seung Yul Lee, Hojoon Kim, Yutack Park, Dawoon Jeong, Seungwu Han, Yeonhong Park, Jae W. Lee
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2175,7 +2175,7 @@
 
 **中文标题**: 用于风险规避代理人的保形预测的决策理论基础：最优不确定性量化
 
-**作者**: Shayan Kiyani, George J. Pappas, Aaron Roth et al.
+**作者**: Shayan Kiyani, George J. Pappas, Aaron Roth, Hamed Hassani
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2195,7 +2195,7 @@
 
 **中文标题**: 用于昂贵评估系统的自适应奖励建模强化学习
 
-**作者**: Hongyuan Su, Yu Zheng, Yuan Yuan et al.
+**作者**: Hongyuan Su, Yu Zheng, Yuan Yuan, Yuming Lin, Depeng Jin, Yong Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2215,7 +2215,7 @@
 
 **中文标题**: 论流匹配的引导
 
-**作者**: Ruiqi Feng, Chenglei Yu, Wenhao Deng et al.
+**作者**: Ruiqi Feng, Chenglei Yu, Wenhao Deng, Peiyan Hu, Tailin Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2235,7 +2235,7 @@
 
 **中文标题**: 各部分之和：通过特征组的端到端学习实现自属性神经网络
 
-**作者**: Weiqiu You, Helen Qu, Marco Gatti et al.
+**作者**: Weiqiu You, Helen Qu, Marco Gatti, Bhuvnesh Jain, Eric Wong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2255,7 +2255,7 @@
 
 **中文标题**: 基础模型发现了什么？用归纳偏置探针探测世界模型
 
-**作者**: Keyon Vafa, Peter G. Chang, Ashesh Rambachan et al.
+**作者**: Keyon Vafa, Peter G. Chang, Ashesh Rambachan, Sendhil Mullainathan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2275,7 +2275,7 @@
 
 **中文标题**: 锁定假说：算法导致的停滞
 
-**作者**: Tianyi Qiu, Zhonghao He, Tejasveer Chugh et al.
+**作者**: Tianyi Qiu, Zhonghao He, Tejasveer Chugh, Max Kleiman-Weiner
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2295,7 +2295,7 @@
 
 **中文标题**: ADIOS: 通过对手塑造的抗体开发
 
-**作者**: Sebastian Rene Towers, Aleksandra Kalisz, Philippe A. Robert et al.
+**作者**: Sebastian Rene Towers, Aleksandra Kalisz, Philippe A. Robert, Alicia Higueruelo, Francesca Vianello, Chloe Ming-Han Tsai, Harrison Steel, Jakob Nicolaus Foerster
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2315,7 +2315,7 @@
 
 **中文标题**: 朝向基于视觉记忆的灵活感知
 
-**作者**: Robert Geirhos, Priyank Jaini, Austin Stone et al.
+**作者**: Robert Geirhos, Priyank Jaini, Austin Stone, Sourabh Medapati, Xi Yi, George Toderici, Abhijit Ogale, Jonathon Shlens
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2335,7 +2335,7 @@
 
 **中文标题**: 为每个示例编程：像专家一样大规模提升预训练数据质量
 
-**作者**: Fan Zhou, Zengzhi Wang, Qian Liu et al.
+**作者**: Fan Zhou, Zengzhi Wang, Qian Liu, Junlong Li, Pengfei Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2375,7 +2375,7 @@
 
 **中文标题**: 阐明多模态蛋白质语言模型的设计空间
 
-**作者**: Cheng-Yen Hsieh, Xinyou Wang, Daiheng Zhang et al.
+**作者**: Cheng-Yen Hsieh, Xinyou Wang, Daiheng Zhang, Dongyu Xue, Fei Ye, Shujian Huang, Zaixiang Zheng, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2395,7 +2395,7 @@
 
 **中文标题**: rStar-Math: 小型语言模型通过自我进化的深度思考掌握数学推理
 
-**作者**: Xinyu Guan, Li Lyna Zhang, Yifei Liu et al.
+**作者**: Xinyu Guan, Li Lyna Zhang, Yifei Liu, Ning Shang, Youran Sun, Yi Zhu, Fan Yang, Mao Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2415,7 +2415,7 @@
 
 **中文标题**: 突现的不对齐：狭窄的微调可以产生广泛不对齐的大语言模型
 
-**作者**: Jan Betley, Daniel Chee Hian Tan, Niels Warncke et al.
+**作者**: Jan Betley, Daniel Chee Hian Tan, Niels Warncke, Anna Sztyber-Betley, Xuchan Bao, Martín Soto, Nathan Labenz, Owain Evans
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2435,7 +2435,7 @@
 
 **中文标题**: 通往多模态通用模型之路：通用级别与通用基准
 
-**作者**: Hao Fei, Yuan Zhou, Juncheng Li et al.
+**作者**: Hao Fei, Yuan Zhou, Juncheng Li, Xiangtai Li, Qingshan Xu, Bobo Li, Shengqiong Wu, Yaoting Wang, Junbao Zhou, Jiahao Meng, Qingyu Shi, Zhiyuan Zhou, Liangtao Shi, Minghe Gao, Daoan Zhang, Zhiqi Ge, Siliang Tang, Kaihang Pan, Yaobo Ye, Haobo Yuan, Tao Zhang, Weiming Wu, Tianjie Ju, Zixiang Meng, Shilin Xu, Liyu Jia, Wentao Hu, Meng Luo, Jiebo Luo, Tat-Seng Chua, Shuicheng YAN, Hanwang Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2515,7 +2515,7 @@
 
 **中文标题**: MARS：释放方差减少的力量用于训练大型模型
 
-**作者**: Huizhuo Yuan, Yifeng Liu, Shuang Wu et al.
+**作者**: Huizhuo Yuan, Yifeng Liu, Shuang Wu, zhou Xun, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2555,7 +2555,7 @@
 
 **中文标题**: 缩放崩溃揭示计算最优训练的神经网络的通用动力学
 
-**作者**: Shikai Qiu, Lechao Xiao, Andrew Gordon Wilson et al.
+**作者**: Shikai Qiu, Lechao Xiao, Andrew Gordon Wilson, Jeffrey Pennington, Atish Agarwala
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2575,7 +2575,7 @@
 
 **中文标题**: 跨环境合作实现零样本多智能体协调
 
-**作者**: Kunal Jha, Wilka Carvalho, Yancheng Liang et al.
+**作者**: Kunal Jha, Wilka Carvalho, Yancheng Liang, Simon Shaolei Du, Max Kleiman-Weiner, Natasha Jaques
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2615,7 +2615,7 @@
 
 **中文标题**: 层层递进：揭示语言模型中的隐藏表示
 
-**作者**: Oscar Skean, Md Rifat Arefin, Dan Zhao et al.
+**作者**: Oscar Skean, Md Rifat Arefin, Dan Zhao, Niket Nikul Patel, Jalal Naghiyev, Yann LeCun, Ravid Shwartz-Ziv
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2635,7 +2635,7 @@
 
 **中文标题**: 令牌的隐藏生活：通过视觉信息引导减少大型视觉语言模型的幻觉
 
-**作者**: Zhuowei Li, Haizhou Shi, Yunhe Gao et al.
+**作者**: Zhuowei Li, Haizhou Shi, Yunhe Gao, Di Liu, Zhenting Wang, Yuxiao Chen, Ting Liu, Long Zhao, Hao Wang, Dimitris N. Metaxas
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2655,7 +2655,7 @@
 
 **中文标题**: 扩散中的Feynman-Kac校正器：退火、引导与专家乘积
 
-**作者**: Marta Skreta, Tara Akhound-Sadegh, Viktor Ohanesian et al.
+**作者**: Marta Skreta, Tara Akhound-Sadegh, Viktor Ohanesian, Roberto Bondesan, Alan Aspuru-Guzik, Arnaud Doucet, Rob Brekelmans, Alexander Tong, Kirill Neklyudov
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2675,7 +2675,7 @@
 
 **中文标题**: 超越 Matryoshka：重新审视稀疏编码以实现自适应表示
 
-**作者**: Tiansheng Wen, Yifei Wang, Zequn Zeng et al.
+**作者**: Tiansheng Wen, Yifei Wang, Zequn Zeng, Zhong Peng, Yudi Su, Xinyang Liu, Bo Chen, Hongwei Liu, Stefanie Jegelka, Chenyu You
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2695,7 +2695,7 @@
 
 **中文标题**: 从马尔可夫链学习外推序列变换
 
-**作者**: Sophia Hager, Aleem Khan, Andrew Wang et al.
+**作者**: Sophia Hager, Aleem Khan, Andrew Wang, Nicholas Andrews
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2715,7 +2715,7 @@
 
 **中文标题**: 图约束推理：基于知识图谱与大型语言模型的忠实推理
 
-**作者**: Linhao Luo, Zicheng Zhao, Gholamreza Haffari et al.
+**作者**: Linhao Luo, Zicheng Zhao, Gholamreza Haffari, Yuan-Fang Li, Chen Gong, Shirui Pan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2735,7 +2735,7 @@
 
 **中文标题**: GIVE：基于知识图谱启发的真实性外推的大型语言模型结构化推理
 
-**作者**: Jiashu He, Mingyu Derek Ma, Jinxuan Fan et al.
+**作者**: Jiashu He, Mingyu Derek Ma, Jinxuan Fan, Dan Roth, Wei Wang, Alejandro Ribeiro
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2755,7 +2755,7 @@
 
 **中文标题**: 推理流：用最少示例训练大语言模型进行发散推理
 
-**作者**: Fangxu Yu, Lai Jiang, Haoqiang Kang et al.
+**作者**: Fangxu Yu, Lai Jiang, Haoqiang Kang, Shibo Hao, Lianhui Qin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2815,7 +2815,7 @@
 
 **中文标题**: LETS预测：学习时间序列预测的嵌入学
 
-**作者**: Abrar Majeedi, Viswanatha Reddy Gajjala, Satya Sai Srinath Namburi GNVV et al.
+**作者**: Abrar Majeedi, Viswanatha Reddy Gajjala, Satya Sai Srinath Namburi GNVV, Nada Magdi Elkordi, Yin Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2835,7 +2835,7 @@
 
 **中文标题**: Schwarz–Schur对合：超高速可微稀疏线性求解器
 
-**作者**: Yu Wang, Mazdak Abulnaga, Yaël Balbastre et al.
+**作者**: Yu Wang, Mazdak Abulnaga, Yaël Balbastre, Bruce Fischl
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2855,7 +2855,7 @@
 
 **中文标题**: 自我改进的Transformer克服了从易到难和长度泛化的挑战
 
-**作者**: Nayoung Lee, Ziyang Cai, Avi Schwarzschild et al.
+**作者**: Nayoung Lee, Ziyang Cai, Avi Schwarzschild, Kangwook Lee, Dimitris Papailiopoulos
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2875,7 +2875,7 @@
 
 **中文标题**: 生成模型中潜在空间的Hessian几何
 
-**作者**: Alexander Lobashev, Dmitry Guskov, Maria Larchenko et al.
+**作者**: Alexander Lobashev, Dmitry Guskov, Maria Larchenko, Mikhail Tamm
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2895,7 +2895,7 @@
 
 **中文标题**: 通过可解释性驱动的排名进行主动特征获取
 
-**作者**: Osman Berke Guney, Ketan Suhaas Saichandran, Karim Elzokm et al.
+**作者**: Osman Berke Guney, Ketan Suhaas Saichandran, Karim Elzokm, Ziming Zhang, Vijaya B Kolachalama
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2915,7 +2915,7 @@
 
 **中文标题**: 随机输入下神经网络输出分布的精确上下界
 
-**作者**: Andrey Kofnov, Daniel Kapla, Ezio Bartocci et al.
+**作者**: Andrey Kofnov, Daniel Kapla, Ezio Bartocci, Efstathia Bura
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2955,7 +2955,7 @@
 
 **中文标题**: 从时空数据中发现潜在因果图
 
-**作者**: Kun Wang, Sumanth Varambally, Duncan Watson-Parris et al.
+**作者**: Kun Wang, Sumanth Varambally, Duncan Watson-Parris, Yian Ma, Rose Yu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -2975,7 +2975,7 @@
 
 **中文标题**: 潜在偏好编码：通过离散潜在代码对齐大型语言模型
 
-**作者**: Zhuocheng Gong, Jian Guan, Wei Wu et al.
+**作者**: Zhuocheng Gong, Jian Guan, Wei Wu, Huishuai Zhang, Dongyan Zhao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3015,7 +3015,7 @@
 
 **中文标题**: 大语言模型中的波将金理解
 
-**作者**: Marina Mancoridis, Bec Weeks, Keyon Vafa et al.
+**作者**: Marina Mancoridis, Bec Weeks, Keyon Vafa, Sendhil Mullainathan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3035,7 +3035,7 @@
 
 **中文标题**: 在现代加速器上高效向量化的MCMC
 
-**作者**: Hugh Dance, Pierre Glaser, Peter Orbanz et al.
+**作者**: Hugh Dance, Pierre Glaser, Peter Orbanz, Ryan P Adams
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3055,7 +3055,7 @@
 
 **中文标题**: 混合曲率决策树与随机森林
 
-**作者**: Philippe Chlenski, Quentin Chu, Raiyan R. Khan et al.
+**作者**: Philippe Chlenski, Quentin Chu, Raiyan R. Khan, Kaizhu Du, Antonio Khalil Moretti, Itsik Pe'er
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3095,7 +3095,7 @@
 
 **中文标题**: 使用马特廖什卡稀疏自编码器学习多层次特征
 
-**作者**: Bart Bussmann, Noa Nabeshima, Adam Karvonen et al.
+**作者**: Bart Bussmann, Noa Nabeshima, Adam Karvonen, Neel Nanda
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3115,7 +3115,7 @@
 
 **中文标题**: 带语义溯因的扩散反事实生成
 
-**作者**: Rajat R Rasal, Avinash Kori, Fabio De Sousa Ribeiro et al.
+**作者**: Rajat R Rasal, Avinash Kori, Fabio De Sousa Ribeiro, Tian Xia, Ben Glocker
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3135,7 +3135,7 @@
 
 **中文标题**: 识别深度潜变量模型的度量结构
 
-**作者**: Stas Syrota, Yevgen Zainchkovskyy, Johnny Xi et al.
+**作者**: Stas Syrota, Yevgen Zainchkovskyy, Johnny Xi, Benjamin Bloem-Reddy, Søren Hauberg
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3155,7 +3155,7 @@
 
 **中文标题**: 使用变分贝叶斯推理时间计算的潜在思维模型
 
-**作者**: Deqian Kong, Minglu Zhao, Dehong Xu et al.
+**作者**: Deqian Kong, Minglu Zhao, Dehong Xu, Bo Pang, Shu Wang, Edouardo Honig, Zhangzhang Si, Chuan Li, Jianwen Xie, Sirui Xie, Ying Nian Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3195,7 +3195,7 @@
 
 **中文标题**: 核分位嵌入及相关概率度量
 
-**作者**: Masha Naslidnyk, Siu Lun Chau, Francois-Xavier Briol et al.
+**作者**: Masha Naslidnyk, Siu Lun Chau, Francois-Xavier Briol, Krikamol Muandet
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3215,7 +3215,7 @@
 
 **中文标题**: 多模态对齐中对抗样本的拓扑签名
 
-**作者**: Minh N. Vu, Geigh Zollicoffer, Huy Mai et al.
+**作者**: Minh N. Vu, Geigh Zollicoffer, Huy Mai, Ben Nebgen, Boian Alexandrov, Manish Bhattarai
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3235,7 +3235,7 @@
 
 **中文标题**: 用深度注意力最小二乘法进行图像重建
 
-**作者**: Mehrsa Pourya, Erich Kobler, Michael Unser et al.
+**作者**: Mehrsa Pourya, Erich Kobler, Michael Unser, Sebastian Neumayer
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3295,7 +3295,7 @@
 
 **中文标题**: SAE-V：通过提高对齐来解释多模态模型
 
-**作者**: Hantao Lou, Changye Li, Jiaming Ji et al.
+**作者**: Hantao Lou, Changye Li, Jiaming Ji, Yaodong Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3315,7 +3315,7 @@
 
 **中文标题**: 内部因果机制稳健地预测语言模型的分布外行为
 
-**作者**: Jing Huang, Junyi Tao, Thomas Icard et al.
+**作者**: Jing Huang, Junyi Tao, Thomas Icard, Diyi Yang, Christopher Potts
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3355,7 +3355,7 @@
 
 **中文标题**: 学习在测试时学习：具有表达性隐藏状态的RNN
 
-**作者**: Yu Sun, Xinhao Li, Karan Dalal et al.
+**作者**: Yu Sun, Xinhao Li, Karan Dalal, Jiarui Xu, Arjun Vikram, Genghan Zhang, Yann Dubois, Xinlei Chen, Xiaolong Wang, Sanmi Koyejo, Tatsunori Hashimoto, Carlos Guestrin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3375,7 +3375,7 @@
 
 **中文标题**: 使用自回归组合结构的任务泛化：从D个任务学习能否泛化到D^T个任务？
 
-**作者**: Amirhesam Abedsoltan, Huaqing Zhang, Kaiyue Wen et al.
+**作者**: Amirhesam Abedsoltan, Huaqing Zhang, Kaiyue Wen, Hongzhou Lin, Jingzhao Zhang, Mikhail Belkin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3415,7 +3415,7 @@
 
 **中文标题**: 策略合作竞争解释上下文学习的出现与短暂性
 
-**作者**: Aaditya K Singh, Ted Moskovitz, Sara Dragutinović et al.
+**作者**: Aaditya K Singh, Ted Moskovitz, Sara Dragutinović, Felix Hill, Stephanie C.Y. Chan, Andrew M Saxe
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3435,7 +3435,7 @@
 
 **中文标题**: 分析特征流以增强语言模型的可解释性和引导
 
-**作者**: Daniil Laptev, Nikita Balagansky, Yaroslav Aksenov et al.
+**作者**: Daniil Laptev, Nikita Balagansky, Yaroslav Aksenov, Daniil Gavrilov
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3475,7 +3475,7 @@
 
 **中文标题**: 平衡天平：从不平衡数据中学习的理论和算法框架
 
-**作者**: Corinna Cortes, Anqi Mao, Mehryar Mohri et al.
+**作者**: Corinna Cortes, Anqi Mao, Mehryar Mohri, Yutao Zhong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3495,7 +3495,7 @@
 
 **中文标题**: 实验引导的AlphaFold逆问题
 
-**作者**: Sai Advaith Maddipatla, Nadav Bojan, Meital Bojan et al.
+**作者**: Sai Advaith Maddipatla, Nadav Bojan, Meital Bojan, Sanketh Vedula, Paul Schanda, Ailie Marx, Alexander Bronstein
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3515,7 +3515,7 @@
 
 **中文标题**: SKOLR：结构化Koopman算子线性RNN用于时间序列预测
 
-**作者**: Yitian Zhang, Liheng Ma, Antonios Valkanas et al.
+**作者**: Yitian Zhang, Liheng Ma, Antonios Valkanas, Boris N. Oreshkin, Mark Coates
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3535,7 +3535,7 @@
 
 **中文标题**: Protriever：用于适应性预测的端到端可微蛋白质同源搜索
 
-**作者**: Ruben Weitzman, Peter Mørch Groth, Lood Van Niekerk et al.
+**作者**: Ruben Weitzman, Peter Mørch Groth, Lood Van Niekerk, Aoi Otani, Yarin Gal, Debora Susan Marks, Pascal Notin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3595,7 +3595,7 @@
 
 **中文标题**: ResearchTown：人类科研社区模拟器
 
-**作者**: Haofei Yu, Zhaochen Hong, Zirui Cheng et al.
+**作者**: Haofei Yu, Zhaochen Hong, Zirui Cheng, Kunlun Zhu, Keyang Xuan, Jinwei Yao, Tao Feng, Jiaxuan You
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3615,7 +3615,7 @@
 
 **中文标题**: 基于有限数据训练扩散生成模型
 
-**作者**: Zhaoyu Zhang, Yang Hua, Guanxiong Sun et al.
+**作者**: Zhaoyu Zhang, Yang Hua, Guanxiong Sun, Hui Wang, Seán McLoone
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3635,7 +3635,7 @@
 
 **中文标题**: 通过Transformer模型进行上下文深度学习
 
-**作者**: Weimin Wu, Maojiang Su, Jerry Yao-Chieh Hu et al.
+**作者**: Weimin Wu, Maojiang Su, Jerry Yao-Chieh Hu, Zhao Song, Han Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3675,7 +3675,7 @@
 
 **中文标题**: 高效个性化适应生理信号基础模型
 
-**作者**: Chenrui Wu, Haishuai Wang, Xiang Zhang et al.
+**作者**: Chenrui Wu, Haishuai Wang, Xiang Zhang, Chengqi Zhang, Jiajun Bu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3695,7 +3695,7 @@
 
 **中文标题**: 直接判别优化：你的基于似然的视觉生成模型其实是一个GAN鉴别器
 
-**作者**: Kaiwen Zheng, Yongxin Chen, Huayu Chen et al.
+**作者**: Kaiwen Zheng, Yongxin Chen, Huayu Chen, Guande He, Ming-Yu Liu, Jun Zhu, Qinsheng Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3715,7 +3715,7 @@
 
 **中文标题**: 从数千到数十亿：通过2D视觉语言模型的可微渲染监督蒸馏实现3D视觉语言基础
 
-**作者**: Ang Cao, Sergio Arnaud, Oleksandr Maksymets et al.
+**作者**: Ang Cao, Sergio Arnaud, Oleksandr Maksymets, Jianing Yang, Ayush Jain, Ada Martin, Vincent-Pierre Berges, Paul McVay, Ruslan Partsey, Aravind Rajeswaran, Franziska Meier, Justin Johnson, Jeong Joon Park, Alexander Sax
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3735,7 +3735,7 @@
 
 **中文标题**: CLIP何时以及如何实现域泛化和组合泛化？
 
-**作者**: Elias Kempf, Simon Schrodi, Max Argus et al.
+**作者**: Elias Kempf, Simon Schrodi, Max Argus, Thomas Brox
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3755,7 +3755,7 @@
 
 **中文标题**: 随机深度恢复先验用于成像逆问题
 
-**作者**: Yuyang Hu, Albert Peng, Weijie Gan et al.
+**作者**: Yuyang Hu, Albert Peng, Weijie Gan, Peyman Milanfar, Mauricio Delbracio, Ulugbek S. Kamilov
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3775,7 +3775,7 @@
 
 **中文标题**: 带解码时间缩放的掩码生成嵌套变换器
 
-**作者**: Sahil Goyal, Debapriya Tula, Gagan Jain et al.
+**作者**: Sahil Goyal, Debapriya Tula, Gagan Jain, Pradeep Shenoy, Prateek Jain, Sujoy Paul
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3795,7 +3795,7 @@
 
 **中文标题**: 通过数据驱动校准解决基于模拟推断中的模型误设
 
-**作者**: Antoine Wehenkel, Juan L. Gamella, Ozan Sener et al.
+**作者**: Antoine Wehenkel, Juan L. Gamella, Ozan Sener, Jens Behrmann, Guillermo Sapiro, Joern-Henrik Jacobsen, marco cuturi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3815,7 +3815,7 @@
 
 **中文标题**: 理解Mamba中的输入选择性：对近似能力、记忆和关联召回容量的影响
 
-**作者**: Ningyuan Teresa Huang, Miguel Sarabia, Abhinav Moudgil et al.
+**作者**: Ningyuan Teresa Huang, Miguel Sarabia, Abhinav Moudgil, Pau Rodriguez, Luca Zappella, Federico Danieli
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3835,7 +3835,7 @@
 
 **中文标题**: Transformers如何学习结构化数据：来自层次过滤的见解
 
-**作者**: Jerome Garnier-Brun, Marc Mezard, Emanuele Moscato et al.
+**作者**: Jerome Garnier-Brun, Marc Mezard, Emanuele Moscato, Luca Saglietti
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3855,7 +3855,7 @@
 
 **中文标题**: ELoRA: 适用于等变图神经网络的低秩适应方法
 
-**作者**: Chen Wang, Siyu Hu, Guangming Tan et al.
+**作者**: Chen Wang, Siyu Hu, Guangming Tan, Weile Jia
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3875,7 +3875,7 @@
 
 **中文标题**: RestoreGrad: 使用联合学习先验的条件去噪扩散模型进行信号恢复
 
-**作者**: Ching-Hua Lee, Chouchang Yang, Jaejin Cho et al.
+**作者**: Ching-Hua Lee, Chouchang Yang, Jaejin Cho, Yashas Malur Saidutta, Rakshith Sharma Srinivasa, Yilin Shen, Hongxia Jin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3895,7 +3895,7 @@
 
 **中文标题**: 通过静态-动态融合增强蛋白质图表示
 
-**作者**: Pengkang Guo, Bruno Correia, Pierre Vandergheynst et al.
+**作者**: Pengkang Guo, Bruno Correia, Pierre Vandergheynst, Daniel Probst
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3935,7 +3935,7 @@
 
 **中文标题**: 一种用于推理时间技术的架构搜索框架
 
-**作者**: Jon Saad-Falcon, Adrian Gamarra Lafuente, Shlok Natarajan et al.
+**作者**: Jon Saad-Falcon, Adrian Gamarra Lafuente, Shlok Natarajan, Nahum Maru, Hristo Todorov, Etash Kumar Guha, E. Kelly Buchanan, Mayee F Chen, Neel Guha, Christopher Re, Azalia Mirhoseini
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -3955,7 +3955,7 @@
 
 **中文标题**: ESPFormer: 基于期望切片传输计划的双随机注意力
 
-**作者**: Ashkan Shahbazi, Elaheh Akbari, Darian Salehi et al.
+**作者**: Ashkan Shahbazi, Elaheh Akbari, Darian Salehi, Xinran Liu, Navid NaderiAlizadeh, Soheil Kolouri
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4055,7 +4055,7 @@
 
 **中文标题**: 蛋白质结构分词：基准测试与新方法
 
-**作者**: Xinyu Yuan, Zichen Wang, Marcus D. Collins et al.
+**作者**: Xinyu Yuan, Zichen Wang, Marcus D. Collins, Huzefa Rangwala
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4095,7 +4095,7 @@
 
 **中文标题**: 视频预测策略：基于预测性视觉表征的通用机器人策略
 
-**作者**: Yucheng Hu, Yanjiang Guo, Pengchao Wang et al.
+**作者**: Yucheng Hu, Yanjiang Guo, Pengchao Wang, Xiaoyu Chen, Yen-Jen Wang, Jianke Zhang, Koushil Sreenath, Chaochao Lu, Jianyu Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4115,7 +4115,7 @@
 
 **中文标题**: 设备端与云端语言模型的成本高效协作
 
-**作者**: Avanika Narayan, Dan Biderman, Sabri Eyuboglu et al.
+**作者**: Avanika Narayan, Dan Biderman, Sabri Eyuboglu, Avner May, Scott Linderman, James Zou, Christopher Re
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4135,7 +4135,7 @@
 
 **中文标题**: 自我一致性偏好优化
 
-**作者**: Archiki Prasad, Weizhe Yuan, Richard Yuanzhe Pang et al.
+**作者**: Archiki Prasad, Weizhe Yuan, Richard Yuanzhe Pang, Jing Xu, Maryam Fazel-Zarandi, Mohit Bansal, Sainbayar Sukhbaatar, Jason E Weston, Jane Yu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4155,7 +4155,7 @@
 
 **中文标题**: 面向决策的时空预测模型训练：选择前K个干预地点子集
 
-**作者**: Kyle Heuton, Frederick Muench, Shikhar Shrestha et al.
+**作者**: Kyle Heuton, Frederick Muench, Shikhar Shrestha, Thomas J. Stopka, Michael C Hughes
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4175,7 +4175,7 @@
 
 **中文标题**: 基于深度学习的MRI重建中的高效噪声计算
 
-**作者**: Onat Dalmaz, Arjun D Desai, Reinhard Heckel et al.
+**作者**: Onat Dalmaz, Arjun D Desai, Reinhard Heckel, Tolga Cukur, Akshay S Chaudhari, Brian Hargreaves
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4195,7 +4195,7 @@
 
 **中文标题**: ReFocus：将视觉编辑作为结构化图像理解的思维链
 
-**作者**: Xingyu Fu, Minqian Liu, Zhengyuan Yang et al.
+**作者**: Xingyu Fu, Minqian Liu, Zhengyuan Yang, John Richard Corring, Yijuan Lu, Jianwei Yang, Dan Roth, Dinei Florencio, Cha Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4215,7 +4215,7 @@
 
 **中文标题**: 瞬间接近最优的决策树
 
-**作者**: Varun Babbar, Hayden McTavish, Cynthia Rudin et al.
+**作者**: Varun Babbar, Hayden McTavish, Cynthia Rudin, Margo Seltzer
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4235,7 +4235,7 @@
 
 **中文标题**: G-Sim：基于大型语言模型和无梯度校准的生成式模拟
 
-**作者**: Samuel Holt, Max Ruiz Luyten, Antonin Berthon et al.
+**作者**: Samuel Holt, Max Ruiz Luyten, Antonin Berthon, Mihaela van der Schaar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4255,7 +4255,7 @@
 
 **中文标题**: 重新思考偶然不确定性与认知不确定性
 
-**作者**: Freddie Bickford Smith, Jannik Kossen, Eleanor Trollope et al.
+**作者**: Freddie Bickford Smith, Jannik Kossen, Eleanor Trollope, Mark van der Wilk, Adam Foster, Tom Rainforth
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4275,7 +4275,7 @@
 
 **中文标题**: 改进条件覆盖的共形分数校正
 
-**作者**: Vincent Plassier, Alexander Fishkov, Victor Dheur et al.
+**作者**: Vincent Plassier, Alexander Fishkov, Victor Dheur, Mohsen Guizani, Souhaib Ben Taieb, Maxim Panov, Eric Moulines
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4295,7 +4295,7 @@
 
 **中文标题**: 文本到LoRA：即时变压器适配
 
-**作者**: Rujikorn Charakorn, Edoardo Cetin, Yujin Tang et al.
+**作者**: Rujikorn Charakorn, Edoardo Cetin, Yujin Tang, Robert Tjarko Lange
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4315,7 +4315,7 @@
 
 **中文标题**: 无需过程标签的免费过程奖励
 
-**作者**: Lifan Yuan, Wendi Li, Huayu Chen et al.
+**作者**: Lifan Yuan, Wendi Li, Huayu Chen, Ganqu Cui, Ning Ding, Kaiyan Zhang, Bowen Zhou, Zhiyuan Liu, Hao Peng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4335,7 +4335,7 @@
 
 **中文标题**: 原型SAE：用于大型视觉模型中概念提取的自适应与稳定字典学习
 
-**作者**: Thomas Fel, Ekdeep Singh Lubana, Jacob S. Prince et al.
+**作者**: Thomas Fel, Ekdeep Singh Lubana, Jacob S. Prince, Matthew Kowal, Victor Boutin, Isabel Papadimitriou, Binxu Wang, Martin Wattenberg, Demba E. Ba, Talia Konkle
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4355,7 +4355,7 @@
 
 **中文标题**: TimePro：具有变量和时间感知超状态的高效多元长期时间序列预测
 
-**作者**: Xiaowen Ma, Zhen-Liang Ni, Shuai Xiao et al.
+**作者**: Xiaowen Ma, Zhen-Liang Ni, Shuai Xiao, Xinghao Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4375,7 +4375,7 @@
 
 **中文标题**: 大型语言模型的测试时学习
 
-**作者**: Jinwu Hu, Zitian Zhang, Guohao Chen et al.
+**作者**: Jinwu Hu, Zitian Zhang, Guohao Chen, Xutao Wen, Chao Shuai, Wei Luo, Bin Xiao, Yuanqing Li, Mingkui Tan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4395,7 +4395,7 @@
 
 **中文标题**: 自适应消息传递：缓解过平滑、过压缩和未达范围的通用框架
 
-**作者**: Federico Errica, Henrik Christiansen, Viktor Zaverkin et al.
+**作者**: Federico Errica, Henrik Christiansen, Viktor Zaverkin, Takashi Maruyama, Mathias Niepert, Francesco Alesiani
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4415,7 +4415,7 @@
 
 **中文标题**: 用于大规模等变学习的几何Hyena网络
 
-**作者**: Artem Moskalev, Mangal Prakash, Junjie Xu et al.
+**作者**: Artem Moskalev, Mangal Prakash, Junjie Xu, Tianyu Cui, Rui Liao, Tommaso Mansi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4455,7 +4455,7 @@
 
 **中文标题**: RE-Bench：评估前沿AI智能体与人类专家的研发能力
 
-**作者**: Hjalmar Wijk, Tao Roa Lin, Joel Becker et al.
+**作者**: Hjalmar Wijk, Tao Roa Lin, Joel Becker, Sami Jawhar, Neev Parikh, Thomas Broadley, Lawrence Chan, Michael Chen, Joshua M Clymer, Jai Dhyani, Elena Ericheva, Katharyn Garcia, Brian Goodrich, Nikola Jurkovic, Megan Kinniment, Aron Lajko, Seraphina Nix, Lucas Jun Koba Sato, William Saunders, Maksym Taran, Ben West, Elizabeth Barnes
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4475,7 +4475,7 @@
 
 **中文标题**: 测试时训练在少样本学习中的惊人有效性
 
-**作者**: Ekin Akyürek, Mehul Damani, Adam Zweiger et al.
+**作者**: Ekin Akyürek, Mehul Damani, Adam Zweiger, Linlu Qiu, Han Guo, Jyothish Pari, Yoon Kim, Jacob Andreas
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4495,7 +4495,7 @@
 
 **中文标题**: MedRAX：用于胸部X光的医学推理代理
 
-**作者**: Adibvafa Fallahpour, Jun Ma, Alif Munim et al.
+**作者**: Adibvafa Fallahpour, Jun Ma, Alif Munim, Hongwei Lyu, BO WANG
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4515,7 +4515,7 @@
 
 **中文标题**: 引入基于得分融合的密集体积到体积翻译的三维表示
 
-**作者**: Xiyue Zhu, Dou Hoon Kwark, Ruike Zhu et al.
+**作者**: Xiyue Zhu, Dou Hoon Kwark, Ruike Zhu, Kaiwen Hong, Yiqi Tao, Shirui Luo, Yudu Li, Zhi-Pei Liang, Volodymyr Kindratenko
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4535,7 +4535,7 @@
 
 **中文标题**: SPEX：扩展大语言模型的特征交互解释
 
-**作者**: Justin Singh Kang, Landon Butler, Abhineet Agarwal et al.
+**作者**: Justin Singh Kang, Landon Butler, Abhineet Agarwal, Yigit Efe Erginbas, Ramtin Pedarsani, Bin Yu, Kannan Ramchandran
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4555,7 +4555,7 @@
 
 **中文标题**: 主动学习高效发现最优组合扰动
 
-**作者**: Jason Qin, Hans-Hermann Wessels, Carlos Fernandez-Granda et al.
+**作者**: Jason Qin, Hans-Hermann Wessels, Carlos Fernandez-Granda, Yuhan Hao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4575,7 +4575,7 @@
 
 **中文标题**: 通过因果差分网络识别生物扰动靶点
 
-**作者**: Menghua Wu, Umesh Padia, Sean H. Murphy et al.
+**作者**: Menghua Wu, Umesh Padia, Sean H. Murphy, Regina Barzilay, Tommi Jaakkola
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4595,7 +4595,7 @@
 
 **中文标题**: Softmax不足以实现锐利的大小泛化
 
-**作者**: Petar Veličković, Christos Perivolaropoulos, Federico Barbero et al.
+**作者**: Petar Veličković, Christos Perivolaropoulos, Federico Barbero, Razvan Pascanu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4615,7 +4615,7 @@
 
 **中文标题**: 深度神经细胞Potts模型
 
-**作者**: Koen Minartz, Tim D'Hondt, Leon Hillmann et al.
+**作者**: Koen Minartz, Tim D'Hondt, Leon Hillmann, Jörn Starruß, Lutz Brusch, Vlado Menkovski
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4655,7 +4655,7 @@
 
 **中文标题**: ViTally一致：为细胞显微镜扩展生物表示学习
 
-**作者**: Kian Kenyon-Dean, Zitong Jerry Wang, John Urbanik et al.
+**作者**: Kian Kenyon-Dean, Zitong Jerry Wang, John Urbanik, Konstantin Donhauser, Jason Hartford, Saber Saberian, Nil Sahin, Ihab Bendidi, Safiye Celik, Juan Sebastián Rodríguez Vera, Marta Fay, Imran S Haque, Oren Kraus
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4675,7 +4675,7 @@
 
 **中文标题**: 一种通过形态学特征改进转录组表征的跨模态知识蒸馏与数据增强方法
 
-**作者**: Ihab Bendidi, Yassir El Mesbahi, Alisandra Kaye Denton et al.
+**作者**: Ihab Bendidi, Yassir El Mesbahi, Alisandra Kaye Denton, Karush Suri, Kian Kenyon-Dean, Auguste Genovesio, Emmanuel Noutahi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4695,7 +4695,7 @@
 
 **中文标题**: 从条件平稳时间序列中的因果发现
 
-**作者**: Carles Balsells-Rodas, Xavier Sumba, Tanmayee Narendra et al.
+**作者**: Carles Balsells-Rodas, Xavier Sumba, Tanmayee Narendra, Ruibo Tu, Gabriele Schweikert, Hedvig Kjellstrom, Yingzhen Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4715,7 +4715,7 @@
 
 **中文标题**: DeFoG：面向图生成的离散流匹配
 
-**作者**: Yiming QIN, Manuel Madeira, Dorina Thanou et al.
+**作者**: Yiming QIN, Manuel Madeira, Dorina Thanou, Pascal Frossard
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4735,7 +4735,7 @@
 
 **中文标题**: 斑马逻辑：关于大语言模型逻辑推理的缩放限制
 
-**作者**: Bill Yuchen Lin, Ronan Le Bras, Kyle Richardson et al.
+**作者**: Bill Yuchen Lin, Ronan Le Bras, Kyle Richardson, Ashish Sabharwal, Radha Poovendran, Peter Clark, Yejin Choi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4755,7 +4755,7 @@
 
 **中文标题**: 用于偏微分方程的基于选择性时间步获取的主动学习
 
-**作者**: Yegon Kim, Hyunsu Kim, Gyeonghoon Ko et al.
+**作者**: Yegon Kim, Hyunsu Kim, Gyeonghoon Ko, Juho Lee
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4775,7 +4775,7 @@
 
 **中文标题**: 进化中的心智：基于时间行为模式的逻辑推理
 
-**作者**: Chao Yang, Shuting Cui, Yang Yang et al.
+**作者**: Chao Yang, Shuting Cui, Yang Yang, Shuang Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4815,7 +4815,7 @@
 
 **中文标题**: 基于几何中位数匹配的噪声数据鲁棒k子集选择
 
-**作者**: Anish Acharya, Sujay Sanghavi, Alex Dimakis et al.
+**作者**: Anish Acharya, Sujay Sanghavi, Alex Dimakis, Inderjit S Dhillon
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4835,7 +4835,7 @@
 
 **中文标题**: 学习用于可控图像生成的视觉与语言概念
 
-**作者**: Shaoan Xie, Lingjing Kong, Yujia Zheng et al.
+**作者**: Shaoan Xie, Lingjing Kong, Yujia Zheng, Zeyu Tang, Eric P. Xing, Guangyi Chen, Kun Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4875,7 +4875,7 @@
 
 **中文标题**: 多项式时间内学习精确不变性
 
-**作者**: Ashkan Soleymani, Behrooz Tahmasebi, Stefanie Jegelka et al.
+**作者**: Ashkan Soleymani, Behrooz Tahmasebi, Stefanie Jegelka, Patrick Jaillet
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4895,7 +4895,7 @@
 
 **中文标题**: DINO-WM：基于预训练视觉特征的世界模型实现零样本规划
 
-**作者**: Gaoyue Zhou, Hengkai Pan, Yann LeCun et al.
+**作者**: Gaoyue Zhou, Hengkai Pan, Yann LeCun, Lerrel Pinto
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4955,7 +4955,7 @@
 
 **中文标题**: 通过切片最优传输实现闪电般几何数据集距离
 
-**作者**: Khai Nguyen, Hai Nguyen, Tuan Pham et al.
+**作者**: Khai Nguyen, Hai Nguyen, Tuan Pham, Nhat Ho
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -4975,7 +4975,7 @@
 
 **中文标题**: InfoSEM：一种具有信息先验的深度生成模型用于基因调控网络推断
 
-**作者**: Tianyu Cui, Song-Jun Xu, Artem Moskalev et al.
+**作者**: Tianyu Cui, Song-Jun Xu, Artem Moskalev, Shuwei Li, Tommaso Mansi, Mangal Prakash, Rui Liao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5035,7 +5035,7 @@
 
 **中文标题**: 数学中的神经发现：机器会梦到彩色平面吗？
 
-**作者**: Konrad Mundinger, Max Zimmer, Aldo Kiem et al.
+**作者**: Konrad Mundinger, Max Zimmer, Aldo Kiem, Christoph Spiegel, Sebastian Pokutta
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5115,7 +5115,7 @@
 
 **中文标题**: Step-DAD：半摊销基于策略的贝叶斯实验设计
 
-**作者**: Marcel Hedman, Desi R. Ivanova, Cong Guan et al.
+**作者**: Marcel Hedman, Desi R. Ivanova, Cong Guan, Tom Rainforth
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5155,7 +5155,7 @@
 
 **中文标题**: 面向多维Transformer的动态序列并行化
 
-**作者**: Xuanlei Zhao, Shenggan Cheng, Chang Chen et al.
+**作者**: Xuanlei Zhao, Shenggan Cheng, Chang Chen, Zangwei Zheng, Ziming Liu, Zheming Yang, Yang You
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5195,7 +5195,7 @@
 
 **中文标题**: Sundial：一系列高能力时间序列基础模型
 
-**作者**: Yong Liu, Guo Qin, Zhiyuan Shi et al.
+**作者**: Yong Liu, Guo Qin, Zhiyuan Shi, Zhi Chen, Caiyin Yang, Xiangdong Huang, Jianmin Wang, Mingsheng Long
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5215,7 +5215,7 @@
 
 **中文标题**: 通过因果检索实现高效长度泛化的注意力机制用于长上下文语言建模
 
-**作者**: Xiang Hu, Zhihao Teng, Jun Zhao et al.
+**作者**: Xiang Hu, Zhihao Teng, Jun Zhao, Wei Wu, Kewei Tu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5255,7 +5255,7 @@
 
 **中文标题**: 细胞实例分割的四色定理
 
-**作者**: Ye Zhang, Yu Zhou, Yifeng Wang et al.
+**作者**: Ye Zhang, Yu Zhou, Yifeng Wang, Jun Xiao, Ziyue Wang, Yongbing Zhang, Jianxu Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5295,7 +5295,7 @@
 
 **中文标题**: 通过可学习变换函数重新思考时间编码
 
-**作者**: Xi Chen, Yateng Tang, Jiarong Xu et al.
+**作者**: Xi Chen, Yateng Tang, Jiarong Xu, Jiawei Zhang, Siwei Zhang, Sijia Peng, Xuehao Zheng, Yun Xiong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5315,7 +5315,7 @@
 
 **中文标题**: MixMin：通过凸优化寻找数据混合
 
-**作者**: Anvith Thudi, Evianne Rovers, Yangjun Ruan et al.
+**作者**: Anvith Thudi, Evianne Rovers, Yangjun Ruan, Tristan Thrush, Chris J. Maddison
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5335,7 +5335,7 @@
 
 **中文标题**: 扩散指令微调
 
-**作者**: Chen Jin, Ryutaro Tanno, Amrutha Saseendran et al.
+**作者**: Chen Jin, Ryutaro Tanno, Amrutha Saseendran, Tom Diethe, Philip Alexander Teare
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5355,7 +5355,7 @@
 
 **中文标题**: GTR：一种通用的、多视图的、动态的轨迹表示学习框架
 
-**作者**: Xiangheng Wang, Ziquan Fang, Chenglong Huang et al.
+**作者**: Xiangheng Wang, Ziquan Fang, Chenglong Huang, Danlei Hu, Lu Chen, Yunjun Gao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5375,7 +5375,7 @@
 
 **中文标题**: 层次化精炼：从最优传输到无穷及超越
 
-**作者**: Peter Halmos, Julian Gold, Xinhao Liu et al.
+**作者**: Peter Halmos, Julian Gold, Xinhao Liu, Benjamin Raphael
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5395,7 +5395,7 @@
 
 **中文标题**: 通过递归特征归一化实现无混杂因素的持续学习
 
-**作者**: Yash Shah, Camila Gonzalez, Mohammad H. Abbasi et al.
+**作者**: Yash Shah, Camila Gonzalez, Mohammad H. Abbasi, Qingyu Zhao, Kilian M. Pohl, Ehsan Adeli
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5435,7 +5435,7 @@
 
 **中文标题**: 瓦瑟斯坦流匹配：分布族上的生成式建模
 
-**作者**: Doron Haviv, Aram-Alexandre Pooladian, Dana Pe'er et al.
+**作者**: Doron Haviv, Aram-Alexandre Pooladian, Dana Pe'er, Brandon Amos
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5475,7 +5475,7 @@
 
 **中文标题**: 通过自适应样本重加权提取罕见依赖模式
 
-**作者**: Yiqing Li, Yewei Xia, Xiaofei Wang et al.
+**作者**: Yiqing Li, Yewei Xia, Xiaofei Wang, Zhengming Chen, Liuhua Peng, Mingming Gong, Kun Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5495,7 +5495,7 @@
 
 **中文标题**: 用因果速度模型区分因果
 
-**作者**: Johnny Xi, Hugh Dance, Peter Orbanz et al.
+**作者**: Johnny Xi, Hugh Dance, Peter Orbanz, Benjamin Bloem-Reddy
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5515,7 +5515,7 @@
 
 **中文标题**: 无验证或强化学习的测试时计算扩展是次优的
 
-**作者**: Amrith Setlur, Nived Rajaraman, Sergey Levine et al.
+**作者**: Amrith Setlur, Nived Rajaraman, Sergey Levine, Aviral Kumar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5535,7 +5535,7 @@
 
 **中文标题**: 专家合作：利用大间隔融合异构信息
 
-**作者**: Shuo Wang, Shunyang Huang, Jinghui Yuan et al.
+**作者**: Shuo Wang, Shunyang Huang, Jinghui Yuan, Zhixiang Shen, zhao kang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5555,7 +5555,7 @@
 
 **中文标题**: LangTime: 一种基于语言引导的通用时间序列预测模型与近端策略优化
 
-**作者**: Wenzhe Niu, Zongxia Xie, Yanru Sun et al.
+**作者**: Wenzhe Niu, Zongxia Xie, Yanru Sun, Wei He, Man Xu, Chao Hao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5575,7 +5575,7 @@
 
 **中文标题**: 一种用于复杂环境中长期动力学预测的可泛化物理增强状态空间模型
 
-**作者**: Yuchen Wang, Hongjue Zhao, Haohong Lin et al.
+**作者**: Yuchen Wang, Hongjue Zhao, Haohong Lin, Enze Xu, Lifang He, Huajie Shao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5595,7 +5595,7 @@
 
 **中文标题**: 记忆约束下的行列式估计与神经缩放定律
 
-**作者**: Siavash Ameli, Chris van der Heide, Liam Hodgkinson et al.
+**作者**: Siavash Ameli, Chris van der Heide, Liam Hodgkinson, Fred Roosta, Michael W. Mahoney
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5615,7 +5615,7 @@
 
 **中文标题**: 噪声条件对于去噪生成模型是否必要？
 
-**作者**: Qiao Sun, Zhicheng Jiang, Hanhong Zhao et al.
+**作者**: Qiao Sun, Zhicheng Jiang, Hanhong Zhao, Kaiming He
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5675,7 +5675,7 @@
 
 **中文标题**: 类别不平衡下的差分隐私：方法与实证见解
 
-**作者**: Lucas Rosenblatt, Yuliia Lut, Ethan Turok et al.
+**作者**: Lucas Rosenblatt, Yuliia Lut, Ethan Turok, Marco Avella Medina, Rachel Cummings
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5695,7 +5695,7 @@
 
 **中文标题**: LoRA-Gen：通过在线LoRA生成专门化大型语言模型
 
-**作者**: Yicheng Xiao, Lin Song, Rui Yang et al.
+**作者**: Yicheng Xiao, Lin Song, Rui Yang, Cheng Cheng, Yixiao Ge, Xiu Li, Ying Shan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5715,7 +5715,7 @@
 
 **中文标题**: 一种物理增强的深度学习框架用于分类单分子力谱数据
 
-**作者**: Cailong Hua, Sivaraman Rajaganapathy, Rebecca A Slick et al.
+**作者**: Cailong Hua, Sivaraman Rajaganapathy, Rebecca A Slick, Joseph Vavra, Joseph M. Muretta, James M. Ervasti, Murti Salapaka
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5755,7 +5755,7 @@
 
 **中文标题**: 关注这一点，而非那一点：通过自适应特征规范引导大语言模型
 
-**作者**: Tom A. Lamb, Adam Davies, Alasdair Paren et al.
+**作者**: Tom A. Lamb, Adam Davies, Alasdair Paren, Philip Torr, Francesco Pinto
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5775,7 +5775,7 @@
 
 **中文标题**: Unisolver：面向通用神经PDE求解器的PDE条件Transformer
 
-**作者**: Hang Zhou, Yuezhou Ma, Haixu Wu et al.
+**作者**: Hang Zhou, Yuezhou Ma, Haixu Wu, Haowen Wang, Mingsheng Long
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5795,7 +5795,7 @@
 
 **中文标题**: 你的模型是否足够公平？面向大语言模型的不确定性感知公平性评估
 
-**作者**: Yinong Oliver Wang, Nivedha Sivakumar, Falaah Arif Khan et al.
+**作者**: Yinong Oliver Wang, Nivedha Sivakumar, Falaah Arif Khan, Katherine Metcalf, Adam Golinski, Natalie Mackraz, Barry-John Theobald, Luca Zappella, Nicholas Apostoloff
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5815,7 +5815,7 @@
 
 **中文标题**: K²VAE: 一种基于Koopman-Kalman增强的变分自编码器用于概率时间序列预测
 
-**作者**: Xingjian Wu, Xiangfei Qiu, Hongfan Gao et al.
+**作者**: Xingjian Wu, Xiangfei Qiu, Hongfan Gao, Jilin Hu, Bin Yang, Chenjuan Guo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5835,7 +5835,7 @@
 
 **中文标题**: ExtPose: 通过扩展Vision Transformers实现稳健且连贯的姿态估计
 
-**作者**: Rongyu Chen, Li'an Zhuo, Linlin Yang et al.
+**作者**: Rongyu Chen, Li'an Zhuo, Linlin Yang, Qi WANG, Liefeng Bo, Bang Zhang, Angela Yao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5855,7 +5855,7 @@
 
 **中文标题**: SCENT：通过可扩展条件神经场实现连续科学数据的鲁棒时空学习
 
-**作者**: David Keetae Park, Xihaier Luo, Guang Zhao et al.
+**作者**: David Keetae Park, Xihaier Luo, Guang Zhao, Seungjun Lee, Miruna Oprescu, Shinjae Yoo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5895,7 +5895,7 @@
 
 **中文标题**: 分叉然后疏离：通过耦合分布学习实现线性开销的不完整多视角聚类
 
-**作者**: Shengju Yu, Yiu-ming Cheung, Siwei Wang et al.
+**作者**: Shengju Yu, Yiu-ming Cheung, Siwei Wang, Xinwang Liu, En Zhu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5915,7 +5915,7 @@
 
 **中文标题**: 建模多任务模型合并为自适应投影梯度下降
 
-**作者**: Yongxian Wei, Anke Tang, Li Shen et al.
+**作者**: Yongxian Wei, Anke Tang, Li Shen, Zixuan Hu, Chun Yuan, Xiaochun Cao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5935,7 +5935,7 @@
 
 **中文标题**: PASS：基于随机数据替换的私有属性保护
 
-**作者**: Yizhuo Chen, Chun-Fu Chen, Hsiang Hsu et al.
+**作者**: Yizhuo Chen, Chun-Fu Chen, Hsiang Hsu, Shaohan Hu, Tarek F. Abdelzaher
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5955,7 +5955,7 @@
 
 **中文标题**: TopInG: 通过持久理由过滤的拓扑可解释图学习
 
-**作者**: Cheng Xin, Fan Xu, Xin Ding et al.
+**作者**: Cheng Xin, Fan Xu, Xin Ding, Jie Gao, Jiaxin Ding
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5975,7 +5975,7 @@
 
 **中文标题**: 链接预测任务中的隐式程度偏差
 
-**作者**: Rachith Aiyappa, Xin Wang, Munjung Kim et al.
+**作者**: Rachith Aiyappa, Xin Wang, Munjung Kim, Ozgur Can Seckin, Yong-Yeol Ahn, Sadamori Kojaku
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -5995,7 +5995,7 @@
 
 **中文标题**: 正确使用自动评估：使用合成数据进行模型评估
 
-**作者**: Pierre Boyeau, Anastasios Nikolas Angelopoulos, Tianle Li et al.
+**作者**: Pierre Boyeau, Anastasios Nikolas Angelopoulos, Tianle Li, Nir Yosef, Jitendra Malik, Michael I. Jordan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6015,7 +6015,7 @@
 
 **中文标题**: SEAD：无监督的流式异常检测器集成
 
-**作者**: Saumya Gaurang Shah, Abishek Sankararaman, Balakrishnan Murali Narayanaswamy et al.
+**作者**: Saumya Gaurang Shah, Abishek Sankararaman, Balakrishnan Murali Narayanaswamy, Vikramank Singh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6035,7 +6035,7 @@
 
 **中文标题**: AutoStep：局部自适应对合式马尔可夫链蒙特卡洛方法
 
-**作者**: Tiange Liu, Nikola Surjanovic, Miguel Biron-Lattes et al.
+**作者**: Tiange Liu, Nikola Surjanovic, Miguel Biron-Lattes, Alexandre Bouchard-Cote, Trevor Campbell
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6055,7 +6055,7 @@
 
 **中文标题**: 上下文：来自语境的表现
 
-**作者**: Runtian Zhai, Kai Yang, Burak Varıcı et al.
+**作者**: Runtian Zhai, Kai Yang, Burak Varıcı, Che-Ping Tsai, J Zico Kolter, Pradeep Kumar Ravikumar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6095,7 +6095,7 @@
 
 **中文标题**: LaCache：阶梯形KV缓存实现大语言模型高效长上下文建模
 
-**作者**: Dachuan Shi, Yonggan Fu, Xiangchi Yuan et al.
+**作者**: Dachuan Shi, Yonggan Fu, Xiangchi Yuan, Zhongzhi Yu, Haoran You, Sixu Li, Xin Dong, Jan Kautz, Pavlo Molchanov, Yingyan Celine Lin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6115,7 +6115,7 @@
 
 **中文标题**: 插值神经网络-张量分解（INN-TD）：一种可扩展且可解释的大规模物理问题求解方法
 
-**作者**: Jiachen Guo, Xiaoyu Xie, Chanwook Park et al.
+**作者**: Jiachen Guo, Xiaoyu Xie, Chanwook Park, Hantao Zhang, Matthew J. Politis, Gino Domel, Wing Kam Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6155,7 +6155,7 @@
 
 **中文标题**: 基于最优分离的类别不平衡下深度主动学习改进算法
 
-**作者**: Shyam Nuggehalli, Jifan Zhang, Lalit K Jain et al.
+**作者**: Shyam Nuggehalli, Jifan Zhang, Lalit K Jain, Robert D Nowak
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6175,7 +6175,7 @@
 
 **中文标题**: 训练深度学习模型使用范数约束线性最小化预言机
 
-**作者**: Thomas Pethick, Wanyun Xie, Kimon Antonakopoulos et al.
+**作者**: Thomas Pethick, Wanyun Xie, Kimon Antonakopoulos, Zhenyu Zhu, Antonio Silveti-Falls, Volkan Cevher
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6215,7 +6215,7 @@
 
 **中文标题**: 时间差分流
 
-**作者**: Jesse Farebrother, Matteo Pirotta, Andrea Tirinzoni et al.
+**作者**: Jesse Farebrother, Matteo Pirotta, Andrea Tirinzoni, Remi Munos, Alessandro Lazaric, Ahmed Touati
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6235,7 +6235,7 @@
 
 **中文标题**: 全原子扩散变换器：分子与材料的统一生成建模
 
-**作者**: Chaitanya K. Joshi, Xiang Fu, Yi-Lun Liao et al.
+**作者**: Chaitanya K. Joshi, Xiang Fu, Yi-Lun Liao, Vahe Gharakhanyan, Benjamin Kurt Miller, Anuroop Sriram, Zachary Ward Ulissi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6295,7 +6295,7 @@
 
 **中文标题**: 训练大语言模型的内存高效随机子空间优化方法
 
-**作者**: Yiming Chen, Yuan Zhang, Yin Liu et al.
+**作者**: Yiming Chen, Yuan Zhang, Yin Liu, Kun Yuan, Zaiwen Wen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6355,7 +6355,7 @@
 
 **中文标题**: 免费获得Fisher？通过回收平方梯度累加器来近似Fisher信息矩阵
 
-**作者**: Yu Xin Li, Felix Dangel, Derek Tam et al.
+**作者**: Yu Xin Li, Felix Dangel, Derek Tam, Colin Raffel
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6375,7 +6375,7 @@
 
 **中文标题**: 自动解释大型语言模型中的数百万特征
 
-**作者**: Gonçalo Santos Paulo, Alex Troy Mallen, Caden Juang et al.
+**作者**: Gonçalo Santos Paulo, Alex Troy Mallen, Caden Juang, Nora Belrose
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6395,7 +6395,7 @@
 
 **中文标题**: 物理信息时间对齐用于自回归偏微分方程基础模型
 
-**作者**: Congcong Zhu, Xiaoyan Xu, Jiayue Han et al.
+**作者**: Congcong Zhu, Xiaoyan Xu, Jiayue Han, Jingrun Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6415,7 +6415,7 @@
 
 **中文标题**: GrokFormer：图傅里叶Kolmogorov-Arnold变换器
 
-**作者**: GuoguoAi, Guansong Pang, Hezhe Qiao et al.
+**作者**: GuoguoAi, Guansong Pang, Hezhe Qiao, YuanGao, Hui Yan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6475,7 +6475,7 @@
 
 **中文标题**: 多元因果发现的连续贝叶斯模型选择
 
-**作者**: Anish Dhir, Ruby Sedgwick, Avinash Kori et al.
+**作者**: Anish Dhir, Ruby Sedgwick, Avinash Kori, Ben Glocker, Mark van der Wilk
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6495,7 +6495,7 @@
 
 **中文标题**: 扩散模型中引导的变分控制方法
 
-**作者**: Kushagra Pandey, Farrin Marouf Sofian, Felix Draxler et al.
+**作者**: Kushagra Pandey, Farrin Marouf Sofian, Felix Draxler, Theofanis Karaletsos, Stephan Mandt
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6515,7 +6515,7 @@
 
 **中文标题**: OmniArch：构建科学计算基础模型
 
-**作者**: Tianyu Chen, Haoyi Zhou, Ying Li et al.
+**作者**: Tianyu Chen, Haoyi Zhou, Ying Li, Hao Wang, Chonghan Gao, Rongye Shi, Shanghang Zhang, Jianxin Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6535,7 +6535,7 @@
 
 **中文标题**: 理解多模态表示对齐的出现
 
-**作者**: Megan Tjandrasuwita, Chanakya Ekbote, Liu Ziyin et al.
+**作者**: Megan Tjandrasuwita, Chanakya Ekbote, Liu Ziyin, Paul Pu Liang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6555,7 +6555,7 @@
 
 **中文标题**: 大规模记忆层
 
-**作者**: Vincent-Pierre Berges, Barlas Oguz, Daniel HAZIZA et al.
+**作者**: Vincent-Pierre Berges, Barlas Oguz, Daniel HAZIZA, Wen-tau Yih, Luke Zettlemoyer, Gargi Ghosh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6595,7 +6595,7 @@
 
 **中文标题**: 释放排练在持续学习中的力量：一个理论视角
 
-**作者**: Junze Deng, Qinhang Wu, Peizhong Ju et al.
+**作者**: Junze Deng, Qinhang Wu, Peizhong Ju, Sen Lin, Yingbin Liang, Ness Shroff
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6615,7 +6615,7 @@
 
 **中文标题**: FunBO：使用FunSearch发现贝叶斯优化的获取函数
 
-**作者**: Virginia Aglietti, Ira Ktena, Jessica Schrouff et al.
+**作者**: Virginia Aglietti, Ira Ktena, Jessica Schrouff, Eleni Sgouritsa, Francisco Ruiz, Alan Malek, Alexis Bellot, Silvia Chiappa
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6635,7 +6635,7 @@
 
 **中文标题**: 图世界模型
 
-**作者**: Tao Feng, Yexin Wu, Guanyu Lin et al.
+**作者**: Tao Feng, Yexin Wu, Guanyu Lin, Jiaxuan You
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6655,7 +6655,7 @@
 
 **中文标题**: 伴随采样：通过伴随匹配实现高度可扩展的扩散采样器
 
-**作者**: Aaron J Havens, Benjamin Kurt Miller, Bing Yan et al.
+**作者**: Aaron J Havens, Benjamin Kurt Miller, Bing Yan, Carles Domingo-Enrich, Anuroop Sriram, Daniel S. Levine, Brandon M Wood, Bin Hu, Brandon Amos, Brian Karrer, Xiang Fu, Guan-Horng Liu, Ricky T. Q. Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6715,7 +6715,7 @@
 
 **中文标题**: 大型语言模型中拒绝的几何结构：概念锥与表征独立性
 
-**作者**: Tom Wollschläger, Jannes Elstner, Simon Geisler et al.
+**作者**: Tom Wollschläger, Jannes Elstner, Simon Geisler, Vincent Cohen-Addad, Stephan Günnemann, Johannes Gasteiger
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6735,7 +6735,7 @@
 
 **中文标题**: 学习工具变量表示用于部分识别治疗效果
 
-**作者**: Jonas Schweisthal, Dennis Frauen, Maresa Schröder et al.
+**作者**: Jonas Schweisthal, Dennis Frauen, Maresa Schröder, Konstantin Hess, Niki Kilbertus, Stefan Feuerriegel
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6755,7 +6755,7 @@
 
 **中文标题**: 利用有效状态大小量化记忆利用
 
-**作者**: Rom Parnichkun, Neehal Tumma, Armin W Thomas et al.
+**作者**: Rom Parnichkun, Neehal Tumma, Armin W Thomas, Alessandro Moro, Qi An, Taiji Suzuki, Atsushi Yamashita, Michael Poli, Stefano Massaroli
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6775,7 +6775,7 @@
 
 **中文标题**: 具有外在行为好奇心的多样化策略行为
 
-**作者**: Zhenglin Wan, Xingrui Yu, David Mark Bossens et al.
+**作者**: Zhenglin Wan, Xingrui Yu, David Mark Bossens, Yueming Lyu, Qing Guo, Flint Xiaofeng Fan, Yew-Soon Ong, Ivor Tsang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6795,7 +6795,7 @@
 
 **中文标题**: LOGO：通过高效偏好优化的长上下文对齐
 
-**作者**: Zecheng Tang, Zechen Sun, Juntao Li et al.
+**作者**: Zecheng Tang, Zechen Sun, Juntao Li, Qiaoming Zhu, Min Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6815,7 +6815,7 @@
 
 **中文标题**: 在观测网络数据中区分同伴直接效应与间接效应
 
-**作者**: Xiaojing Du, Jiuyong Li, Debo Cheng et al.
+**作者**: Xiaojing Du, Jiuyong Li, Debo Cheng, Lin Liu, Wentao Gao, XIONGREN CHEN, Ziqi Xu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6855,7 +6855,7 @@
 
 **中文标题**: XAttention：基于反对角评分的块稀疏注意力机制
 
-**作者**: Ruyi Xu, Guangxuan Xiao, Haofeng Huang et al.
+**作者**: Ruyi Xu, Guangxuan Xiao, Haofeng Huang, Junxian Guo, Song Han
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6875,7 +6875,7 @@
 
 **中文标题**: 使用生成神经网络测试条件均值独立性
 
-**作者**: Yi Zhang, Linjun Huang, Yun Yang et al.
+**作者**: Yi Zhang, Linjun Huang, Yun Yang, Xiaofeng Shao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6895,7 +6895,7 @@
 
 **中文标题**: 组合优化问题的偏好优化
 
-**作者**: Mingjun Pan, Guanquan Lin, You-Wei Luo et al.
+**作者**: Mingjun Pan, Guanquan Lin, You-Wei Luo, Bin Zhu, Zhien Dai, Lijun Sun, Chun Yuan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6975,7 +6975,7 @@
 
 **中文标题**: 基于智能体超网络的多智能体架构搜索
 
-**作者**: Guibin Zhang, Luyang Niu, Junfeng Fang et al.
+**作者**: Guibin Zhang, Luyang Niu, Junfeng Fang, Kun Wang, LEI BAI, Xiang Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -6995,7 +6995,7 @@
 
 **中文标题**: 对比视觉数据增强
 
-**作者**: Yu Zhou, Bingxuan Li, Tang Mohan et al.
+**作者**: Yu Zhou, Bingxuan Li, Tang Mohan, Xiaomeng Jin, Te-Lin Wu, Kuan-Hao Huang, Heng Ji, Kai-Wei Chang, Nanyun Peng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7035,7 +7035,7 @@
 
 **中文标题**: 作为检索器优化的大语言模型对齐：信息检索视角
 
-**作者**: Bowen Jin, Jinsung Yoon, Zhen Qin et al.
+**作者**: Bowen Jin, Jinsung Yoon, Zhen Qin, Ziqi Wang, Wei Xiong, Yu Meng, Jiawei Han, Sercan O Arik
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7055,7 +7055,7 @@
 
 **中文标题**: SENSEI：基础模型引导的语义探索以学习通用世界模型
 
-**作者**: Cansu Sancaktar, Christian Gumbsch, Andrii Zadaianchuk et al.
+**作者**: Cansu Sancaktar, Christian Gumbsch, Andrii Zadaianchuk, Pavel Kolev, Georg Martius
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7075,7 +7075,7 @@
 
 **中文标题**: PINNsAgent：利用大型语言模型自动求解偏微分方程代理模型
 
-**作者**: Qingpo Wuwu, Chonghan Gao, Tianyu Chen et al.
+**作者**: Qingpo Wuwu, Chonghan Gao, Tianyu Chen, Yihang Huang, Yuekai Zhang, Jianing Wang, Jianxin Li, Haoyi Zhou, Shanghang Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7115,7 +7115,7 @@
 
 **中文标题**: 谨慎迈步（一步一步）：在思考使人类表现更差的任务上，链式思维可能降低性能
 
-**作者**: Ryan Liu, Jiayi Geng, Addison J. Wu et al.
+**作者**: Ryan Liu, Jiayi Geng, Addison J. Wu, Ilia Sucholutsky, Tania Lombrozo, Thomas L. Griffiths
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7175,7 +7175,7 @@
 
 **中文标题**: AlphaPO：奖励形状对LLM对齐的重要性
 
-**作者**: Aman Gupta, Shao Tang, Qingquan Song et al.
+**作者**: Aman Gupta, Shao Tang, Qingquan Song, Sirou Zhu, Jiwoo Hong, Ankan Saha, Viral Gupta, Noah Lee, Eunki Kim, Siyu Zhu, Parag Agrawal, Natesh S. Pillai, Sathiya Keerthi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7215,7 +7215,7 @@
 
 **中文标题**: 通过刻意练习改进合成数据的缩放定律
 
-**作者**: Reyhane Askari-Hemmat, Mohammad Pezeshki, Elvis Dohmatob et al.
+**作者**: Reyhane Askari-Hemmat, Mohammad Pezeshki, Elvis Dohmatob, Florian Bordes, Pietro Astolfi, Melissa Hall, Jakob Verbeek, Michal Drozdzal, Adriana Romero-Soriano
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7275,7 +7275,7 @@
 
 **中文标题**: 理解通过受限区域的固定预测
 
-**作者**: Connor Lawless, Tsui-Wei Weng, Berk Ustun et al.
+**作者**: Connor Lawless, Tsui-Wei Weng, Berk Ustun, Madeleine Udell
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7295,7 +7295,7 @@
 
 **中文标题**: 基于字典学习的科学发现：从显微镜基础模型中提取生物学概念
 
-**作者**: Konstantin Donhauser, Kristina Ulicna, Gemma Elyse Moran et al.
+**作者**: Konstantin Donhauser, Kristina Ulicna, Gemma Elyse Moran, Aditya Ravuri, Kian Kenyon-Dean, Cian Eastwood, Jason Hartford
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7315,7 +7315,7 @@
 
 **中文标题**: 客户端协作：具有保证的效用-隐私权衡改进的灵活差分隐私联邦学习
 
-**作者**: Yuecheng Li, Lele Fu, Tong Wang et al.
+**作者**: Yuecheng Li, Lele Fu, Tong Wang, Jian Lou, Bin Chen, Lei Yang, Jian Shen, Zibin Zheng, Chuan Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7395,7 +7395,7 @@
 
 **中文标题**: 相关时间序列的关系型共形预测
 
-**作者**: Andrea Cini, Alexander Jenkins, Danilo Mandic et al.
+**作者**: Andrea Cini, Alexander Jenkins, Danilo Mandic, Cesare Alippi, Filippo Maria Bianchi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7415,7 +7415,7 @@
 
 **中文标题**: 训练软件工程智能体与验证器的SWE-Gym
 
-**作者**: Jiayi Pan, Xingyao Wang, Graham Neubig et al.
+**作者**: Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr, Yizhe Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7435,7 +7435,7 @@
 
 **中文标题**: 基于聚类的异常检测统一框架
 
-**作者**: Zeyu Fang, Ming Gu, Sheng Zhou et al.
+**作者**: Zeyu Fang, Ming Gu, Sheng Zhou, Jiawei Chen, Qiaoyu Tan, Haishuai Wang, Jiajun Bu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7455,7 +7455,7 @@
 
 **中文标题**: 一种用于高效函数学习的表达性自适应动力系统
 
-**作者**: Chuan Liu, Chunshu Wu, Ruibing Song et al.
+**作者**: Chuan Liu, Chunshu Wu, Ruibing Song, Ang Li, Ying Nian Wu, Tong Geng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7475,7 +7475,7 @@
 
 **中文标题**: 基于检索增强的语言模型用于知识感知的蛋白质编码
 
-**作者**: Jiasheng Zhang, Delvin Ce Zhang, Shuang Liang et al.
+**作者**: Jiasheng Zhang, Delvin Ce Zhang, Shuang Liang, Zhengpin Li, Rex Ying, Jie Shao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7495,7 +7495,7 @@
 
 **中文标题**: 自适应流匹配用于解析小尺度物理
 
-**作者**: Stathi Fotiadis, Noah D Brenowitz, Tomas Geffner et al.
+**作者**: Stathi Fotiadis, Noah D Brenowitz, Tomas Geffner, Yair Cohen, Michael Pritchard, Arash Vahdat, Morteza Mardani
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7515,7 +7515,7 @@
 
 **中文标题**: 面向多样化测试时适应的自举方法
 
-**作者**: Shuaicheng Niu, Guohao Chen, Peilin Zhao et al.
+**作者**: Shuaicheng Niu, Guohao Chen, Peilin Zhao, Tianyi Wang, Pengcheng Wu, Zhiqi Shen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7535,7 +7535,7 @@
 
 **中文标题**: 托卡马克等离子体稳定的多时间尺度动力学模型贝叶斯优化
 
-**作者**: Rohit Sonker, Alexandre Capone, Andrew Rothstein et al.
+**作者**: Rohit Sonker, Alexandre Capone, Andrew Rothstein, Hiro Josep Farre Kaga, Egemen Kolemen, Jeff Schneider
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7555,7 +7555,7 @@
 
 **中文标题**: 基于Hyperband的贝叶斯优化用于黑盒提示选择
 
-**作者**: Lennart Schneider, Martin Wistuba, Aaron Klein et al.
+**作者**: Lennart Schneider, Martin Wistuba, Aaron Klein, Jacek Golebiowski, Giovanni Zappella, Felice Antonio Merra
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7575,7 +7575,7 @@
 
 **中文标题**: 学习避免缺失值的预测模型
 
-**作者**: Lena Stempfle, Anton Matsson, Newton Mwai et al.
+**作者**: Lena Stempfle, Anton Matsson, Newton Mwai, Fredrik D. Johansson
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7595,7 +7595,7 @@
 
 **中文标题**: 一个波解释所有：特征归因的统一视角
 
-**作者**: Gabriel Kasmi, Amandine Brunetto, Thomas Fel et al.
+**作者**: Gabriel Kasmi, Amandine Brunetto, Thomas Fel, Jayneel Parekh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7615,7 +7615,7 @@
 
 **中文标题**: 下一个token预测的因果世界模型：在受控环境中探索GPT
 
-**作者**: Raanan Yehezkel Rohekar, Yaniv Gurwicz, Sungduk Yu et al.
+**作者**: Raanan Yehezkel Rohekar, Yaniv Gurwicz, Sungduk Yu, Estelle Aflalo, Vasudev Lal
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7635,7 +7635,7 @@
 
 **中文标题**: Unifews：高效图神经网络需要更少的操作
 
-**作者**: Ningyi Liao, Zihao Yu, Ruixiao Zeng et al.
+**作者**: Ningyi Liao, Zihao Yu, Ruixiao Zeng, Siqiang Luo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7675,7 +7675,7 @@
 
 **中文标题**: FIC-TSC：基于Fisher信息约束的时间序列分类学习
 
-**作者**: Xiwen Chen, Wenhui Zhu, Peijie Qiu et al.
+**作者**: Xiwen Chen, Wenhui Zhu, Peijie Qiu, Hao Wang, Huayu Li, ZIHAN LI, Yalin Wang, Aristeidis Sotiras, Abolfazl Razi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7715,7 +7715,7 @@
 
 **中文标题**: 约束信念更新解释Transformer表征中的几何结构
 
-**作者**: Mateusz Piotrowski, Paul M. Riechers, Daniel Filan et al.
+**作者**: Mateusz Piotrowski, Paul M. Riechers, Daniel Filan, Adam Shai
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7755,7 +7755,7 @@
 
 **中文标题**: 先分区，后嵌入：基于拉普拉斯的特征分区用于高维数据的精细嵌入和可视化
 
-**作者**: Erez Peterfreund, Ofir Lindenbaum, Yuval Kluger et al.
+**作者**: Erez Peterfreund, Ofir Lindenbaum, Yuval Kluger, Boris Landa
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7795,7 +7795,7 @@
 
 **中文标题**: 带专家知识约束的可信多视图分类
 
-**作者**: Xinyan Liang, Shijie Wang, Yuhua Qian et al.
+**作者**: Xinyan Liang, Shijie Wang, Yuhua Qian, Qian Guo, Liang Du, Bingbing Jiang, Tingjin Luo, Feijiang Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7815,7 +7815,7 @@
 
 **中文标题**: 利用非结构化稀疏性加速面向边缘的线性循环神经网络
 
-**作者**: Alessandro Pierro, Steven Abreu, Jonathan Timcheck et al.
+**作者**: Alessandro Pierro, Steven Abreu, Jonathan Timcheck, Philipp Stratmann, Andreas Wild, Sumit Bam Shrestha
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7855,7 +7855,7 @@
 
 **中文标题**: 从RAG到记忆：大型语言模型的非参数持续学习
 
-**作者**: Bernal Jiménez Gutiérrez, Yiheng Shu, Weijian Qi et al.
+**作者**: Bernal Jiménez Gutiérrez, Yiheng Shu, Weijian Qi, Sizhe Zhou, Yu Su
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7895,7 +7895,7 @@
 
 **中文标题**: 上下文学习何时能泛化到任务分布之外？
 
-**作者**: Chase Goddard, Lindsay M. Smith, Vudtiwat Ngampruetikorn et al.
+**作者**: Chase Goddard, Lindsay M. Smith, Vudtiwat Ngampruetikorn, David J. Schwab
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7915,7 +7915,7 @@
 
 **中文标题**: 部分可观察辅助游戏中的观察干扰
 
-**作者**: Scott Emmons, Caspar Oesterheld, Vincent Conitzer et al.
+**作者**: Scott Emmons, Caspar Oesterheld, Vincent Conitzer, Stuart Russell
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7935,7 +7935,7 @@
 
 **中文标题**: PENCIL: 短记忆中的长思考
 
-**作者**: Chenxiao Yang, Nathan Srebro, David McAllester et al.
+**作者**: Chenxiao Yang, Nathan Srebro, David McAllester, Zhiyuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -7955,7 +7955,7 @@
 
 **中文标题**: AdaDecode：使用自适应层并行加速大语言模型解码
 
-**作者**: Zhepei Wei, Wei-Lin Chen, Xinyu Zhu et al.
+**作者**: Zhepei Wei, Wei-Lin Chen, Xinyu Zhu, Yu Meng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8015,7 +8015,7 @@
 
 **中文标题**: CROW：通过内部一致性正则化消除大型语言模型中的后门
 
-**作者**: Nay Myat Min, Long H. Pham, Yige Li et al.
+**作者**: Nay Myat Min, Long H. Pham, Yige Li, Jun Sun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8035,7 +8035,7 @@
 
 **中文标题**: Tensor-Var: 高效四维变分数据同化
 
-**作者**: Yiming Yang, Xiaoyuan Cheng, Daniel Giles et al.
+**作者**: Yiming Yang, Xiaoyuan Cheng, Daniel Giles, Sibo Cheng, Yi He, Xiao Xue, Boli Chen, Yukun Hu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8055,7 +8055,7 @@
 
 **中文标题**: 最大总相关性强化学习
 
-**作者**: Bang You, Puze Liu, Huaping Liu et al.
+**作者**: Bang You, Puze Liu, Huaping Liu, Jan Peters, Oleg Arenz
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8095,7 +8095,7 @@
 
 **中文标题**: 历史引导的视频扩散
 
-**作者**: Kiwhan Song, Boyuan Chen, Max Simchowitz et al.
+**作者**: Kiwhan Song, Boyuan Chen, Max Simchowitz, Yilun Du, Russ Tedrake, Vincent Sitzmann
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8135,7 +8135,7 @@
 
 **中文标题**: DOLPHIN：可扩展神经符号学习的可编程框架
 
-**作者**: Aaditya Naik, Jason Liu, Claire Wang et al.
+**作者**: Aaditya Naik, Jason Liu, Claire Wang, Amish Sethi, Saikat Dutta, Mayur Naik, Eric Wong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8155,7 +8155,7 @@
 
 **中文标题**: EARTH：具有连续疾病传播图的流行病学感知神经ODE
 
-**作者**: Guancheng Wan, Zewen Liu, Xiaojun Shan et al.
+**作者**: Guancheng Wan, Zewen Liu, Xiaojun Shan, Max SY Lau, B. Aditya Prakash, Wei Jin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8195,7 +8195,7 @@
 
 **中文标题**: 生成式建模重塑监督学习：通过预测一致性学习实现标签重利用
 
-**作者**: Yang Li, Jiale Ma, Yebin Yang et al.
+**作者**: Yang Li, Jiale Ma, Yebin Yang, Qitian Wu, Hongyuan Zha, Junchi Yan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8215,7 +8215,7 @@
 
 **中文标题**: CLOVER：跨层正交向量剪枝
 
-**作者**: Fanxu Meng, Pingzhi Tang, Fan Jiang et al.
+**作者**: Fanxu Meng, Pingzhi Tang, Fan Jiang, Muhan Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8235,7 +8235,7 @@
 
 **中文标题**: 外置扩散采样：生成模型潜在空间中的高效后验推断
 
-**作者**: Siddarth Venkatraman, Mohsin Hasan, Minsu Kim et al.
+**作者**: Siddarth Venkatraman, Mohsin Hasan, Minsu Kim, Luca Scimeca, Marcin Sendera, Yoshua Bengio, Glen Berseth, Nikolay Malkin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8275,7 +8275,7 @@
 
 **中文标题**: 三思而后行：用于大规模决策的LLM与强化学习协同演化框架
 
-**作者**: Xu Wan, Wenyue Xu, Chao Yang et al.
+**作者**: Xu Wan, Wenyue Xu, Chao Yang, Mingyang Sun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8295,7 +8295,7 @@
 
 **中文标题**: 深度Sturm–Liouville：从基于样本到可学习正交基函数的一维正则化
 
-**作者**: David Vigouroux, Joseba Dalmau, Louis Béthune et al.
+**作者**: David Vigouroux, Joseba Dalmau, Louis Béthune, Victor Boutin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8315,7 +8315,7 @@
 
 **中文标题**: 迈向多模态表征学习的因果完备原因
 
-**作者**: Jingyao Wang, Siyu Zhao, Wenwen Qiang et al.
+**作者**: Jingyao Wang, Siyu Zhao, Wenwen Qiang, Jiangmeng Li, Changwen Zheng, Fuchun Sun, Hui Xiong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8335,7 +8335,7 @@
 
 **中文标题**: 多项式Stein差异用于评估矩收敛
 
-**作者**: Narayan Srinivasan, Matthew Sutton, Christopher Drovandi et al.
+**作者**: Narayan Srinivasan, Matthew Sutton, Christopher Drovandi, Leah F South
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8375,7 +8375,7 @@
 
 **中文标题**: 消除长宽比偏差的神经网络谱分析
 
-**作者**: Yuanzhe Hu, Kinshuk Goel, Vlad Killiakov et al.
+**作者**: Yuanzhe Hu, Kinshuk Goel, Vlad Killiakov, Yaoqing Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8395,7 +8395,7 @@
 
 **中文标题**: 非自然语言对大型语言模型而言不是缺陷而是特征
 
-**作者**: Keyu Duan, Yiran Zhao, Zhili Feng et al.
+**作者**: Keyu Duan, Yiran Zhao, Zhili Feng, Jinjie Ni, Tianyu Pang, Qian Liu, Tianle Cai, Longxu Dou, Kenji Kawaguchi, Anirudh Goyal, J Zico Kolter, Michael Qizhe Shieh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8415,7 +8415,7 @@
 
 **中文标题**: 从辩论到均衡：基于贝叶斯纳什均衡的信念驱动多智能体大语言模型推理
 
-**作者**: Xie Yi, Zhanke Zhou, Chentao Cao et al.
+**作者**: Xie Yi, Zhanke Zhou, Chentao Cao, Qiyu Niu, Tongliang Liu, Bo Han
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8435,7 +8435,7 @@
 
 **中文标题**: 完全异方差计数回归：深度双泊松网络
 
-**作者**: Spencer Young, Porter Jenkins, Longchao Da et al.
+**作者**: Spencer Young, Porter Jenkins, Longchao Da, Jeff Dotson, Hua Wei
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8455,7 +8455,7 @@
 
 **中文标题**: 决策混合器：通过动态令牌选择集成长期和局部依赖关系用于决策
 
-**作者**: Hongling Zheng, Li Shen, Yong Luo et al.
+**作者**: Hongling Zheng, Li Shen, Yong Luo, Deheng Ye, Bo Du, Jialie Shen, Dacheng Tao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8475,7 +8475,7 @@
 
 **中文标题**: 用于蛋白质序列生成的语言模型编码扩散
 
-**作者**: Viacheslav Meshchaninov, Pavel Strashnov, Andrey Shevtsov et al.
+**作者**: Viacheslav Meshchaninov, Pavel Strashnov, Andrey Shevtsov, Fedor Nikolaev, Nikita Ivanisenko, Olga Kardymon, Dmitry Vetrov
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8575,7 +8575,7 @@
 
 **中文标题**: GCAL：适应演化域漂移的图模型
 
-**作者**: Ziyue Qiao, Qianyi Cai, Hao Dong et al.
+**作者**: Ziyue Qiao, Qianyi Cai, Hao Dong, Jiawei Gu, Pengyang Wang, Meng Xiao, Xiao Luo, Hui Xiong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8595,7 +8595,7 @@
 
 **中文标题**: X-Hacking：误导性AutoML的威胁
 
-**作者**: Rahul Sharma, Sumantrak Mukherjee, Andrea Sipka et al.
+**作者**: Rahul Sharma, Sumantrak Mukherjee, Andrea Sipka, Eyke Hüllermeier, Sebastian Josef Vollmer, Sergey Redyuk, David Antony Selby
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8615,7 +8615,7 @@
 
 **中文标题**: 几何信息驱动的神经网络
 
-**作者**: Arturs Berzins, Andreas Radler, Eric Volkmann et al.
+**作者**: Arturs Berzins, Andreas Radler, Eric Volkmann, Sebastian Sanokowski, Sepp Hochreiter, Johannes Brandstetter
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8655,7 +8655,7 @@
 
 **中文标题**: 通过执行推理：统一过程与结果奖励用于代码生成
 
-**作者**: Zhuohao Yu, Weizheng Gu, Yidong Wang et al.
+**作者**: Zhuohao Yu, Weizheng Gu, Yidong Wang, Xingru Jiang, Zhengran Zeng, Jindong Wang, Wei Ye, Shikun Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8675,7 +8675,7 @@
 
 **中文标题**: 面向扩散策略的高效在线强化学习
 
-**作者**: Haitong Ma, Tianyi Chen, Kai Wang et al.
+**作者**: Haitong Ma, Tianyi Chen, Kai Wang, Na Li, Bo Dai
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8695,7 +8695,7 @@
 
 **中文标题**: 基于层级神经表示的可控数据生成
 
-**作者**: Sheyang Tang, Xiaoyu Xu, Jiayan Qiu et al.
+**作者**: Sheyang Tang, Xiaoyu Xu, Jiayan Qiu, Zhou Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8715,7 +8715,7 @@
 
 **中文标题**: 模型引导：使用参考模型学习改善泛化界限和缩放定律
 
-**作者**: Xiyuan Wei, Ming Lin, Fanjiang Ye et al.
+**作者**: Xiyuan Wei, Ming Lin, Fanjiang Ye, Fengguang Song, Liangliang Cao, My T. Thai, Tianbao Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8735,7 +8735,7 @@
 
 **中文标题**: Proxy-FDA：基于代理的特征分布对齐，用于微调视觉基础模型而不遗忘
 
-**作者**: Chen Huang, Skyler Seto, Hadi Pouransari et al.
+**作者**: Chen Huang, Skyler Seto, Hadi Pouransari, Mehrdad Farajtabar, Raviteja Vemulapalli, Fartash Faghri, Oncel Tuzel, Barry-John Theobald, Joshua M. Susskind
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8775,7 +8775,7 @@
 
 **中文标题**: 回归而非猜测：面向语言模型数字令牌的类回归损失
 
-**作者**: Jonas Zausinger, Lars Pennig, Anamarija Kozina et al.
+**作者**: Jonas Zausinger, Lars Pennig, Anamarija Kozina, Sean Sdahl, Julian Sikora, Adrian Dendorfer, Timofey Kuznetsov, Mohamad Hagog, Nina Wiedemann, Kacper Chlodny, Vincent Limbach, Anna Ketteler, Thorben Prein, Vishwa Mohan Singh, Michael Danziger, Jannis Born
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8795,7 +8795,7 @@
 
 **中文标题**: 扩展稀疏特征电路以研究上下文学习
 
-**作者**: Dmitrii Kharlapenko, Stepan Shabalin, Arthur Conmy et al.
+**作者**: Dmitrii Kharlapenko, Stepan Shabalin, Arthur Conmy, Neel Nanda
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8815,7 +8815,7 @@
 
 **中文标题**: 基于Shapley值回归的预测方法
 
-**作者**: Amr Alkhatib, Roman Bresson, Henrik Boström et al.
+**作者**: Amr Alkhatib, Roman Bresson, Henrik Boström, Michalis Vazirgiannis
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8835,7 +8835,7 @@
 
 **中文标题**: DiffusionVLA：通过统一扩散和自回归扩展机器人基础模型
 
-**作者**: Junjie Wen, Yichen Zhu, Minjie Zhu et al.
+**作者**: Junjie Wen, Yichen Zhu, Minjie Zhu, Zhibin Tang, Jinming Li, Zhongyi Zhou, Xiaoyu Liu, Chaomin Shen, Yaxin Peng, Feifei Feng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8855,7 +8855,7 @@
 
 **中文标题**: HashAttention: 用于更快推理的语义稀疏性
 
-**作者**: Aditya Desai, Shuo Yang, Alejandro Cuadron et al.
+**作者**: Aditya Desai, Shuo Yang, Alejandro Cuadron, Matei Zaharia, Joseph E. Gonzalez, Ion Stoica
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8875,7 +8875,7 @@
 
 **中文标题**: Domain2Vec: 无需训练即可找到最佳数据混合的数据集向量化方法
 
-**作者**: Mozhi Zhang, Howe Tissue, Lu Wang et al.
+**作者**: Mozhi Zhang, Howe Tissue, Lu Wang, Xipeng Qiu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8915,7 +8915,7 @@
 
 **中文标题**: 基于Transformer的时空反事实结果估计
 
-**作者**: He Li, Haoang Chi, Mingyu Liu et al.
+**作者**: He Li, Haoang Chi, Mingyu Liu, Wanrong Huang, Liyang Xu, Wenjing Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8935,7 +8935,7 @@
 
 **中文标题**: RealRAG: 通过自反思对比学习的检索增强真实图像生成
 
-**作者**: Yuanhuiyi Lyu, Xu Zheng, Lutao Jiang et al.
+**作者**: Yuanhuiyi Lyu, Xu Zheng, Lutao Jiang, Yibo Yan, Xin Zou, Huiyu Zhou, Linfeng Zhang, Xuming Hu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -8955,7 +8955,7 @@
 
 **中文标题**: 具有可证明性和实用性的超梯度下降在线学习率自适应方法
 
-**作者**: Ya-Chi Chu, Wenzhi Gao, Yinyu Ye et al.
+**作者**: Ya-Chi Chu, Wenzhi Gao, Yinyu Ye, Madeleine Udell
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9075,7 +9075,7 @@
 
 **中文标题**: 完全树空间有利于数据高效的链接预测
 
-**作者**: Chi Gao, Lukai Li, Yancheng Zhou et al.
+**作者**: Chi Gao, Lukai Li, Yancheng Zhou, Shangqi Guo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9135,7 +9135,7 @@
 
 **中文标题**: 上下文学习作为条件联想记忆检索
 
-**作者**: Weimin Wu, Teng-Yun Hsiao, Jerry Yao-Chieh Hu et al.
+**作者**: Weimin Wu, Teng-Yun Hsiao, Jerry Yao-Chieh Hu, Wenxin Zhang, Han Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9155,7 +9155,7 @@
 
 **中文标题**: 使用结构化矩阵定制Softmax注意力的归纳偏置
 
-**作者**: Yilun Kuang, Noah Amsel, Sanae Lotfi et al.
+**作者**: Yilun Kuang, Noah Amsel, Sanae Lotfi, Shikai Qiu, Andres Potapczynski, Andrew Gordon Wilson
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9175,7 +9175,7 @@
 
 **中文标题**: SToFM：一种面向空间转录组学的多尺度基础模型
 
-**作者**: Suyuan Zhao, YIZHEN LUO, Ganbo Yang et al.
+**作者**: Suyuan Zhao, YIZHEN LUO, Ganbo Yang, Yan Zhong, Hao Zhou, Zaiqing Nie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9215,7 +9215,7 @@
 
 **中文标题**: DEFAME: 基于动态证据的多模态专家事实验证
 
-**作者**: Tobias Braun, Mark Rothermel, Marcus Rohrbach et al.
+**作者**: Tobias Braun, Mark Rothermel, Marcus Rohrbach, Anna Rohrbach
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9235,7 +9235,7 @@
 
 **中文标题**: 通过学习语言模型嵌入实现通用离线黑箱优化
 
-**作者**: Rong-Xi Tan, Ming Chen, Ke Xue et al.
+**作者**: Rong-Xi Tan, Ming Chen, Ke Xue, Yao Wang, Yaoyuan Wang, Fu Sheng, Chao Qian
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9255,7 +9255,7 @@
 
 **中文标题**: Raptor: 利用预训练2D基础模型的可扩展无训练嵌入方法用于3D医学体积
 
-**作者**: Ulzee An, Moonseong Jeong, Simon Austin Lee et al.
+**作者**: Ulzee An, Moonseong Jeong, Simon Austin Lee, Aditya Gorla, Yuzhe Yang, Sriram Sankararaman
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9275,7 +9275,7 @@
 
 **中文标题**: 对抗性合作合理化：即使在干净数据集中虚假相关性的风险
 
-**作者**: Wei Liu, Zhongyu Niu, Lang Gao et al.
+**作者**: Wei Liu, Zhongyu Niu, Lang Gao, Zhiying Deng, Jun Wang, Haozhao Wang, Ruixuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9295,7 +9295,7 @@
 
 **中文标题**: 基于价值的深度强化学习的可预测扩展
 
-**作者**: Oleh Rybkin, Michal Nauman, Preston Fu et al.
+**作者**: Oleh Rybkin, Michal Nauman, Preston Fu, Charlie Victor Snell, Pieter Abbeel, Sergey Levine, Aviral Kumar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9315,7 +9315,7 @@
 
 **中文标题**: 基于去噪模型的空间推理
 
-**作者**: Christopher Wewer, Bartlomiej Pogodzinski, Bernt Schiele et al.
+**作者**: Christopher Wewer, Bartlomiej Pogodzinski, Bernt Schiele, Jan Eric Lenssen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9335,7 +9335,7 @@
 
 **中文标题**: 一种通用的基于表示的多源域自适应方法
 
-**作者**: Ignavier Ng, Yan Li, Zijian Li et al.
+**作者**: Ignavier Ng, Yan Li, Zijian Li, Yujia Zheng, Guangyi Chen, Kun Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9355,7 +9355,7 @@
 
 **中文标题**: AutoCATE：端到端自动处理效应估计
 
-**作者**: Toon Vanderschueren, Tim Verdonck, Mihaela van der Schaar et al.
+**作者**: Toon Vanderschueren, Tim Verdonck, Mihaela van der Schaar, Wouter Verbeke
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9375,7 +9375,7 @@
 
 **中文标题**: AlphaDPO：自适应奖励边界的直接偏好优化
 
-**作者**: Junkang Wu, Xue Wang, Zhengyi Yang et al.
+**作者**: Junkang Wu, Xue Wang, Zhengyi Yang, Jiancan Wu, Jinyang Gao, Bolin Ding, Xiang Wang, Xiangnan He
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9415,7 +9415,7 @@
 
 **中文标题**: SDP-CROWN：结合半定规划紧致性的高效神经网络验证边界传播方法
 
-**作者**: Hong-Ming Chiu, Hao Chen, Huan Zhang et al.
+**作者**: Hong-Ming Chiu, Hao Chen, Huan Zhang, Richard Y. Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9435,7 +9435,7 @@
 
 **中文标题**: Moirai-MoE：使用稀疏混合专家增强时间序列基础模型
 
-**作者**: Xu Liu, Juncheng Liu, Gerald Woo et al.
+**作者**: Xu Liu, Juncheng Liu, Gerald Woo, Taha Aksu, Yuxuan Liang, Roger Zimmermann, Chenghao Liu, Junnan Li, Silvio Savarese, Caiming Xiong, Doyen Sahoo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9455,7 +9455,7 @@
 
 **中文标题**: 使用保形预测增强对抗鲁棒性：一个保证模型可靠性的框架
 
-**作者**: Jie Bao, Chuangyin Dang, Rui Luo et al.
+**作者**: Jie Bao, Chuangyin Dang, Rui Luo, Hanwei Zhang, Zhixin Zhou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9475,7 +9475,7 @@
 
 **中文标题**: 真相在哪里？在连续世界中混淆的风险
 
-**作者**: Florian Peter Busch, Roshni Ramanna Kamath, Rupert Mitchell et al.
+**作者**: Florian Peter Busch, Roshni Ramanna Kamath, Rupert Mitchell, Wolfgang Stammer, Kristian Kersting, Martin Mundt
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9495,7 +9495,7 @@
 
 **中文标题**: 傅里叶位置嵌入：增强注意力周期性扩展以实现长度泛化
 
-**作者**: Ermo Hua, Che Jiang, Xingtai Lv et al.
+**作者**: Ermo Hua, Che Jiang, Xingtai Lv, Kaiyan Zhang, Youbang Sun, Yuchen Fan, Xuekai Zhu, Biqing Qi, Ning Ding, Bowen Zhou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9515,7 +9515,7 @@
 
 **中文标题**: 用于连续控制深度强化学习规模化的遗忘与增长策略
 
-**作者**: Zilin Kang, Chenyuan Hu, Yu Luo et al.
+**作者**: Zilin Kang, Chenyuan Hu, Yu Luo, Zhecheng Yuan, Ruijie Zheng, Huazhe Xu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9535,7 +9535,7 @@
 
 **中文标题**: Data-Juicer沙盒：用于多模态数据-模型协同开发的反馈驱动套件
 
-**作者**: Daoyuan Chen, Haibin Wang, Yilun Huang et al.
+**作者**: Daoyuan Chen, Haibin Wang, Yilun Huang, Ce Ge, Yaliang Li, Bolin Ding, Jingren Zhou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9555,7 +9555,7 @@
 
 **中文标题**: 使用LLM生成代码的图编辑距离与节点对齐方法
 
-**作者**: Samidha Verma, Arushi Goyal, Ananya Mathur et al.
+**作者**: Samidha Verma, Arushi Goyal, Ananya Mathur, Ankit Anand, Sayan Ranu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9595,7 +9595,7 @@
 
 **中文标题**: xLSTM 7B：一种用于快速高效推理的循环大语言模型
 
-**作者**: Maximilian Beck, Korbinian Pöppel, Phillip Lippe et al.
+**作者**: Maximilian Beck, Korbinian Pöppel, Phillip Lippe, Richard Kurle, Patrick M Blies, Günter Klambauer, Sebastian Böck, Sepp Hochreiter
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9615,7 +9615,7 @@
 
 **中文标题**: 人类认知启发的分层模糊学习机
 
-**作者**: Junbiao Cui, Qin Yue, Jianqing Liang et al.
+**作者**: Junbiao Cui, Qin Yue, Jianqing Liang, Jiye Liang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9635,7 +9635,7 @@
 
 **中文标题**: 用于不确定性量化的在线差分隐私共形预测
 
-**作者**: Qiangqiang Zhang, Ting Li, Xinwei Feng et al.
+**作者**: Qiangqiang Zhang, Ting Li, Xinwei Feng, Xiaodong Yan, Jinhan Xie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9655,7 +9655,7 @@
 
 **中文标题**: 利用归一化流的反事实对比学习用于鲁棒治疗效果估计
 
-**作者**: Jiaxuan Zhang, Emadeldeen Eldele, Fuyuan CAO et al.
+**作者**: Jiaxuan Zhang, Emadeldeen Eldele, Fuyuan CAO, Yang Wang, Xiaoli Li, Jiye Liang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9675,7 +9675,7 @@
 
 **中文标题**: 数据驱动的工具变量选择方法用于加性非线性、常数效应模型
 
-**作者**: Xichen Guo, Feng Xie, Yan Zeng et al.
+**作者**: Xichen Guo, Feng Xie, Yan Zeng, Hao Zhang, Zhi Geng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9695,7 +9695,7 @@
 
 **中文标题**: 在学中适应：针对科学问题对大语言模型进行工具使用适应的底层
 
-**作者**: Bohan Lyu, Yadi Cao, Duncan Watson-Parris et al.
+**作者**: Bohan Lyu, Yadi Cao, Duncan Watson-Parris, Leon Bergen, Taylor Berg-Kirkpatrick, Rose Yu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9715,7 +9715,7 @@
 
 **中文标题**: 通过层次差分蒸馏将视频语言模型扩展到10K帧
 
-**作者**: Chuanqi Cheng, Jian Guan, Wei Wu et al.
+**作者**: Chuanqi Cheng, Jian Guan, Wei Wu, Rui Yan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9735,7 +9735,7 @@
 
 **中文标题**: 通过主动学习增强治疗效果估计：反事实覆盖视角
 
-**作者**: Hechuan Wen, Tong Chen, Mingming Gong et al.
+**作者**: Hechuan Wen, Tong Chen, Mingming Gong, Li Kheng Chai, Shazia Sadiq, Hongzhi Yin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9755,7 +9755,7 @@
 
 **中文标题**: 理解多模态大语言模型在分布偏移下的表现：一种信息论方法
 
-**作者**: Changdae Oh, Zhen Fang, Shawn Im et al.
+**作者**: Changdae Oh, Zhen Fang, Shawn Im, Xuefeng Du, Yixuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9775,7 +9775,7 @@
 
 **中文标题**: IMTS值得时间×通道块：用于不规则多变量时间序列预测的视觉掩码自编码器
 
-**作者**: Zhangyi Hu, Jiemin Wu, Hua XU et al.
+**作者**: Zhangyi Hu, Jiemin Wu, Hua XU, Mingqian Liao, Ninghui Feng, Bo Gao, Songning Lai, Yutao Yue
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9815,7 +9815,7 @@
 
 **中文标题**: 多模态表示崩溃的深入探讨
 
-**作者**: Abhra Chaudhuri, Anjan Dutta, Tu Bui et al.
+**作者**: Abhra Chaudhuri, Anjan Dutta, Tu Bui, Serban Georgescu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9835,7 +9835,7 @@
 
 **中文标题**: 基于状态空间模型的子序列物理信息学习
 
-**作者**: Chenhui Xu, Dancheng Liu, Yuting Hu et al.
+**作者**: Chenhui Xu, Dancheng Liu, Yuting Hu, Jiajie Li, Ruiyang Qin, Qingxiao Zheng, Jinjun Xiong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9855,7 +9855,7 @@
 
 **中文标题**: 屏蔽扩散：使用稀疏排斥生成新颖多样化图像
 
-**作者**: Michael Kirchhof, James Thornton, Louis Béthune et al.
+**作者**: Michael Kirchhof, James Thornton, Louis Béthune, Pierre Ablin, Eugene Ndiaye, marco cuturi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9875,7 +9875,7 @@
 
 **中文标题**: 从次优历史数据中进行上下文强化学习
 
-**作者**: Juncheng Dong, Moyang Guo, Ethan X Fang et al.
+**作者**: Juncheng Dong, Moyang Guo, Ethan X Fang, Zhuoran Yang, Vahid Tarokh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9895,7 +9895,7 @@
 
 **中文标题**: "为什么会有肿瘤？"：告诉我原因，展示证据
 
-**作者**: Mengmeng Ma, Tang Li, Yunxiang Peng et al.
+**作者**: Mengmeng Ma, Tang Li, Yunxiang Peng, Lu Lin, Volkan Beylergil, Binsheng Zhao, Oguz Akin, Xi Peng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9975,7 +9975,7 @@
 
 **中文标题**: 基于流匹配的柔性条件蛋白质结构设计
 
-**作者**: Vsevolod Viliuga, Leif Seute, Nicolas Wolf et al.
+**作者**: Vsevolod Viliuga, Leif Seute, Nicolas Wolf, Simon Wagner, Arne Elofsson, Jan Stühmer, Frauke Gräter
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -9995,7 +9995,7 @@
 
 **中文标题**: QuEst：利用模型预测增强基于分位数的分布度量估计
 
-**作者**: Zhun Deng, Thomas P Zollo, Benjamin Eyre et al.
+**作者**: Zhun Deng, Thomas P Zollo, Benjamin Eyre, Amogh Inamdar, David Madras, Richard Zemel
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10015,7 +10015,7 @@
 
 **中文标题**: 探索微调提升视觉语言模型视觉认知能力的极限
 
-**作者**: Luca M. Schulze Buschoff, Konstantinos Voudouris, Elif Akata et al.
+**作者**: Luca M. Schulze Buschoff, Konstantinos Voudouris, Elif Akata, Matthias Bethge, Joshua B. Tenenbaum, Eric Schulz
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10035,7 +10035,7 @@
 
 **中文标题**: 专家汤：通过参数平均预训练专业化模型
 
-**作者**: Pierre Ablin, Angelos Katharopoulos, Skyler Seto et al.
+**作者**: Pierre Ablin, Angelos Katharopoulos, Skyler Seto, David Grangier
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10055,7 +10055,7 @@
 
 **中文标题**: DIME：基于扩散的最大熵强化学习
 
-**作者**: Onur Celik, Zechu Li, Denis Blessing et al.
+**作者**: Onur Celik, Zechu Li, Denis Blessing, Ge Li, Daniel Palenicek, Jan Peters, Georgia Chalvatzaki, Gerhard Neumann
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10075,7 +10075,7 @@
 
 **中文标题**: 通过近似因子分解克服强化学习中的维度灾难
 
-**作者**: Chenbei Lu, Laixi Shi, Zaiwei Chen et al.
+**作者**: Chenbei Lu, Laixi Shi, Zaiwei Chen, Chenye Wu, Adam Wierman
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10135,7 +10135,7 @@
 
 **中文标题**: 一叶知秋：基于遮挡的带有语义感知视图的对比学习用于高效视觉表征
 
-**作者**: Xiaoyu Yang, Lijian Xu, Hongsheng Li et al.
+**作者**: Xiaoyu Yang, Lijian Xu, Hongsheng Li, Shaoting Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10155,7 +10155,7 @@
 
 **中文标题**: 通过小波基表征增强时间序列预测的基础模型
 
-**作者**: Luca Masserano, Abdul Fatir Ansari, Boran Han et al.
+**作者**: Luca Masserano, Abdul Fatir Ansari, Boran Han, Xiyuan Zhang, Christos Faloutsos, Michael W. Mahoney, Andrew Gordon Wilson, Youngsuk Park, Syama Sundar Rangapuram, Danielle C. Maddix, Bernie Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10175,7 +10175,7 @@
 
 **中文标题**: 多变量共形选择
 
-**作者**: Tian Bai, Yue Zhao, Xiang Yu et al.
+**作者**: Tian Bai, Yue Zhao, Xiang Yu, Archer Y. Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10195,7 +10195,7 @@
 
 **中文标题**: 论Transformer中位置偏见的产生
 
-**作者**: Xinyi Wu, Yifei Wang, Stefanie Jegelka et al.
+**作者**: Xinyi Wu, Yifei Wang, Stefanie Jegelka, Ali Jadbabaie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10235,7 +10235,7 @@
 
 **中文标题**: LapSum：一种可区分所有排序、选择和Top-k的统一方法
 
-**作者**: Łukasz Struski, Michal B. Bednarczyk, Igor T. Podolak et al.
+**作者**: Łukasz Struski, Michal B. Bednarczyk, Igor T. Podolak, Jacek Tabor
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10255,7 +10255,7 @@
 
 **中文标题**: 事件序列中的共形异常检测
 
-**作者**: Shuai Zhang, Chuan Zhou, Yang Liu et al.
+**作者**: Shuai Zhang, Chuan Zhou, Yang Liu, Peng Zhang, Xixun Lin, Shirui Pan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10275,7 +10275,7 @@
 
 **中文标题**: 瘦身肥尾：面向自适应时间序列建模的变形流
 
-**作者**: Tianyu Liu, Kai Sun, Fuchun Sun et al.
+**作者**: Tianyu Liu, Kai Sun, Fuchun Sun, Yu Luo, Yuanlong Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10295,7 +10295,7 @@
 
 **中文标题**: HealthGPT：一种通过异构知识适应统一理解和生成的医学大型视觉语言模型
 
-**作者**: Tianwei Lin, Wenqiao Zhang, Sijing Li et al.
+**作者**: Tianwei Lin, Wenqiao Zhang, Sijing Li, Yuqian Yuan, Binhe Yu, Haoyuan Li, Wanggui He, Hao Jiang, Mengze Li, Song xiaohui, Siliang Tang, Jun Xiao, Hui Lin, Yueting Zhuang, Beng Chin Ooi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10315,7 +10315,7 @@
 
 **中文标题**: 指令跟随剪枝用于大型语言模型
 
-**作者**: Bairu Hou, Qibin Chen, Jianyu Wang et al.
+**作者**: Bairu Hou, Qibin Chen, Jianyu Wang, Guoli Yin, Chong Wang, Nan Du, Ruoming Pang, Shiyu Chang, Tao Lei
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10335,7 +10335,7 @@
 
 **中文标题**: 蒙特卡洛树扩散用于系统2规划
 
-**作者**: Jaesik Yoon, Hyeonseo Cho, Doojin Baek et al.
+**作者**: Jaesik Yoon, Hyeonseo Cho, Doojin Baek, Yoshua Bengio, Sungjin Ahn
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10355,7 +10355,7 @@
 
 **中文标题**: 通过框架传递的层次等变策略
 
-**作者**: Haibo Zhao, Dian Wang, Yizhe Zhu et al.
+**作者**: Haibo Zhao, Dian Wang, Yizhe Zhu, Xupeng Zhu, Owen Lewis Howell, Linfeng Zhao, Yaoyao Qian, Robin Walters, Robert Platt
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10375,7 +10375,7 @@
 
 **中文标题**: 用于政策学习的多治疗双重稳健融合
 
-**作者**: Ke Zhu, Jianing Chu, Ilya Lipkovich et al.
+**作者**: Ke Zhu, Jianing Chu, Ilya Lipkovich, Wenyu Ye, Shu Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10415,7 +10415,7 @@
 
 **中文标题**: 提示到排行榜：提示自适应的大语言模型评估
 
-**作者**: Evan Frick, Connor Chen, Joseph Tennyson et al.
+**作者**: Evan Frick, Connor Chen, Joseph Tennyson, Tianle Li, Wei-Lin Chiang, Anastasios Nikolas Angelopoulos, Ion Stoica
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10435,7 +10435,7 @@
 
 **中文标题**: MONA：短视优化与非短视批准可缓解多步奖励黑客攻击
 
-**作者**: Sebastian Farquhar, Vikrant Varma, David Lindner et al.
+**作者**: Sebastian Farquhar, Vikrant Varma, David Lindner, David Elson, Caleb Biddulph, Ian Goodfellow, Rohin Shah
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10455,7 +10455,7 @@
 
 **中文标题**: 通过用户写作样本预测偏好来对齐大语言模型
 
-**作者**: Stéphane Aroca-Ouellette, Natalie Mackraz, Barry-John Theobald et al.
+**作者**: Stéphane Aroca-Ouellette, Natalie Mackraz, Barry-John Theobald, Katherine Metcalf
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10475,7 +10475,7 @@
 
 **中文标题**: 多任务策略的主动微调
 
-**作者**: Marco Bagatella, Jonas Hübotter, Georg Martius et al.
+**作者**: Marco Bagatella, Jonas Hübotter, Georg Martius, Andreas Krause
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10495,7 +10495,7 @@
 
 **中文标题**: 选择性偏差下的潜变量因果发现
 
-**作者**: Haoyue Dai, Yiwen Qiu, Ignavier Ng et al.
+**作者**: Haoyue Dai, Yiwen Qiu, Ignavier Ng, Xinshuai Dong, Peter Spirtes, Kun Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10515,7 +10515,7 @@
 
 **中文标题**: Flat-LoRA：平坦损失景观上的低秩适应
 
-**作者**: Tao Li, Zhengbao He, Yujun Li et al.
+**作者**: Tao Li, Zhengbao He, Yujun Li, Yasheng Wang, Lifeng Shang, Xiaolin Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10535,7 +10535,7 @@
 
 **中文标题**: LieRE: 李旋转位置编码
 
-**作者**: Sophie Ostmeier, Brian Axelrod, Maya Varma et al.
+**作者**: Sophie Ostmeier, Brian Axelrod, Maya Varma, Michael Moseley, Akshay S Chaudhari, Curtis Langlotz
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10575,7 +10575,7 @@
 
 **中文标题**: 将值迭代网络扩展到5000层以实现极端长期规划
 
-**作者**: Yuhui Wang, Qingyuan Wu, Dylan R. Ashley et al.
+**作者**: Yuhui Wang, Qingyuan Wu, Dylan R. Ashley, Francesco Faccio, Weida Li, Chao Huang, Jürgen Schmidhuber
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10615,7 +10615,7 @@
 
 **中文标题**: 迈向图基础模型：通过任务树学习跨图的普遍性
 
-**作者**: Zehong Wang, Zheyuan Zhang, Tianyi Ma et al.
+**作者**: Zehong Wang, Zheyuan Zhang, Tianyi Ma, Nitesh V Chawla, Chuxu Zhang, Yanfang Ye
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10635,7 +10635,7 @@
 
 **中文标题**: 迈向表征构成性的形式化理论
 
-**作者**: Eric Elmoznino, Thomas Jiralerspong, Yoshua Bengio et al.
+**作者**: Eric Elmoznino, Thomas Jiralerspong, Yoshua Bengio, Guillaume Lajoie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10655,7 +10655,7 @@
 
 **中文标题**: 将随机对照试验的因果效应推广到跨多样环境的目标人群
 
-**作者**: Baohong Li, Yingrong Wang, Anpeng Wu et al.
+**作者**: Baohong Li, Yingrong Wang, Anpeng Wu, Ming Ma, Ruoxuan Xiong, Kun Kuang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10675,7 +10675,7 @@
 
 **中文标题**: PaperBench：评估AI复制AI研究的能力
 
-**作者**: Giulio Starace, Oliver Jaffe, Dane Sherburn et al.
+**作者**: Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung, Jun Shern Chan, Leon Maksin, Rachel Dias, Evan Mays, Benjamin Kinsella, Wyatt Thompson, Johannes Heidecke, Amelia Glaese, Tejal Patwardhan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10755,7 +10755,7 @@
 
 **中文标题**: MLLMs能进行多模态推理吗？EMMA：一个增强的多模态推理基准
 
-**作者**: Yunzhuo Hao, Jiawei Gu, Huichen Will Wang et al.
+**作者**: Yunzhuo Hao, Jiawei Gu, Huichen Will Wang, Linjie Li, Zhengyuan Yang, Lijuan Wang, Yu Cheng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10795,7 +10795,7 @@
 
 **中文标题**: 引导LLM潜在空间用于幻觉检测
 
-**作者**: Seongheon Park, Xuefeng Du, Min-Hsuan Yeh et al.
+**作者**: Seongheon Park, Xuefeng Du, Min-Hsuan Yeh, Haobo Wang, Yixuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10815,7 +10815,7 @@
 
 **中文标题**: 视频增强的离线强化学习：一种基于模型的方法
 
-**作者**: Minting Pan, Yitao Zheng, Jiajian Li et al.
+**作者**: Minting Pan, Yitao Zheng, Jiajian Li, Yunbo Wang, Xiaokang Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10855,7 +10855,7 @@
 
 **中文标题**: CodeSteer：通过代码/文本引导的符号增强语言模型
 
-**作者**: Yongchao Chen, Yilun Hao, Yueying Liu et al.
+**作者**: Yongchao Chen, Yilun Hao, Yueying Liu, Yang Zhang, Chuchu Fan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10875,7 +10875,7 @@
 
 **中文标题**: 对比性局部语言-图像预训练
 
-**作者**: Hong-You Chen, Zhengfeng Lai, Haotian Zhang et al.
+**作者**: Hong-You Chen, Zhengfeng Lai, Haotian Zhang, Xinze Wang, Marcin Eichner, Keen You, Meng Cao, Bowen Zhang, Yinfei Yang, Zhe Gan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10915,7 +10915,7 @@
 
 **中文标题**: 扩散一切：任意状态空间上的多模态扩散模型
 
-**作者**: Kevin Rojas, Yuchen Zhu, Sichen Zhu et al.
+**作者**: Kevin Rojas, Yuchen Zhu, Sichen Zhu, Felix X-F. Ye, Molei Tao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10935,7 +10935,7 @@
 
 **中文标题**: 通过图像引导的指导缓解大型视觉-语言模型中的对象幻觉
 
-**作者**: Linxi Zhao, Yihe Deng, Weitong Zhang et al.
+**作者**: Linxi Zhao, Yihe Deng, Weitong Zhang, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10955,7 +10955,7 @@
 
 **中文标题**: 恢复对齐大语言模型的校准：一种校准感知的微调方法
 
-**作者**: Jiancong Xiao, Bojian Hou, Zhanliang Wang et al.
+**作者**: Jiancong Xiao, Bojian Hou, Zhanliang Wang, Ruochen Jin, Qi Long, Weijie J Su, Li Shen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10975,7 +10975,7 @@
 
 **中文标题**: 自适应优化中的结构化预条件子：统一分析
 
-**作者**: Shuo Xie, Tianhao Wang, Sashank J. Reddi et al.
+**作者**: Shuo Xie, Tianhao Wang, Sashank J. Reddi, Sanjiv Kumar, Zhiyuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -10995,7 +10995,7 @@
 
 **中文标题**: Stacey: 通过加速的ℓ_p-平滑非凸优化促进随机最速下降
 
-**作者**: Xinyu Luo, Site Bai, Bolian Li et al.
+**作者**: Xinyu Luo, Site Bai, Bolian Li, Petros Drineas, Ruqi Zhang, Brian Bullins
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11035,7 +11035,7 @@
 
 **中文标题**: BARNN：一种贝叶斯自回归和递归神经网络
 
-**作者**: Dario Coscia, Max Welling, Nicola Demo et al.
+**作者**: Dario Coscia, Max Welling, Nicola Demo, Gianluigi Rozza
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11055,7 +11055,7 @@
 
 **中文标题**: 通过外部与内部规划使语言模型掌握棋盘游戏
 
-**作者**: John Schultz, Jakub Adamek, Matej Jusup et al.
+**作者**: John Schultz, Jakub Adamek, Matej Jusup, Marc Lanctot, Michael Kaisers, Sarah Perrin, Daniel Hennes, Jeremy Shar, Cannada A. Lewis, Anian Ruoss, Tom Zahavy, Petar Veličković, Laurel Prince, Satinder Singh, Eric Malmi, Nenad Tomasev
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11075,7 +11075,7 @@
 
 **中文标题**: 大语言几何模型：当LLM遇到等变性
 
-**作者**: Zongzhao Li, Jiacheng Cen, Bing Su et al.
+**作者**: Zongzhao Li, Jiacheng Cen, Bing Su, Tingyang Xu, Yu Rong, Deli Zhao, Wenbing Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11135,7 +11135,7 @@
 
 **中文标题**: 平滑你的扩散模型以实现强大的图表示学习
 
-**作者**: Junyou Zhu, Langzhou He, Chao Gao et al.
+**作者**: Junyou Zhu, Langzhou He, Chao Gao, Dongpeng Hou, Zhen Su, Philip S. Yu, Juergen Kurths, Frank Hellmann
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11175,7 +11175,7 @@
 
 **中文标题**: 视频生成距世界模型有多远：物理定律视角
 
-**作者**: Bingyi Kang, Yang Yue, Rui Lu et al.
+**作者**: Bingyi Kang, Yang Yue, Rui Lu, Zhijie Lin, Yang Zhao, Kaixin Wang, Gao Huang, Jiashi Feng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11195,7 +11195,7 @@
 
 **中文标题**: 软推理：通过受控嵌入探索在大型语言模型中导航解空间
 
-**作者**: Qinglin Zhu, Runcong Zhao, Hanqi Yan et al.
+**作者**: Qinglin Zhu, Runcong Zhao, Hanqi Yan, Yulan He, Yudong Chen, Lin Gui
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11235,7 +11235,7 @@
 
 **中文标题**: 全局上下文感知的表示学习用于空间分辨转录组学
 
-**作者**: Yunhak Oh, Junseok Lee, Yeongmin Kim et al.
+**作者**: Yunhak Oh, Junseok Lee, Yeongmin Kim, Sangwoo Seo, Namkyeong Lee, Chanyoung Park
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11255,7 +11255,7 @@
 
 **中文标题**: 基础模型洞察和多模型方法用于优越的细粒度单次子集选择
 
-**作者**: Zhijing Wan, Zhixiang Wang, Zheng Wang et al.
+**作者**: Zhijing Wan, Zhixiang Wang, Zheng Wang, Xin Xu, Shin'ichi Satoh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11275,7 +11275,7 @@
 
 **中文标题**: 基于全切片流匹配的组织学图像空间转录组学可扩展生成
 
-**作者**: Tinglin Huang, Tianyu Liu, Mehrtash Babadi et al.
+**作者**: Tinglin Huang, Tianyu Liu, Mehrtash Babadi, Wengong Jin, Rex Ying
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11295,7 +11295,7 @@
 
 **中文标题**: 重新思考耦合动力系统中图ODE的泛化问题
 
-**作者**: Guancheng Wan, Zijie Huang, Wanjia Zhao et al.
+**作者**: Guancheng Wan, Zijie Huang, Wanjia Zhao, Xiao Luo, Yizhou Sun, Wei Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11315,7 +11315,7 @@
 
 **中文标题**: 数据剪枝中的知识蒸馏
 
-**作者**: Emanuel Ben Baruch, Adam Botach, Igor Kviatkovsky et al.
+**作者**: Emanuel Ben Baruch, Adam Botach, Igor Kviatkovsky, Manoj Aggarwal, Gerard Medioni
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11335,7 +11335,7 @@
 
 **中文标题**: 多实例学习模型是否可迁移？
 
-**作者**: Daniel Shao, Richard J. Chen, Andrew H. Song et al.
+**作者**: Daniel Shao, Richard J. Chen, Andrew H. Song, Joel Runevic, Ming Y. Lu, Tong Ding, Faisal Mahmood
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11355,7 +11355,7 @@
 
 **中文标题**: 使用EPD分离高效服务大型多模态模型
 
-**作者**: Gursimran Singh, Xinglu Wang, Yifan Hu et al.
+**作者**: Gursimran Singh, Xinglu Wang, Yifan Hu, Timothy Tin Long Yu, Linzi Xing, Wei Jiang, Zhefeng Wang, Bai Xiaolong, Yi Li, Ying Xiong, Yong Zhang, Zhenan Fan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11395,7 +11395,7 @@
 
 **中文标题**: 验证机制解释：一种公理化方法
 
-**作者**: Nils Palumbo, Ravi Mangal, Zifan Wang et al.
+**作者**: Nils Palumbo, Ravi Mangal, Zifan Wang, Saranya Vijayakumar, Corina S. Pasareanu, Somesh Jha
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11415,7 +11415,7 @@
 
 **中文标题**: 在协变量偏移下通过整合自动化计算表型实现高效推断
 
-**作者**: chao ying, Jun Jin, Yi Guo et al.
+**作者**: chao ying, Jun Jin, Yi Guo, Xiudi Li, Muxuan Liang, Jiwei Zhao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11435,7 +11435,7 @@
 
 **中文标题**: 用于序贯决策的神经符号世界模型
 
-**作者**: Leonardo Hernandez Cano, Maxine Perroni-Scharf, Neil Dhir et al.
+**作者**: Leonardo Hernandez Cano, Maxine Perroni-Scharf, Neil Dhir, Arun Ramamurthy, Armando Solar-Lezama
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11475,7 +11475,7 @@
 
 **中文标题**: SOLD：基于槽的物体中心潜在动力学模型，用于从像素中学习关系操作
 
-**作者**: Malte Mosbach, Jan Niklas Ewertz, Angel Villar-Corrales et al.
+**作者**: Malte Mosbach, Jan Niklas Ewertz, Angel Villar-Corrales, Sven Behnke
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11495,7 +11495,7 @@
 
 **中文标题**: 通勤图神经网络
 
-**作者**: Wei Zhuo, Han Yu, Guang Tan et al.
+**作者**: Wei Zhuo, Han Yu, Guang Tan, Xiaoxiao Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11515,7 +11515,7 @@
 
 **中文标题**: 基于生成干预的稀疏因果发现用于无监督图域适应
 
-**作者**: Junyu Luo, Yuhao Tang, yiwei Fu et al.
+**作者**: Junyu Luo, Yuhao Tang, yiwei Fu, Xiao Luo, Zhizhuo KOU, Zhiping Xiao, Wei Ju, Wentao Zhang, Ming Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11535,7 +11535,7 @@
 
 **中文标题**: 将推理融入视觉：通过模型合并理解感知与推理
 
-**作者**: Shiqi Chen, Jinghan Zhang, Tongyao Zhu et al.
+**作者**: Shiqi Chen, Jinghan Zhang, Tongyao Zhu, Wei Liu, Siyang Gao, Miao Xiong, Manling Li, Junxian He
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11555,7 +11555,7 @@
 
 **中文标题**: 适应预计算特征的高效图压缩
 
-**作者**: Yuan Li, Jun Hu, Zemin Liu et al.
+**作者**: Yuan Li, Jun Hu, Zemin Liu, Bryan Hooi, Jia Chen, Bingsheng He
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11575,7 +11575,7 @@
 
 **中文标题**: 通过程序化数据分离知识与感知
 
-**作者**: Adrian Rodriguez-Munoz, Manel Baradad, Phillip Isola et al.
+**作者**: Adrian Rodriguez-Munoz, Manel Baradad, Phillip Isola, Antonio Torralba
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11635,7 +11635,7 @@
 
 **中文标题**: 通过谱保持稀疏化缓解图神经网络中的过度挤压
 
-**作者**: Langzhang Liang, Fanchen Bu, Zixing Song et al.
+**作者**: Langzhang Liang, Fanchen Bu, Zixing Song, Zenglin Xu, Shirui Pan, Kijung Shin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11655,7 +11655,7 @@
 
 **中文标题**: SECOND：通过选择性和对比性解码减轻视觉语言模型中的感知幻觉
 
-**作者**: Woohyeon Park, Woojin Kim, Jaeik Kim et al.
+**作者**: Woohyeon Park, Woojin Kim, Jaeik Kim, Jaeyoung Do
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11695,7 +11695,7 @@
 
 **中文标题**: SUICA：学习用于空间转录组学的超高维稀疏隐式神经表示
 
-**作者**: Qingtian Zhu, Yumin Zheng, Yuling Sang et al.
+**作者**: Qingtian Zhu, Yumin Zheng, Yuling Sang, Yifan Zhan, Ziyan Zhu, Jun Ding, Yinqiang Zheng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11715,7 +11715,7 @@
 
 **中文标题**: 自适应自我改进的LLM代理系统用于机器学习库开发
 
-**作者**: Genghan Zhang, Weixin Liang, Olivia Hsu et al.
+**作者**: Genghan Zhang, Weixin Liang, Olivia Hsu, Kunle Olukotun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11735,7 +11735,7 @@
 
 **中文标题**: 随机采样矩阵反演中的基本偏差及其在子采样牛顿法中的应用
 
-**作者**: Chengmei Niu, Zhenyu Liao, Zenan Ling et al.
+**作者**: Chengmei Niu, Zhenyu Liao, Zenan Ling, Michael W. Mahoney
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11755,7 +11755,7 @@
 
 **中文标题**: OneForecast：全球和区域天气预报的通用框架
 
-**作者**: Yuan Gao, Hao Wu, Ruiqi Shu et al.
+**作者**: Yuan Gao, Hao Wu, Ruiqi Shu, huanshuo dong, Fan Xu, Rui Ray Chen, Yibo Yan, Qingsong Wen, Xuming Hu, Kun Wang, Jiahao Wu, Li Qing, Hui Xiong, Xiaomeng Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11775,7 +11775,7 @@
 
 **中文标题**: 直接预测延迟强化学习中的信念
 
-**作者**: Qingyuan Wu, Yuhui Wang, Simon Sinong Zhan et al.
+**作者**: Qingyuan Wu, Yuhui Wang, Simon Sinong Zhan, Yixuan Wang, Chung-Wei Lin, Chen Lv, Qi Zhu, Jürgen Schmidhuber, Chao Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11795,7 +11795,7 @@
 
 **中文标题**: 测试时的规范归一化：利用基础模型实现鲁棒感知
 
-**作者**: Utkarsh Singhal, Ryan Feng, Stella X. Yu et al.
+**作者**: Utkarsh Singhal, Ryan Feng, Stella X. Yu, Atul Prakash
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11815,7 +11815,7 @@
 
 **中文标题**: 随机策略评估揭示生成流网络的策略
 
-**作者**: Haoran He, Emmanuel Bengio, Qingpeng Cai et al.
+**作者**: Haoran He, Emmanuel Bengio, Qingpeng Cai, Ling Pan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11835,7 +11835,7 @@
 
 **中文标题**: 图模型的一个通用族：多样性、效率和异质性
 
-**作者**: Yufei Huang, Changhu Wang, Junjie Tang et al.
+**作者**: Yufei Huang, Changhu Wang, Junjie Tang, Weichi Wu, Ruibin Xi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11875,7 +11875,7 @@
 
 **中文标题**: MetricEmbedding：通过热带内积加速度量近邻
 
-**作者**: Muyang Cao, Jiajun Yu, Xin Du et al.
+**作者**: Muyang Cao, Jiajun Yu, Xin Du, Gang Pan, Wei Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11895,7 +11895,7 @@
 
 **中文标题**: MAGELLAN：学习进度的元认知预测引导大型目标空间中的自生成LLM代理
 
-**作者**: Loris Gaven, Thomas Carta, Clément ROMAC et al.
+**作者**: Loris Gaven, Thomas Carta, Clément ROMAC, Cédric Colas, sylvain lamprier, Olivier Sigaud, Pierre-Yves Oudeyer
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11915,7 +11915,7 @@
 
 **中文标题**: 调和几何与不确定性：超球面扩散
 
-**作者**: Muskan Dosi, Chiranjeev Chiranjeev, Kartik Thakral et al.
+**作者**: Muskan Dosi, Chiranjeev Chiranjeev, Kartik Thakral, Mayank Vatsa, Richa Singh
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11955,7 +11955,7 @@
 
 **中文标题**: 利用针对异构词表的无损投机解码算法加速大语言模型推理
 
-**作者**: Nadav Timor, Jonathan Mamou, Daniel Korat et al.
+**作者**: Nadav Timor, Jonathan Mamou, Daniel Korat, Moshe Berchansky, Gaurav Jain, Oren Pereg, Moshe Wasserblat, David Harel
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11975,7 +11975,7 @@
 
 **中文标题**: 反思基准：评估大型语言模型中的认知主体性
 
-**作者**: Lingyu Li, Yixu Wang, Haiquan Zhao et al.
+**作者**: Lingyu Li, Yixu Wang, Haiquan Zhao, Shuqi Kong, Yan Teng, Chunbo Li, Yingchun Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -11995,7 +11995,7 @@
 
 **中文标题**: 扩散模型秘密可交换：通过自动推测并行化DDPM
 
-**作者**: Hengyuan Hu, Aniket Das, Dorsa Sadigh et al.
+**作者**: Hengyuan Hu, Aniket Das, Dorsa Sadigh, Nima Anari
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12015,7 +12015,7 @@
 
 **中文标题**: 概念注意力：扩散Transformer学习高度可解释的特征
 
-**作者**: Alec Helbling, Tuna Han Salih Meral, Benjamin Hoover et al.
+**作者**: Alec Helbling, Tuna Han Salih Meral, Benjamin Hoover, Pinar Yanardag, Duen Horng Chau
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12035,7 +12035,7 @@
 
 **中文标题**: 非神经模型中的涌现：通过平均梯度外积学习模算术的grokking现象
 
-**作者**: Neil Rohit Mallinar, Daniel Beaglehole, Libin Zhu et al.
+**作者**: Neil Rohit Mallinar, Daniel Beaglehole, Libin Zhu, Adityanarayanan Radhakrishnan, Parthe Pandit, Mikhail Belkin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12055,7 +12055,7 @@
 
 **中文标题**: 无仿真器的物理机器人设备用于辅助人类行走的强化学习控制
 
-**作者**: Junmin Zhong, Emiliano Quinones Yumbla, Seyed Yousef Soltanian et al.
+**作者**: Junmin Zhong, Emiliano Quinones Yumbla, Seyed Yousef Soltanian, Ruofan Wu, Wenlong Zhang, Jennie Si
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12115,7 +12115,7 @@
 
 **中文标题**: 如果我们用LLaMA-3重新标注数十亿网络图像会怎样？
 
-**作者**: Xianhang Li, Haoqin Tu, Mude Hui et al.
+**作者**: Xianhang Li, Haoqin Tu, Mude Hui, Zeyu Wang, Bingchen Zhao, Junfei Xiao, Sucheng Ren, Jieru Mei, Qing Liu, Huangjie Zheng, Yuyin Zhou, Cihang Xie
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12155,7 +12155,7 @@
 
 **中文标题**: 基于高斯混合模型增强的图神经网络泛化
 
-**作者**: Yassine ABBAHADDOU, Fragkiskos D. Malliaros, Johannes F. Lutzeyer et al.
+**作者**: Yassine ABBAHADDOU, Fragkiskos D. Malliaros, Johannes F. Lutzeyer, Amine M. Aboussalah, Michalis Vazirgiannis
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12175,7 +12175,7 @@
 
 **中文标题**: TAROT：通过最优传输进行目标数据选择
 
-**作者**: Lan Feng, Fan Nie, Yuejiang Liu et al.
+**作者**: Lan Feng, Fan Nie, Yuejiang Liu, Alexandre Alahi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12195,7 +12195,7 @@
 
 **中文标题**: Satori: 通过自回归搜索的链式行动思考强化学习增强LLM推理
 
-**作者**: Maohao Shen, Guangtao Zeng, Zhenting Qi et al.
+**作者**: Maohao Shen, Guangtao Zeng, Zhenting Qi, Zhang-Wei Hong, Zhenfang Chen, Wei Lu, Gregory W. Wornell, Subhro Das, David Daniel Cox, Chuang Gan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12215,7 +12215,7 @@
 
 **中文标题**: 场匹配：一种用于生成和迁移数据的静电学范式
 
-**作者**: Alexander Kolesov, S. I. Manukhov, Vladimir Vladimirovich Palyulin et al.
+**作者**: Alexander Kolesov, S. I. Manukhov, Vladimir Vladimirovich Palyulin, Alexander Korotin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12235,7 +12235,7 @@
 
 **中文标题**: 大语言模型猴子如何获得其力量（定律）？
 
-**作者**: Rylan Schaeffer, Joshua Kazdan, John Hughes et al.
+**作者**: Rylan Schaeffer, Joshua Kazdan, John Hughes, Jordan Juravsky, Sara Price, Aengus Lynch, Erik Jones, Robert Kirk, Azalia Mirhoseini, Sanmi Koyejo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12255,7 +12255,7 @@
 
 **中文标题**: 魔鬼在细节中：解决单模态虚假相关性以实现可泛化的多模态奖励模型
 
-**作者**: Zichao Li, Xueru Wen, Jie Lou et al.
+**作者**: Zichao Li, Xueru Wen, Jie Lou, Yuqiu Ji, Yaojie Lu, Xianpei Han, Debing Zhang, Le Sun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12275,7 +12275,7 @@
 
 **中文标题**: 生成3D分子结构的基于能量的流匹配
 
-**作者**: Wenyin Zhou, Christopher Iliffe Sprague, Vsevolod Viliuga et al.
+**作者**: Wenyin Zhou, Christopher Iliffe Sprague, Vsevolod Viliuga, Matteo Tadiello, Arne Elofsson, Hossein Azizpour
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12295,7 +12295,7 @@
 
 **中文标题**: 代理何时能提升偏好学习的样本复杂度？
 
-**作者**: Yuchen Zhu, Daniel Augusto de Souza, Zhengyan Shi et al.
+**作者**: Yuchen Zhu, Daniel Augusto de Souza, Zhengyan Shi, Mengyue Yang, Pasquale Minervini, Matt Kusner, Alexander Nicholas D'Amour
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12315,7 +12315,7 @@
 
 **中文标题**: 能量模型及其配分函数的联合学习
 
-**作者**: Michael Eli Sander, Vincent Roulet, Tianlin Liu et al.
+**作者**: Michael Eli Sander, Vincent Roulet, Tianlin Liu, Mathieu Blondel
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12335,7 +12335,7 @@
 
 **中文标题**: 评估跨多认知层次的大语言模型：从医学知识掌握到基于场景的问题解决
 
-**作者**: Yuxuan Zhou, Xien Liu, Chenwei Yan et al.
+**作者**: Yuxuan Zhou, Xien Liu, Chenwei Yan, Chen Ning, Xiao Zhang, Boxun Li, Xiangling Fu, Shijin Wang, Guoping Hu, Yu Wang, Ji Wu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12355,7 +12355,7 @@
 
 **中文标题**: scSSL-Bench：单细胞数据自监督学习的基准测试
 
-**作者**: Olga Ovcharenko, Florian Barkmann, Philip Toma et al.
+**作者**: Olga Ovcharenko, Florian Barkmann, Philip Toma, Imant Daunhawer, Julia E Vogt, Sebastian Schelter, Valentina Boeva
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12375,7 +12375,7 @@
 
 **中文标题**: 基于最优锚点和目标引导偏好优化的神经组合优化
 
-**作者**: Zijun Liao, Jinbiao Chen, Debing Wang et al.
+**作者**: Zijun Liao, Jinbiao Chen, Debing Wang, Zizhen Zhang, Jiahai Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12395,7 +12395,7 @@
 
 **中文标题**: 改进消息传递神经网络的有效感受野
 
-**作者**: Shahaf E. Finder, Ron Shapira Weber, Moshe Eliasof et al.
+**作者**: Shahaf E. Finder, Ron Shapira Weber, Moshe Eliasof, Oren Freifeld, Eran Treister
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12415,7 +12415,7 @@
 
 **中文标题**: 用于改进离散图生成模型的平滑插值方法
 
-**作者**: Yuxuan Song, Juntong Shi, Jingjing Gong et al.
+**作者**: Yuxuan Song, Juntong Shi, Jingjing Gong, Minkai Xu, Stefano Ermon, Hao Zhou, Wei-Ying Ma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12435,7 +12435,7 @@
 
 **中文标题**: 多LLM智能体自动生成代码的图表示用于材料性质预测
 
-**作者**: Jiao Huang, Qianli Xing, Jinglong Ji et al.
+**作者**: Jiao Huang, Qianli Xing, Jinglong Ji, Bo Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12455,7 +12455,7 @@
 
 **中文标题**: 基于能量的偏好模型在离线对齐中优于Bradley-Terry偏好模型
 
-**作者**: Yuzhong Hong, Hanshan Zhang, Junwei Bao et al.
+**作者**: Yuzhong Hong, Hanshan Zhang, Junwei Bao, Hongfei Jiang, yang song
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12475,7 +12475,7 @@
 
 **中文标题**: 预训练智能体和世界模型的缩放定律
 
-**作者**: Tim Pearce, Tabish Rashid, David Bignell et al.
+**作者**: Tim Pearce, Tabish Rashid, David Bignell, Raluca Georgescu, Sam Devlin, Katja Hofmann
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12495,7 +12495,7 @@
 
 **中文标题**: 通过在线世界模型规划进行持续强化学习
 
-**作者**: Zichen Liu, Guoji Fu, Chao Du et al.
+**作者**: Zichen Liu, Guoji Fu, Chao Du, Wee Sun Lee, Min Lin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12515,7 +12515,7 @@
 
 **中文标题**: 大型语言模型之间的激活空间干预可转移
 
-**作者**: Narmeen Fatimah Oozeer, Dhruv Nathawani, Nirmalendu Prakash et al.
+**作者**: Narmeen Fatimah Oozeer, Dhruv Nathawani, Nirmalendu Prakash, Michael Lan, Abir HARRASSE, Amir Abdullah
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12535,7 +12535,7 @@
 
 **中文标题**: 链式思维推理的亚稳态动力学：搜索、强化学习和蒸馏的可证明优势
 
-**作者**: Juno Kim, Denny Wu, Jason D. Lee et al.
+**作者**: Juno Kim, Denny Wu, Jason D. Lee, Taiji Suzuki
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12555,7 +12555,7 @@
 
 **中文标题**: 基础分子语法：多模态基础模型诱导可解释的分子图语言
 
-**作者**: Michael Sun, Weize Yuan, Gang Liu et al.
+**作者**: Michael Sun, Weize Yuan, Gang Liu, Wojciech Matusik, Jie Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12575,7 +12575,7 @@
 
 **中文标题**: 学习最优多模态信息瓶颈表示
 
-**作者**: Qilong Wu, Yiyang Shao, Jun Wang et al.
+**作者**: Qilong Wu, Yiyang Shao, Jun Wang, Xiaobo Sun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12595,7 +12595,7 @@
 
 **中文标题**: SafeArena: 评估自主网络代理的安全性
 
-**作者**: Ada Defne Tur, Nicholas Meade, Xing Han Lù et al.
+**作者**: Ada Defne Tur, Nicholas Meade, Xing Han Lù, Alejandra Zambrano, Arkil Patel, Esin DURMUS, Spandana Gella, Karolina Stanczak, Siva Reddy
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12635,7 +12635,7 @@
 
 **中文标题**: 学习无似然参考先验
 
-**作者**: Nicholas George Bishop, Daniel Jarne Ornia, Joel Dyer et al.
+**作者**: Nicholas George Bishop, Daniel Jarne Ornia, Joel Dyer, Ani Calinescu, Michael J. Wooldridge
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12655,7 +12655,7 @@
 
 **中文标题**: 无奖励模型和人类偏好数据的生成式大语言模型的判别式微调
 
-**作者**: Siqi Guo, Ilgee Hong, Vicente Balmaseda et al.
+**作者**: Siqi Guo, Ilgee Hong, Vicente Balmaseda, Changlong Yu, Liang Qiu, Xin Liu, Haoming Jiang, Tuo Zhao, Tianbao Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12675,7 +12675,7 @@
 
 **中文标题**: TopoTune：一个广义组合复形神经网络框架
 
-**作者**: Mathilde Papillon, Guillermo Bernardez, Claudio Battiloro et al.
+**作者**: Mathilde Papillon, Guillermo Bernardez, Claudio Battiloro, Nina Miolane
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12715,7 +12715,7 @@
 
 **中文标题**: 当动态数据选择遇上数据增强：实现增强的训练加速
 
-**作者**: Suorong Yang, Peng Ye, Furao Shen et al.
+**作者**: Suorong Yang, Peng Ye, Furao Shen, Dongzhan Zhou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12735,7 +12735,7 @@
 
 **中文标题**: LongRoPE2: 近乎无损的大语言模型上下文窗口扩展
 
-**作者**: Ning Shang, Li Lyna Zhang, Siyuan Wang et al.
+**作者**: Ning Shang, Li Lyna Zhang, Siyuan Wang, Gaokai Zhang, Gilsinia Lopez, Fan Yang, Weizhu Chen, Mao Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12755,7 +12755,7 @@
 
 **中文标题**: 一起但并非立即：一种提升低秩适配的渐进策略
 
-**作者**: Zhan Zhuang, Xiequn Wang, Wei Li et al.
+**作者**: Zhan Zhuang, Xiequn Wang, Wei Li, Yulong Zhang, Qiushi Huang, Shuhao Chen, Xuehao Wang, Yanbin Wei, Yuhe Nie, Kede Ma, Yu Zhang, Ying Wei
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12795,7 +12795,7 @@
 
 **中文标题**: 面向专业级医学推理的图思维视觉与领域知识
 
-**作者**: RINA BAO, Shilong Dong, Zhenfang Chen et al.
+**作者**: RINA BAO, Shilong Dong, Zhenfang Chen, Sheng He, Ellen Grant, Yangming Ou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12815,7 +12815,7 @@
 
 **中文标题**: SynEVO：一种受神经启发的时空演化跨领域适应框架
 
-**作者**: Jiayue Liu, Zhongchao Yi, Zhengyang Zhou et al.
+**作者**: Jiayue Liu, Zhongchao Yi, Zhengyang Zhou, Qihe Huang, Kuo Yang, Xu Wang, Yang Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12855,7 +12855,7 @@
 
 **中文标题**: 带有代理变量的双变量因果发现：积分求解及其超越
 
-**作者**: Yong Wu, Yanwei Fu, Shouyan Wang et al.
+**作者**: Yong Wu, Yanwei Fu, Shouyan Wang, Xinwei Sun
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12875,7 +12875,7 @@
 
 **中文标题**: PARM：通过偏好感知自回归奖励模型实现多目标测试时对齐
 
-**作者**: Baijiong Lin, Weisen Jiang, Yuancheng Xu et al.
+**作者**: Baijiong Lin, Weisen Jiang, Yuancheng Xu, Hao Chen, Ying-Cong Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12895,7 +12895,7 @@
 
 **中文标题**: TimeBridge：非平稳性对长期时间序列预测的重要性
 
-**作者**: Peiyuan Liu, Beiliang Wu, Yifan Hu et al.
+**作者**: Peiyuan Liu, Beiliang Wu, Yifan Hu, Naiqi Li, Tao Dai, Jigang Bao, Shu-Tao Xia
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12915,7 +12915,7 @@
 
 **中文标题**: PPDiff：在混合序列-结构空间中扩散用于蛋白质-蛋白质复合物设计
 
-**作者**: Zhenqiao Song, Tianxiao Li, Lei Li et al.
+**作者**: Zhenqiao Song, Tianxiao Li, Lei Li, Martin Renqiang Min
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12955,7 +12955,7 @@
 
 **中文标题**: 超越Bradley-Terry模型：一种用于语言模型对齐的通用偏好模型
 
-**作者**: Yifan Zhang, Ge Zhang, Yue Wu et al.
+**作者**: Yifan Zhang, Ge Zhang, Yue Wu, Kangping Xu, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -12995,7 +12995,7 @@
 
 **中文标题**: Segment Anyword：用于开放集基础分割的掩码提示逆变换
 
-**作者**: Zhihua Liu, Amrutha Saseendran, Lei Tong et al.
+**作者**: Zhihua Liu, Amrutha Saseendran, Lei Tong, Xilin He, Fariba Yousefi, Nikolay Burlutskiy, Dino Oglic, Tom Diethe, Philip Alexander Teare, Huiyu Zhou, Chen Jin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13035,7 +13035,7 @@
 
 **中文标题**: 基于分布鲁棒主动学习的高斯过程回归
 
-**作者**: Shion Takeno, Yoshito Okura, Yu Inatsu et al.
+**作者**: Shion Takeno, Yoshito Okura, Yu Inatsu, Aoyama Tatsuya, Tomonari Tanaka, Akahane Satoshi, Hiroyuki Hanada, Noriaki Hashimoto, Taro Murayama, Hanju Lee, Shinya Kojima, Ichiro Takeuchi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13095,7 +13095,7 @@
 
 **中文标题**: 目标驱动跨数据集的表征相似性一致性
 
-**作者**: Laure Ciernik, Lorenz Linhardt, Marco Morik et al.
+**作者**: Laure Ciernik, Lorenz Linhardt, Marco Morik, Jonas Dippel, Simon Kornblith, Lukas Muttenthaler
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13115,7 +13115,7 @@
 
 **中文标题**: TimeFilter：用于时间序列预测的补丁特异性时空图过滤
 
-**作者**: Yifan Hu, Guibin Zhang, Peiyuan Liu et al.
+**作者**: Yifan Hu, Guibin Zhang, Peiyuan Liu, Disen Lan, Naiqi Li, Dawei Cheng, Tao Dai, Shu-Tao Xia, Shirui Pan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13135,7 +13135,7 @@
 
 **中文标题**: 使用LLM优化器与智能体系统接口改善并行程序性能
 
-**作者**: Anjiang Wei, Allen Nie, Thiago S. F. X. Teixeira et al.
+**作者**: Anjiang Wei, Allen Nie, Thiago S. F. X. Teixeira, Rohan Yadav, Wonchan Lee, Ke Wang, Alex Aiken
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13195,7 +13195,7 @@
 
 **中文标题**: 图生成预训练Transformer
 
-**作者**: Xiaohui Chen, Yinkai Wang, Jiaxing He et al.
+**作者**: Xiaohui Chen, Yinkai Wang, Jiaxing He, Yuanqi Du, Soha Hassoun, Xiaolin Xu, Liping Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13215,7 +13215,7 @@
 
 **中文标题**: 分而治之：通过离线分层强化学习将LLM作为高效决策智能体落地
 
-**作者**: Zican Hu, Wei Liu, Xiaoye Qu et al.
+**作者**: Zican Hu, Wei Liu, Xiaoye Qu, Xiangyu Yue, Chunlin Chen, Zhi Wang, Yu Cheng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13235,7 +13235,7 @@
 
 **中文标题**: 通过神经算子导数加速PDE约束优化
 
-**作者**: Ze Cheng, Zhuoyu Li, Wang Xiaoqiang et al.
+**作者**: Ze Cheng, Zhuoyu Li, Wang Xiaoqiang, Jianing Huang, Zhizhou Zhang, Zhongkai Hao, Hang Su
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13255,7 +13255,7 @@
 
 **中文标题**: TinyMIG：从视觉基础模型向单域医学成像迁移泛化能力
 
-**作者**: Chuang LIU, Hongyan Xu, Yichao Cao et al.
+**作者**: Chuang LIU, Hongyan Xu, Yichao Cao, Xiu Su, Zhe Qu, Tianfa Li, Shan An, Haogang Zhu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13275,7 +13275,7 @@
 
 **中文标题**: 多目标因果贝叶斯优化
 
-**作者**: Shriya Bhatija, Paul-David Zuercher, Jakob Thumm et al.
+**作者**: Shriya Bhatija, Paul-David Zuercher, Jakob Thumm, Thomas Bohné
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13315,7 +13315,7 @@
 
 **中文标题**: 基于分数的扩散策略通过最优传输与强化学习兼容
 
-**作者**: Mingyang Sun, Pengxiang Ding, Weinan Zhang et al.
+**作者**: Mingyang Sun, Pengxiang Ding, Weinan Zhang, Donglin Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13335,7 +13335,7 @@
 
 **中文标题**: 基于联合嵌入预测架构的多门混合专家多模态对齐
 
-**作者**: Hongyang Lei, Xiaolong Cheng, Qi Qin et al.
+**作者**: Hongyang Lei, Xiaolong Cheng, Qi Qin, Dan Wang, Huazhen Huang, Qingqing Gu, Yetao Wu, Luo Ji
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13355,7 +13355,7 @@
 
 **中文标题**: ResKoopNet: 利用谱残差学习复杂动力学的Koopman表示
 
-**作者**: Yuanchao Xu, Kaidi Shao, Nikos K. Logothetis et al.
+**作者**: Yuanchao Xu, Kaidi Shao, Nikos K. Logothetis, Zhongwei Shen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13415,7 +13415,7 @@
 
 **中文标题**: 在微调中上采样简单样本缓解遗忘
 
-**作者**: Sunny Sanyal, Hayden Prairie, Rudrajit Das et al.
+**作者**: Sunny Sanyal, Hayden Prairie, Rudrajit Das, Ali Kavis, Sujay Sanghavi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13435,7 +13435,7 @@
 
 **中文标题**: 通过元强化学习微调优化测试时计算
 
-**作者**: Yuxiao Qu, Matthew Y. R. Yang, Amrith Setlur et al.
+**作者**: Yuxiao Qu, Matthew Y. R. Yang, Amrith Setlur, Lewis Tunstall, Edward Emanuel Beeching, Ruslan Salakhutdinov, Aviral Kumar
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13455,7 +13455,7 @@
 
 **中文标题**: 通过谐波SDE与原子键模型设计环肽
 
-**作者**: Xiangxin Zhou, Mingyu Li, Yi Xiao et al.
+**作者**: Xiangxin Zhou, Mingyu Li, Yi Xiao, Jiahan Li, Dongyu Xue, Zaixiang Zheng, Jianzhu Ma, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13475,7 +13475,7 @@
 
 **中文标题**: 非齐次深度网络梯度下降的隐式偏置
 
-**作者**: Yuhang Cai, Kangjie Zhou, Jingfeng Wu et al.
+**作者**: Yuhang Cai, Kangjie Zhou, Jingfeng Wu, Song Mei, Michael Lindsey, Peter Bartlett
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13515,7 +13515,7 @@
 
 **中文标题**: 马尔可夫链蒙特卡洛算法的差分隐私保证
 
-**作者**: Andrea Bertazzi, Tim Johnston, Gareth O. Roberts et al.
+**作者**: Andrea Bertazzi, Tim Johnston, Gareth O. Roberts, Alain Oliviero Durmus
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13535,7 +13535,7 @@
 
 **中文标题**: 超越Top-1：Transformer按顺序确定Top令牌
 
-**作者**: Daria Lioubashevski, Tomer M. Schlank, Gabriel Stanovsky et al.
+**作者**: Daria Lioubashevski, Tomer M. Schlank, Gabriel Stanovsky, Ariel Goldstein
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13655,7 +13655,7 @@
 
 **中文标题**: 行为正则化离线强化学习的扩散策略优化
 
-**作者**: Chen-Xiao Gao, Chenyang Wu, Mingjun Cao et al.
+**作者**: Chen-Xiao Gao, Chenyang Wu, Mingjun Cao, Chenjun Xiao, Yang Yu, Zongzhang Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13675,7 +13675,7 @@
 
 **中文标题**: 具有无限维函数回归的上下文在线决策
 
-**作者**: Haichen Hu, Rui Ai, Stephen Bates et al.
+**作者**: Haichen Hu, Rui Ai, Stephen Bates, David Simchi-Levi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13715,7 +13715,7 @@
 
 **中文标题**: 利用外部对照的随机临床试验中生存结果的倍受保护估计
 
-**作者**: Chenyin Gao, Shu Yang, Mingyang Shan et al.
+**作者**: Chenyin Gao, Shu Yang, Mingyang Shan, Wenyu Ye, Ilya Lipkovich, Douglas Faries
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13795,7 +13795,7 @@
 
 **中文标题**: 用于离线策略评估和学习的对数求和指数估计器
 
-**作者**: Armin Behnamnia, Gholamali Aminian, Alireza Aghaei et al.
+**作者**: Armin Behnamnia, Gholamali Aminian, Alireza Aghaei, Chengchun Shi, Vincent Y. F. Tan, Hamid R. Rabiee
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13815,7 +13815,7 @@
 
 **中文标题**: 推测，然后协作：解码过程中融合语言模型的知识
 
-**作者**: Ziyao Wang, Muneeza Azmat, Ang Li et al.
+**作者**: Ziyao Wang, Muneeza Azmat, Ang Li, Raya Horesh, Mikhail Yurochkin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13855,7 +13855,7 @@
 
 **中文标题**: 利用百万级人类运动数据扩展大型运动模型
 
-**作者**: Ye Wang, Sipeng Zheng, Bin Cao et al.
+**作者**: Ye Wang, Sipeng Zheng, Bin Cao, Qianshan Wei, Weishuai Zeng, Qin Jin, Zongqing Lu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13875,7 +13875,7 @@
 
 **中文标题**: LIMEFLDL：一种用于标签分布学习的局部可解释模型无关解释方法
 
-**作者**: Xiuyi Jia, Jinchi Li, Yunan Lu et al.
+**作者**: Xiuyi Jia, Jinchi Li, Yunan Lu, Weiwei Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13895,7 +13895,7 @@
 
 **中文标题**: Primphormer: 基于原表示的高效图变换器
 
-**作者**: Mingzhen He, Ruikai Yang, Hanling Tian et al.
+**作者**: Mingzhen He, Ruikai Yang, Hanling Tian, Youmei Qiu, Xiaolin Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13915,7 +13915,7 @@
 
 **中文标题**: 面向目标的多任务离线强化学习的技能抽象
 
-**作者**: Jinmin He, Kai Li, Yifan Zang et al.
+**作者**: Jinmin He, Kai Li, Yifan Zang, Haobo Fu, QIANG FU, Junliang Xing, Jian Cheng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13935,7 +13935,7 @@
 
 **中文标题**: 多保真度隐空间主动学习的药物化合物生成
 
-**作者**: Peter Eckmann, Dongxia Wu, Germano Heinzelmann et al.
+**作者**: Peter Eckmann, Dongxia Wu, Germano Heinzelmann, Michael K Gilson, Rose Yu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13955,7 +13955,7 @@
 
 **中文标题**: 缺失数据下的高阶分数估计：MissScore
 
-**作者**: Wenqin Liu, Haoze Hou, Erdun Gao et al.
+**作者**: Wenqin Liu, Haoze Hou, Erdun Gao, Biwei Huang, Qiuhong Ke, Howard Bondell, Mingming Gong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13975,7 +13975,7 @@
 
 **中文标题**: 隐藏维度混合：Transformer中并非所有隐藏状态维度都是必需的
 
-**作者**: Yilong Chen, Junyuan Shang, Zhenyu Zhang et al.
+**作者**: Yilong Chen, Junyuan Shang, Zhenyu Zhang, Jiawei Sheng, Tingwen Liu, Shuohuan Wang, Yu Sun, Hua Wu, Haifeng Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -13995,7 +13995,7 @@
 
 **中文标题**: 等变分子生成的几何表示条件改进
 
-**作者**: Zian Li, Cai Zhou, Xiyuan Wang et al.
+**作者**: Zian Li, Cai Zhou, Xiyuan Wang, Xingang Peng, Muhan Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14015,7 +14015,7 @@
 
 **中文标题**: 避免泄漏中毒：分布偏移下的概念干预
 
-**作者**: Mateo Espinosa Zarlenga, Gabriele Dominici, Pietro Barbiero et al.
+**作者**: Mateo Espinosa Zarlenga, Gabriele Dominici, Pietro Barbiero, Zohreh Shams, Mateja Jamnik
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14035,7 +14035,7 @@
 
 **中文标题**: 伽利略：学习多种遥感模态的全局与局部特征
 
-**作者**: Gabriel Tseng, Anthony Fuller, Marlena Reil et al.
+**作者**: Gabriel Tseng, Anthony Fuller, Marlena Reil, Henry Herzog, Patrick Beukema, Favyen Bastani, James R Green, Evan Shelhamer, Hannah Kerner, David Rolnick
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14055,7 +14055,7 @@
 
 **中文标题**: 基于边-节点注意力的图神经网络分层池化
 
-**作者**: Zhehan Zhao, Lu Bai, Lixin Cui et al.
+**作者**: Zhehan Zhao, Lu Bai, Lixin Cui, Ming Li, Ziyu Lyu, Lixiang Xu, Yue Wang, Edwin Hancock
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14075,7 +14075,7 @@
 
 **中文标题**: Oracle-MoE：面向内存受限大语言模型推断的Oracle空间局部保持路由
 
-**作者**: Jixian Zhou, Fang Dong, Ruijun Huang et al.
+**作者**: Jixian Zhou, Fang Dong, Ruijun Huang, Hengjie Cao, Mengyi Chen, Yifeng Yang, Anrui Chen, Mingzhi Dong, Yujiang Wang, Dongsheng Li, David A. Clifton, Qin Lv, Rui Zhu, Chun Zhang, Fan Yang, Tun Lu, Ning Gu, Li Shang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14095,7 +14095,7 @@
 
 **中文标题**: 高效网络自动相关性确定
 
-**作者**: Hongwei Zhang, Ziqi Ye, Xinyuan Wang et al.
+**作者**: Hongwei Zhang, Ziqi Ye, Xinyuan Wang, Xin Guo, Zenglin Xu, Yuan Cheng, Zixin Hu, Yuan Qi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14115,7 +14115,7 @@
 
 **中文标题**: 用于设计蛋白质复合物的全原子生成模型
 
-**作者**: Ruizhe Chen, Dongyu Xue, Xiangxin Zhou et al.
+**作者**: Ruizhe Chen, Dongyu Xue, Xiangxin Zhou, Zaixiang Zheng, xiangxiang Zeng, Quanquan Gu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14135,7 +14135,7 @@
 
 **中文标题**: 通过强化学习训练语言模型进行批判
 
-**作者**: Zhihui Xie, Jie chen, Liyu Chen et al.
+**作者**: Zhihui Xie, Jie chen, Liyu Chen, Weichao Mao, Jingjing Xu, Lingpeng Kong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14155,7 +14155,7 @@
 
 **中文标题**: CLIMB：大规模多模态临床基础模型的数据基础
 
-**作者**: Wei Dai, Peilin Chen, Malinda Lu et al.
+**作者**: Wei Dai, Peilin Chen, Malinda Lu, Daniel A Li, Haowen Wei, Hejie Cui, Paul Pu Liang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14175,7 +14175,7 @@
 
 **中文标题**: DCTdiff：DCT空间中图像生成建模的有趣特性
 
-**作者**: Mang Ning, Mingxiao Li, Jianlin Su et al.
+**作者**: Mang Ning, Mingxiao Li, Jianlin Su, Jia Haozhe, Lanmiao Liu, Martin Benes, Wenshuo Chen, Albert Ali Salah, Itir Onal Ertugrul
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14195,7 +14195,7 @@
 
 **中文标题**: TimeDART：一种用于自监督时间序列表示的自回归扩散Transformer
 
-**作者**: Daoyu Wang, Mingyue Cheng, Zhiding Liu et al.
+**作者**: Daoyu Wang, Mingyue Cheng, Zhiding Liu, Qi Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14215,7 +14215,7 @@
 
 **中文标题**: 适用性过滤器：一种用于真实世界部署环境中分类器评估的统计框架
 
-**作者**: Angéline Pouget, Mohammad Yaghini, Stephan Rabanser et al.
+**作者**: Angéline Pouget, Mohammad Yaghini, Stephan Rabanser, Nicolas Papernot
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14255,7 +14255,7 @@
 
 **中文标题**: CFP-Gen：基于扩散语言模型的组合功能蛋白质生成
 
-**作者**: Junbo Yin, Chao Zha, Wenjia He et al.
+**作者**: Junbo Yin, Chao Zha, Wenjia He, Chencheng Xu, Xin Gao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14275,7 +14275,7 @@
 
 **中文标题**: 基于指南的安全推理
 
-**作者**: Haoyu Wang, Zeyu Qin, Li Shen et al.
+**作者**: Haoyu Wang, Zeyu Qin, Li Shen, Xueqian Wang, Dacheng Tao, Minhao Cheng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14295,7 +14295,7 @@
 
 **中文标题**: MME-CoT：评估大型多模态模型链式思维推理质量、鲁棒性和效率的基准
 
-**作者**: Dongzhi Jiang, Renrui Zhang, Ziyu Guo et al.
+**作者**: Dongzhi Jiang, Renrui Zhang, Ziyu Guo, Yanwei Li, Yu Qi, Xinyan Chen, Liuhui Wang, Jianhan Jin, Claire Guo, Shen Yan, Bo Zhang, Chaoyou Fu, Peng Gao, Hongsheng Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14315,7 +14315,7 @@
 
 **中文标题**: 语言模型作为隐式树搜索
 
-**作者**: Ziliang Chen, Zhao-Rong Lai, Yufeng Yang et al.
+**作者**: Ziliang Chen, Zhao-Rong Lai, Yufeng Yang, Liangda Fang, ZHANFU YANG, Liang Lin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14335,7 +14335,7 @@
 
 **中文标题**: FRUGAL: 通过减少状态开销实现可扩展训练的内存高效优化
 
-**作者**: Philip Zmushko, Aleksandr Beznosikov, Martin Takáč et al.
+**作者**: Philip Zmushko, Aleksandr Beznosikov, Martin Takáč, Samuel Horváth
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14355,7 +14355,7 @@
 
 **中文标题**: Falcon：通过部分去噪实现快速视觉运动策略
 
-**作者**: Haojun Chen, Minghao Liu, Chengdong Ma et al.
+**作者**: Haojun Chen, Minghao Liu, Chengdong Ma, Xiaojian Ma, Zailin Ma, Huimin Wu, Yuanpei Chen, Yifan Zhong, Mingzhi Wang, Qing Li, Yaodong Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14375,7 +14375,7 @@
 
 **中文标题**: 对称正定矩阵流形上的包裹高斯分布
 
-**作者**: Thibault de Surrel, Fabien Lotte, Sylvain Chevallier et al.
+**作者**: Thibault de Surrel, Fabien Lotte, Sylvain Chevallier, Florian Yger
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14395,7 +14395,7 @@
 
 **中文标题**: FlowAR: 尺度级自回归图像生成与流匹配的融合
 
-**作者**: Sucheng Ren, Qihang Yu, Ju He et al.
+**作者**: Sucheng Ren, Qihang Yu, Ju He, Xiaohui Shen, Alan Yuille, Liang-Chieh Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14415,7 +14415,7 @@
 
 **中文标题**: sciLaMA：利用大型语言模型先验知识的单细胞表示学习框架
 
-**作者**: Hongru Hu, Shuwen Zhang, Yongin Choi et al.
+**作者**: Hongru Hu, Shuwen Zhang, Yongin Choi, Venkat S. Malladi, Gerald Quon
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14435,7 +14435,7 @@
 
 **中文标题**: 通过混合模式微分的可扩展元学习
 
-**作者**: Iurii Kemaev, Dan A. Calian, Luisa M Zintgraf et al.
+**作者**: Iurii Kemaev, Dan A. Calian, Luisa M Zintgraf, Gregory Farquhar, Hado van Hasselt
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14455,7 +14455,7 @@
 
 **中文标题**: 通过强制渲染解耦潜变量实现组合泛化
 
-**作者**: Qiyao Liang, Daoyuan Qian, Liu Ziyin et al.
+**作者**: Qiyao Liang, Daoyuan Qian, Liu Ziyin, Ila R Fiete
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14495,7 +14495,7 @@
 
 **中文标题**: COGNATE: 利用迁移学习加速新兴硬件上的稀疏张量程序
 
-**作者**: Chamika Sudusinghe, Gerasimos Gerogiannis, Damitha Lenadora et al.
+**作者**: Chamika Sudusinghe, Gerasimos Gerogiannis, Damitha Lenadora, Charles Block, Josep Torrellas, Charith Mendis
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14515,7 +14515,7 @@
 
 **中文标题**: ReVISE: 通过内在自我验证在测试时学习精炼
 
-**作者**: Hyunseok Lee, Seunghyuk Oh, Jaehyung Kim et al.
+**作者**: Hyunseok Lee, Seunghyuk Oh, Jaehyung Kim, Jinwoo Shin, Jihoon Tack
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14595,7 +14595,7 @@
 
 **中文标题**: 利用调查者代理引发语言模型行为
 
-**作者**: Xiang Lisa Li, Neil Chowdhury, Daniel D. Johnson et al.
+**作者**: Xiang Lisa Li, Neil Chowdhury, Daniel D. Johnson, Tatsunori Hashimoto, Percy Liang, Sarah Schwettmann, Jacob Steinhardt
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14615,7 +14615,7 @@
 
 **中文标题**: 测试时扩散模型中的奖励引导迭代精化及其在蛋白质和DNA设计中的应用
 
-**作者**: Masatoshi Uehara, Xingyu Su, Yulai Zhao et al.
+**作者**: Masatoshi Uehara, Xingyu Su, Yulai Zhao, Xiner Li, Aviv Regev, Shuiwang Ji, Sergey Levine, Tommaso Biancalani
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14655,7 +14655,7 @@
 
 **中文标题**: 通过信息瓶颈对齐多模态表示
 
-**作者**: Antonio Almudévar, José Miguel Hernández-Lobato, Sameer Khurana et al.
+**作者**: Antonio Almudévar, José Miguel Hernández-Lobato, Sameer Khurana, Ricard Marxer, Alfonso Ortega
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14675,7 +14675,7 @@
 
 **中文标题**: 元数据条件化加速语言模型预训练
 
-**作者**: Tianyu Gao, Alexander Wettig, Luxi He et al.
+**作者**: Tianyu Gao, Alexander Wettig, Luxi He, Yihe Dong, Sadhika Malladi, Danqi Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14715,7 +14715,7 @@
 
 **中文标题**: 导航冲突观点：利用信任进行学习
 
-**作者**: Jueqing Lu, Wray Buntine, Yuanyuan Qi et al.
+**作者**: Jueqing Lu, Wray Buntine, Yuanyuan Qi, Joanna Dipnall, Belinda Gabbe, Lan Du
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14755,7 +14755,7 @@
 
 **中文标题**: 特征移位定位网络
 
-**作者**: Míriam Barrabés, Daniel Mas Montserrat, Kapal Dev et al.
+**作者**: Míriam Barrabés, Daniel Mas Montserrat, Kapal Dev, Alexander G. Ioannidis
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14795,7 +14795,7 @@
 
 **中文标题**: 等变高斯过程建模的无积分核
 
-**作者**: Tim Steinert, David Ginsbourger, August Lykke-Møller et al.
+**作者**: Tim Steinert, David Ginsbourger, August Lykke-Møller, Ove Christiansen, Henry Moss
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14835,7 +14835,7 @@
 
 **中文标题**: 超越归纳头：上下文元学习诱导多阶段电路涌现
 
-**作者**: Gouki Minegishi, Hiroki Furuta, Shohei Taniguchi et al.
+**作者**: Gouki Minegishi, Hiroki Furuta, Shohei Taniguchi, Yusuke Iwasawa, Yutaka Matsuo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14855,7 +14855,7 @@
 
 **中文标题**: 通过公理训练教会Transformer因果推理
 
-**作者**: Aniket Vashishtha, Abhinav Kumar, Atharva Pandey et al.
+**作者**: Aniket Vashishtha, Abhinav Kumar, Atharva Pandey, Abbavaram Gowtham Reddy, Kabir Ahuja, Vineeth N. Balasubramanian, Amit Sharma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14875,7 +14875,7 @@
 
 **中文标题**: 缺失数据情况下的特征重要性度量
 
-**作者**: Henrik von Kleist, Joshua Wendland, Ilya Shpitser et al.
+**作者**: Henrik von Kleist, Joshua Wendland, Ilya Shpitser, Carsten Marr
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14895,7 +14895,7 @@
 
 **中文标题**: MODA：用于多模态感知、认知和情感理解的模块化双工注意力机制
 
-**作者**: Zhicheng Zhang, Wuyou Xia, Chenxi Zhao et al.
+**作者**: Zhicheng Zhang, Wuyou Xia, Chenxi Zhao, Zhou Yan, Xiaoqiang Liu, Yongjie Zhu, Wenyu Qin, Pengfei Wan, Di ZHANG, Jufeng Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14915,7 +14915,7 @@
 
 **中文标题**: TMetaNet：用于动态链接预测的拓扑元学习框架
 
-**作者**: Hao Li, Hao Wan, Yuzhou Chen et al.
+**作者**: Hao Li, Hao Wan, Yuzhou Chen, Dongsheng Ye, Yulia Gel, Hao Jiang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14935,7 +14935,7 @@
 
 **中文标题**: 具有收敛保证的大语言模型子空间优化
 
-**作者**: Yutong He, Pengrui Li, Yipeng Hu et al.
+**作者**: Yutong He, Pengrui Li, Yipeng Hu, Chuyan Chen, Kun Yuan
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14955,7 +14955,7 @@
 
 **中文标题**: LongVU：用于长视频-语言理解的时空自适应压缩
 
-**作者**: Xiaoqian Shen, Yunyang Xiong, Changsheng Zhao et al.
+**作者**: Xiaoqian Shen, Yunyang Xiong, Changsheng Zhao, Lemeng Wu, Jun Chen, Chenchen Zhu, Zechun Liu, Fanyi Xiao, Balakrishnan Varadarajan, Florian Bordes, Zhuang Liu, Hu Xu, Hyunwoo J. Kim, Bilge Soran, Raghuraman Krishnamoorthi, Mohamed Elhoseiny, Vikas Chandra
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -14975,7 +14975,7 @@
 
 **中文标题**: 去量化的扩散-薛定谔桥用于密度比估计
 
-**作者**: Wei Chen, Shigui Li, Jiacheng Li et al.
+**作者**: Wei Chen, Shigui Li, Jiacheng Li, Junmei Yang, John Paisley, Delu Zeng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15015,7 +15015,7 @@
 
 **中文标题**: 关于层状预条件方法与可证明特征学习的一致性
 
-**作者**: Thomas TCK Zhang, Behrad Moniri, Ansh Nagwekar et al.
+**作者**: Thomas TCK Zhang, Behrad Moniri, Ansh Nagwekar, Faraz Rahman, Anton Xue, Hamed Hassani, Nikolai Matni
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15035,7 +15035,7 @@
 
 **中文标题**: 遍历生成流
 
-**作者**: Leo Maxime Brunswic, Mateo Clémente, Rui Heng Yang et al.
+**作者**: Leo Maxime Brunswic, Mateo Clémente, Rui Heng Yang, Adam Sigal, Amir Rasouli, Yinchuan Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15055,7 +15055,7 @@
 
 **中文标题**: NMA-tune：生成高度可设计且动力学感知的蛋白质主链
 
-**作者**: Urszula Julia Komorowska, Francisco Vargas, Alessandro Rondina et al.
+**作者**: Urszula Julia Komorowska, Francisco Vargas, Alessandro Rondina, Pietro Lio, Mateja Jamnik
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15135,7 +15135,7 @@
 
 **中文标题**: 通过高维广义Weisfeiler-Leman算法提高超图神经网络的表达能力
 
-**作者**: Detian Zhang, Chengqiang Zhang, Yanghui Rao et al.
+**作者**: Detian Zhang, Chengqiang Zhang, Yanghui Rao, Li Qing, Chunjiang Zhu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15175,7 +15175,7 @@
 
 **中文标题**: 平衡空间实验设计中的干扰与相关性：一种因果图割方法
 
-**作者**: Jin Zhu, Jingyi Li, Hongyi Zhou et al.
+**作者**: Jin Zhu, Jingyi Li, Hongyi Zhou, Yinan Lin, Zhenhua Lin, Chengchun Shi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15215,7 +15215,7 @@
 
 **中文标题**: 如何合成文本数据而不发生模型崩溃？
 
-**作者**: Xuekai Zhu, Daixuan Cheng, Hengli Li et al.
+**作者**: Xuekai Zhu, Daixuan Cheng, Hengli Li, Kaiyan Zhang, Ermo Hua, Xingtai Lv, Ning Ding, Zhouhan Lin, Zilong Zheng, Bowen Zhou
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15235,7 +15235,7 @@
 
 **中文标题**: 面向通用时间序列预测模型的统一表示与自适应迁移方法
 
-**作者**: Yihang Wang, Yuying Qiu, Peng Chen et al.
+**作者**: Yihang Wang, Yuying Qiu, Peng Chen, Kai Zhao, Yang Shu, Zhongwen Rao, Lujia Pan, Bin Yang, Chenjuan Guo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15275,7 +15275,7 @@
 
 **中文标题**: 存在潜在变量时的局部因果识别
 
-**作者**: Zheng Li, Zeyu Liu, Feng Xie et al.
+**作者**: Zheng Li, Zeyu Liu, Feng Xie, Hao Zhang, Chunchen LIU, Zhi Geng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15295,7 +15295,7 @@
 
 **中文标题**: 用于时空数据的网格化Transformer神经过程
 
-**作者**: Matthew Ashman, Cristiana Diaconu, Eric Langezaal et al.
+**作者**: Matthew Ashman, Cristiana Diaconu, Eric Langezaal, Adrian Weller, Richard E. Turner
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15315,7 +15315,7 @@
 
 **中文标题**: 用于多物理仿真的任意条件多功能扩散
 
-**作者**: Da Long, Zhitong Xu, Guang Yang et al.
+**作者**: Da Long, Zhitong Xu, Guang Yang, Akil Narayan, Shandian Zhe
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15335,7 +15335,7 @@
 
 **中文标题**: 投影追踪密度比估计
 
-**作者**: Meilin Wang, Wei Huang, Mingming Gong et al.
+**作者**: Meilin Wang, Wei Huang, Mingming Gong, Zheng Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15355,7 +15355,7 @@
 
 **中文标题**: 与逻辑对齐：衡量、评估和改进大型语言模型中的逻辑偏好一致性
 
-**作者**: Yinhong Liu, Zhijiang Guo, Tianya Liang et al.
+**作者**: Yinhong Liu, Zhijiang Guo, Tianya Liang, Ehsan Shareghi, Ivan Vulić, Nigel Collier
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15395,7 +15395,7 @@
 
 **中文标题**: 一个基于混合的框架用于引导扩散模型
 
-**作者**: Yazid Janati, Badr MOUFAD, Mehdi Abou El Qassime et al.
+**作者**: Yazid Janati, Badr MOUFAD, Mehdi Abou El Qassime, Alain Oliviero Durmus, Eric Moulines, Jimmy Olsson
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15435,7 +15435,7 @@
 
 **中文标题**: 分而治之：面向视频问答的以语言为中心的树状推理探索
 
-**作者**: Zhaohe Liao, Jiangtong Li, Siyu Sun et al.
+**作者**: Zhaohe Liao, Jiangtong Li, Siyu Sun, Qingyang Liu, Fengshun Xiao, Tianjiao Li, Qiang Zhang, Guang Chen, Li Niu, Changjun Jiang, Liqing Zhang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15455,7 +15455,7 @@
 
 **中文标题**: 偏好引导下多目标学习中帕累托集的一阶有效优化
 
-**作者**: Lisha Chen, Quan Xiao, Ellen Hidemi Fukuda et al.
+**作者**: Lisha Chen, Quan Xiao, Ellen Hidemi Fukuda, Xinyi Chen, Kun Yuan, Tianyi Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15475,7 +15475,7 @@
 
 **中文标题**: RLTHF：面向大语言模型对齐的目标性人类反馈
 
-**作者**: Yifei Xu, Tusher Chakraborty, Emre Kiciman et al.
+**作者**: Yifei Xu, Tusher Chakraborty, Emre Kiciman, Bibek Aryal, Srinagesh Sharma, Songwu Lu, Ranveer Chandra
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15495,7 +15495,7 @@
 
 **中文标题**: 混沌遇见注意力：用于大规模动力系统预测的Transformer
 
-**作者**: Yi He, Yiming Yang, Xiaoyuan Cheng et al.
+**作者**: Yi He, Yiming Yang, Xiaoyuan Cheng, Hai Wang, Xiao Xue, Boli Chen, Yukun Hu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15515,7 +15515,7 @@
 
 **中文标题**: 自适应正交卷积方案用于高效灵活的CNN架构
 
-**作者**: Thibaut Boissin, Franck Mamalet, Thomas Fel et al.
+**作者**: Thibaut Boissin, Franck Mamalet, Thomas Fel, Agustin Martin Picard, Thomas Massena, Mathieu Serrurier
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15535,7 +15535,7 @@
 
 **中文标题**: MMedPO: 利用临床感知的多模态偏好优化对齐医学视觉-语言模型
 
-**作者**: Kangyu Zhu, Peng Xia, Yun Li et al.
+**作者**: Kangyu Zhu, Peng Xia, Yun Li, Hongtu Zhu, Sheng Wang, Huaxiu Yao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15555,7 +15555,7 @@
 
 **中文标题**: 多体系统中的四重注意力用于精确分子性质预测
 
-**作者**: Jiahua Rao, Dahao Xu, Wentao Wei et al.
+**作者**: Jiahua Rao, Dahao Xu, Wentao Wei, Yicong Chen, Mingjun Yang, Yuedong Yang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15575,7 +15575,7 @@
 
 **中文标题**: 从视觉语言模型中学习不变因果机制
 
-**作者**: Zeen Song, Siyu Zhao, Xingyu Zhang et al.
+**作者**: Zeen Song, Siyu Zhao, Xingyu Zhang, Jiangmeng Li, Changwen Zheng, Wenwen Qiang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15595,7 +15595,7 @@
 
 **中文标题**: GRAM：一种用于奖励泛化的生成式基础奖励模型
 
-**作者**: Chenglong Wang, Yang Gan, Yifu Huo et al.
+**作者**: Chenglong Wang, Yang Gan, Yifu Huo, Yongyu Mu, Qiaozhi He, MuRun Yang, Bei Li, Tong Xiao, Chunliang Zhang, Tongran Liu, JingBo Zhu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15635,7 +15635,7 @@
 
 **中文标题**: ReinboT：用强化学习增强机器人视觉语言操作
 
-**作者**: Hongyin Zhang, Zifeng Zhuang, Han Zhao et al.
+**作者**: Hongyin Zhang, Zifeng Zhuang, Han Zhao, Pengxiang Ding, Hongchao Lu, Donglin Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15655,7 +15655,7 @@
 
 **中文标题**: 分数即动作：基于连续时间强化学习微调扩散生成模型
 
-**作者**: Hanyang Zhao, Haoxian Chen, Ji Zhang et al.
+**作者**: Hanyang Zhao, Haoxian Chen, Ji Zhang, David Yao, Wenpin Tang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15675,7 +15675,7 @@
 
 **中文标题**: MARGE：通过引导探索改进数学推理
 
-**作者**: Jingyue Gao, Runji Lin, Keming Lu et al.
+**作者**: Jingyue Gao, Runji Lin, Keming Lu, Bowen Yu, Junyang Lin, Jianyu Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15695,7 +15695,7 @@
 
 **中文标题**: VinePPO：在LLM的RL训练中优化信用分配
 
-**作者**: Amirhossein Kazemnejad, Milad Aghajohari, Eva Portelance et al.
+**作者**: Amirhossein Kazemnejad, Milad Aghajohari, Eva Portelance, Alessandro Sordoni, Siva Reddy, Aaron Courville, Nicolas Le Roux
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15715,7 +15715,7 @@
 
 **中文标题**: 使用几何高斯过程单次求解的随机泊松表面重建
 
-**作者**: Sidhanth Holalkere, David Bindel, Silvia Sellán et al.
+**作者**: Sidhanth Holalkere, David Bindel, Silvia Sellán, Alexander Terenin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15735,7 +15735,7 @@
 
 **中文标题**: PRIME：基于代理的深度不平衡回归
 
-**作者**: Jongin Lim, Sucheol Lee, Daeho Um et al.
+**作者**: Jongin Lim, Sucheol Lee, Daeho Um, Sung-Un Park, Jinwoo Shin
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15775,7 +15775,7 @@
 
 **中文标题**: 基于梯度训练中差分隐私预测的认证
 
-**作者**: Matthew Robert Wicker, Philip Sosnin, Igor Shilov et al.
+**作者**: Matthew Robert Wicker, Philip Sosnin, Igor Shilov, Adrianna Janik, Mark Niklas Mueller, Yves-Alexandre de Montjoye, Adrian Weller, Calvin Tsay
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15795,7 +15795,7 @@
 
 **中文标题**: 面向语言模型生成的分子几何信息引导的标记化
 
-**作者**: Xiner Li, Limei Wang, Youzhi Luo et al.
+**作者**: Xiner Li, Limei Wang, Youzhi Luo, Carl Edwards, Shurui Gui, Yuchao Lin, Heng Ji, Shuiwang Ji
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15835,7 +15835,7 @@
 
 **中文标题**: 贝尔曼无偏性：迈向具有通用值函数逼近的可证明高效的分布强化学习
 
-**作者**: Taehyun Cho, Seungyub Han, Seokhun Ju et al.
+**作者**: Taehyun Cho, Seungyub Han, Seokhun Ju, Dohyeong Kim, Kyungjae Lee, Jungwoo Lee
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15875,7 +15875,7 @@
 
 **中文标题**: 基于选择性推断的特征选择管道的统计检验
 
-**作者**: Tomohiro Shiraishi, Tatsuya Matsukawa, Shuichi Nishino et al.
+**作者**: Tomohiro Shiraishi, Tatsuya Matsukawa, Shuichi Nishino, Ichiro Takeuchi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15895,7 +15895,7 @@
 
 **中文标题**: 通用神经最优传输
 
-**作者**: Jonathan Geuter, Gregor Kornhardt, Ingimar Tomasson et al.
+**作者**: Jonathan Geuter, Gregor Kornhardt, Ingimar Tomasson, Vaios Laschos
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15915,7 +15915,7 @@
 
 **中文标题**: Causal-PIK：基于因果关系的物理推理与物理信息核
 
-**作者**: Carlota Parés Morlans, Michelle Yi, Claire Chen et al.
+**作者**: Carlota Parés Morlans, Michelle Yi, Claire Chen, Sarah A Wu, Rika Antonova, Tobias Gerstenberg, Jeannette Bohg
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15955,7 +15955,7 @@
 
 **中文标题**: 基于语义嵌入原理的因果抽象学习
 
-**作者**: Gabriele D'Acunto, Fabio Massimo Zennaro, Yorgos Felekis et al.
+**作者**: Gabriele D'Acunto, Fabio Massimo Zennaro, Yorgos Felekis, Paolo Di Lorenzo
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15975,7 +15975,7 @@
 
 **中文标题**: 通过扩散模型实现可证明的最大熵流形探索
 
-**作者**: Riccardo De Santi, Marin Vlastelica, Ya-Ping Hsieh et al.
+**作者**: Riccardo De Santi, Marin Vlastelica, Ya-Ping Hsieh, Zebang Shen, Niao He, Andreas Krause
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -15995,7 +15995,7 @@
 
 **中文标题**: 通过混合专家决策转换器掌握大规模多任务强化学习
 
-**作者**: Yilun Kong, Guozheng Ma, Qi Zhao et al.
+**作者**: Yilun Kong, Guozheng Ma, Qi Zhao, Haoyu Wang, Li Shen, Xueqian Wang, Dacheng Tao
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16035,7 +16035,7 @@
 
 **中文标题**: 通过多奖励优化增强基于结构的药物设计中配体的有效性和亲和力
 
-**作者**: Seungbeom Lee, Munsun Jo, Jungseul Ok et al.
+**作者**: Seungbeom Lee, Munsun Jo, Jungseul Ok, Dongwoo Kim
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16055,7 +16055,7 @@
 
 **中文标题**: 从静态到时序链路预测的几何架构分析构建
 
-**作者**: Yadong Sun, Xiaofeng Cao, Ivor Tsang et al.
+**作者**: Yadong Sun, Xiaofeng Cao, Ivor Tsang, Heng Tao Shen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16075,7 +16075,7 @@
 
 **中文标题**: 校准的物理信息不确定性量化
 
-**作者**: Vignesh Gopakumar, Ander Gray, Lorenzo Zanisi et al.
+**作者**: Vignesh Gopakumar, Ander Gray, Lorenzo Zanisi, Timothy Nunn, Daniel Giles, Matt Kusner, Stanislas Pamela, Marc Peter Deisenroth
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16095,7 +16095,7 @@
 
 **中文标题**: 多输出共形回归的广义一致性分数统一比较研究
 
-**作者**: Victor Dheur, Matteo Fontana, Yorick Estievenart et al.
+**作者**: Victor Dheur, Matteo Fontana, Yorick Estievenart, Naomi Desobry, Souhaib Ben Taieb
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16195,7 +16195,7 @@
 
 **中文标题**: EARL-BO：用于多步前瞻、高维贝叶斯优化的强化学习
 
-**作者**: Mujin Cheon, Jay H Lee, Dong-Yeun Koh et al.
+**作者**: Mujin Cheon, Jay H Lee, Dong-Yeun Koh, Calvin Tsay
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16215,7 +16215,7 @@
 
 **中文标题**: 基于序列学习的有向图语法
 
-**作者**: Michael Sun, Orion Foo, Gang Liu et al.
+**作者**: Michael Sun, Orion Foo, Gang Liu, Wojciech Matusik, Jie Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16235,7 +16235,7 @@
 
 **中文标题**: Learngene告诉你如何定制：任务感知的可变尺度参数初始化
 
-**作者**: Jiaze Xu, Shiyu Xia, Xu Yang et al.
+**作者**: Jiaze Xu, Shiyu Xia, Xu Yang, Jiaqi Lv, Xin Geng
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16275,7 +16275,7 @@
 
 **中文标题**: Hi-Patch：用于不规则多变量时间序列的层级补丁图神经网络
 
-**作者**: Yicheng Luo, Bowen Zhang, Zhen Liu et al.
+**作者**: Yicheng Luo, Bowen Zhang, Zhen Liu, Qianli Ma
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16335,7 +16335,7 @@
 
 **中文标题**: 基于局部模型引导扩散模型的单次异构联邦学习
 
-**作者**: Mingzhao Yang, Shangchao Su, Bin Li et al.
+**作者**: Mingzhao Yang, Shangchao Su, Bin Li, Xiangyang Xue
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16375,7 +16375,7 @@
 
 **中文标题**: UniMoMo：用于从头设计结合剂的3D分子统一生成建模
 
-**作者**: Xiangzhe Kong, Zishen Zhang, Ziting Zhang et al.
+**作者**: Xiangzhe Kong, Zishen Zhang, Ziting Zhang, Rui Jiao, Jianzhu Ma, Wenbing Huang, Kai Liu, Yang Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16395,7 +16395,7 @@
 
 **中文标题**: 通过缓解随机一致性来稳定表征中的样本相似性
 
-**作者**: Jieting Wang, ZhangZelong, Feijiang Li et al.
+**作者**: Jieting Wang, ZhangZelong, Feijiang Li, Yuhua Qian, Xinyan Liang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16415,7 +16415,7 @@
 
 **中文标题**: 超越熵：面向野测试时自适应的区域置信代理
 
-**作者**: Zixuan Hu, Yichun Hu, Xiaotong Li et al.
+**作者**: Zixuan Hu, Yichun Hu, Xiaotong Li, SHIXIANG TANG, LINGYU DUAN
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16435,7 +16435,7 @@
 
 **中文标题**: TimeStacker：一种基于多层次观测捕捉时间序列预测中非平稳模式的新型框架
 
-**作者**: Qinglong Liu, Cong Xu, Wenhao Jiang et al.
+**作者**: Qinglong Liu, Cong Xu, Wenhao Jiang, Kaixuan Wang, Lin Ma, Haifeng Li
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16475,7 +16475,7 @@
 
 **中文标题**: BAME：面向高效N:M稀疏训练的块感知掩码演化
 
-**作者**: Chenyi yang, Wenjie Nie, Yuxin Zhang et al.
+**作者**: Chenyi yang, Wenjie Nie, Yuxin Zhang, Yuhang Wu, Xiawu Zheng, GUANNAN JIANG, Rongrong Ji
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16495,7 +16495,7 @@
 
 **中文标题**: 因果图回归的配方：重新审视混淆效应
 
-**作者**: Yujia Yin, Tianyi Qu, Zihao Wang et al.
+**作者**: Yujia Yin, Tianyi Qu, Zihao Wang, Yifan Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16515,7 +16515,7 @@
 
 **中文标题**: 离线学习用于组合多臂老虎机
 
-**作者**: Xutong Liu, Xiangxiang Dai, Jinhang Zuo et al.
+**作者**: Xutong Liu, Xiangxiang Dai, Jinhang Zuo, Siwei Wang, Carlee Joe-Wong, John C.S. Lui, Wei Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16535,7 +16535,7 @@
 
 **中文标题**: 转向数据中心的有向图学习：一种熵驱动的方法
 
-**作者**: Xunkai Li, Zhengyu Wu, Kaichi Yu et al.
+**作者**: Xunkai Li, Zhengyu Wu, Kaichi Yu, Hongchao Qin, Guang Zeng, Rong-Hua Li, Guoren Wang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16555,7 +16555,7 @@
 
 **中文标题**: 变分反事实干预规划以实现目标结果
 
-**作者**: Xin Wang, Shengfei Lyu, Chi Luo et al.
+**作者**: Xin Wang, Shengfei Lyu, Chi Luo, Xiren Zhou, Huanhuan Chen
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16575,7 +16575,7 @@
 
 **中文标题**: 在分布偏移下通过方差对比估计解耦不变子图
 
-**作者**: Haoyang Li, Xin Wang, Xueling Zhu et al.
+**作者**: Haoyang Li, Xin Wang, Xueling Zhu, Weigao Wen, Wenwu Zhu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16615,7 +16615,7 @@
 
 **中文标题**: LSCD：用于时间序列插值的Lomb-Scargle条件扩散
 
-**作者**: Elizabeth Fons, Alejandro Sztrajman, Yousef El-Laham et al.
+**作者**: Elizabeth Fons, Alejandro Sztrajman, Yousef El-Laham, Luciana Ferrer, Svitlana Vyetrenko, Manuela Veloso
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16635,7 +16635,7 @@
 
 **中文标题**: 子群对稳健偏差缓解至关重要
 
-**作者**: Anissa Alloula, Charles Jones, Ben Glocker et al.
+**作者**: Anissa Alloula, Charles Jones, Ben Glocker, Bartlomiej Papiez
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16695,7 +16695,7 @@
 
 **中文标题**: 使用自然语言自适应诱导潜在信息
 
-**作者**: Jimmy Wang, Thomas P Zollo, Richard Zemel et al.
+**作者**: Jimmy Wang, Thomas P Zollo, Richard Zemel, Hongseok Namkoong
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16715,7 +16715,7 @@
 
 **中文标题**: 当扩散模型记忆时：最小范数浅层神经网络概率流中的归纳偏置
 
-**作者**: Chen Zeno, Hila Manor, Greg Ongie et al.
+**作者**: Chen Zeno, Hila Manor, Greg Ongie, Nir Weinberger, Tomer Michaeli, Daniel Soudry
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16735,7 +16735,7 @@
 
 **中文标题**: 关于梯度变换与适配器之间的对偶性
 
-**作者**: Lucas Torroba Hennigen, Hunter Lang, Han Guo et al.
+**作者**: Lucas Torroba Hennigen, Hunter Lang, Han Guo, Yoon Kim
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16755,7 +16755,7 @@
 
 **中文标题**: TabFlex：利用线性注意力将表格学习扩展到百万级数据
 
-**作者**: Yuchen Zeng, Tuan Dinh, Wonjun Kang et al.
+**作者**: Yuchen Zeng, Tuan Dinh, Wonjun Kang, Andreas C Mueller
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16775,7 +16775,7 @@
 
 **中文标题**: 协变量自适应随机化下分布治疗效应的有效估计
 
-**作者**: Undral Byambadalai, Tomu Hirata, Tatsushi Oka et al.
+**作者**: Undral Byambadalai, Tomu Hirata, Tatsushi Oka, Shota Yasui
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16795,7 +16795,7 @@
 
 **中文标题**: 掩码增强自回归预测：少关注以学习更多
 
-**作者**: Xialie Zhuang, Zhikai Jia, Jianjin Li et al.
+**作者**: Xialie Zhuang, Zhikai Jia, Jianjin Li, Zhenyu Zhang, Li Shen, Zheng Cao, Shiwei Liu
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16815,7 +16815,7 @@
 
 **中文标题**: LEMoN：利用多模态邻居检测标签错误
 
-**作者**: Haoran Zhang, Aparna Balagopalan, Nassim Oufattole et al.
+**作者**: Haoran Zhang, Aparna Balagopalan, Nassim Oufattole, Hyewon Jeong, Yan Wu, Jiacheng Zhu, Marzyeh Ghassemi
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16835,7 +16835,7 @@
 
 **中文标题**: 鲁棒且共轭的时空高斯过程
 
-**作者**: William Laplante, Matias Altamirano, Andrew B. Duncan et al.
+**作者**: William Laplante, Matias Altamirano, Andrew B. Duncan, Jeremias Knoblauch, Francois-Xavier Briol
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16855,7 +16855,7 @@
 
 **中文标题**: 不见森林：利用启发式和偏差引发LLM的非理性选择
 
-**作者**: Haoming Yang, Ke Ma, Xiaojun Jia et al.
+**作者**: Haoming Yang, Ke Ma, Xiaojun Jia, Yingfei Sun, Qianqian Xu, Qingming Huang
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16915,7 +16915,7 @@
 
 **中文标题**: POROver：通过过度生成和偏好优化提高大语言模型的安全性并减少过度拒绝
 
-**作者**: Batuhan K. Karaman, ishmam zabir, Alon Benhaim et al.
+**作者**: Batuhan K. Karaman, ishmam zabir, Alon Benhaim, Vishrav Chaudhary, Mert R. Sabuncu, Xia Song
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 
@@ -16935,7 +16935,7 @@
 
 **中文标题**: 通过可微分缓存增强的潜在空间推理
 
-**作者**: Luyang Liu, Jonas Pfeiffer, Jiaxing Wu et al.
+**作者**: Luyang Liu, Jonas Pfeiffer, Jiaxing Wu, Jun Xie, Arthur Szlam
 
 **期刊**: ICML 2025 | **发表日期**: 2025
 

@@ -2587,7 +2587,7 @@ PXO8UG9hyc,DEAR: Decision Boundary-Aware Open-set Graph Domain Adaptation,0,not_
 xbljmN056N,When Easy Contexts Teach Less: Contextual Answerability-Guided Data Reformulation for LLM Training,0,not_assessed,,
 U49pujdOST,Beyond Forecasting: Memory-Augmented Time Series Anomaly Prediction,0,not_assessed,,
 9vz1VBE0WT,On the Representation of World Action Models,0,not_assessed,,
-NRggRMmx1h,Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design,1,not_assessed,,
+NRggRMmx1h,Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design,1,close,https://arxiv.org/pdf/2612.39051v1,Published as a conference paper at ICLR 2027
 T8LCiayxWk,RoboDrop: Curating VLA post-training data via local gradient compatibility,0,not_assessed,,
 PQdqz0vaG5,WBench: A Comprehensive Multi-turn Benchmark for Interactive World Model Evaluation,0,not_assessed,,
 cAafuwRHAN,LifelongTouch: Lifecycle-Invariant Tactile Representation,0,not_assessed,,
@@ -3198,8 +3198,8 @@ T5pU0erow3,Does Execution Require Target KV Fidelity? A Mixed-Fidelity KV Runtim
 l0IpwY3UFn,Never Look Back: Understanding Persistence in 3D Object Memory From Egocentric Videos,0,not_assessed,,
 6KFATgx7MF,Edge-Private Matching Kernels Through Local Decoding,0,not_assessed,,
 uHcgRQTtw5,Linguistic Loopholes in LLM Unlearning: From a 174-Language--Script Benchmark to Coverage-Aware Unlearning,0,not_assessed,,
-n6UYUuQcyI,EvoBrain: Continual Learning of EEG Foundation Models Across Heterogeneous BCI Tasks,1,not_assessed,,
-enNFbX4WOc,Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions,1,not_assessed,,
+n6UYUuQcyI,EvoBrain: Continual Learning of EEG Foundation Models Across Heterogeneous BCI Tasks,1,close,https://arxiv.org/pdf/2606.01767v3,Published as a conference paper at ICLR 2027
+enNFbX4WOc,Neural Fiber Operators: Learning on Antipodally Symmetric Spherical Fiber Functions,1,close,https://arxiv.org/pdf/2612.39812v1,Published as a conference paper at ICLR 2027
 FkyrrVjfMT,When Does Learned Move Selection Help Local Search? The Role of Descent,0,not_assessed,,
 xuuGeDYUIb,BrainBench: Benchmarking Large Language Models for Comprehensive EEG Understanding,1,not_assessed,,
 P2Orv13zzw,ReasonFork: Routing Small and Large Models by Future Consequence,0,not_assessed,,
@@ -6982,7 +6982,7 @@ DCRpytoln8,Quantum Lasso: Closing the Gap in High Dimensions via Adaptive Frankâ
 H3dansF6Pq,EmbodiedSWE: Coding Agents for Long Horizon Dexterous Robotics,0,not_assessed,,
 CYxmQV30gg,Latent-Predictive Universal Horizon Models for Long Horizon Zero-Shot RL,0,not_assessed,,
 ypBUtS8SON,Revisiting the Dimension Dependence of Zeroth-Order Optimization under Hessian Trace-Norm Conditions,0,not_assessed,,
-RJjgy3e1fh,Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series,1,not_assessed,,
+RJjgy3e1fh,Structured Learning of Behaviorally Relevant Neural Dynamics in Multimodal Neural Time-series,1,exact,https://arxiv.org/pdf/2611.05167v2,Published as a conference paper at ICLR 2027
 U02wywhh1J,Anisotropic Support-Transport Robust Offline Model-based Reinforcement Learning,0,not_assessed,,
 0uHCbgxtgP,LabStA: Label- and Structure-Aware Mini-Batch Sampling for Node Classification with Graph Transformers,0,not_assessed,,
 GQawqCzvfq,CANDLE: Cortical Null-Space Decomposition for Noninvasive Brain Source Imaging,1,not_assessed,,
@@ -10189,7 +10189,7 @@ PgihJ5B0yl,From Which to When: Multiple Instance Learning for Temporal Localizat
 mIhPdwPhK8,"Look Closer, Segment Better: Query-Guided Visual Token Unfolding",0,not_assessed,,
 zPOL1SdLC9,"Right Feature, Right Place: Residual-Driven Construction of Cauchy-Adaptive Physics-Informed Neural Networks",0,not_assessed,,
 s8HWNwp6Mf,ClaimCrawl: Citation-Supervised Retrieval and Reranking for Patent Prior-Art Search,0,not_assessed,,
-XJM5zCwMcm,Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings,1,not_assessed,,
+XJM5zCwMcm,Compact Spatiotemporal Representations via Summary Tokens for Human Intracranial Recordings,1,close,https://arxiv.org/pdf/2612.39699v1,Published as a conference paper at ICLR 2027
 F1vSzlgZls,Last-Iterate Convergence of Optimistic Gradient Descent-Ascent in Behavioral Form for Extensive-Form Games,0,not_assessed,,
 dgirdRlD7Y,AGI-TPT: Adaptive Geometry-Informed Test-Time Prompt Tuning for Calibrated Zero-Shot Vision-Language Models,0,not_assessed,,
 jUNY4Kw6Wr,GAMA: Graph-Augmented Multi-Source Attribution for LLM-Based Multi-Agent Systems,0,not_assessed,,

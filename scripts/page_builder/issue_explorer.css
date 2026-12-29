@@ -23,9 +23,13 @@
 .issue-chart-card h3 { padding-left: 6px; }
 .issue-chart { width: 100%; height: 440px; }
 .issue-topics { margin-top: 18px; border-top: 1px solid #dce5ee; padding-top: 18px; }
-#issue-topic-cloud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px 14px; padding: 12px 8px 18px; }
-#issue-topic-cloud button { border-color: transparent; background: transparent; padding: 2px 5px; line-height: 1.4; }
-#issue-topic-cloud button[aria-pressed="true"] { background: #e4eef8; border-color: #1769aa; }
+#issue-topic-cloud { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.brain-panel { background:#fff; border:1px solid #dce5ee; border-radius:10px; padding:10px 8px 6px; min-width:0; }
+.brain-panel h4 { color:#415b6c; font:600 13px/1.5 "Microsoft YaHei",Arial,sans-serif; letter-spacing:.08em; margin:0 0 0 8px; }
+.brain-panel svg { display:block; width:100%; height:auto; }
+.brain-panel text { cursor:pointer; }
+.brain-panel text:hover,.brain-panel text:focus-visible,.brain-panel text[aria-pressed="true"] { fill:#8c2a12; stroke:#8c2a12; stroke-width:.65px; text-decoration:underline; }
+@media(max-width:850px) { #issue-topic-cloud {grid-template-columns:1fr;} }
 .issue-filter-row { display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid #dce5ee; padding-top: 18px; }
 .issue-filter-row label { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
 .issue-filter-row select,.issue-filter-row input { width: 100%; min-width: 0; }
@@ -53,3 +57,52 @@
 @media(min-width:1281px) { body:has(.issue-explorer) .wrap { width: min(1200px,calc(100% - 420px)); } }
 @media(max-width:850px) { .issue-chart-grid { grid-template-columns: 1fr; } .issue-chart { height: 410px; } }
 @media(max-width:540px) { .issue-explorer { padding: 14px; } .issue-metrics { grid-template-columns: repeat(2,1fr); gap: 18px; } .issue-chart { height: 420px; } }
+
+.atlas { container-type:inline-size; margin:28px 0; padding:20px; border:1px solid #d8e2ed; border-radius:14px; background:#fcfefe; }
+.atlas-head,.atlas-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.atlas-head h2 { margin:0; font-size:23px; }
+.atlas-head label,.atlas-meta,.atlas-foot,.atlas details { font-size:13px; color:#536c79; }
+.atlas-head select { display:block; font:inherit; padding:7px; border:1px solid #ccdbe0; border-radius:6px; background:white; color:#174658; max-width:100%; }
+.atlas-plot { display:grid; position:relative; grid-template-columns:23% 54% 23%; align-items:center; margin:20px 0; }
+#atlas-map { width:100%; height:33cqw; }
+#atlas-lines { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+#atlas-west,#atlas-east { display:grid; gap:15px; min-width:0; }
+.atlas-place { display:block; width:100%; text-align:left; font-size:14px; line-height:1.35; font-family:inherit; font-weight:700; padding:5px 8px; border:0; border-radius:5px; background:#f9ede4; color:#8d401d; cursor:pointer; }
+.atlas-place span { float:right; margin-left:5px; font-size:12px; }
+.atlas-place:hover,.atlas-place:focus-visible { background:#f3d3ba; }
+.atlas-unit { display:grid; grid-template-columns:16px 1fr auto; gap:4px; line-height:1.35; font-size:13px; margin-top:7px; padding-bottom:5px; background:linear-gradient(90deg,#398987 var(--share),#e5ecef var(--share)) left bottom/100% 3px no-repeat; }
+.atlas-unit span:first-child { color:#66818a; font-size:11px; }
+.atlas-unit span:last-child { color:#124e60; font-weight:700; white-space:nowrap; }
+.atlas-foot { border-top:1px solid #e2ebef; padding-top:12px; }
+.atlas-foot i { display:inline-block; width:100px; height:9px; background:linear-gradient(90deg,#d2e9e6,#80c7bd,#338f91,#15536b); }
+.atlas details { margin:10px 0 0; }
+.atlas summary { cursor:pointer; }
+@container (max-width:759px) {
+  .atlas-plot { grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  #atlas-map { grid-area:1/1/2/3; height:58cqw; }
+  #atlas-lines,#atlas-west:empty,#atlas-east:empty { display:none; }
+  #atlas-west:has(+ #atlas-map + #atlas-east:empty),#atlas-west:empty ~ #atlas-east { grid-column:1/-1; }
+}
+@container (max-width:510px) {
+  .atlas-plot { display:flex; flex-direction:column; }
+  #atlas-map { order:-1; }
+  #atlas-west,#atlas-east { width:100%; }
+  .atlas-head label { max-width:100%; }
+}
+.country-distribution { margin-top:18px; padding:16px 0; border-block:1px solid #dce6ea; }
+.country-distribution h3 { margin:0; font-size:18px; }
+.country-distribution p { font-size:13px; color:#536c79; margin:4px 0 12px; }
+.country-stack { display:flex; width:100%; border-radius:7px; overflow:hidden; margin:16px 0; }
+.country-stack button { border:0; padding:0; min-width:0; height:34px; cursor:pointer; font:600 12px Arial,sans-serif; color:#fff; text-shadow:0 1px 3px #0009; white-space:nowrap; overflow:hidden; }
+.country-key { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 28px; }
+.country-bar { background:none; border:0; display:grid; grid-template-columns:10px 1fr 64px 52px; gap:9px; align-items:center; padding:5px; font-size:14px; line-height:1.4; font-family:inherit; color:#174658; text-align:right; font-variant-numeric:tabular-nums; cursor:pointer; }
+.country-bar i { height:10px; width:10px; border-radius:2px; }
+.country-bar span:first-of-type { text-align:left; overflow-wrap:anywhere; }
+.country-bar:hover,.country-bar[aria-pressed=true] { background:#e6f2f2; }
+.country-stack button:hover,.country-stack button[aria-pressed=true] { box-shadow:inset 0 -5px #17384a; }
+.chart-actions { display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin:10px 0 5px; }
+.chart-actions button { border:1px solid #c6d9df; color:#16566a; background:white; font:inherit; font-size:13px; padding:5px 11px; border-radius:6px; cursor:pointer; }
+.chart-actions button:hover { background:#e7f3f6; }
+.chart-actions span { color:#405b6a; font-size:12px; }
+@container (max-width:650px) { .country-key { grid-template-columns:1fr; } }
+@container (max-width:490px) { .country-stack button { font-size:0; } }

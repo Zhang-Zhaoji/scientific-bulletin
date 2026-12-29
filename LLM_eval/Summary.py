@@ -10,6 +10,9 @@ from collections import Counter
 
 # 添加visualize目录到路径，方便导入统计模块
 sys.path.append(os.path.join(os.path.dirname(__file__), '../visualize'))
+sys.path.append(str(Path(__file__).resolve().parents[1] / 'src'))
+from author_byline import author_line
+from publication_metadata import location_lines
 from dbapi import DBAPI
 from vis_stat import StatisticsVisualizer
 
@@ -274,10 +277,6 @@ class ReportGenerator:
         
         # 提取作者增强信息
         paper_raw = result.get("paper", {}).get("raw_data", {})
-        senior_authors = paper_raw.get("senior_authors", [])
-        countries = paper_raw.get("countries", [])
-        affiliations = paper_raw.get("affiliations", [])
-        
         # 构建标题（英文+中文翻译）
         md = f"""### {title}"""
         if title_zh:
@@ -287,25 +286,10 @@ class ReportGenerator:
         md += "\n\n"
         
         # 作者信息
-        md += f"**作者**: {', '.join(authors[:3])}{' et al.' if len(authors) > 3 else ''}"
+        md += author_line(paper_raw, authors)
         
-        # 机构/工作单位信息
-        if affiliations:
-            md += "\n\n**单位**: "
-            unique_affiliations = list(set(affiliations[:3]))  # 去重，最多显示3个单位
-            md += "; ".join(unique_affiliations)
-            if len(affiliations) > 3:
-                md += " 等"
-        elif senior_authors:
-            # 如果没有全局affiliations，尝试从资深作者信息提取
-            author_institutions = []
-            for sr in senior_authors[:2]:
-                inst = sr.get('institution', '')
-                if inst and inst != 'N/A':
-                    author_institutions.append(inst)
-            if author_institutions:
-                md += "\n\n**单位**: " + "; ".join(list(set(author_institutions)))
-        
+        md += "\n\n" + location_lines(paper_raw)
+
         # 基础信息
         md += f"\n\n**期刊**: {journal} | **发表日期**: {date}"
         url = paper_raw.get('url', '')
@@ -313,20 +297,6 @@ class ReportGenerator:
             url = 'https://www.nature.com' + url
         if url.startswith(('https://', 'http://')):
             md += f"\n\n[原文链接]({url})"
-        
-        # 知名学者信息
-        if senior_authors:
-            md += "\n\n**资深研究者**: "
-            senior_summaries = []
-            for sr in senior_authors[:2]:  # 最多显示2个
-                name = sr.get('name', '')
-                h_idx = sr.get('h_index', 'N/A')
-                senior_summaries.append(f"{name} (h指数={h_idx})")
-            md += "; ".join(senior_summaries)
-        
-        # 国家信息
-        if countries:
-            md += f"\n\n**研究地区**: {', '.join(countries)}"
         
         md += f"\n\n**研究领域**: {primary_category}"
         

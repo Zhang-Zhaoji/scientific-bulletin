@@ -1,0 +1,39 @@
+{
+  "all": {
+    "count": 10876,
+    "status": {
+      "no_title_hit": 5692,
+      "review": 1173,
+      "close": 2324,
+      "exact": 1678,
+      "withdrawn": 9
+    },
+    "matched": 4002,
+    "mentions": 467,
+    "oa": 3937,
+    "s2": 337,
+    "positions": 24821,
+    "located": 20606,
+    "papers_located": 3628,
+    "full": 2855,
+    "previous_overlap": 59
+  },
+  "neuro": {
+    "count": 237,
+    "status": {
+      "close": 28,
+      "no_title_hit": 147,
+      "exact": 36,
+      "review": 26
+    },
+    "matched": 64,
+    "mentions": 14,
+    "oa": 59,
+    "s2": 4,
+    "positions": 384,
+    "located": 332,
+    "papers_located": 57,
+    "full": 52,
+    "previous_overlap": 59
+  }
+}

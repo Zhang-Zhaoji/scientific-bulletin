@@ -10,3 +10,4 @@ __pycache__/
 
 # Local researcher identity and request cache
 /data/researchers.db*
+/data/author_metrics.sqlite3*

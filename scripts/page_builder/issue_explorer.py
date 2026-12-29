@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 
+from .institution_map import geography
 from .articles import article_title_and_url, is_article_heading
 from .core import report_date_from_name
 from .sources import article_link_from_raw_data, normalize_title_key
@@ -87,7 +88,7 @@ def explorer_payload(input_dir: Path, report_path: Path, markdown: str) -> dict 
             'summary': summary or item.get('recommendation_text') or item.get('feature_angle') or '',
             'expanded': normalize_title_key(title) in expanded,
         })
-    return {'source': source.name, 'date': report_date_from_name(report_path),
+    return {'geography': geography(results, markdown), 'source': source.name, 'date': report_date_from_name(report_path),
             'evaluated': len(results), 'excluded': len(results) - len(rows), 'rows': rows}
 
 
@@ -104,7 +105,7 @@ def render_issue_explorer(payload: dict) -> str:
 <div class="issue-toolbar"><label>阅读范围 <select id="issue-scope"><option value="all">全部统计文章（{len(rows)} 篇）</option><option value="expanded">正文推荐文章（{sum(row['expanded'] for row in rows)} 篇）</option></select></label><button type="button" id="issue-reset">清除筛选</button><span id="issue-status" role="status" aria-live="polite"></span></div>
 <div class="issue-chart-grid"><div class="issue-chart-card"><h3>评分分布 <small>按研究领域堆叠</small></h3><div id="issue-score-chart" class="issue-chart" role="img" aria-label="评分区间及领域构成"></div></div><div class="issue-chart-card"><h3>领域分布 <small>按评分段堆叠</small></h3><div id="issue-field-chart" class="issue-chart" role="img" aria-label="研究领域及评分构成"></div></div></div>
 <p class="issue-hint">点击柱形色块筛选文章；可在下方叠加领域、评分和主题条件。评分为策展模型评分，评分段不等同推荐等级。</p>
-<div class="issue-topics"><h3>本期主题词 <small>字号表示文章频次</small></h3><div id="issue-topic-cloud" aria-label="可筛选的主题词"></div></div>
+<div class="issue-topics"><h3>本期主题词 <small>中英文按同一批论文计数 · 篇数越多，颜色越深</small></h3><div id="issue-topic-cloud" aria-label="中英文脑形主题词云"></div></div>
 <details id="issue-reading-results"><summary class="issue-results-head"><strong>文章索引</strong><span id="issue-result-count" aria-live="polite"></span><span class="issue-index-toggle" aria-hidden="true"></span></summary><div class="issue-filter-row"><label>研究领域 <select id="issue-field"><option value="">全部领域</option></select></label><label>评分区间 <select id="issue-score"><option value="">全部评分</option></select></label><label>搜索文章 <input id="issue-query" type="search" placeholder="标题、主题词或推荐理由"></label></div><div id="issue-result-list"></div><div class="issue-pagination"><button type="button" id="issue-prev">上一页</button><span id="issue-page"></span><button type="button" id="issue-next">下一页</button></div></details>
 <details class="issue-data-details"><summary>统计明细与来源</summary><p>数据来源：{html.escape(payload['source'])}。两图与主题词随阅读范围切换；图表点击仅筛选文章索引，保留全范围分布作参照。评分区间左闭右开，最后一档包含 10；领域图按 ≤7、7–9（不含7）、&gt;9 分组，缺失评分单列。“其他领域”可通过领域下拉框继续细分。</p><div id="issue-data-table"><table><thead><tr><th>主领域</th><th>篇数</th></tr></thead><tbody>{fields}</tbody></table></div></details>
 <noscript><p>交互图表需要 JavaScript。正文和统计明细仍可直接阅读。</p></noscript>

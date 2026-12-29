@@ -11,6 +11,8 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 sys.path.insert(0,str(ROOT/'visualize'))
+from author_byline import author_line
+from publication_metadata import location_lines
 from affiliation_matcher import normalize
 from global_heatmap import WorldHeatmap
 
@@ -36,15 +38,10 @@ def refresh_metadata(markdown,papers):
         title=pieces[index].removeprefix('### ').strip();paper=by_title.get(normalize(title))
         if paper is None:continue
         body=pieces[index+1]
-        authors=paper.get('authors') or [a['name'] for a in paper.get('author_details',[])]
-        line='**作者**: '+', '.join(authors[:3])+(' et al.' if len(authors)>3 else '')
+        line=author_line(paper)
         body=re.sub(r'(?m)^\*\*作者\*\*:.*$',lambda _:line,body)
-        body=re.sub(r'(?m)^\*\*(单位|研究地区|资深研究者)\*\*:.*\n?', '',body)
-        labels=institution_labels(paper)
-        additions=''
-        if labels:additions+='\n\n**单位**: '+'; '.join(labels[:3])+(' 等' if len(labels)>3 else '')
-        if paper.get('countries'):additions+='\n\n**研究地区**: '+', '.join(paper['countries'])
-        body=body.replace(line,line+additions,1)
+        body=re.sub(r'(?m)^\*\*(单位|研究地区|国家/地区|资深研究者)\*\*:.*\n?', '',body)
+        body=body.replace(line,line+'\n\n'+location_lines(paper),1)
         pieces[index+1]=body;updated+=1
     return ''.join(pieces),updated
 

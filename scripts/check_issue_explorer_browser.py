@@ -62,8 +62,8 @@ def main():
         assert actual == f'{expected} / {len(scoped)} 篇', (actual, expected)
         evidence['chart_filter'] = {'field': field, 'band': band, 'count': expected}
         evidence['filter_auto_expands_index'] = 'passed'
-        script('document.getElementById("issue-reset").click(); document.querySelector("#issue-topic-cloud button").click()')
-        tag = script('return document.querySelector("#issue-topic-cloud button[aria-pressed=true]").dataset.tag')
+        script('document.getElementById("issue-reset").click(); document.querySelector("#issue-topic-cloud [data-tag]").dispatchEvent(new MouseEvent("click"))')
+        tag = script('return document.querySelector("#issue-topic-cloud [data-tag][aria-pressed=true]").dataset.tag')
         expected = sum(tag in (r.get('cross_tags') or []) for r in scoped)
         assert script('return document.getElementById("issue-result-count").textContent') == f'{expected} / {len(scoped)} 篇'
         evidence['topic_filter'] = {'tag': tag, 'count': expected}

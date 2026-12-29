@@ -29,7 +29,7 @@ def editorial_blocks(text):
     for i in range(1,len(blocks),2):
         body=blocks[i+1]
         if '**作者**:' not in body:continue
-        body=re.sub(r'(?m)^\*\*(作者|单位|研究地区|资深研究者)\*\*:.*\n?','',body)
+        body=re.sub(r'(?m)^\*\*(作者|单位|研究地区|国家/地区|资深研究者)\*\*:.*\n?','',body)
         result[normalize(blocks[i].removeprefix('### '))]=re.sub(r'\s+','',body)
     return result
 

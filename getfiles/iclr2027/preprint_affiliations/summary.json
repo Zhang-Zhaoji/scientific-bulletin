@@ -1,17 +1,17 @@
 {
-  "close": 24,
-  "iclr_header": 10,
-  "author_positions": 357,
-  "with_unit": 357,
-  "with_region": 336,
-  "fully_located": 53,
-  "exact": 36,
+  "close": 28,
+  "iclr_header": 15,
+  "author_positions": 385,
+  "with_unit": 385,
+  "with_region": 364,
+  "fully_located": 58,
+  "exact": 37,
   "partly_located": 7,
   "group": 1,
-  "institutions": 126,
-  "regions": 24,
+  "institutions": 131,
+  "regions": 25,
   "accepted": 10876,
   "neuroscience": 237,
-  "reviewed": 60,
-  "reviewed_neuroscience": 60
+  "reviewed": 65,
+  "reviewed_neuroscience": 65
 }

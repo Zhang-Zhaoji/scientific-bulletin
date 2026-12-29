@@ -68,32 +68,21 @@
     });
     el('page').textContent = (state.page + 1) + ' / ' + pageCount;
     el('prev').disabled = state.page === 0; el('next').disabled = state.page + 1 >= pageCount;
-    document.querySelectorAll('#issue-topic-cloud button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.tag === state.tag)); });
+    document.querySelectorAll('#issue-topic-cloud [data-tag]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.tag === state.tag)); });
   }
   function renderTopics() {
     var tally = new Map();
     base.forEach(function (r) { r.tags.forEach(function (tag) { tally.set(tag, (tally.get(tag) || 0) + 1); }); });
-    var tags = Array.from(tally).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'zh'); }).slice(0, 26);
-    var cloud = el('topic-cloud'); cloud.replaceChildren();
-    if (!tags.length) { cloud.textContent = '本期没有可用的主题标签。'; return; }
-    var low = tags[tags.length - 1][1], high = tags[0][1];
-    // A deterministic, horizontal cloud keeps Chinese text legible and keyboard accessible.
-    tags.sort(function (a, b) { return a[0].localeCompare(b[0], 'zh'); }).forEach(function (entry, i) {
-      var button = document.createElement('button'); button.type = 'button'; button.dataset.tag = entry[0];
-      button.textContent = entry[0]; button.title = entry[0] + ' · ' + entry[1] + ' 篇';
-      button.setAttribute('aria-label', entry[0] + '，' + entry[1] + ' 篇，点击筛选');
-      button.setAttribute('aria-pressed', String(state.tag === entry[0]));
-      button.style.fontSize = (15 + (high === low ? 8 : (entry[1] - low) / (high - low) * 18)) + 'px';
-      button.style.color = palette[i % 5];
-      button.addEventListener('click', function () { state.tag = state.tag === entry[0] ? '' : entry[0]; state.page = 0; renderResults(); });
-      cloud.append(button);
+    window.renderBrainTopics(el('topic-cloud'), tally, function (tag) {
+      state.tag = state.tag === tag ? '' : tag;
+      state.page = 0;
+      renderResults();
     });
   }
   function renderTable() {
     var table = '<table><thead><tr><th>主领域</th>' + bands.map(function (b) { return '<th>' + escape(b) + '</th>'; }).join('') + '<th>合计</th></tr></thead><tbody>';
     fields.forEach(function (f) { var group = base.filter(function (r) { return r.field === f[0]; }); table += '<tr><td>' + escape(f[0]) + '</td>' + bands.map(function (_, i) { return '<td>' + group.filter(function (r) { return bandOf(r) === i; }).length + '</td>'; }).join('') + '<td>' + f[1] + '</td></tr>'; });
     table += '<tr><th>合计</th>' + bands.map(function (_, i) { return '<td>' + base.filter(function (r) { return bandOf(r) === i; }).length + '</td>'; }).join('') + '<td>' + base.length + '</td></tr></tbody></table>';
-    table += '<table><thead><tr><th>评分区间</th><th>篇数</th></tr></thead><tbody>' + bins.map(function (label, i) { return '<tr><td>' + label + '</td><td>' + base.filter(function (r) { return binOf(r) === i; }).length + '</td></tr>'; }).join('') + '</tbody></table>';
     el('data-table').innerHTML = table;
   }
   function drawCharts() {

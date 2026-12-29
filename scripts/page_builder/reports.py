@@ -20,6 +20,7 @@ from .search_index import build_search_index, render_search_page
 from .dashboard import render_dashboard_page
 from .sources import report_article_url_maps_by_order
 from .styles import CSS
+from .institution_map import replace_tables, render_geography
 from .issue_explorer import explorer_payload, render_issue_explorer
 
 
@@ -267,19 +268,26 @@ def write_site_assets(output_dir: Path) -> None:
     folder_icon = Path("Imgs") / "web_asset" / "folder.svg"
     if folder_icon.exists():
         shutil.copy2(folder_icon, icon_dir / folder_icon.name)
-    for name in ('issue_explorer.js', 'issue_explorer.css'):
+    for name in ('topic_terms.js', 'brain_topics.js', 'issue_explorer.js', 'issue_explorer.css', 'institution_map.js', 'chart_export.js'):
         shutil.copy2(Path(__file__).with_name(name), assets_dir / name)
     vendor_dir = assets_dir / 'vendor'
     vendor_dir.mkdir(exist_ok=True)
+    world = Path('docs/assets/vendor/world.js')
+    if not world.exists():
+        world = Path('visualize/assets/maps/world.js')
+    if world.resolve() != (vendor_dir / 'world.js').resolve():
+        shutil.copy2(world, vendor_dir / 'world.js')
     shutil.copy2(Path('visualize/assets/echarts.min.js'), vendor_dir / 'echarts.min.js')
 
 
 def regular_report_body(report_path: Path, markdown_text: str, issue_idx: int, output_dir: Path, has_explorer: bool = False) -> tuple[str, str]:
     title = generated_report_title(report_path, markdown_text, issue_idx)
     report_body = trim_report_body(markdown_text)
-    media_html = render_report_media(report_path, output_dir, include_stats=not has_explorer)
     if has_explorer:
-        media_html = '<!-- ISSUE_EXPLORER -->\n' + media_html
+        report_body = replace_tables(report_body)
+        media_html = '<!-- ISSUE_EXPLORER -->'
+    else:
+        media_html = render_report_media(report_path, output_dir)
     report_body = insert_report_media_after_overview(report_body, media_html)
     notice = update_notice(report_date_from_name(report_path))
     if notice:
@@ -331,9 +339,16 @@ def render_report_page(
         cover_dir = "covers/specialissue" if cover_path.parent.name == "specialissue" else "covers"
         cover_src = copy_asset(cover_path, output_dir, cover_dir)
     body = render_markdown_with_article_cards(f"# {title}\n\n{report_body}", article_urls)
+    if '✉</sup>' in body or '★</sup>' in body:
+        note = (
+            '<p class="meta"><strong>✉ 通讯作者</strong> 依据 PMC 全文、bioRxiv 或 OpenAlex 的明确记录。'
+            '<strong>★ 影响力标注</strong> 依据 OpenAlex 或 Semantic Scholar 的 h 指数（≥ 25）。'
+            '两类姓名均加粗，可同时标注。数据覆盖有限，标注不参与论文评分。</p>'
+        )
+        body = body.replace("</h1>", "</h1>\n" + note, 1)
     if explorer is not None:
-        body = body.replace('<!-- ISSUE_EXPLORER -->', render_issue_explorer(explorer), 1)
-        body += '\n<script defer src="assets/vendor/echarts.min.js"></script>\n<script defer src="assets/issue_explorer.js"></script>\n'
+        body = body.replace('<!-- ISSUE_EXPLORER -->', render_issue_explorer(explorer) + render_geography(explorer['geography']), 1)
+        body += '\n<script defer src="assets/vendor/echarts.min.js"></script>\n<script defer src="assets/topic_terms.js"></script>\n<script defer src="assets/brain_topics.js"></script>\n<script defer src="assets/issue_explorer.js"></script>\n<script defer src="assets/vendor/world.js"></script>\n<script defer src="assets/institution_map.js"></script>\n<script defer src="assets/chart_export.js"></script>\n'
     page_name = slugify(report_path)
     (output_dir / page_name).write_text(render_page(title, body, cover_src=cover_src), encoding="utf-8")
     return ReportLink(title, page_name, report_path.name, cover_src)
