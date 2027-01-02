@@ -1,0 +1,39 @@
+{
+  "model_requested": "deepseek-flash",
+  "evaluation_revision": "fbf093e949ccbd331428960208bf4bfb29f35b3a1cab546e42461f7dc5d36cbc",
+  "reused_evaluations": 0,
+  "new_evaluations": 851,
+  "date_range": [
+    "2026-12-27",
+    "2027-01-02"
+  ],
+  "source_counts": {
+    "bioRxiv": 237,
+    "Journal of Cognitive Neuroscience": 1,
+    "Science Advances": 58,
+    "Cell": 3,
+    "Cell Reports": 25,
+    "Current Biology": 9,
+    "PLOS": 315,
+    "PNAS": 94,
+    "arXiv": 89,
+    "Journal of Neuroscience": 10,
+    "Brain": 3,
+    "Neuron": 2,
+    "Trends in Neurosciences": 1,
+    "eLife": 2,
+    "Journal of Neurophysiology": 1,
+    "Journal of Vision": 1
+  },
+  "papers": 851,
+  "llm_result_count": 851,
+  "missing_abstracts": 1,
+  "papers_with_affiliation": 764,
+  "papers_with_ror": 721,
+  "author_metrics_status": "not requested; source metadata only",
+  "recommendation_distribution": {
+    "深度解读": 198,
+    "简要提及": 200,
+    "不推送": 453
+  }
+}

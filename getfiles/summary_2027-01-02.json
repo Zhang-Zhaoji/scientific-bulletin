@@ -1,0 +1,84 @@
+{
+  "date": "2027-01-02",
+  "date_range": [
+    "2026-12-27",
+    "2027-01-02"
+  ],
+  "merged_count": 851,
+  "source_counts_after_merge": {
+    "bioRxiv": 237,
+    "Journal of Cognitive Neuroscience": 1,
+    "Science Advances": 58,
+    "Cell": 3,
+    "Cell Reports": 25,
+    "Current Biology": 9,
+    "PLOS": 315,
+    "PNAS": 94,
+    "arXiv": 89,
+    "Journal of Neuroscience": 10,
+    "Brain": 3,
+    "Neuron": 2,
+    "Trends in Neurosciences": 1,
+    "eLife": 2,
+    "Journal of Neurophysiology": 1,
+    "Journal of Vision": 1
+  },
+  "input_counts": {
+    "publisher_and_index": 536,
+    "pubmed": 563,
+    "bioRxiv": 238,
+    "arXiv": 89
+  },
+  "sources": {
+    "bioRxiv": {
+      "count": 237
+    },
+    "Journal of Cognitive Neuroscience": {
+      "count": 1
+    },
+    "Science Advances": {
+      "count": 58
+    },
+    "Cell": {
+      "count": 3
+    },
+    "Cell Reports": {
+      "count": 25
+    },
+    "Current Biology": {
+      "count": 9
+    },
+    "PLOS": {
+      "count": 315
+    },
+    "PNAS": {
+      "count": 94
+    },
+    "arXiv": {
+      "count": 89
+    },
+    "Journal of Neuroscience": {
+      "count": 10
+    },
+    "Brain": {
+      "count": 3
+    },
+    "Neuron": {
+      "count": 2
+    },
+    "Trends in Neurosciences": {
+      "count": 1
+    },
+    "eLife": {
+      "count": 2
+    },
+    "Journal of Neurophysiology": {
+      "count": 1
+    },
+    "Journal of Vision": {
+      "count": 1
+    }
+  },
+  "missing_abstract_count": 1,
+  "source_audit": "D:\\working\\scientific bulletin\\getfiles\\source_audit_2027-01-02.json"
+}

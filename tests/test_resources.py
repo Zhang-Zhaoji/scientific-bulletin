@@ -147,10 +147,14 @@ def test_no_source_topic_or_review_quota(tmp_path):
 def test_update_uses_catalogue_additions_including_backfills(tmp_path, monkeypatch):
     from scripts import resource_digest as digest
 
-    item = digest.load(resources.DATA / "recordings.json")["talks"][0]
+    # Use fixed dates independent of the live catalogue's first recording.
+    item = dict(title="Brain imaging", source="University", url="https://example.org/course",
+                kind="发布", speaker="A. Example", topic="脑成像与分析", format="课程",
+                zh="脑成像", note="成像课程导读", bio="课程讲者", profile="https://example.org/speaker")
     old = dict(item, watch="https://example.org/old", added="2026-12-23", date="2026-12-20")
     added = dict(item, watch="https://example.org/new", added="2026-12-26", date="2026-12-25")
     backfill = dict(item, watch="https://example.org/earlier", added="2026-12-26", date="2026-11-02")
+    assert not digest.is_backfill(dict(backfill, kind="报告", published="2026-12-25"), date(2026, 12, 26))
     future = dict(item, watch="https://example.org/later", added="2027-01-02")
     history = tmp_path / "digests"
     history.mkdir()

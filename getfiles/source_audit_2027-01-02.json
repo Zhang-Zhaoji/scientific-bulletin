@@ -1,0 +1,4681 @@
+{
+  "date_range": [
+    "2026-12-27",
+    "2027-01-02"
+  ],
+  "mode": "fetch",
+  "history_weeks": null,
+  "publisher_and_index": {
+    "date_range": [
+      "2026-12-27",
+      "2027-01-02"
+    ],
+    "created_at": "2027-01-02T14:17:40.365818+00:00",
+    "count": 536,
+    "counts": {
+      "Brain": 3,
+      "Cell": 3,
+      "Cell Reports": 25,
+      "Current Biology": 9,
+      "Journal of Neurophysiology": 1,
+      "Journal of Neuroscience": 10,
+      "Neuron": 2,
+      "PLOS": 316,
+      "PNAS": 95,
+      "Trends in Neurosciences": 1,
+      "eLife": 3,
+      "Journal of Cognitive Neuroscience": 10,
+      "Science Advances": 58
+    },
+    "missing_abstract_count": 1,
+    "publisher_date_mismatches": [],
+    "index_print_date_differences": [
+      {
+        "doi": "10.1093/brain/awag466",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cell.2026.12.001",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118538",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118546",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118345",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118536",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118605",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118525",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118501",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118550",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118540",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118509",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118539",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118570",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.11.064",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.002",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.003",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1152/jn.90050.2026",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0331-26.2026",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0462-26.2026",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.neuron.2026.12.007",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0354648",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364737",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358681",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0353758",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364950",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364463",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364459",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356164",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364855",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364322",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364460",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0341785",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364551",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356082",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364579",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364794",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363762",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0330784",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364657",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364829",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359204",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364885",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364845",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364884",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0355066",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364532",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364698",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0349364",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364423",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360841",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361624",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358175",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364985",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364352",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360972",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365006",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360870",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364956",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363516",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0357550",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0344755",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364396",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364490",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362275",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0348962",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364784",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0350468",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364887",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364785",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0336009",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364383",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361935",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363229",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364993",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015025",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364449",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365033",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0347001",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364614",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364900",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364867",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0350473",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363816",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2620754124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2602629124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2618042124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2624093124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2633582124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2620724123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2616687124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2618824124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2632447124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2627916124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2616465123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2622936123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2638726123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2632834124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2623609124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619422124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619894124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619445124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2625344123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2609107123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2621426124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2603467124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2620105123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2634192124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2617161124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2624784124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2616679124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2627047123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2537050123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2632806124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2608073123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2626798124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2625657124",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2611137123",
+        "first_publication_date": "2026-12-28",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1093/brain/awag463",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1093/brain/awag467",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118527",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118555",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.006",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.011",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.015",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0601-26.2026",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0953-26.2026",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.2042-25.2026",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.neuron.2026.12.002",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0351002",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365059",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364929",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0342282",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364841",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015039",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364500",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364651",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364939",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0351648",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358674",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358711",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364834",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356168",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365043",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360586",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364647",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364946",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364903",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0357517",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364937",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364935",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364691",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364134",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359671",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363817",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364719",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364092",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365065",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364883",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015031",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364757",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364616",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363142",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364850",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364947",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364771",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0353444",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0349739",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364570",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361252",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364319",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364832",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356232",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364882",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364706",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0349276",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0336518",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364345",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0353255",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364303",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359053",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364715",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364830",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356311",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362982",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1014986",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364922",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359494",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0351905",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0349935",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364109",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364536",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364508",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358621",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364863",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364933",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364857",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364708",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2611709124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2624855124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2607062124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2609899124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619886124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2612164124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2609675124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2607771124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2617724124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2623245124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2610887124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2625775124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2610332124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2626954124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2629603124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2613735124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2615729124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2608458124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619419124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2624189124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2627991124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2627165124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2626042124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2618225124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2625210124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2526526124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2608167124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2613952124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2608517124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2605302123",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2621833124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2618455124",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1016/j.tins.2026.12.002",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.7554/elife.108403",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.7554/elife.108404",
+        "first_publication_date": "2026-12-29",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cell.2026.11.039",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118541",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118564",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118503",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118586",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118524",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118530",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118565",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0970-26.2026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.1594-26.2026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.2088-25.2026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0401-26.2026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1523/jneurosci.0677-26.2026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364293",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363886",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364983",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364542",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364767",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365113",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364192",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363552",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363437",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0343361",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362365",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364769",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356196",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0355922",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364424",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364862",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365029",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0355636",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0347440",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356252",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364921",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364890",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0351755",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364187",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364891",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364499",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360721",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364505",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364871",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364972",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364102",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356304",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365116",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359227",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364069",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0357872",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363829",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365241",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365045",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364607",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363984",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365005",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364896",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364846",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362116",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365154",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0342632",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365085",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0352470",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364327",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363257",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365208",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364381",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358111",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363895",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364194",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364997",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364838",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359562",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364826",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015026",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365003",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364693",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364750",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364320",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364301",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0359977",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364828",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365095",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0333772",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364259",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364550",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364540",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365031",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365139",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364951",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364145",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2530706124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619979124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2633277124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2602965124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2613792124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2605016123",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2624715124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2635593124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2629364124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2619788124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2630118124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2601823124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2617707123",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2613739124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2609957124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2632413124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2632830124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2608204124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2621824124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2625699124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2621510124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2628897124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2611043124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2627313124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2636080124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2618968124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2636385124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.1073/pnas.2529895124",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2027-01-01"
+      },
+      {
+        "doi": "10.7554/elife.113705",
+        "first_publication_date": "2026-12-30",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cell.2026.12.019",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118561",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118563",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118573",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.celrep.2026.118580",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.014",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.004",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1016/j.cub.2026.12.021",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364712",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364949",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363561",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364975",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364283",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0360194",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364837",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364401",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365226",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362447",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364663",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0345841",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364714",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364835",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364630",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0354645",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365024",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364627",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364940",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1014988",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0351998",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0343769",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364522",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015045",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364925",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365102",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365235",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0352479",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0348815",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365174",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364644",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0354660",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364944",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364973",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364839",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362842",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361465",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365007",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365334",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356923",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365108",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364635",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364969",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361541",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0347824",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364798",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365184",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365130",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365143",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364193",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365008",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365055",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015043",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364611",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364581",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015048",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364674",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363271",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364812",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0347727",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365077",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015035",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365137",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365188",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0353807",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015037",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362210",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365170",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364936",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0358018",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0357477",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365081",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364388",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364563",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0362311",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364530",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365050",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364954",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0353855",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364986",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0356554",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364656",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365182",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365066",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364277",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364809",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365067",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0361683",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0352827",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363873",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365076",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364403",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365090",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365049",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365178",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365121",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0342633",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364743",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364907",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364677",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0354783",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0365000",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364870",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0357512",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0363874",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pone.0364753",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-01-01"
+      },
+      {
+        "doi": "10.1371/journal.pcbi.1015042",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2026-12-01"
+      },
+      {
+        "doi": "10.1073/pnas.2622536124",
+        "first_publication_date": "2026-12-31",
+        "print_date": "2027-01-01"
+      }
+    ],
+    "author_affiliation_record_count": 4005,
+    "requests": [
+      {
+        "source": "Nature BME",
+        "url": "https://www.nature.com/natbiomedeng/research-articles",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-10-30",
+            "max_date": "2026-12-23",
+            "url": "https://www.nature.com/natbiomedeng/research-articles?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 20
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature BME",
+        "url": "https://www.nature.com/natbiomedeng/reviews-and-analysis",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-07-15",
+            "max_date": "2026-12-04",
+            "url": "https://www.nature.com/natbiomedeng/reviews-and-analysis?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "type:News & Views": 5,
+          "outside_window": 6,
+          "type:Research Briefing": 5,
+          "type:Perspective": 4
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature",
+        "url": "https://www.nature.com/nature/research-articles",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-12-16",
+            "max_date": "2026-12-23",
+            "url": "https://www.nature.com/nature/research-articles?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 20
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature",
+        "url": "https://www.nature.com/nature/reviews-and-analysis",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-12-16",
+            "max_date": "2026-12-23",
+            "url": "https://www.nature.com/nature/reviews-and-analysis?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "type:Research Briefing": 5,
+          "type:Clinical Briefing": 3,
+          "type:News & Views": 11,
+          "type:Perspective": 1
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Method",
+        "url": "https://www.nature.com/nmeth/research-articles",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-12-15",
+            "max_date": "2026-12-23",
+            "url": "https://www.nature.com/nmeth/research-articles?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 19,
+          "type:Registered Report": 1
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Neuroscience",
+        "url": "https://www.nature.com/neuro/research-articles",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-11-13",
+            "max_date": "2026-12-24",
+            "url": "https://www.nature.com/neuro/research-articles?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 20
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Method",
+        "url": "https://www.nature.com/nmeth/reviews-and-analysis",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-11-18",
+            "max_date": "2026-12-21",
+            "url": "https://www.nature.com/nmeth/reviews-and-analysis?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 2,
+          "type:Research Briefing": 12,
+          "type:News & Views": 2,
+          "type:Perspective": 4
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Neuroscience",
+        "url": "https://www.nature.com/neuro/reviews-and-analysis",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-08-04",
+            "max_date": "2026-12-22",
+            "url": "https://www.nature.com/neuro/reviews-and-analysis?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "type:Research Briefing": 4,
+          "type:News & Views": 7,
+          "outside_window": 6,
+          "type:Perspective": 3
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Human Behavior",
+        "url": "https://www.nature.com/nathumbehav/research-articles",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-10-26",
+            "max_date": "2026-12-24",
+            "url": "https://www.nature.com/nathumbehav/research-articles?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 18,
+          "type:Matters Arising": 2
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Human Behavior",
+        "url": "https://www.nature.com/nathumbehav/reviews-and-analysis",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 20,
+            "min_date": "2026-08-25",
+            "max_date": "2026-11-25",
+            "url": "https://www.nature.com/nathumbehav/reviews-and-analysis?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "type:Research Briefing": 9,
+          "type:News & Views": 4,
+          "outside_window": 2,
+          "type:Perspective": 5
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Communications",
+        "url": "https://www.nature.com/subjects/biological-sciences/ncomms",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 50,
+            "min_date": "2026-12-22",
+            "max_date": "2026-12-24",
+            "url": "https://www.nature.com/subjects/biological-sciences/ncomms?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 49,
+          "type:Perspective": 1
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Nature Communications",
+        "url": "https://www.nature.com/subjects/health-sciences/ncomms",
+        "pages": [
+          {
+            "page": 1,
+            "article_cards": 50,
+            "min_date": "2026-12-16",
+            "max_date": "2026-12-24",
+            "url": "https://www.nature.com/subjects/health-sciences/ncomms?searchType=journalSearch&sort=PubDate&page=1"
+          }
+        ],
+        "accepted": 0,
+        "rejected": {
+          "outside_window": 50
+        },
+        "status": "ok",
+        "page_limit_reached": false
+      },
+      {
+        "source": "Cell",
+        "query": "JOURNAL:\"Cell\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 3,
+        "pages": 1,
+        "retrieved_records": 3,
+        "complete_pagination": true,
+        "accepted": 3,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Science",
+        "query": "JOURNAL:\"Science\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Neuron",
+        "query": "JOURNAL:\"Neuron\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 2,
+        "pages": 1,
+        "retrieved_records": 2,
+        "complete_pagination": true,
+        "accepted": 2,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Current Biology",
+        "query": "JOURNAL:\"Current Biology\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 9,
+        "pages": 1,
+        "retrieved_records": 9,
+        "complete_pagination": true,
+        "accepted": 9,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Trends in Neurosciences",
+        "query": "JOURNAL:\"Trends in Neurosciences\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 1,
+        "pages": 1,
+        "retrieved_records": 1,
+        "complete_pagination": true,
+        "accepted": 1,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Cell Reports",
+        "query": "JOURNAL:\"Cell Reports\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 26,
+        "pages": 1,
+        "retrieved_records": 26,
+        "complete_pagination": true,
+        "accepted": 25,
+        "rejected": {
+          "non_research_type": 1
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "iScience",
+        "query": "JOURNAL:\"iScience\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Cell Systems",
+        "query": "JOURNAL:\"Cell Systems\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Journal of Neurophysiology",
+        "query": "JOURNAL:\"J Neurophysiol\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 1,
+        "pages": 1,
+        "retrieved_records": 1,
+        "complete_pagination": true,
+        "accepted": 1,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Journal of Neuroscience",
+        "query": "JOURNAL:\"J Neurosci\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 10,
+        "pages": 1,
+        "retrieved_records": 10,
+        "complete_pagination": true,
+        "accepted": 10,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Journal of Cognitive Neuroscience",
+        "query": "JOURNAL:\"J Cogn Neurosci\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 10,
+        "pages": 1,
+        "retrieved_records": 10,
+        "complete_pagination": true,
+        "accepted": 10,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Journal of Vision",
+        "query": "JOURNAL:\"J Vis\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Brain",
+        "query": "JOURNAL:\"Brain\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 3,
+        "pages": 1,
+        "retrieved_records": 3,
+        "complete_pagination": true,
+        "accepted": 3,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "PNAS",
+        "query": "JOURNAL:\"Proc Natl Acad Sci U S A\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 107,
+        "pages": 1,
+        "retrieved_records": 107,
+        "complete_pagination": true,
+        "accepted": 95,
+        "rejected": {
+          "non_research_title": 7,
+          "non_research_type": 5
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Science Advances",
+        "query": "JOURNAL:\"Science Advances\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 62,
+        "pages": 1,
+        "retrieved_records": 62,
+        "complete_pagination": true,
+        "accepted": 58,
+        "rejected": {
+          "non_research_title": 4
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "eLife",
+        "query": "JOURNAL:\"Elife\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 4,
+        "pages": 1,
+        "retrieved_records": 4,
+        "complete_pagination": true,
+        "accepted": 3,
+        "rejected": {
+          "non_research_title": 1
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "PLOS",
+        "query": "JOURNAL:\"PLoS Comput Biol\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 13,
+        "pages": 1,
+        "retrieved_records": 13,
+        "complete_pagination": true,
+        "accepted": 12,
+        "rejected": {
+          "non_research_title": 1
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "PLOS",
+        "query": "JOURNAL:\"PLoS Biol\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "PLOS",
+        "query": "JOURNAL:\"PLoS One\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 311,
+        "pages": 1,
+        "retrieved_records": 311,
+        "complete_pagination": true,
+        "accepted": 304,
+        "rejected": {
+          "non_research_title": 7
+        },
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      }
+    ],
+    "date_parser_diagnosis": "ISO YYYY-MM-DD must bypass dateutil dayfirst=True.",
+    "limitations": [
+      "Nature Communications limited to original biological/health subject pages.",
+      "Europe PMC firstPublicationDate is an indexed first publication date; index completeness is not guaranteed."
+    ]
+  },
+  "bioRxiv": {
+    "date_range": [
+      "2026-12-27",
+      "2027-01-02"
+    ],
+    "category": "neuroscience",
+    "status": "complete",
+    "pages": [
+      {
+        "cursor": 0,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/0?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 30,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/30?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 60,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/60?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 90,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/90?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 120,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/120?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 150,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/150?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 180,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/180?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 210,
+        "count": 30,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/210?category=neuroscience&format=json&limit=100"
+      },
+      {
+        "cursor": 240,
+        "count": 6,
+        "declared_total": 246,
+        "count_new_papers": "184",
+        "evidence_url": "https://api.biorxiv.org/details/biorxiv/2026-12-27/2027-01-02/240?category=neuroscience&format=json&limit=100"
+      }
+    ],
+    "retries": [],
+    "retrieved_records": 246,
+    "date_semantics": "bioRxiv API record date is the posted version date; revisions may be included.",
+    "declared_total": 246,
+    "complete_pagination": true,
+    "unique_papers": 238,
+    "deduplicated_version_records": 8,
+    "rejected": {
+      "unknown_date": 3
+    },
+    "missing_abstract_count": 1,
+    "finished_at": "2027-01-02T14:18:01.193821+00:00"
+  },
+  "pubmed": [
+    {
+      "source": "Science",
+      "query": "Science[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Science%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "1f9916a4c13e90fc9372",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:03.445941+00:00",
+          "returned": 0,
+          "declared_total": 0,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999",
+              "No items found."
+            ]
+          }
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 0,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Science%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 0,
+      "retrieved_ids": 0,
+      "status": "ok",
+      "accepted": 0
+    },
+    {
+      "source": "Cell",
+      "query": "Cell[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "c819d6ba278ebe46aa4a",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:04.861333+00:00",
+          "returned": 3,
+          "declared_total": 3,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 3,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43263140%2C43258555%2C43250684&retmode=json",
+          "cache_key": "f2b24251fc0e2e17f9b9",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:06.293389+00:00",
+          "returned": 3
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 3,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 3,
+      "retrieved_ids": 3,
+      "status": "ok",
+      "accepted": 3
+    },
+    {
+      "source": "Neuron",
+      "query": "Neuron[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Neuron%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "c91bfb24ab9b15ad0ec3",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:07.721357+00:00",
+          "returned": 2,
+          "declared_total": 2,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 2,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43254036%2C43250687&retmode=json",
+          "cache_key": "fbdf3ef0be09e119368f",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:09.123203+00:00",
+          "returned": 2
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 2,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Neuron%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 2,
+      "retrieved_ids": 2,
+      "status": "ok",
+      "accepted": 2
+    },
+    {
+      "source": "Current Biology",
+      "query": "Current Biology[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Current+Biology%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "bb55be62ab8463a95a3a",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:10.528225+00:00",
+          "returned": 9,
+          "declared_total": 9,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 9,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43263143%2C43263142%2C43263141%2C43254028%2C43254027%2C43254026%2C43254025%2C43250678%2C43250677&retmode=json",
+          "cache_key": "fe7b08d10a6ad97f927c",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:11.937064+00:00",
+          "returned": 9
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 9,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Current+Biology%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 9,
+      "retrieved_ids": 9,
+      "status": "ok",
+      "accepted": 9
+    },
+    {
+      "source": "Trends in Neurosciences",
+      "query": "Trends in Neurosciences[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Trends+in+Neurosciences%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "71f1912ca809fe8409d1",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:13.382501+00:00",
+          "returned": 1,
+          "declared_total": 1,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 1,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43254622&retmode=json",
+          "cache_key": "43023e5d44a656e1f6af",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:14.765996+00:00",
+          "returned": 1
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 1,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Trends+in+Neurosciences%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 1,
+      "retrieved_ids": 1,
+      "status": "ok",
+      "accepted": 1
+    },
+    {
+      "source": "Cell Reports",
+      "query": "Cell Reports[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell+Reports%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "6851462f6a302601f46e",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:15.864216+00:00",
+          "returned": 31,
+          "declared_total": 31,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 31,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43263138%2C43263137%2C43262366%2C43262365%2C43262364%2C43262363%2C43262362%2C43257714%2C43257713%2C43257712%2C43257711%2C43257710%2C43257709%2C43254029%2C43253246%2C43253245%2C43253244%2C43253243%2C43253242%2C43253241%2C43253240%2C43253239%2C43250680%2C43250679%2C43245352%2C43245351%2C43245350%2C43245349%2C43245348%2C43245347%2C43245346&retmode=json",
+          "cache_key": "c52665278169bcc125a1",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:17.628222+00:00",
+          "returned": 31
+        }
+      ],
+      "rejected": {
+        "other_journal:Cell reports. Medicine": 5
+      },
+      "complete_pagination": true,
+      "retrieved_summaries": 31,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell+Reports%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 31,
+      "retrieved_ids": 31,
+      "status": "ok",
+      "accepted": 26
+    },
+    {
+      "source": "iScience",
+      "query": "iScience[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=iScience%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "b68a4c7102934eb0ca8c",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:18.748099+00:00",
+          "returned": 0,
+          "declared_total": 0,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999",
+              "No items found."
+            ]
+          }
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 0,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=iScience%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 0,
+      "retrieved_ids": 0,
+      "status": "ok",
+      "accepted": 0
+    },
+    {
+      "source": "Cell Systems",
+      "query": "Cell Systems[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell+Systems%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "cd7b26d4abdf5a20faf6",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:20.155670+00:00",
+          "returned": 0,
+          "declared_total": 0,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999",
+              "No items found."
+            ]
+          }
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 0,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Cell+Systems%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 0,
+      "retrieved_ids": 0,
+      "status": "ok",
+      "accepted": 0
+    },
+    {
+      "source": "Journal of Neurophysiology",
+      "query": "J Neurophysiol[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Neurophysiol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "65f5856fc7d0f60b61fe",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:21.232675+00:00",
+          "returned": 1,
+          "declared_total": 1,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 1,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43244727&retmode=json",
+          "cache_key": "d36c64b648a0f00856b5",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:22.435208+00:00",
+          "returned": 1
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 1,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Neurophysiol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 1,
+      "retrieved_ids": 1,
+      "status": "ok",
+      "accepted": 1
+    },
+    {
+      "source": "Journal of Neuroscience",
+      "query": "J Neurosci[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Neurosci%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "22afe3da627df842231e",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:23.822859+00:00",
+          "returned": 10,
+          "declared_total": 10,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 10,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43258989%2C43258988%2C43258987%2C43258986%2C43258985%2C43254611%2C43254610%2C43254609%2C43251155%2C43251154&retmode=json",
+          "cache_key": "76327795805f8505cf16",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:24.921905+00:00",
+          "returned": 10
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 10,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Neurosci%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 10,
+      "retrieved_ids": 10,
+      "status": "ok",
+      "accepted": 10
+    },
+    {
+      "source": "Journal of Cognitive Neuroscience",
+      "query": "J Cogn Neurosci[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Cogn+Neurosci%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "441b289988b608d41349",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:26.393984+00:00",
+          "returned": 10,
+          "declared_total": 10,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 10,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42993872%2C42902737%2C42902736%2C42902730%2C42837531%2C42837530%2C42837526%2C42804158%2C42803815%2C42803805&retmode=json",
+          "cache_key": "aba8efb1a914560652a4",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:27.478577+00:00",
+          "returned": 10
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 10,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Cogn+Neurosci%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 10,
+      "retrieved_ids": 10,
+      "status": "ok",
+      "accepted": 10
+    },
+    {
+      "source": "Journal of Vision",
+      "query": "J Vis[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Vis%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "725b7847068287007b96",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:28.894454+00:00",
+          "returned": 1,
+          "declared_total": 1,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 1,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43258539&retmode=json",
+          "cache_key": "7ed631aac18946634376",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:30.289424+00:00",
+          "returned": 1
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 1,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=J+Vis%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 1,
+      "retrieved_ids": 1,
+      "status": "ok",
+      "accepted": 1
+    },
+    {
+      "source": "PNAS",
+      "query": "Proc Natl Acad Sci U S A[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Proc+Natl+Acad+Sci+U+S+A%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "52e11fc0846991e15cb0",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:31.403212+00:00",
+          "returned": 164,
+          "declared_total": 164,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 100,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43262421%2C43258007%2C43258006%2C43258005%2C43258004%2C43258003%2C43258002%2C43258001%2C43258000%2C43257999%2C43257998%2C43257997%2C43257996%2C43257995%2C43257994%2C43257993%2C43257992%2C43257991%2C43257990%2C43257989%2C43257988%2C43257987%2C43257986%2C43257985%2C43257984%2C43257983%2C43257982%2C43257981%2C43257980%2C43253393%2C43253392%2C43253391%2C43253390%2C43253389%2C43253388%2C43253387%2C43253386%2C43253385%2C43253384%2C43253383%2C43253382%2C43253381%2C43253380%2C43253379%2C43253378%2C43253377%2C43253376%2C43253375%2C43253374%2C43253373%2C43253372%2C43253371%2C43253370%2C43253369%2C43253368%2C43253367%2C43253366%2C43253365%2C43253364%2C43253363%2C43253362%2C43253131%2C43250218%2C43250217%2C43250216%2C43250209%2C43250208%2C43250207%2C43250206%2C43250205%2C43250204%2C43250203%2C43250202%2C43250201%2C43250200%2C43250199%2C43250198%2C43250197%2C43250196%2C43250195%2C43250194%2C43250193%2C43250192%2C43250191%2C43250190%2C43250189%2C43250188%2C43250187%2C43250186%2C43250185%2C43250184%2C43250183%2C43250182%2C43250181%2C43250180%2C43250179%2C43250178%2C43250177%2C43250176%2C43250175&retmode=json",
+          "cache_key": "51f0e0cae21fbda673ae",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:33.466002+00:00",
+          "returned": 100
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 100,
+          "requested": 64,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43250174%2C43250173%2C43250172%2C43250171%2C43250170%2C43250169%2C43250168%2C43239659%2C43239658%2C43239657%2C43239656%2C43239655%2C43239654%2C43239653%2C43231551%2C43231550%2C43231549%2C43231548%2C43231547%2C43231546%2C43231545%2C43231544%2C43231543%2C43227061%2C43227060%2C43227059%2C43227058%2C43227057%2C43227056%2C43227055%2C43227054%2C43227053%2C43227052%2C43222604%2C43222603%2C43222602%2C43222601%2C43222600%2C43222599%2C43222598%2C43222597%2C43222596%2C43222595%2C43222594%2C43222593%2C43222592%2C43222591%2C43222590%2C43222589%2C43222588%2C43222587%2C43222586%2C43222585%2C43222584%2C43222583%2C43222582%2C43222581%2C43210962%2C43210961%2C43210960%2C43210959%2C43186171%2C43186170%2C43171515&retmode=json",
+          "cache_key": "7e13ce7a98e6511d6c9a",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:35.017515+00:00",
+          "returned": 64
+        }
+      ],
+      "rejected": {
+        "outside_window": 57
+      },
+      "complete_pagination": true,
+      "retrieved_summaries": 164,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Proc+Natl+Acad+Sci+U+S+A%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 164,
+      "retrieved_ids": 164,
+      "status": "ok",
+      "accepted": 107
+    },
+    {
+      "source": "Brain",
+      "query": "Brain[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Brain%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "912b3c9ce3c98c21ddc5",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:36.112445+00:00",
+          "returned": 3,
+          "declared_total": 3,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 3,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43251695%2C43251692%2C43245345&retmode=json",
+          "cache_key": "b019ad7cb3a07d165ae0",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:37.479109+00:00",
+          "returned": 3
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 3,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Brain%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 3,
+      "retrieved_ids": 3,
+      "status": "ok",
+      "accepted": 3
+    },
+    {
+      "source": "Science Advances",
+      "query": "Science Advances[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Science+Advances%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "038da83368a3587006f8",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:38.900261+00:00",
+          "returned": 62,
+          "declared_total": 62,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 62,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43265499%2C43265498%2C43265497%2C43265496%2C43265495%2C43265494%2C43265493%2C43265492%2C43265491%2C43265490%2C43265489%2C43265488%2C43265487%2C43265486%2C43265485%2C43265484%2C43265483%2C43265482%2C43265481%2C43265480%2C43265479%2C43265478%2C43265477%2C43265476%2C43265475%2C43265474%2C43265473%2C43265472%2C43265471%2C43265470%2C43265469%2C43265468%2C43265467%2C43265466%2C43265465%2C43265464%2C43265463%2C43265462%2C43265461%2C43265460%2C43265459%2C43265458%2C43265457%2C43265456%2C43265455%2C43265454%2C43265453%2C43265452%2C43265451%2C43265450%2C43265449%2C43265448%2C43265447%2C43265446%2C43265445%2C43265444%2C43265443%2C43265442%2C43265441%2C43265440%2C43265439%2C43265438&retmode=json",
+          "cache_key": "6b8ad0b2be028b1ec249",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:40.480999+00:00",
+          "returned": 62
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 62,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Science+Advances%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 62,
+      "retrieved_ids": 62,
+      "status": "ok",
+      "accepted": 62
+    },
+    {
+      "source": "eLife",
+      "query": "Elife[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Elife%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "9b2b0e63ecaa030c06f0",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:41.882294+00:00",
+          "returned": 4,
+          "declared_total": 4,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 4,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43257019%2C43253265%2C43253263%2C43253191&retmode=json",
+          "cache_key": "c41b8bfd029263967438",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:43.271718+00:00",
+          "returned": 4
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 4,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=Elife%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 4,
+      "retrieved_ids": 4,
+      "status": "ok",
+      "accepted": 4
+    },
+    {
+      "source": "PLOS",
+      "query": "PLoS Biol[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+Biol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "61dbcb69257dab8ec89d",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:44.669168+00:00",
+          "returned": 0,
+          "declared_total": 0,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999",
+              "No items found."
+            ]
+          }
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 0,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+Biol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 0,
+      "retrieved_ids": 0,
+      "status": "ok",
+      "accepted": 0
+    },
+    {
+      "source": "PLOS",
+      "query": "PLoS Comput Biol[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+Comput+Biol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "23431391c5c22c11a087",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:46.043824+00:00",
+          "returned": 13,
+          "declared_total": 13,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 13,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43262576%2C43262552%2C43262545%2C43262539%2C43262488%2C43262473%2C43262425%2C43262411%2C43257819%2C43253460%2C43253426%2C43253328%2C43250060&retmode=json",
+          "cache_key": "4e31795893be679c3121",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:47.522101+00:00",
+          "returned": 13
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 13,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+Comput+Biol%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 13,
+      "retrieved_ids": 13,
+      "status": "ok",
+      "accepted": 13
+    },
+    {
+      "source": "PLOS",
+      "query": "PLoS One[journal] AND 2026/12/27:2027/01/02[PDAT]",
+      "pages": [
+        {
+          "endpoint": "esearch",
+          "offset": 0,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+One%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+          "cache_key": "672592198156d84b635a",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:48.635354+00:00",
+          "returned": 311,
+          "declared_total": 311,
+          "warnings": {
+            "phrasesignored": [],
+            "quotedphrasesnotfound": [],
+            "outputmessages": [
+              "Restrictions achieved. start and count adjusted to 0, 9999"
+            ]
+          }
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 0,
+          "requested": 100,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43262575%2C43262573%2C43262569%2C43262568%2C43262566%2C43262564%2C43262563%2C43262560%2C43262559%2C43262558%2C43262557%2C43262555%2C43262553%2C43262551%2C43262549%2C43262548%2C43262547%2C43262546%2C43262544%2C43262543%2C43262542%2C43262536%2C43262533%2C43262532%2C43262531%2C43262529%2C43262528%2C43262527%2C43262526%2C43262523%2C43262522%2C43262521%2C43262520%2C43262515%2C43262513%2C43262512%2C43262511%2C43262510%2C43262509%2C43262508%2C43262507%2C43262505%2C43262504%2C43262503%2C43262502%2C43262501%2C43262500%2C43262498%2C43262497%2C43262495%2C43262494%2C43262493%2C43262490%2C43262489%2C43262487%2C43262486%2C43262484%2C43262482%2C43262481%2C43262480%2C43262479%2C43262478%2C43262475%2C43262474%2C43262471%2C43262470%2C43262467%2C43262466%2C43262464%2C43262463%2C43262461%2C43262460%2C43262457%2C43262456%2C43262453%2C43262452%2C43262451%2C43262449%2C43262447%2C43262446%2C43262444%2C43262442%2C43262440%2C43262439%2C43262436%2C43262434%2C43262432%2C43262431%2C43262430%2C43262427%2C43262426%2C43262423%2C43262422%2C43262420%2C43262418%2C43262417%2C43262415%2C43262412%2C43262409%2C43262408&retmode=json",
+          "cache_key": "c75ea9a96459a6c8cd80",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:50.741813+00:00",
+          "returned": 100
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 100,
+          "requested": 100,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43262407%2C43262406%2C43257916%2C43257915%2C43257914%2C43257913%2C43257912%2C43257911%2C43257910%2C43257909%2C43257908%2C43257907%2C43257906%2C43257904%2C43257903%2C43257901%2C43257900%2C43257895%2C43257893%2C43257892%2C43257891%2C43257890%2C43257888%2C43257887%2C43257886%2C43257885%2C43257883%2C43257881%2C43257880%2C43257877%2C43257874%2C43257873%2C43257872%2C43257871%2C43257870%2C43257869%2C43257868%2C43257867%2C43257866%2C43257865%2C43257864%2C43257863%2C43257862%2C43257858%2C43257857%2C43257855%2C43257854%2C43257851%2C43257849%2C43257848%2C43257846%2C43257845%2C43257844%2C43257843%2C43257841%2C43257840%2C43257839%2C43257838%2C43257837%2C43257836%2C43257835%2C43257834%2C43257833%2C43257832%2C43257831%2C43257829%2C43257828%2C43257827%2C43257826%2C43257824%2C43257823%2C43257821%2C43257820%2C43257817%2C43257814%2C43257811%2C43257802%2C43257801%2C43253475%2C43253451%2C43253450%2C43253449%2C43253445%2C43253444%2C43253443%2C43253442%2C43253440%2C43253439%2C43253438%2C43253437%2C43253436%2C43253434%2C43253432%2C43253430%2C43253428%2C43253425%2C43253423%2C43253422%2C43253420%2C43253419&retmode=json",
+          "cache_key": "01129068642fdffc5561",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:52.496683+00:00",
+          "returned": 100
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 200,
+          "requested": 100,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43253418%2C43253417%2C43253416%2C43253414%2C43253413%2C43253408%2C43253407%2C43253406%2C43253405%2C43253404%2C43253403%2C43253402%2C43253401%2C43253400%2C43253399%2C43253397%2C43253396%2C43253361%2C43253360%2C43253356%2C43253355%2C43253354%2C43253349%2C43253348%2C43253347%2C43253345%2C43253344%2C43253343%2C43253342%2C43253337%2C43253336%2C43253334%2C43253333%2C43253332%2C43253331%2C43253329%2C43253327%2C43253326%2C43253325%2C43253323%2C43253322%2C43253321%2C43253320%2C43253318%2C43253317%2C43253316%2C43253315%2C43250232%2C43250115%2C43250114%2C43250113%2C43250112%2C43250109%2C43250107%2C43250105%2C43250102%2C43250100%2C43250099%2C43250098%2C43250097%2C43250096%2C43250095%2C43250094%2C43250091%2C43250090%2C43250089%2C43250088%2C43250082%2C43250081%2C43250080%2C43250079%2C43250077%2C43250074%2C43250073%2C43250072%2C43250071%2C43250070%2C43250069%2C43250068%2C43250066%2C43250062%2C43250061%2C43250059%2C43250058%2C43250057%2C43250055%2C43250054%2C43250052%2C43250045%2C43250044%2C43250042%2C43250037%2C43250036%2C43250034%2C43250032%2C43250031%2C43250030%2C43250029%2C43250028%2C43250027&retmode=json",
+          "cache_key": "f3a089d3dc904ac7e880",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:54.599946+00:00",
+          "returned": 100
+        },
+        {
+          "endpoint": "esummary",
+          "offset": 300,
+          "requested": 11,
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43250026%2C43250025%2C43250024%2C43250019%2C43250018%2C43250017%2C43250016%2C43250012%2C43250010%2C43250007%2C43250005&retmode=json",
+          "cache_key": "7e395bcb22617f0d17a3",
+          "http_status": 200,
+          "retrieved_at": "2027-01-02T14:18:55.733922+00:00",
+          "returned": 11
+        }
+      ],
+      "rejected": {},
+      "complete_pagination": true,
+      "retrieved_summaries": 311,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=PLoS+One%5Bjournal%5D+AND+2026%2F12%2F27%3A2027%2F01%2F02%5BPDAT%5D&retmode=json&retmax=10000",
+      "count": 311,
+      "retrieved_ids": 311,
+      "status": "ok",
+      "accepted": 311
+    }
+  ],
+  "arXiv": {
+    "date_range": [
+      "2026-12-27",
+      "2027-01-02"
+    ],
+    "status": "complete",
+    "queries": [
+      {
+        "category": "q-bio.NC",
+        "mode": "exact",
+        "pages": [
+          {
+            "file": "q-bio.NC_exact_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.NC+AND+submittedDate%3A%5B202612270000+TO+202701022359%5D&start=0&sortOrder=descending&sortBy=submittedDate&max_results=200",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:18:57Z",
+            "returned": 25,
+            "declared_total": 25,
+            "accepted": 25
+          }
+        ],
+        "status": "complete"
+      },
+      {
+        "category": "q-bio.TO",
+        "mode": "exact",
+        "pages": [
+          {
+            "file": "q-bio.TO_exact_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.TO+AND+submittedDate%3A%5B202612270000+TO+202701022359%5D&start=0&sortOrder=descending&sortBy=submittedDate&max_results=200",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:18:59Z",
+            "returned": 2,
+            "declared_total": 2,
+            "accepted": 2
+          }
+        ],
+        "status": "complete"
+      },
+      {
+        "category": "q-bio.MN",
+        "mode": "exact",
+        "pages": [
+          {
+            "file": "q-bio.MN_exact_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.MN+AND+submittedDate%3A%5B202612270000+TO+202701022359%5D&start=0&sortOrder=descending&sortBy=submittedDate&max_results=200",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:02Z",
+            "returned": 4,
+            "declared_total": 4,
+            "accepted": 4
+          }
+        ],
+        "status": "complete"
+      },
+      {
+        "category": "q-bio.BM",
+        "mode": "exact",
+        "pages": [
+          {
+            "file": "q-bio.BM_exact_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.BM+AND+submittedDate%3A%5B202612270000+TO+202701022359%5D&start=0&sortOrder=descending&sortBy=submittedDate&max_results=200",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:05Z",
+            "returned": 11,
+            "declared_total": 11,
+            "accepted": 11
+          }
+        ],
+        "status": "complete"
+      },
+      {
+        "category": "q-bio.QM",
+        "mode": "exact",
+        "pages": [
+          {
+            "file": "q-bio.QM_exact_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.QM+AND+submittedDate%3A%5B202612270000+TO+202701022359%5D&start=0&sortOrder=descending&sortBy=submittedDate&max_results=200",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:08Z",
+            "returned": 13,
+            "declared_total": 13,
+            "accepted": 13
+          }
+        ],
+        "status": "complete"
+      },
+      {
+        "category": "q-bio.NC",
+        "mode": "updated",
+        "pages": [
+          {
+            "file": "q-bio.NC_updated_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.NC&start=0&sortOrder=descending&sortBy=lastUpdatedDate&max_results=100",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:11Z",
+            "returned": 100,
+            "declared_total": 13078,
+            "accepted": 15,
+            "newest": "2026-12-31",
+            "oldest": "2026-12-18"
+          }
+        ],
+        "status": "complete_to_start"
+      },
+      {
+        "category": "q-bio.TO",
+        "mode": "updated",
+        "pages": [
+          {
+            "file": "q-bio.TO_updated_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.TO&start=0&sortOrder=descending&sortBy=lastUpdatedDate&max_results=100",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:14Z",
+            "returned": 100,
+            "declared_total": 2704,
+            "accepted": 2,
+            "newest": "2026-12-31",
+            "oldest": "2026-07-16"
+          }
+        ],
+        "status": "complete_to_start"
+      },
+      {
+        "category": "q-bio.MN",
+        "mode": "updated",
+        "pages": [
+          {
+            "file": "q-bio.MN_updated_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.MN&start=0&sortOrder=descending&sortBy=lastUpdatedDate&max_results=100",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:17Z",
+            "returned": 100,
+            "declared_total": 4326,
+            "accepted": 4,
+            "newest": "2026-12-31",
+            "oldest": "2026-10-20"
+          }
+        ],
+        "status": "complete_to_start"
+      },
+      {
+        "category": "q-bio.BM",
+        "mode": "updated",
+        "pages": [
+          {
+            "file": "q-bio.BM_updated_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.BM&start=0&sortOrder=descending&sortBy=lastUpdatedDate&max_results=100",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:20Z",
+            "returned": 100,
+            "declared_total": 7103,
+            "accepted": 3,
+            "newest": "2026-12-31",
+            "oldest": "2026-11-27"
+          }
+        ],
+        "status": "complete_to_start"
+      },
+      {
+        "category": "q-bio.QM",
+        "mode": "updated",
+        "pages": [
+          {
+            "file": "q-bio.QM_updated_0.xml",
+            "offset": 0,
+            "url": "https://export.arxiv.org/api/query?search_query=cat%3Aq-bio.QM&start=0&sortOrder=descending&sortBy=lastUpdatedDate&max_results=100",
+            "http_status": 200,
+            "feed_updated": "2027-01-02T14:19:23Z",
+            "returned": 100,
+            "declared_total": 14166,
+            "accepted": 15,
+            "newest": "2026-12-31",
+            "oldest": "2026-12-18"
+          }
+        ],
+        "status": "complete_to_start"
+      }
+    ],
+    "limitation": "Atom exposes only the latest visible version. Older revisions can be hidden by later releases.",
+    "exact_unique": 51,
+    "updated_unique": 38,
+    "unique_versions": 89
+  },
+  "input_counts": {
+    "publisher_and_index": 536,
+    "pubmed": 563,
+    "bioRxiv": 238,
+    "arXiv": 89
+  },
+  "exclusions": [
+    {
+      "source": "PNAS",
+      "title": "Cousin marriage in diaspora communities in higher-income countries.",
+      "id": "10.1073/pnas.2638726123",
+      "pmid": "43250185",
+      "reason": [
+        "letter"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Harnessing the power of small big data with machine learning to advance the 3Rs of animal research.",
+      "id": "10.1371/journal.pcbi.1015031",
+      "pmid": "43253426",
+      "reason": [
+        "discussion"
+      ]
+    },
+    {
+      "source": "eLife",
+      "title": "Social identity matters in mentoring.",
+      "id": "10.7554/elife.113705",
+      "pmid": "43257019",
+      "reason": [
+        "discussion"
+      ]
+    },
+    {
+      "source": "Cell Reports",
+      "title": "Extensive chromosomal fusions drive extreme karyotype reduction in the marine fish Cynoglossus puncticeps.",
+      "id": "10.1016/j.celrep.2026.118635",
+      "pmid": "43245346",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "In This Issue.",
+      "id": "10.1073/iti5226123",
+      "pmid": "43253131",
+      "reason": [
+        "non-article title"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "From vessel density to network connectivity: OCT angiography reveals capillary remodeling in diabetic retinopathy.",
+      "id": "10.1073/pnas.2637866124",
+      "pmid": "43250209",
+      "reason": [
+        "comment"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Correction for Akhter et al., Amyloid-beta glycation induces neuronal mitochondrial dysfunction and Alzheimer's pathogenesis via VDAC1-dependent mtDNA efflux.",
+      "id": "10.1073/pnas.2643272124",
+      "pmid": "43250208",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Correction for Richardson et al., The entities enabling scientific fraud at scale are large, resilient, and growing rapidly.",
+      "id": "10.1073/pnas.2643561124",
+      "pmid": "43250207",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Finally, it's fixed! The first crystal structure of a plant CDPK has been released-A cornerstone is laid after more than 35 years.",
+      "id": "10.1073/pnas.2639337124",
+      "pmid": "43250206",
+      "reason": [
+        "comment"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Correction for Franz et al., A decadal record of isotopic trends in martian atmospheric CO(2).",
+      "id": "10.1073/pnas.2642953124",
+      "pmid": "43250205",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "No breath of fresh air in Delhi's backyard.",
+      "id": "10.1073/pnas.2637865124",
+      "pmid": "43250204",
+      "reason": [
+        "comment"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Nutritional homeostasis beyond the individual: How fungus-farming ants cope with ecological resource variability.",
+      "id": "10.1073/pnas.2639335124",
+      "pmid": "43250203",
+      "reason": [
+        "comment"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "SLAMing cellular senescence in organismal aging.",
+      "id": "10.1073/pnas.2640189124",
+      "pmid": "43250202",
+      "reason": [
+        "comment"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Correction for Lawson et al., Naturally occurring horse model of miscarriage reveals temporal relationship between chromosomal aberration type and point of lethality.",
+      "id": "10.1073/pnas.2643289124",
+      "pmid": "43250201",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Correction for Xu et al., Coupling of structural preordering and density fluctuation: A unified picture of nucleation in metallic glasses.",
+      "id": "10.1073/pnas.2643134124",
+      "pmid": "43250200",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Cousin marriage in diaspora communities in higher-income countries.",
+      "id": "10.1073/pnas.2638726123",
+      "pmid": "43250185",
+      "reason": [
+        "letter"
+      ]
+    },
+    {
+      "source": "Science Advances",
+      "title": "Erratum for the Research Article \"General ab initio framework for electronic-order-induced lattice-dynamics symmetry breaking\".",
+      "id": "10.1126/sciadv.aeo9317",
+      "pmid": "43265499",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "Science Advances",
+      "title": "Erratum for the Research Article \"Material-architecture-manufacture integrated strategy for piezoelectric metamaterials with mechanical protection and self-powered sensing\".",
+      "id": "10.1126/sciadv.aeo9595",
+      "pmid": "43265498",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "Science Advances",
+      "title": "Erratum for the Research Article \"Untrustworthy sources on Facebook and Instagram in 2020: Concentrated exposure but no attitudinal effects\".",
+      "id": "10.1126/sciadv.aeo9603",
+      "pmid": "43265497",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "Science Advances",
+      "title": "Erratum for the Research Article \"Reversed functional gradient in primate prefrontal cortex: Posterior dominance and frontopolar task-related deactivation\".",
+      "id": "10.1126/sciadv.aeo7940",
+      "pmid": "43265496",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "eLife",
+      "title": "Correction: Mechanical instability and interfacial energy drive biofilm morphogenesis.",
+      "id": "10.7554/elife.114117",
+      "pmid": "43253191",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: Deciphering chromatin architecture and dynamics in Plasmodium falciparum using the nucDetective pipeline.",
+      "id": "10.1371/journal.pcbi.1015040",
+      "pmid": "43262411",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: Functional dissociation of DDR1 in breast cancer: Kinase-dependent tumor growth and extracellular domain-associated immune regulation.",
+      "id": "10.1371/journal.pone.0365160",
+      "pmid": "43262408",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: The global pattern of urbanization and economic growth: Evidence from the last three decades.",
+      "id": "10.1371/journal.pone.0365180",
+      "pmid": "43262407",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: Explainable machine learning audit of attribute rating relationships in Football Manager 2023.",
+      "id": "10.1371/journal.pone.0365019",
+      "pmid": "43253349",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: Effects and mechanisms of exercise timing on cognitive function in older type 2 diabetes mellitus patients with mild cognitive impairment: A magnetic resonance imaging-based randomized controlled trial protocol.",
+      "id": "10.1371/journal.pone.0365025",
+      "pmid": "43253342",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: Functional-level analysis of post-stroke social participation: A nationwide cohort study using the ICF framework.",
+      "id": "10.1371/journal.pone.0365091",
+      "pmid": "43253321",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: CNN-based dual-morphology mosquito recognition and mobile deployment.",
+      "id": "10.1371/journal.pone.0365017",
+      "pmid": "43250044",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "PLOS",
+      "title": "Correction: YOLO-CBNet: A robust attention-enhanced detection framework for underwater fish recognition in aquaculture environments.",
+      "id": "10.1371/journal.pone.0365014",
+      "pmid": "43250027",
+      "reason": [
+        "published erratum"
+      ]
+    },
+    {
+      "source": "bioRxiv",
+      "title": "WITHDRAWN: How a Predictive State Observer Can Self-Adapt Its Sensory Prediction-Error Correction Gain: Closed-Loop Evidence from a Muscle-Driven Reaching Task",
+      "id": "biorxiv:10.64898/2026.06.03.729790v2",
+      "pmid": "",
+      "reason": [
+        "withdrawn"
+      ]
+    },
+    {
+      "source": "PNAS",
+      "title": "Reply to Small: Family support as cousin marriage preferences change.",
+      "id": "10.1073/pnas.2640182123",
+      "pmid": "43250168",
+      "reason": [
+        "Reply to Small: correspondence"
+      ]
+    }
+  ],
+  "within_week_duplicates": 524,
+  "historical_duplicates": 18,
+  "rechecks": 0,
+  "superseded_biorxiv": 0,
+  "historical_abstract_rechecks": [],
+  "same_title_candidates": [
+    {
+      "key": [
+        "publication",
+        "10.1016/j.cell.2026.12.019"
+      ],
+      "title": "Activation of the human sweet taste receptor by a sweet protein.",
+      "prior": {
+        "key": [
+          "publication",
+          "biorxiv:10.64898/2026.12.02.770574v1"
+        ],
+        "date": "2026-12-03",
+        "source": "bioRxiv"
+      }
+    },
+    {
+      "key": [
+        "publication",
+        "10.1523/jneurosci.0970-26.2026"
+      ],
+      "title": "Anterior hippocampal integration tracks the developmental emergence of flexible navigation through changing environments.",
+      "prior": {
+        "key": [
+          "publication",
+          "biorxiv:10.64898/2025.12.11.693744v3"
+        ],
+        "date": "2026-10-22",
+        "source": "bioRxiv"
+      }
+    },
+    {
+      "key": [
+        "publication",
+        "biorxiv:10.1101/2025.11.16.688726v3"
+      ],
+      "title": "Shared neural geometries for bilingual semantic representations in human hippocampal neurons",
+      "prior": {
+        "key": [
+          "publication",
+          "10.1016/j.cell.2026.05.020"
+        ],
+        "date": "24 Jun 2026",
+        "source": "Cell + Europe PMC"
+      }
+    },
+    {
+      "key": [
+        "publication",
+        "10.1016/j.cub.2026.12.002"
+      ],
+      "title": "Intrinsic spinal cord circuits compare sensory inputs and efference copies to correct for perturbations to ongoing movement.",
+      "prior": {
+        "key": [
+          "publication",
+          "biorxiv:10.1101/2025.08.27.672590v3"
+        ],
+        "date": "2026-12-06",
+        "source": "bioRxiv"
+      }
+    },
+    {
+      "key": [
+        "publication",
+        "biorxiv:10.64898/2026.08.21.744536v2"
+      ],
+      "title": "Developmental NMDA receptor signaling regulates cerebellar unipolar brush cell number and dampens excitability",
+      "prior": {
+        "key": [
+          "publication",
+          "10.1523/jneurosci.1415-26.2026"
+        ],
+        "date": "2026-12-17",
+        "source": "Journal of Neuroscience"
+      }
+    }
+  ],
+  "papers": 851,
+  "source_counts": {
+    "bioRxiv": 237,
+    "Journal of Cognitive Neuroscience": 1,
+    "Science Advances": 58,
+    "Cell": 3,
+    "Cell Reports": 25,
+    "Current Biology": 9,
+    "PLOS": 315,
+    "PNAS": 94,
+    "arXiv": 89,
+    "Journal of Neuroscience": 10,
+    "Brain": 3,
+    "Neuron": 2,
+    "Trends in Neurosciences": 1,
+    "eLife": 2,
+    "Journal of Neurophysiology": 1,
+    "Journal of Vision": 1
+  },
+  "missing_abstract_count": 1,
+  "assembly_status": "complete",
+  "initial_assembly_count": 852,
+  "same_title_decision": "All five are preprint vs journal records with distinct identifiers. Preserve both.",
+  "extra_checks": {
+    "europe_pmc": [
+      {
+        "source": "Nature",
+        "query": "JOURNAL:\"Nature\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 3,
+        "pages": 1,
+        "retrieved_records": 3,
+        "complete_pagination": true,
+        "accepted": 3,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Nature Neuroscience",
+        "query": "JOURNAL:\"Nat Neurosci\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Nature BME",
+        "query": "JOURNAL:\"Nat Biomed Eng\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Nature Method",
+        "query": "JOURNAL:\"Nat Methods\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Nature Human Behavior",
+        "query": "JOURNAL:\"Nat Hum Behav\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      },
+      {
+        "source": "Nature Communications",
+        "query": "JOURNAL:\"Nat Commun\" AND FIRST_PDATE:[2026-12-27 TO 2027-01-02] AND SRC:MED",
+        "hit_count": 0,
+        "pages": 1,
+        "retrieved_records": 0,
+        "complete_pagination": true,
+        "accepted": 0,
+        "rejected": {},
+        "status": "ok",
+        "limitation": "Index coverage only; recent publisher records may not yet be indexed."
+      }
+    ],
+    "excluded_news": [
+      "10.1038/d41586-026-03856-9",
+      "10.1038/d41586-026-03858-7",
+      "10.1038/d41586-026-04144-2"
+    ],
+    "crossref": [
+      {
+        "source": "Nature Communications",
+        "url": "https://api.crossref.org/journals/2041-1723/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 824,
+        "returned": 500
+      },
+      {
+        "source": "Nature",
+        "url": "https://api.crossref.org/journals/1476-4687/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      },
+      {
+        "source": "Nature BME",
+        "url": "https://api.crossref.org/journals/2157-846X/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      },
+      {
+        "source": "Nature Method",
+        "url": "https://api.crossref.org/journals/1548-7105/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      },
+      {
+        "source": "Nature Human Behavior",
+        "url": "https://api.crossref.org/journals/2397-3374/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      },
+      {
+        "source": "Nature Neuroscience",
+        "url": "https://api.crossref.org/journals/1546-1726/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      },
+      {
+        "source": "Science Advances",
+        "url": "https://api.crossref.org/journals/2375-2548/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=500",
+        "status": 200,
+        "total": 0,
+        "returned": 0
+      }
+    ],
+    "ncomm": {
+      "url": "https://api.crossref.org/journals/2041-1723/works?filter=from-online-pub-date%3A2026-12-27%2Cuntil-online-pub-date%3A2027-01-02&rows=1000",
+      "http": 200,
+      "total": 824,
+      "returned": 824,
+      "unique": 824,
+      "issue": "All metadata created by Dec 21; uniform Dec 30 online date conflicts with earlier publication on 4/4 publisher samples. No independent first publication evidence for window. Excluded.",
+      "sample": [
+        [
+          "https://www.nature.com/articles/s41467-026-79322-x",
+          200,
+          [
+            [
+              "dc.publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "dc.date",
+              "2026-11-16"
+            ],
+            [
+              "prism.publicationDate",
+              "2026-11-16"
+            ],
+            [
+              "citation_publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "citation_online_date",
+              "2026/11/16"
+            ]
+          ],
+          [
+            "16 November 2026",
+            "23 October 2025",
+            "14 October 2026",
+            "16 November 2026"
+          ]
+        ],
+        [
+          "https://www.nature.com/articles/s41467-026-78288-0",
+          200,
+          [
+            [
+              "dc.publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "dc.date",
+              "2026-11-23"
+            ],
+            [
+              "prism.publicationDate",
+              "2026-11-23"
+            ],
+            [
+              "citation_publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "citation_online_date",
+              "2026/11/23"
+            ]
+          ],
+          [
+            "23 November 2026",
+            "29 August 2024",
+            "21 September 2026",
+            "23 November 2026"
+          ]
+        ],
+        [
+          "https://www.nature.com/articles/s41467-026-79192-3",
+          200,
+          [
+            [
+              "dc.publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "dc.date",
+              "2026-11-15"
+            ],
+            [
+              "prism.publicationDate",
+              "2026-11-15"
+            ],
+            [
+              "citation_publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "citation_online_date",
+              "2026/11/15"
+            ]
+          ],
+          [
+            "15 November 2026",
+            "15 January 2026",
+            "15 October 2026",
+            "15 November 2026"
+          ]
+        ],
+        [
+          "https://www.nature.com/articles/s41467-026-79582-7",
+          200,
+          [
+            [
+              "dc.publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "dc.date",
+              "2026-11-25"
+            ],
+            [
+              "prism.publicationDate",
+              "2026-11-25"
+            ],
+            [
+              "citation_publisher",
+              "Nature Publishing Group"
+            ],
+            [
+              "citation_online_date",
+              "2026/11/25"
+            ]
+          ],
+          [
+            "25 November 2026",
+            "23 February 2026",
+            "21 October 2026",
+            "25 November 2026"
+          ]
+        ],
+        [
+          "https://api.openalex.org/works/https://doi.org/10.1038/s41467-026-79322-x",
+          200,
+          "2026-12-30"
+        ],
+        [
+          "https://api.openalex.org/works/https://doi.org/10.1038/s41467-026-78288-0",
+          200,
+          "2026-12-30"
+        ],
+        [
+          "https://api.openalex.org/works/https://doi.org/10.1038/s41467-026-79192-3",
+          200,
+          "2026-12-30"
+        ],
+        [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:10.1038/s41467-026-79322-x",
+          200,
+          []
+        ],
+        [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:10.1038/s41467-026-78288-0",
+          200,
+          []
+        ],
+        [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:10.1038/s41467-026-79192-3",
+          200,
+          []
+        ]
+      ]
+    },
+    "abstract_checks": [
+      {
+        "k": "jov-oa",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1167/jov.26.12.8",
+        "http": 200,
+        "size": 11105
+      },
+      {
+        "k": "jov-pm",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43258539/",
+        "http": 203,
+        "size": 6393
+      },
+      {
+        "k": "jov-ep",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:43258539%20AND%20SRC:MED&format=json&resultType=core",
+        "http": 200,
+        "size": 3164
+      },
+      {
+        "k": "jov-xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43258539&retmode=xml",
+        "http": 200,
+        "size": 4281
+      },
+      {
+        "k": "bio-abs",
+        "url": "https://api.biorxiv.org/details/biorxiv/10.64898/2026.12.17.774784",
+        "http": 200,
+        "size": 633
+      },
+      {
+        "k": "bio-v1",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774784v1",
+        "http": 200,
+        "size": 114828
+      },
+      {
+        "k": "jov-doi",
+        "url": "https://api.crossref.org/works/10.1167/jov.26.12.8",
+        "http": 404,
+        "size": 19
+      }
+    ],
+    "recovered": [
+      {
+        "doi": "10.64898/2026.12.17.774784",
+        "version": "1",
+        "title": "Decoding Hand Movements from Low-Channel Stereo EEG Coupled with Forearm EMG",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774784v1"
+      }
+    ]
+  }
+}
